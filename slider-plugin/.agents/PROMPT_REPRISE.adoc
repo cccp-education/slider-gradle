@@ -83,3 +83,6 @@ gems vide. Correctif `slider.extension.AsciidoctorJPin` + `pinAsciidoctorJ`
   sans permission explicite du pilote.**
 - Workflow de référence (capsule) : `.github/workflows/full-tests.yml` +
   `capsule.ci.CapsuleCucumberShardCoverageTest` (S-198).
+
+== Canal dual (2026-11-30, S-085)
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/085-canal-dual-*.adoc`.
