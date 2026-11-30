@@ -31,16 +31,25 @@ nmcpSettings {
     }
 }
 
+// GBL-014 — the publication channel is a build property, never a branch.
+val publicationChannel = providers.gradleProperty("channel").getOrElse("jitpack")
+
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
     }
+    versionCatalogs {
+        create("ws") {
+            if (publicationChannel == "central") {
+                from("education.cccp:workspace-catalog:0.0.139")
+            } else {
+                from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
+            }
+        }
+    }
 }
 
 rootProject.name = "slider-plugin"
-
-// GBL-014 — the publication channel is a build property, never a branch.
-val publicationChannel = providers.gradleProperty("channel").getOrElse("jitpack")
 if (publicationChannel == "jitpack") {
     // CNV-16 — JitPack mirror for the education.cccp.build.* conventions
     // (bypasses Sonatype / Gradle Plugin Portal). The JitPack tag is pinned

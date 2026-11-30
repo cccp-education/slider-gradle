@@ -55,10 +55,10 @@ dependencies {
     api(libs.commons.io)
 
     // N0 contracts — i18n (internationalisation deck, EPIC SLD-3)
-    implementation(libs.i18n.contracts)
+    implementation(ws.i18n.contracts)
 
     // N1 codebase — LLM socle (EPIC SLD-8 US-8.2): LlmBuildService + LlmProvider
-    implementation(libs.codebase.plugin)
+    implementation(ws.codebase.plugin)
 
     // koog-agents — orchestration DSL (EPIC SLD-8 US-8.3): DeckPipelineGraph.
     // Not transitive via codebase (codebase exposes it as `implementation`),
