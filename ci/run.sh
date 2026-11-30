@@ -9,7 +9,7 @@ cd "$ROOT/slider-plugin"
 
 job="${1:-}"
 # GBL-014 — publication channel (jitpack default until the Sonatype reset).
-channel="${CHANNEL:-jitpack}"
+channel="${CHANNEL:-central}"
 case "$job" in
   fast)
     ./gradlew test verifyChannel -Pchannel="$channel" --no-daemon --console=plain
