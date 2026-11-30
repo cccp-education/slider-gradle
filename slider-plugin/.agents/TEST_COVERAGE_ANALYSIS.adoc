@@ -565,3 +565,7 @@ Total : 28 unit + 4 functional + 58 cucumber = 90 PASS.
   task` réalignée sur le contrat : `full-tests.yml` doit déléguer à
   `ci/run.sh test` **et** `ci/run.sh` doit contenir `./gradlew test`. Aucun test
   métier modifié ; couverture inchangée (CI `43508915399`).
+
+== Session 085 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
