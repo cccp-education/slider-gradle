@@ -1,5 +1,8 @@
 = PROMPT_REPRISE — Slider Gradle
 
+_Session terminee_ : **086** — **`Check · slider` débloqué** (dogfood racine) : `pluginManagement` racine déclare `mavenCentral()` (marker `education.cccp.slider:0.0.20`) + `buildscript` force `kotlin-stdlib 2.4.21`/`annotations 26.0.2-1` (verrou Gradle `strictly 13.0`). `./gradlew help` VERT ; CI slider `46694387601` verte ; MEMPHIS `runAllTests` `46694391083` verte, `Check · slider` success. Rapport `.agents/sessions/086-dogfood-maven-central-plugin-resolution.adoc`.
+_Prochaine session_ : 087 — aucun item backlog actionnable (feature/pub clos) ; maintenance.
+
 _Session terminee_ : 084 — **GBL-014-4 + GBL-013-10** ✅ — shim
 `conventions-plugin 0.0.19`, actions `node24`-natives
 (`checkout@v7`/`setup-java@v6`/`setup-gradle@v6`/`upload-artifact@v7`/`cache@v6`)

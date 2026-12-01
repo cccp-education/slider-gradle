@@ -1,5 +1,10 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 086_ : aucun test créé/modifié. Correctif build-only (résolution
+du plugin racine : `mavenCentral()` + force classpath). Preuves : `./gradlew help`
+VERT, CI `Full Tests` `46694387601` verte, MEMPHIS `Check · slider` success
+(`46694391083`). Couverture inchangée.
+
 _Statut session 075_ : CI sharding parallèle — couverture **préservée intégralement**
 par le sharding (le sharding exécute exactement ce que `check` exécutait).
 `full-tests.yml` = 11 jobs : `unit` (`test`, **1106 tests, 0 FAIL, 3 skipped**) +

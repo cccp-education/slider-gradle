@@ -1,0 +1,48 @@
+= Session 086 — Résolution du plugin slider depuis Maven Central (dogfood root)
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: fix-ci
+
+== Symptôme
+
+`Check · slider` (job cross-borough MEMPHIS `runAllTests`) échouait en
+configuration :
+
+----
+Plugin [id: 'education.cccp.slider', version: '0.0.20'] was not found in any of
+the following sources:
+----
+
+`education.cccp:slider-plugin:0.0.20` **et** son marker
+`education.cccp.slider:education.cccp.slider.gradle.plugin:0.0.20` sont bien
+servis par Maven Central (HTTP 200, `last-modified` 2026-10-14).
+
+== Cause
+
+Le `pluginManagement` du build **racine** (dogfood `alias(libs.plugins.slider)`)
+ne déclarait que `mavenLocal()` + `gradlePluginPortal()` : le marker Central
+n'était pas cherché. Après ajout de `mavenCentral()`, le classpath tombait sur
+le verrou Gradle « `org.jetbrains:annotations:{strictly 13.0}` » (Kotlin embarqué)
+contre la contrainte BOM `26.0.2-1`.
+
+== Correctif
+
+* `settings.gradle.kts` (racine) : `mavenCentral()` ajouté au
+  `pluginManagement`.
+* `build.gradle.kts` (racine) : bloc `buildscript { configurations.all {
+  resolutionStrategy { force(kotlin-stdlib 2.4.21, annotations 26.0.2-1) } } }`
+  (même remède que le build racine de bakery-gradle).
+
+== Preuves
+
+* `./gradlew help` racine **VERT** (le plugin 0.0.20 se résout et configure).
+* CI slider `Full Tests` **VERTE** `46694387601` (commit `c25c656`).
+* MEMPHIS `runAllTests` **VERTE** `46694391083`, `Check · slider` **success**
+  (job `142810527878`).
+
+== Notes
+
+* Aucun test modifié, aucune publication (0.0.20 déjà publiée ; on ne republie
+  jamais une version).
+* La branche `jitpack` (dormante) reste inchangée.

@@ -1,0 +1,11 @@
+= Archive des tâches complétées — Décembre 2026
+
+== Session 086 — 2026-12-01 — `Check · slider` débloqué (dogfood racine)
+
+* Cause : `pluginManagement` racine sans `mavenCentral()` alors que le marker
+  `education.cccp.slider:0.0.20` n'est pas sur le Portal (il est sur Central).
+* Correctif : `mavenCentral()` + `buildscript` force `kotlin-stdlib 2.4.21` /
+  `annotations 26.0.2-1` (verrou Gradle `strictly 13.0`).
+* Preuves : `./gradlew help` VERT ; CI `Full Tests` `46694387601` verte
+  (`c25c656`) ; MEMPHIS `runAllTests` `46694391083` verte (`Check · slider`
+  success). Aucun test modifié, aucune publication.
