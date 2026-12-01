@@ -1,5 +1,6 @@
 pluginManagement.repositories {
     mavenLocal()
+    mavenCentral()
     gradlePluginPortal()
 }
 // GBL-014 — the publication channel is a build property, never a branch.
