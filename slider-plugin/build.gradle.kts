@@ -1,6 +1,5 @@
 import build.CucumberTaskSpec
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-import org.gradle.plugin.compatibility.compatibility
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
 // Gradle 9.5.1 pinne annotations:13.0 (Kotlin embedded) en strictly.
@@ -208,17 +207,6 @@ gradlePlugin {
                 "gemini",
                 "kotlin-DSL",
             ).run(tags::set)
-
-            @Suppress("UnstableApiUsage")
-            compatibility {
-                features {
-                    // asciidoctorRevealJs runs OUT_OF_PROCESS via JRuby — not compatible
-                    // with Configuration Cache. Will be revisited when asciidoctor-gradle
-                    // stabilises beyond 5.0.0-alpha.1.
-                    configurationCache = false
-                    isolatedProjects = false
-                }
-            }
         }
         create("slider-translator") {
             id = "education.cccp.slider.translator"
@@ -226,13 +214,6 @@ gradlePlugin {
             displayName = "Slider Translator Plugin"
             description = "Gradle plugin for slide translation across 10 languages."
             tags.set(listOf("translation", "i18n", "llm", "ollama", "kotlin-DSL"))
-            @Suppress("UnstableApiUsage")
-            compatibility {
-                features {
-                    configurationCache = false
-                    isolatedProjects = false
-                }
-            }
         }
     }
 }
