@@ -220,15 +220,11 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = "Slider Gradle Plugin"
+    pomDescription = "Gradle plugin for slider generation."
 }
 
 publishing {
-    publications.withType<MavenPublication> {
-        pom {
-            name.set("Slider Gradle Plugin")
-            description.set("Gradle plugin for slider generation.")
-        }
-    }
     repositories {
         mavenCentral()
     }
