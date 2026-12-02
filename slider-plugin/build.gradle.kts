@@ -1,5 +1,4 @@
 import build.CucumberTaskSpec
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
 // Gradle 9.5.1 pinne annotations:13.0 (Kotlin embedded) en strictly.
@@ -159,9 +158,6 @@ tasks.named<Test>("test") {
 tasks.withType<Test>().configureEach {
     // Permet de masquer l'avertissement relatif au chargement dynamique d'agents
     jvmArgs("-XX:+EnableDynamicAgentLoading")
-    testLogging {
-        exceptionFormat = FULL
-    }
     failOnNoDiscoveredTests = false
     // Playwright visual tests load pre-generated HTML fixtures from the root
     // project's asciidoctorRevealJs output (real Gradle home, JRuby gem present).
