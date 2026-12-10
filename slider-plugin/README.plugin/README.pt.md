@@ -177,7 +177,7 @@ O bloco de plugin em `slider/build.gradle.kts` conecta:
   `slide-generator`, `slide`, `jgit`, `asciidoc`, `langchain4j`, `ollama`,
   `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL`.
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`,
-  `website = "https://cheroliv.com"`.
+  `website = "https://cccp.education"`.
 - `compatibility { features { configurationCache = false } }` (a tarefa
   `asciidoctorRevealJs` executa `OUT_OF_PROCESS` via JRuby e é incompatível
   com o Configuration Cache).

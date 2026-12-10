@@ -173,7 +173,7 @@ classpath binding تنازعات سے بچنے کے لیے `logback-classic` خ�
   `slide-generator`, `slide`, `jgit`, `asciidoc`, `langchain4j`, `ollama`,
   `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL` کے ساتھ۔
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`,
-  `website = "https://cheroliv.com"`۔
+  `website = "https://cccp.education"`۔
 - `compatibility { features { configurationCache = false } }`
   (`asciidoctorRevealJs` کام JRuby کے ذریعے `OUT_OF_PROCESS` چلتا ہے اور
   Configuration Cache کے ساتھ غیر مطابق ہے)۔

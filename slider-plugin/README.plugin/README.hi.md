@@ -173,7 +173,7 @@ classpath `logback-classic` को बाइंडिंग संघर्ष �
   `slide-generator`, `slide`, `jgit`, `asciidoc`, `langchain4j`, `ollama`,
   `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL` के साथ。
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`,
-  `website = "https://cheroliv.com"`。
+  `website = "https://cccp.education"`。
 - `compatibility { features { configurationCache = false } }`
   (`asciidoctorRevealJs` कार्य JRuby द्वारा `OUT_OF_PROCESS` चलता है और
   Configuration Cache के साथ असंगत है)।

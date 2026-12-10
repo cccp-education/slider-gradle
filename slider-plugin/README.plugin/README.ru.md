@@ -177,7 +177,7 @@ slider-plugin/
   `slide-generator`, `slide`, `jgit`, `asciidoc`, `langchain4j`, `ollama`,
   `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL`.
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`、
-  `website = "https://cheroliv.com"`.
+  `website = "https://cccp.education"`.
 - `compatibility { features { configurationCache = false } }`
   (задача `asciidoctorRevealJs` выполняется `OUT_OF_PROCESS` через JRuby и
   несовместима с Configuration Cache).

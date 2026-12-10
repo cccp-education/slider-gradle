@@ -175,7 +175,7 @@ classpath 排除 `logback-classic` 以避免绑定冲突。
   `slide-generator`、`slide`、`jgit`、`asciidoc`、`langchain4j`、`ollama`、
   `mistal-ai`、`huggingface`、`gemini`、`kotlin-DSL`。
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`、
-  `website = "https://cheroliv.com"`。
+  `website = "https://cccp.education"`。
 - `compatibility { features { configurationCache = false } }`（
   `asciidoctorRevealJs` 任务通过 JRuby 以 `OUT_OF_PROCESS` 运行，与
   Configuration Cache 不兼容）。

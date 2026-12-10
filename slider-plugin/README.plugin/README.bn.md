@@ -173,7 +173,7 @@ classpath বাইন্ডিং দ্বন্দ্ব এড়াতে `
   `slide-generator`, `slide`, `jgit`, `asciidoc`, `langchain4j`, `ollama`,
   `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL` সহ।
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`,
-  `website = "https://cheroliv.com"`।
+  `website = "https://cccp.education"`।
 - `compatibility { features { configurationCache = false } }`
   (`asciidoctorRevealJs` কাজ JRuby দ্বারা `OUT_OF_PROCESS` চলে এবং
   Configuration Cache-এর সাথে বেমান)।

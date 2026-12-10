@@ -180,8 +180,8 @@ tasks.withType<Test>().configureEach {
 
 gradlePlugin {
     plugins {
-        vcsUrl = "https://github.com/cheroliv/slider-gradle.git"
-        website = "https://cheroliv.com"
+        vcsUrl = "https://github.com/cccp-education/slider-gradle.git"
+        website = "https://cccp.education"
         create("slider") {
             id =
                 libs.plugins.slider
