@@ -1,5 +1,8 @@
 = PROMPT_REPRISE — Slider Gradle
 
+_Session terminee_ : **087** — **Kotlin 2.5.0 alignment (cross-borough)** : toml `2.4.10 → 2.5.0`, conventions `0.0.27 → 0.0.28`, force `kotlin-stdlib 2.5.0` ; compiles + CI. Rapport `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc`.
+_Prochaine session_ : 088 — aucun item backlog actionnable (feature/pub clos) ; maintenance.
+
 _Session terminee_ : **086** — **`Check · slider` débloqué** (dogfood racine) : `pluginManagement` racine déclare `mavenCentral()` (marker `education.cccp.slider:0.0.20`) + `buildscript` force `kotlin-stdlib 2.4.21`/`annotations 26.0.2-1` (verrou Gradle `strictly 13.0`). `./gradlew help` VERT ; CI slider `46694387601` verte ; MEMPHIS `runAllTests` `46694391083` verte, `Check · slider` success. Rapport `.agents/sessions/086-dogfood-maven-central-plugin-resolution.adoc`.
 _Prochaine session_ : 087 — aucun item backlog actionnable (feature/pub clos) ; maintenance.
 
