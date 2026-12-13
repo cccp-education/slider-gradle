@@ -1,0 +1,59 @@
+= BACKLOG — slider-gradle
+:toc:
+:last_update: 2026-12-13 — EPIC `SLD-ASCIIDOCTORJ` cadré + exception IP documentée.
+
+== ⚠️ Exception Isolated Projects (grolifant5 / asciidoctor) — état actuel
+
+Le build **consommateur** `slider-gradle/` applique `education.cccp.slider`, qui
+applique `org.asciidoctor.jvm.revealjs`. Ce plugin tire
+`org.ysb33r.gradle:grolifant5`, dont `GrolifantServicePlugin` appelle
+`Gradle.addProjectEvaluationListener` — **interdit par Isolated Projects**.
+
+* **Portée** : **1 seul build** (`slider-gradle/`). Aucun autre borough n'applique
+  le plugin slider ; `capsule` n'utilise pas grolifant ; `plantuml`/`readme`
+  utilisent `asciidoctorj` (bibliothèque), pas le plugin.
+* **Mitigation actuelle** : `org.gradle.unsafe.isolated-projects=false` dans
+  `slider-gradle/gradle.properties` (commenté), **Configuration Cache conservé**.
+* **Non réparable par upgrade** : `grolifant5-core` 5.4.0 **et** 5.13.0 contiennent
+  l'appel (`javap`) ; dépôt grolifant **archivé** (2024-08) → pas de correctif amont.
+* **Correctif durable** : EPIC `SLD-ASCIIDOCTORJ` ci-dessous (consommer la capacité
+  Reveal.js engine-neutre du noyau `asciidoc-kernel`, AsciidoctorJ direct, sans
+  grolifant → IP réactivable).
+
+== 🟡 EPIC SLD-ASCIIDOCTORJ — Reveal.js via le noyau (sans grolifant)
+
+_Cadrage amont_ : `asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`
+(EPIC `AK-REVEALJS`). Objectif : slider **consomme** un port `RevealJsRenderer`
+engine-neutre (N1) au lieu d'appliquer `asciidoctor-gradle`.
+
+_Décisions_ :
+
+* D1. Supprimer la dépendance/applications `org.asciidoctor.jvm.revealjs`
+  (`asciidoctor-gradle-jvm*`) et donc **grolifant5**.
+* D2. Le rendu passe par `RevealJsRenderer` (noyau) — **défaut AsciidoctorJ**
+  (IP-compatible, support complet des options) ; `asciidoc-kmp` **opt-in**
+  (`-Prevealjs.engine=kmp`).
+* D3. Migrer la tâche `asciidoctorRevealJs` vers une tâche slider qui appelle
+  le port (mêmes entrées/sorties : `<buildDir>/docs/asciidocRevealJs`, options
+  `RevealJsContext` + attributs `RevealJsAttributeKeys`).
+* D4. Parité prouvée par la **suite de contrat du noyau** (golden HTML + matrice
+  d'options) — pas de régression de rendu.
+* D5. **Réactiver Isolated Projects** sur `slider-gradle/gradle.properties` une
+  fois le plugin sans grolifant ; `Check · slider` (workspace-bom) vert sous CC+IP.
+* D6. Publication `slider-plugin` (bump) + catalogue MEMPHIS ; consommateur racine.
+
+_US_ :
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Dépend de | Pts
+
+| SLD-ASCIIDOCTORJ-0 | Exception IP documentée (ce backlog + `gradle.properties`) | — | 1 ✅
+| SLD-ASCIIDOCTORJ-1 | Adopter `RevealJsRenderer` (AsciidoctorJ défaut) : tâche slider
+  remplace `asciidoctorRevealJs`, options mappées 1:1 | AK-RJ-1/2/3 | 5
+| SLD-ASCIIDOCTORJ-2 | Parité rendu (golden + matrice d'options) vs l'existant | AK-RJ-3 | 3
+| SLD-ASCIIDOCTORJ-3 | Supprimer `asciidoctor-gradle`/grolifant + **réactiver IP** + CI | 1,2 | 3
+| SLD-ASCIIDOCTORJ-4 | (optionnel) `-Prevealjs.engine=kmp` documenté + dégradations | AK-RJ-4 | 2
+|===
+
+_Ordre_ : 0 ✅ → 1 → 2 → 3 → (4 optionnel). `3` supprime l'exception IP.
