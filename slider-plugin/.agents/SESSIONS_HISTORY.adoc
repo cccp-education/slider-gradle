@@ -3,6 +3,22 @@
 _Date creation_ : 2026-05-10
 
 
+== Session 089 (2026-12-13) — AK-REVEALJS : contrat + adapter AsciidoctorJ (cross-borough) ✅ TERMINÉ
+
+* **Type** : cross-borough (slider pilote, noyau `asciidoc-kernel` édité),
+  DDD + TDD (RED par compilation).
+* **Livrable noyau** : `AK-RJ-1` package pur `asciidoc.kernel.revealjs`
+  (options + catalogue d'attributs + capabilities + request/result + port +
+  resolver) et `AK-RJ-2` `AsciidoctorJRevealJsRenderer` (backend revealjs,
+  attributs, baseDir, copie d'assets, dégradation totale) + suite de contrat.
+* **Découvertes** : CSS additionnelle = `customcss` (pas `revealjs_customcss`,
+  bug latent slider) ; le gem ne livre pas le runtime Reveal.js (D8 à faire) ;
+  fichier `AsciidocKmpEngine.kt` sale non committé restauré (cassait ktlint).
+* **Preuves** : `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`assemble`
+  VERTS (noyau) ; tests délégués CI (Local = Build). Commits `8cc4c1d`,
+  `4da80d1`. Rapport `.agents/sessions/089-ak-revealjs-contract-adapter.adoc`.
+* **Suite** : AK-RJ-2b runtime → release noyau 0.1.3 → adoption slider (S-090).
+
 == Session 080 (2026-11-14) — CNV-17 : JitPack canal unique ✅ TERMINÉ
 
 * **Type** : build / publication (cross-borough). Décision pilote 2026-11-13 :

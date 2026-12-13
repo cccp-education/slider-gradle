@@ -22,3 +22,14 @@
 * EPIC **SLD-ASCIIDOCTORJ** ouvert (adopter `RevealJsRenderer` du noyau,
   AsciidoctorJ défaut, supprimer grolifant, réactiver IP). Cadrage amont noyau
   `AK-REVEALJS`. Rapport `.agents/sessions/088-sld-asciidoctorj-cadrage.adoc`.
+
+== Session 089 — 2026-12-13 — AK-REVEALJS (contrat + adapter, cross-borough)
+
+* Noyau `asciidoc-kernel` : **AK-RJ-1** contrat pur `asciidoc.kernel.revealjs`
+  (options/catalogue/capabilities/request/result/port/resolver) + **AK-RJ-2**
+  adapter `AsciidoctorJRevealJsRenderer` (mapping revealjs, assets, dégradation
+  totale) + suite de contrat (unit + réel skip-gated).
+* Bug latent identifié : `customcss` (le `revealjs_customcss` slider est
+  ignoré) ; runtime Reveal.js non livré par le gem → **AK-RJ-2b (D8)**.
+* Commits noyau `8cc4c1d`, `4da80d1`. Compile/ktlint/assemble VERTS (noyau).
+  Rapport `.agents/sessions/089-ak-revealjs-contract-adapter.adoc`.

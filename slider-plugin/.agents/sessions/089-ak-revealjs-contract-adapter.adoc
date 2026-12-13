@@ -1,0 +1,81 @@
+= Session 089 — AK-REVEALJS : contrat + adapter AsciidoctorJ (cross-borough)
+:date: 2026-12-13
+:borough: slider (N2) — pilotage ; noyau `asciidoc-kernel` (N1) édité
+:score: 9/10
+
+== Mission
+
+Session cross-borough pilotée depuis slider (PROMPT_REPRISE 088) : livrer
+**AK-RJ-1** (contrat Reveal.js engine-neutre, N1) puis **AK-RJ-2** (adapter
+AsciidoctorJ de référence + suite de contrat). L'adoption slider
+(`SLD-ASCIIDOCTORJ-1`) et la suppression de grolifant restent à faire.
+
+== Livré (noyau `asciidoc-kernel`, N1)
+
+* **AK-RJ-1** (commit `8cc4c1d`) — package pur `asciidoc.kernel.revealjs` :
+  `RevealJsOption`, `RevealJsOptions` (défauts slider + invariants),
+  `RevealJsAttributeCatalog` (mapping AsciiDoc, optionnels omis),
+  `RevealJsCapabilities` (14 flags, `ALL`/`NONE`/`of`), `RevealJsRequest`,
+  `RevealJsResult`/`RevealJsOutcome` (sealed, `Degraded` raison non vide),
+  port `RevealJsRenderer`, `RevealJsRendererResolver`, `RevealJsException`,
+  `RevealJsEngineIds`. Zéro moteur, zéro Gradle, zéro I/O dans le contrat.
+* **AK-RJ-2** (commit `4da80d1`) — `AsciidoctorJRevealJsRenderer` :
+  traduction `RevealJsRequest → Options` (`backend revealjs`, `standalone`,
+  `SafeMode.UNSAFE`, `baseDir`, attributs du catalogue), écriture
+  `<source>.html` ou `index.html`, copie récursive de `assetsDir`, **jamais de
+  throw** (échec → `Degraded`). AsciidoctorJ injecté (zéro gem fetch, zéro
+  process). Suite de contrat : tests unitaires via proxy `Asciidoctor`
+  (mapping, nommage, assets, dégradation) + contrat réel skip-gated
+  (`-Drevealjs.gem.home`) qui vérifie la matrice d'options dans la sortie.
+
+== Découvertes (audit du gem `asciidoctor-revealjs` 5.2.0)
+
+* **Bug latent slider** : la CSS additionnelle est `customcss` (template
+  `document.html.slim`), **pas** `revealjs_customcss` (clé inexistante) —
+  `talaria.css` n'était donc jamais liée. Le catalogue N1 mappe `customCss`
+  → `customcss` et n'utilise jamais `revealjs_customtheme` (qui **remplace**
+  le thème).
+* Les clés `revealjs_*` sont normalisées en minuscules par Asciidoctor
+  (`revealjs_slidenumber`, `revealjs_controlslayout`,
+  `revealjs_fragmentinurl`) ; le catalogue aligne ces formes canoniques.
+* Le gem ne livre **pas** le runtime Reveal.js (dist/plugins) : l'actuel plugin
+  Gradle le télécharge (`hakimel/reveal.js` 5.2.1). Sans runtime embarqué
+  (D8), les decks générés référencent des assets absents → adoption bloquée.
+
+== Décisions
+
+* Le port est une **interface régulière** (id + capabilities + render), pas une
+  `fun interface` : l'esquisse du cadrage (propriété + méthode abstraites)
+  n'est pas du Kotlin valide ; on mirror `AsciiDocEngine`.
+* `RevealJsResult` **enveloppe** `RevealJsOutcome` (sealed `Rendered`/
+  `Degraded`) ; les accesseurs (`htmlFile`, `assets`, `degradationReason`)
+  évitent le `when` chez le consommateur.
+* **D8 reporté** : runtime Reveal.js 5.2.1 pinné en ressources = lot distinct
+  (AK-RJ-2b), avec licence MIT, avant toute adoption.
+
+== Assainissement
+
+* Fichier `AsciidocKmpEngine.kt` modifié non committé (refactor `(val …)` Kotlin
+  2.5) trouvé en ouverture : il **cassait `ktlintCheck`** (ktlint 1.5.0 ne parse
+  pas la syntaxe). Restauré (backup `/tmp/opencode/asciidoc-kernel-wip.patch`).
+* La copie racine `slider-plugin/PROMPT_REPRISE.adoc` (périmée, S-085, se
+  déclarait canonique) est convertie en **pointeur** vers
+  `.agents/PROMPT_REPRISE.adoc` — fin de la contradiction.
+
+== Gates
+
+* `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `assemble` **VERTS** sur
+  `asciidoc-kernel-plugin`.
+* Tests **non exécutés en local** (Local = Build, Tests = CI) ; le contrat réel
+  est skip-gated sans `revealjs.gem.home` → `check` CI attendu vert.
+* Slider : build non modifié (aucune adoption cette session).
+
+== Prochaine session (090)
+
+. **AK-RJ-2b** : embarquer Reveal.js 5.2.1 (dist + plugins + licence) en
+  ressources N1, copie par l'adapter, golden matrice exécutable en CI.
+. **Publication `asciidoc-kernel 0.1.3`** (AK-RJ-6 : Central/Portal + catalogue
+  MEMPHIS) — ordre DAG N0→N1→N2.
+. **SLD-ASCIIDOCTORJ-1** : adoption slider (tâche `asciidoctorRevealJs` sur le
+  port), suppression `asciidoctor-gradle`/grolifant, **réactivation IP**
+  (SLD-ASCIIDOCTORJ-3), parité rendu (US-2).
