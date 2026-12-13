@@ -3,6 +3,13 @@
 _Date creation_ : 2026-05-10
 
 
+== Session 091 (2026-12-13) — EPIC SLD-ASCIIDOCTORJ TERMINÉ : adoption + grolifant + IP ✅ TERMINÉ
+
+* **Type** : cross-borough (release N1 + adoption N2), DDD/TDD/BDD.
+* **Noyau** : publication `asciidoc-kernel 0.1.3` Central (bundle `009f8fe2`, repo1 200), commit `fb866d3`.
+* **Slider** : `RenderRevealJsTask` (nom `asciidoctorRevealJs`) + `RevealJsRenderSettings` (N1 renderer) ; suppression `asciidoctor-gradle`/grolifant/pins/gems/`asciidoctor` task ; `deploySlides` → `asciidoctorRevealJs` ; `cleanBuild` CC-safe ; **IP réactivé** ; plugin bump `0.0.21` (release SLD-PUB). Commits `9e124f3`, `38c0d8c`.
+* **Preuves** : dogfooding 79 decks (80 HTML, runtime `reveal.js/dist`, `talaria.css` lié, `width: 960`/`height: 700`, `rtl: true` sur `ar`) ; CI slider verte `49160265811` sous CC+IP.
+
 == Session 090 (2026-12-13) — AK-RJ-2b/2c : runtime Reveal.js + converter embarqués (cross-borough) ✅ TERMINÉ
 
 * **Type** : cross-borough (slider pilote, noyau édité), packaging + tests.

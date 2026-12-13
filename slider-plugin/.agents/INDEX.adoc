@@ -4,6 +4,9 @@
 _Regles absolues_ : voir `AGENT.adoc`
 _DAG_ : N2 — Plugin Gradle de generation de presentations (Regle 4bis)
 
+_Derniere mise a jour : 2026-12-13 — Session **091** — **EPIC `SLD-ASCIIDOCTORJ` TERMINÉ (cross-borough)** : noyau `asciidoc-kernel 0.1.3` publié Central (repo1 200) ; adoption `RenderRevealJsTask` + `RevealJsRenderSettings` (N1 `AsciidoctorJRevealJsRenderer`), suppression `asciidoctor-gradle`/grolifant/pins/gems, **IP réactivé** ; dogfooding 79 decks (runtime + `talaria.css` liés, RTL `rtl: true`) ; CI verte `49160265811` (CC+IP). Commits `fb866d3`, `9e124f3`, `38c0d8c`. Rapport `.agents/sessions/091-adoption-revealjs-ip.adoc`.
+_Prochaine session_ : **092** — SLD-PUB 0.0.21 (publication plugin + consommateur racine + MEMPHIS) ; puis US-4 optionnelle (engine kmp).
+
 _Derniere mise a jour : 2026-12-13 — Session **090** — **AK-RJ-2b/2c cross-borough** : noyau auto-suffisant — runtime **Reveal.js 5.2.1** pinné (dist/thèmes/polices + MIT, `RevealJsRuntime`) + converter **`asciidoctor-revealjs` 5.2.0** embarqué (gem home matérialisé, `withBundledConverter()`) ; **contrat réel exécuté en CI** sans gem externe. Commits `48388d8`, `67a9497` ; CI verte `49157393796`, `49157772630`. Rapport `.agents/sessions/090-ak-rj-2b-2c-runtime-converter.adoc`.
 _Prochaine session_ : **091** — publication `asciidoc-kernel 0.1.3` (AK-RJ-6 + MEMPHIS) → **SLD-ASCIIDOCTORJ-1** adoption → US-2 parité → US-3 suppression grolifant + IP.
 

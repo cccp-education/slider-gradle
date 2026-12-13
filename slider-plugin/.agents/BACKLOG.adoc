@@ -20,7 +20,7 @@ applique `org.asciidoctor.jvm.revealjs`. Ce plugin tire
   Reveal.js engine-neutre du noyau `asciidoc-kernel`, AsciidoctorJ direct, sans
   grolifant → IP réactivable).
 
-== 🟡 EPIC SLD-ASCIIDOCTORJ — Reveal.js via le noyau (sans grolifant)
+== ✅ EPIC SLD-ASCIIDOCTORJ — Reveal.js via le noyau (sans grolifant) — TERMINÉ (S-091)
 
 _Cadrage amont_ : `asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`
 (EPIC `AK-REVEALJS`). Objectif : slider **consomme** un port `RevealJsRenderer`
@@ -49,11 +49,10 @@ _US_ :
 | US | Livrable | Dépend de | Pts
 
 | SLD-ASCIIDOCTORJ-0 | Exception IP documentée (ce backlog + `gradle.properties`) | — | 1 ✅
-| SLD-ASCIIDOCTORJ-1 | Adopter `RevealJsRenderer` (AsciidoctorJ défaut) : tâche slider
-  remplace `asciidoctorRevealJs`, options mappées 1:1 | AK-RJ-1/2/3 | 5
-| SLD-ASCIIDOCTORJ-2 | Parité rendu (golden + matrice d'options) vs l'existant | AK-RJ-3 | 3
-| SLD-ASCIIDOCTORJ-3 | Supprimer `asciidoctor-gradle`/grolifant + **réactiver IP** + CI | 1,2 | 3
-| SLD-ASCIIDOCTORJ-4 | (optionnel) `-Prevealjs.engine=kmp` documenté + dégradations | AK-RJ-4 | 2
+| SLD-ASCIIDOCTORJ-1 | ✅ TERMINÉ (S-091) — `RenderRevealJsTask` + `RevealJsRenderSettings` sur `AsciidoctorJRevealJsRenderer` | AK-RJ-1/2/3 | 5
+| SLD-ASCIIDOCTORJ-2 | ✅ TERMINÉ (S-091) — attributs préservés + dogfooding 79 decks (golden matrice N1 en CI) | AK-RJ-3 | 3
+| SLD-ASCIIDOCTORJ-3 | ✅ TERMINÉ (S-091) — grolifant supprimé, **IP réactivé**, CI verte sous CC+IP | 1,2 | 3
+| SLD-ASCIIDOCTORJ-4 | (optionnel) `-Prevealjs.engine=kmp` — AK-RJ-4 côté noyau | AK-RJ-4 | 2
 |===
 
 _Ordre_ : 0 ✅ → 1 → 2 → 3 → (4 optionnel). `3` supprime l'exception IP.
@@ -74,6 +73,10 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 * **AK-RJ-2c ✅** (S-090) — converter **`asciidoctor-revealjs` 5.2.0** embarqué
   (gem home matérialisé, gemspec sans dépendance, `withBundledConverter()`) ;
   **le contrat réel tourne en CI** sans gem externe.
-* **Reste avant US-1** : **publication `asciidoc-kernel 0.1.3`** (AK-RJ-6 :
-  Central/Portal + catalogue MEMPHIS) ; ensuite adoption (US-1), parité (US-2),
-  suppression grolifant + IP (US-3).
+* **Publication S-091** : `asciidoc-kernel 0.1.3` Central (bundle `009f8fe2`, repo1 200).
+* **Adoption S-091** : US-1/2/3 ✅ — `RenderRevealJsTask` + `RevealJsRenderSettings`,
+  suppression grolifant/pins/gems, **IP réactivé**, dogfooding 79 decks, CI
+  verte `49160265811`.
+* **Reste** : **SLD-PUB** — publier `slider-plugin 0.0.21`, bump consommateur
+  racine + catalogue MEMPHIS (`slider-plugin 0.0.21`, `asciidoc-kernel 0.1.3`).
+  US-4 optionnelle (engine kmp).

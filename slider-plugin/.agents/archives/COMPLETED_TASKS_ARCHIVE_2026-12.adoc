@@ -42,3 +42,12 @@
 * Le contrat réel tourne en CI sans gem externe (CI `49157393796`,
   `49157772630`). Commits `48388d8`, `67a9497`.
 * Suite : release `0.1.3` (AK-RJ-6 + MEMPHIS) puis adoption slider.
+
+== Session 091 — 2026-12-13 — EPIC SLD-ASCIIDOCTORJ TERMINÉ (cross-borough)
+
+* Publication `asciidoc-kernel 0.1.3` (Central, bundle `009f8fe2`, repo1 200).
+* Adoption `RenderRevealJsTask` + `RevealJsRenderSettings` ; suppression
+  `asciidoctor-gradle`/grolifant/pins/gems ; `deploySlides` →
+  `asciidoctorRevealJs` ; **Isolated Projects réactivé**.
+* Dogfooding 79 decks (runtime + `talaria.css`, RTL) ; CI verte `49160265811`.
+* Reste : SLD-PUB 0.0.21 (publication plugin + consommateur racine + MEMPHIS).
