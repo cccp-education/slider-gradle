@@ -22,7 +22,7 @@ class SliderPlugin : Plugin<Project> {
             configureRepositories(this)
             applyPlugins(this)
             configureDependencies(this)
-            SliderExtensionRegistrar.configure(this)
+            SliderExtensionRegistrar.register(this)
             SliderTasks.registerTasks(this)
             afterEvaluate { createChatTasks() }
         }

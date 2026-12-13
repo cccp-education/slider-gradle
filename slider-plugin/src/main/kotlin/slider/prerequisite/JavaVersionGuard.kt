@@ -3,8 +3,8 @@ package slider.prerequisite
 /**
  * Guards the build against unsupported Java versions.
  *
- * The slider plugin requires Java 23+ due to asciidoctor-gradle OUT_OF_PROCESS
- * behaviour and Gradle 9 compatibility requirements.
+ * The slider plugin requires Java 23+ for Gradle 9 compatibility.
+ * (see `JavaVersionGuardTest`).
  *
  * Pure domain logic — no Gradle, no JVM introspection. The caller is responsible
  * for providing the current major version (e.g. via

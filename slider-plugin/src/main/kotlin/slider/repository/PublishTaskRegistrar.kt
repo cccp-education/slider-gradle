@@ -28,7 +28,7 @@ object PublishTaskRegistrar {
         project.tasks.register<DefaultTask>(TASK_PUBLISH_SLIDES) {
             group = SliderMessages.get("task.group.deploy", lang)
             description = SliderMessages.get("task.deploySlides.description", lang)
-            dependsOn("asciidoctor")
+            dependsOn("asciidoctorRevealJs")
             doFirst { task ->
                 logger.info("Task description :\n\t${task.description}")
             }

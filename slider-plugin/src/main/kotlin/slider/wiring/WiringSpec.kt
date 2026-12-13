@@ -185,9 +185,8 @@ data class WiringSpec(
          *   (rubygems excluded), jcenter-backup mirror (rubygems only),
          *   xillio mirror (rubygems only), mavenCentral (rubygems excluded),
          *   rubygems Ivy layout.
-         * - 3 plugins: node-gradle, asciidoctor gems classic, asciidoctor
-         *   revealjs classic.
-         * - 1 gem: `rubygems:asciidoctor-revealjs:5.2.0@gem`.
+         * - 1 plugin: node-gradle (Reveal.js rendering now uses the embedded
+         *   `asciidoc-kernel` converter and runtime; no gem is declared).
          */
         val DEFAULT: WiringSpec =
             WiringSpec(
@@ -231,18 +230,8 @@ data class WiringSpec(
                 plugins =
                     listOf(
                         PluginSpec("com.github.node-gradle.node"),
-                        PluginSpec("org.asciidoctor.jvm.gems.classic"),
-                        PluginSpec("org.asciidoctor.jvm.revealjs.classic"),
                     ),
-                gems =
-                    listOf(
-                        GemDependency(
-                            group = "rubygems",
-                            name = "asciidoctor-revealjs",
-                            version = "5.2.0",
-                            classifier = "gem",
-                        ),
-                    ),
+                gems = emptyList(),
             )
     }
 }

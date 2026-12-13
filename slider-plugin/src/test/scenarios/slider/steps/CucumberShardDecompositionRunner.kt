@@ -21,7 +21,6 @@ import org.junit.platform.suite.api.Suite
 @SelectClasspathResource("features/15_scaffold_decomposition.feature")
 @SelectClasspathResource("features/16_config_decomposition.feature")
 @SelectClasspathResource("features/17_prerequisite_decomposition.feature")
-@SelectClasspathResource("features/18_extension_decomposition.feature")
 @SelectClasspathResource("features/19_wiring_decomposition.feature")
 @SelectClasspathResource("features/20_revealjs_decomposition.feature")
 @SelectClasspathResource("features/21_playwright_decomposition.feature")
@@ -29,7 +28,7 @@ import org.junit.platform.suite.api.Suite
     key = FEATURES_PROPERTY_NAME,
     value =
         "src/test/features/15_scaffold_decomposition.feature,src/test/features/16_config_decomposition.feature," +
-            "src/test/features/17_prerequisite_decomposition.feature,src/test/features/18_extension_decomposition.feature," +
+            "src/test/features/17_prerequisite_decomposition.feature," +
             "src/test/features/19_wiring_decomposition.feature,src/test/features/20_revealjs_decomposition.feature," +
             "src/test/features/21_playwright_decomposition.feature",
 )

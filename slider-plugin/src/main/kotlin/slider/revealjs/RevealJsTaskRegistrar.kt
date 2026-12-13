@@ -1,22 +1,18 @@
 package slider.revealjs
 
-import org.asciidoctor.gradle.jvm.AbstractAsciidoctorTask.OUT_OF_PROCESS
-import org.asciidoctor.gradle.jvm.slides.AsciidoctorJRevealJSTask
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.getByName
 import org.gradle.kotlin.dsl.register
 import slider.i18n.SliderMessages
 
 /**
- * Thin Gradle adapter that registers the three Reveal.js-related tasks
- * previously declared in `SliderManager.Tasks`:
+ * Thin Gradle adapter that registers the three Reveal.js-related tasks:
  *
  * - `cleanBuild`             → deletes the previous build artifacts
  *   ([CleanBuildTarget] domain).
- * - `asciidoctorRevealJs`    → compiles AsciiDoc sources into a Reveal.js
- *   HTML presentation ([RevealJsAttributesSpec] + [SlideSourceDir] +
- *   [RevealJsOutputDir] domains).
+ * - `asciidoctorRevealJs`    → renders AsciiDoc sources into Reveal.js HTML
+ *   through the engine-neutral `asciidoc-kernel` renderer
+ *   ([RevealJsAttributesSpec] + [SlideSourceDir] + [RevealJsOutputDir] domains).
  * - `generateDashboard`      → writes the `slides.json` dashboard payload
  *   and copies the source `index.html` ([SlideMetadataScanner] +
  *   [DashboardJsonSerializer] domains).
@@ -28,10 +24,6 @@ object RevealJsTaskRegistrar {
     /**
      * Registers the three Reveal.js tasks on [project], wired in dependency
      * order: `cleanBuild` → `asciidoctorRevealJs` → `generateDashboard`.
-     *
-     * Uses [WiringSpec.DEFAULT] for the rendering attributes (overridden with
-     * the dynamic `build-gradle` and `endpoint-url` entries that depend on
-     * the consumer project's layout).
      */
     fun register(project: Project) {
         registerCleanBuildTask(project)
@@ -45,16 +37,16 @@ object RevealJsTaskRegistrar {
      */
     fun registerCleanBuildTask(project: Project) {
         val lang = SliderMessages.resolveLanguage(project)
+        val outputDir =
+            RevealJsOutputDir(
+                project.layout.buildDirectory
+                    .get()
+                    .asFile,
+            ).asFile()
         project.tasks.register<DefaultTask>(TASK_CLEAN_SLIDES_BUILD) {
             group = SliderMessages.get("task.group.build", lang)
             description = SliderMessages.get("task.cleanBuild.description", lang)
             doFirst {
-                val outputDir =
-                    RevealJsOutputDir(
-                        project.layout.buildDirectory
-                            .get()
-                            .asFile,
-                    ).asFile()
                 val report = CleanBuildTarget(outputDir).collect()
                 logger.lifecycle(
                     SliderMessages.format(
@@ -72,11 +64,11 @@ object RevealJsTaskRegistrar {
     }
 
     /**
-     * Registers the core `asciidoctorRevealJs` task — compiles AsciiDoc
-     * sources into a Reveal.js HTML presentation using the configured
+     * Registers the core `asciidoctorRevealJs` task — renders every AsciiDoc
+     * deck into a Reveal.js HTML presentation through the `asciidoc-kernel`
+     * renderer (bundled converter + runtime), using the configured
      * [RevealJsAttributesSpec] and the resolved source/output directories.
      */
-    @Suppress("MISSING_DEPENDENCY_SUPERCLASS_IN_TYPE_ARGUMENT")
     fun registerAsciidoctorRevealJsTask(project: Project) {
         val sourceDir = SlideSourceDir(project.layout.projectDirectory.asFile)
         val outputDir =
@@ -89,54 +81,27 @@ object RevealJsTaskRegistrar {
             RevealJsAttributesSpec.DEFAULT
                 .withOverrides(
                     mapOf(
-                        RevealJsAttributeKeys.BUILD_GRADLE to
-                            project.layout.projectDirectory.asFile
-                                .resolve("build.gradle.kts")
-                                .absolutePath,
                         RevealJsAttributeKeys.ENDPOINT_URL to "https://github.com/pages-content/slides/",
                     ),
                 ).attributes
+        val lang = SliderMessages.resolveLanguage(project)
 
-        project.tasks.getByName<AsciidoctorJRevealJSTask>(TASK_ASCIIDOCTOR_REVEALJS) {
-            val lang = SliderMessages.resolveLanguage(project)
+        project.tasks.register<RenderRevealJsTask>(TASK_ASCIIDOCTOR_REVEALJS) {
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.asciidoctorRevealJs.description", lang)
-            setExecutionMode(OUT_OF_PROCESS)
             dependsOn(TASK_CLEAN_SLIDES_BUILD)
             finalizedBy(TASK_DASHBOARD_SLIDES_BUILD)
-            // RTL — driven by -Planguage=<code> when the resolved language
-            // is a RTL one (Arabic, Urdu). Defaults to LTR.
-            val resolvedLanguage = project.findProperty("language") as? String ?: ""
-            if (slider.i18n.RevealRtlResolver.resolveRtl(resolvedLanguage)) {
-                revealjsOptions.setRightToLeft(true)
-            }
-            doFirst {
-                val cssOutput = outputDir.asFile()
-                cssOutput.mkdirs()
-                javaClass.getResourceAsStream("/revealjs/theme/talaria.css")?.use { input ->
-                    cssOutput.resolve("talaria.css").outputStream().use { output ->
-                        input.copyTo(output)
-                    }
-                }
-            }
-            revealjsOptions {
-                // Resolve and log the AsciiDoc source directory
-                sourceDir
-                    .asFile()
-                    .apply { println("Slide source absolute path: $absolutePath") }
-                    .let(::setSourceDir)
-                // Output path mirrors the source file location
-                baseDirFollowsSourceFile()
-                // Copy images and theme CSS alongside the generated HTML
-                resources { spec ->
-                    spec.from(sourceDir.imagesDir()) { copy ->
-                        copy.include("**")
-                        copy.into("images")
-                    }
-                }
-                // Asciidoctor + Reveal.js rendering attributes
-                attributes(attributes)
-            }
+            this.sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
+            this.outputDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
+            this.attributes.set(attributes)
+            language.set(project.findProperty("language") as? String ?: "")
+            buildGradleFile.set(
+                project.layout.projectDirectory
+                    .file("build.gradle.kts")
+                    .asFile.absolutePath,
+            )
+            logger.info("Slide source absolute path: ${sourceDir.asFile().absolutePath}")
+            logger.info("Slide output directory: ${outputDir.asFile().absolutePath}")
         }
     }
 

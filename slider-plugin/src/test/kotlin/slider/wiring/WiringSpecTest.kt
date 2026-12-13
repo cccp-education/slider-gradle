@@ -234,26 +234,14 @@ class WiringSpecTest {
     }
 
     @Test
-    fun `the default wiring spec declares three plugins`() {
-        assertEquals(3, WiringSpec.DEFAULT.plugins.size)
-        assertEquals(
-            listOf(
-                "com.github.node-gradle.node",
-                "org.asciidoctor.jvm.gems.classic",
-                "org.asciidoctor.jvm.revealjs.classic",
-            ),
-            WiringSpec.DEFAULT.plugins.map { it.id },
-        )
+    fun `the default wiring spec declares one plugin`() {
+        assertEquals(1, WiringSpec.DEFAULT.plugins.size)
+        assertEquals(listOf("com.github.node-gradle.node"), WiringSpec.DEFAULT.plugins.map { it.id })
     }
 
     @Test
-    fun `the default wiring spec declares one gem dependency`() {
-        assertEquals(1, WiringSpec.DEFAULT.gems.size)
-        val gem = WiringSpec.DEFAULT.gems.first()
-        assertEquals("rubygems", gem.group)
-        assertEquals("asciidoctor-revealjs", gem.name)
-        assertEquals("5.2.0", gem.version)
-        assertEquals("gem", gem.classifier)
+    fun `the default wiring spec declares no gem dependency`() {
+        assertEquals(0, WiringSpec.DEFAULT.gems.size)
     }
 
     @Test

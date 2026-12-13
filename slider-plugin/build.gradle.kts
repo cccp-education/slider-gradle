@@ -26,7 +26,7 @@ plugins {
 }
 
 group = "education.cccp"
-version = "0.0.20"
+version = "0.0.21"
 
 repositories {
     mavenCentral()
@@ -45,7 +45,7 @@ dependencies {
 
     implementation(gradleApi())
     implementation(gradleKotlinDsl())
-    implementation(libs.bundles.asciidoctor)
+    implementation(libs.asciidoc.kernel)
     implementation(libs.node.gradle)
 
     api(libs.bundles.slider)

@@ -69,14 +69,14 @@ Feature: Wiring domain decomposition (SLD-6.5)
     When the default wiring spec is built
     Then the spec should declare 6 repositories
 
-  Scenario: The default wiring spec declares three plugins
+  Scenario: The default wiring spec declares one plugin
     When the default wiring spec is built
-    Then the spec should declare 3 plugins
+    Then the spec should declare 1 plugin
     And the first plugin id should be "com.github.node-gradle.node"
 
-  Scenario: The default wiring spec declares one gem dependency
+  Scenario: The default wiring spec declares no gem dependency
     When the default wiring spec is built
-    Then the spec should declare 1 gem
+    Then the spec should declare 0 gems
 
   Scenario: The default wiring spec routes rubygems with both include and exclude groups
     When the default wiring spec is built

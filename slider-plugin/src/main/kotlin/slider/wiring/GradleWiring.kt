@@ -94,6 +94,7 @@ object GradleWiring {
         project: Project,
         gems: List<GemDependency>,
     ) {
+        if (gems.isEmpty()) return
         gems.forEach { gem ->
             project.dependencies.add("asciidoctorGems", gem.toCoordinates())
         }

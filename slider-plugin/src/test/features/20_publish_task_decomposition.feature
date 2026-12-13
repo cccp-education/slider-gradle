@@ -10,10 +10,10 @@ Feature: Publish task decomposition (SLD-6.9)
     When the project tasks are listed
     Then the task "deploySlides" should be in the "deploy" group
 
-  Scenario: The deploySlides task depends on asciidoctor
+  Scenario: The deploySlides task depends on asciidoctorRevealJs
     Given a Gradle project with the slider plugin applied
     When the project tasks are listed
-    Then the task "deploySlides" should depend on "asciidoctor"
+    Then the task "deploySlides" should depend on "asciidoctorRevealJs"
 
   Scenario: The SlidePublisher orchestrates the full pipeline
     Given a slides directory with 2 files

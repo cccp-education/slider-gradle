@@ -51,7 +51,6 @@ class TaskDescriptionsI18nFunctionalTest {
                 "cleanBuild",
                 "asciidoctorRevealJs",
                 "generateDashboard",
-                "asciidoctor",
                 "serveSlides",
                 "installPlaywright",
                 "visualTest",

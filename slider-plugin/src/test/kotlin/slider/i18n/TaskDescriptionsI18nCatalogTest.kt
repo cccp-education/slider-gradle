@@ -18,7 +18,6 @@ import org.junit.jupiter.params.provider.ValueSource
 class TaskDescriptionsI18nCatalogTest {
     private val taskKeys =
         listOf(
-            "asciidoctor",
             "asciidoctorRevealJs",
             "cleanBuild",
             "deploySlides",

@@ -27,6 +27,7 @@ object RevealJsAttributeKeys {
     const val REVEALJS_TRANSITION = "revealjs_transition"
     const val REVEALJS_HISTORY = "revealjs_history"
     const val REVEALJS_SLIDENUMBER = "revealjs_slideNumber"
+    const val REVEALJS_RTL = "revealjs_rtl"
 }
 
 /**

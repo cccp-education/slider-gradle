@@ -1,13 +1,11 @@
 package slider
 
-import org.asciidoctor.gradle.jvm.AsciidoctorTask
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.tasks.Exec
 import org.gradle.kotlin.dsl.register
 import slider.Slides.RevealJsSlides.GROUP_TASK_SLIDER
 import slider.Slides.RevealJsSlides.REVEAL_I18N_OUTPUT_DIR
-import slider.Slides.RevealJsSlides.TASK_ASCIIDOCTOR_REVEALJS
 import slider.Slides.RevealJsSlides.TASK_GENERATE_REVEAL_UI_MESSAGES
 import slider.i18n.SliderMessages
 import slider.translation.registerTranslateDeckTask
@@ -16,23 +14,12 @@ object SliderTasks {
     fun registerTasks(project: Project) {
         with(project) {
             slider.revealjs.RevealJsTaskRegistrar.register(this)
-            registerAsciidoctorTask()
             slider.playwright.PlaywrightTaskRegistrar.register(this)
             slider.repository.PublishTaskRegistrar.register(this)
             registerReportTestsTask()
             registerReportFunctionalTestsTask()
             registerGenerateRevealUiMessagesTask()
             registerTranslateDeckTask()
-        }
-    }
-
-    @Suppress("MISSING_DEPENDENCY_SUPERCLASS_IN_TYPE_ARGUMENT")
-    private fun Project.registerAsciidoctorTask() {
-        val lang = SliderMessages.resolveLanguage(this)
-        tasks.register<AsciidoctorTask>("asciidoctor") {
-            group = SliderMessages.get("task.group.generate", lang)
-            description = SliderMessages.get("task.asciidoctor.description", lang)
-            dependsOn(TASK_ASCIIDOCTOR_REVEALJS)
         }
     }
 

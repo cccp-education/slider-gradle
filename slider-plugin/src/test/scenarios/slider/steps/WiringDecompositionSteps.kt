@@ -220,11 +220,11 @@ class WiringDecompositionSteps : En {
             assertThat(spec?.repositories).hasSize(count)
         }
 
-        Then("the spec should declare {int} plugins") { count: Int ->
+        Then("the spec should declare {int} plugin(s)") { count: Int ->
             assertThat(spec?.plugins).hasSize(count)
         }
 
-        Then("the spec should declare {int} gem") { count: Int ->
+        Then("the spec should declare {int} gem(s)") { count: Int ->
             assertThat(spec?.gems).hasSize(count)
         }
 

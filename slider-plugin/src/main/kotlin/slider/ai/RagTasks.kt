@@ -26,7 +26,7 @@ import java.io.File
  * Usage:
  *   ./gradlew reindexRag
  */
-@DisableCachingByDefault(because = "org.asciidoctor.jvm.gems.classic")
+@DisableCachingByDefault(because = "calls external LLM and vector store services")
 abstract class ReindexRagTask : RagTask() {
     @TaskAction
     fun run() {
@@ -56,7 +56,7 @@ abstract class ReindexRagTask : RagTask() {
  * Usage:
  *   ./gradlew proposeDeckContext -Psubject="Kotlin coroutines" -Pai.provider=gemini
  */
-@DisableCachingByDefault(because = "org.asciidoctor.jvm.gems.classic")
+@DisableCachingByDefault(because = "calls external LLM and vector store services")
 abstract class ProposeDeckContextTask : RagTask() {
     @TaskAction
     fun run() {
@@ -191,7 +191,7 @@ abstract class ProposeDeckContextTask : RagTask() {
  *   ./gradlew generateDeck -Pdeck.context=slides/misc/kotlin-coroutines-deck-context.yml
  *   ./gradlew generateDeck -Pdeck.context=slides/misc/kotlin-coroutines-deck-context.yml -Pai.provider=gemini
  */
-@DisableCachingByDefault(because = "org.asciidoctor.jvm.gems.classic")
+@DisableCachingByDefault(because = "calls external LLM and vector store services")
 abstract class GenerateDeckTask : RagTask() {
     @TaskAction
     fun run() {
