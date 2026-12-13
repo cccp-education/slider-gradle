@@ -66,8 +66,10 @@ AsciidoctorJ de référence + suite de contrat). L'adoption slider
 
 * `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `assemble` **VERTS** sur
   `asciidoc-kernel-plugin`.
-* Tests **non exécutés en local** (Local = Build, Tests = CI) ; le contrat réel
-  est skip-gated sans `revealjs.gem.home` → `check` CI attendu vert.
+* Tests **non exécutés en local** (Local = Build, Tests = CI).
+* **CI noyau** : run `49156683857` rouge (test de mapping — `Options` stocke
+  `Attributes.map()`, pas l'objet), corrigé par `d601b62` ; **run vert
+  `49157027771`** (80 tests, 3 skip-gated) = preuve de session.
 * Slider : build non modifié (aucune adoption cette session).
 
 == Prochaine session (090)
