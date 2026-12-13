@@ -28,7 +28,8 @@ class RevealJsRenderSettingsTest {
 
     @Test
     fun `the residual attributes keep the document level keys and add the build path`() {
-        val settings = RevealJsRenderSettings.from(defaults, rightToLeft = false, buildGradleFile = "/tmp/build.gradle.kts")
+        val attributes = defaults + mapOf(RevealJsAttributeKeys.ENDPOINT_URL to "https://github.com/pages-content/slides/")
+        val settings = RevealJsRenderSettings.from(attributes, rightToLeft = false, buildGradleFile = "/tmp/build.gradle.kts")
 
         assertEquals("/tmp/build.gradle.kts", settings.attributes[RevealJsAttributeKeys.BUILD_GRADLE])
         assertEquals("style", settings.attributes[RevealJsAttributeKeys.CODERAY_CSS])

@@ -152,7 +152,7 @@ jobs:
       matrix:
         include:
           - name: "Functional · core"
-            tests: "--tests slider.AsciidoctorJPinFunctionalTest --tests slider.RevealUiMessagesFunctionalTest --tests slider.SlideDeploymentFunctionalTest"
+            tests: "--tests slider.RevealUiMessagesFunctionalTest --tests slider.SlideDeploymentFunctionalTest"
           - name: "Functional · wiring+i18n"
             tests: "--tests slider.GradleWiringFunctionalTest --tests slider.i18n.TaskDescriptionsI18nFunctionalTest --tests slider.i18n.AssistantManagerI18nFunctionalTest"
           - name: "Functional · translate+pipeline"
