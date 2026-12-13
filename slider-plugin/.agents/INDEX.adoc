@@ -4,6 +4,9 @@
 _Regles absolues_ : voir `AGENT.adoc`
 _DAG_ : N2 — Plugin Gradle de generation de presentations (Regle 4bis)
 
+_Derniere mise a jour : 2026-12-13 — Session **092** — **SLD-PUB `slider-plugin 0.0.21`** publié **Central (nmcp) + Gradle Plugin Portal** (markers repo1/plugins.gradle.org HTTP 200) ; consommateur racine `0.0.20 → 0.0.21` (`help` VERT). Contenu = adoption `asciidoc-kernel` S-091 (grolifant supprimé, IP réactivé). Catalogue MEMPHIS reporté (arbre sale). Rapport `.agents/sessions/092-sld-pub-0.0.21.adoc`.
+_Prochaine session_ : **093** — MEMPHIS (catalogue `slider-plugin 0.0.21` + `asciidoc-kernel 0.1.3`) sur arbre propre ; sinon AK-RJ-3 (noyau).
+
 _Derniere mise a jour : 2026-12-13 — Session **091** — **EPIC `SLD-ASCIIDOCTORJ` TERMINÉ (cross-borough)** : noyau `asciidoc-kernel 0.1.3` publié Central (repo1 200) ; adoption `RenderRevealJsTask` + `RevealJsRenderSettings` (N1 `AsciidoctorJRevealJsRenderer`), suppression `asciidoctor-gradle`/grolifant/pins/gems, **IP réactivé** ; dogfooding 79 decks (runtime + `talaria.css` liés, RTL `rtl: true`) ; CI verte `49160265811` (CC+IP). Commits `fb866d3`, `9e124f3`, `38c0d8c`. Rapport `.agents/sessions/091-adoption-revealjs-ip.adoc`.
 _Prochaine session_ : **092** — SLD-PUB 0.0.21 (publication plugin + consommateur racine + MEMPHIS) ; puis US-4 optionnelle (engine kmp).
 

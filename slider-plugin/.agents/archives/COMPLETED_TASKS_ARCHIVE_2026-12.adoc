@@ -51,3 +51,9 @@
   `asciidoctorRevealJs` ; **Isolated Projects réactivé**.
 * Dogfooding 79 decks (runtime + `talaria.css`, RTL) ; CI verte `49160265811`.
 * Reste : SLD-PUB 0.0.21 (publication plugin + consommateur racine + MEMPHIS).
+
+== Session 092 — 2026-12-13 — SLD-PUB slider-plugin 0.0.21 (Central + Portal)
+
+* `slider-plugin 0.0.21` publié Central (propagation repo1 200) + Portal
+  (marker 200) ; consommateur racine bumpé `0.0.21`, `help` VERT.
+* Catalogue MEMPHIS reporté (WIP tiers non committé).

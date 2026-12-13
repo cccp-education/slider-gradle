@@ -2,6 +2,15 @@
 
 _Date creation_ : 2026-05-10
 
+== Session 092 (2026-12-13) — SLD-PUB `slider-plugin 0.0.21` (Central + Portal) ✅ TERMINÉ
+
+* Publication dual-canal : nmcp Central (propagation repo1 POM/marker 200) +
+  `publishPlugins` (Portal marker 200). Contenu : adoption `asciidoc-kernel`
+  (S-091), grolifant supprimé, IP réactivé.
+* Consommateur racine `slider 0.0.21` ; `./gradlew help` VERT.
+* Catalogue MEMPHIS reporté (working tree sale : `0.0.206` + `bakery 0.0.69`).
+* Rapport `.agents/sessions/092-sld-pub-0.0.21.adoc`.
+
 
 == Session 091 (2026-12-13) — EPIC SLD-ASCIIDOCTORJ TERMINÉ : adoption + grolifant + IP ✅ TERMINÉ
 

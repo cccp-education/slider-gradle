@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Slider Gradle
 
-_Session terminee_ : **091** — **EPIC `SLD-ASCIIDOCTORJ` fermé (cross-borough)** : publication noyau `asciidoc-kernel 0.1.3` (Central, bundle `009f8fe2`, repo1 200) ; adoption de `AsciidoctorJRevealJsRenderer` dans la tâche `asciidoctorRevealJs` (`RenderRevealJsTask` + `RevealJsRenderSettings`), suppression `asciidoctor-gradle`/grolifant/pins/gems, **Isolated Projects réactivé** ; dogfooding 79 decks (runtime copié, `talaria.css` lié, RTL OK) ; CI slider verte `49160265811` (CC+IP). Commits `fb866d3` (noyau), `9e124f3`, `38c0d8c` (slider). Rapport `.agents/sessions/091-adoption-revealjs-ip.adoc`.
-_Prochaine session_ : **092** — **SLD-PUB 0.0.21** : publier `slider-plugin 0.0.21` (Central/Portal), bump consommateur racine + catalogue MEMPHIS (`slider-plugin 0.0.21`, `asciidoc-kernel 0.1.3`) ; puis SLD-ASCIIDOCTORJ-4 (optionnel, engine kmp) ou dette ciblée.
+_Session terminee_ : **092** — **SLD-PUB : `slider-plugin 0.0.21` publié** (Central nmcp + Gradle Plugin Portal, markers 200) ; consommateur racine bumpé `0.0.21` (`help` VERT). Contenu : adoption `asciidoc-kernel` (S-091), grolifant supprimé, IP réactivé. Rapport `.agents/sessions/092-sld-pub-0.0.21.adoc`.
+_Prochaine session_ : **093** — **catalogue MEMPHIS** (`slider-plugin 0.0.21` + `asciidoc-kernel 0.1.3`, BOM/catalog) *quand l'arbre MEMPHIS est propre* (WIP `0.0.206`/`bakery 0.0.69` constaté) ; sinon AK-RJ-3 (noyau) ou US-4 kmp (optionnelle).
 
 _Session terminee_ : **088** — **EPIC `SLD-ASCIIDOCTORJ` cadré** + exception IP documentée : `slider-gradle/` garde **Configuration Cache**, **IP désactivé** (grolifant5 via asciidoctor, **1 seul build**) ; correctif durable = consommer `RevealJsRenderer` du noyau. Voir `.agents/BACKLOG.adoc`.
 _Prochaine session_ : 089 — session cross-borough pilotée depuis slider (AK-RJ-1/2 + adoption).
