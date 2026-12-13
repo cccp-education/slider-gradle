@@ -1,0 +1,43 @@
+= Session 088 — EPIC SLD-ASCIIDOCTORJ + exception Isolated Projects documentée
+:date: 2026-12-13
+:borough: slider (N2)
+:score: 9/10
+
+== Mission
+
+Documenter l'**exception Isolated Projects** (grolifant5/asciidoctor) et ouvrir
+l'EPIC **SLD-ASCIIDOCTORJ** : correctif durable = consommer la capacité Reveal.js
+engine-neutre du noyau `asciidoc-kernel`, sans grolifant → IP réactivable.
+
+== Contexte (audit)
+
+* `slider-gradle/` (build consommateur) applique `education.cccp.slider` →
+  `org.asciidoctor.jvm.revealjs` → `grolifant5` (`Gradle.addProjectEvaluationListener`,
+  interdit par IP). Vérifié : grolifant5 5.4.0/5.13.0 ont l'appel ; dépôt archivé.
+* **Blast radius = 1 build** (`slider-gradle/`). `capsule` n'utilise pas grolifant ;
+  `plantuml`/`readme`/`document`/`hyperframes`/`codex`/`asciidoc-kernel`/`bakery`
+  = `asciidoctorj` (bibliothèque) ; leurs CI sont vertes sous CC+IP.
+* Mitigation actuelle : `org.gradle.unsafe.isolated-projects=false` dans
+  `slider-gradle/gradle.properties` (commenté) ; **Configuration Cache conservé**.
+
+== Livré (gouvernance pure, zéro code)
+
+* `.agents/BACKLOG.adoc` créé — section exception IP + **EPIC `SLD-ASCIIDOCTORJ`**
+  (0 ✅ → 1→3, 4 optionnel) : adopter `RevealJsRenderer` (AsciidoctorJ défaut),
+  parité golden/options, supprimer `asciidoctor-gradle`/grolifant, **réactiver IP**.
+* INDEX (roadmap) + PROMPT_REPRISE synchronisés ; handoff = prochaine session
+  pilotée **depuis slider** (cross-borough, édite le N1 `asciidoc-kernel`).
+* Référence amont : `asciidoc-kernel …/.agents/CADRAGE_EPIC_AK_REVEALJS.adoc`.
+
+== Décisions
+
+* Le consumer garde **CC**, perd **IP** (seule dérogation du workspace) tant que
+  grolifant est présent.
+* Correctif durable = **consommer le port du noyau** (AsciidoctorJ), pas un patch
+  local dans slider ; `asciidoc-kmp` opt-in.
+* Réactivation IP = condition de clôture de `SLD-ASCIIDOCTORJ-3`.
+
+== Gates
+
+Gouvernance pure : aucun code/test modifié. Commit docs `[skip ci]`.
+Rapport `.agents/sessions/088-sld-asciidoctorj-cadrage.adoc`.

@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Slider Gradle
 
 _Session terminee_ : **088** — **EPIC `SLD-ASCIIDOCTORJ` cadré + exception IP documentée** : `slider-gradle/` garde **Configuration Cache**, **Isolated Projects désactivé** (grolifant5 via asciidoctor, **1 seul build**) ; correctif durable = consommer `RevealJsRenderer` du noyau (`AK-REVEALJS`, AsciidoctorJ défaut) → suppression grolifant + réactivation IP. Voir `.agents/BACKLOG.adoc`.
-_Prochaine session_ : 089 — SLD-ASCIIDOCTORJ-1 (dès que le noyau livre AK-RJ-1/2/3).
+_Prochaine session_ : **089** — **session cross-borough pilotée depuis slider** : (1) **AK-RJ-1** contrat Reveal.js pur dans `asciidoc-kernel` (édition cross-borough) ; (2) **AK-RJ-2** adapter AsciidoctorJ + suite de contrat ; (3) **SLD-ASCIIDOCTORJ-1** adoption dans slider. Le noyau reste propriétaire du contrat ; l'exécution est pilotée ici.
 
 _Session terminee_ : **087** — **Kotlin 2.5.0 alignment (cross-borough)** : toml `2.4.10 → 2.5.0`, conventions `0.0.27 → 0.0.28`, force `kotlin-stdlib 2.5.0` ; compiles + CI. Rapport `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc`.
 _Prochaine session_ : 088 — aucun item backlog actionnable (feature/pub clos) ; maintenance.
