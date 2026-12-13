@@ -3,6 +3,14 @@
 _Date creation_ : 2026-05-10
 
 
+== Session 090 (2026-12-13) — AK-RJ-2b/2c : runtime Reveal.js + converter embarqués (cross-borough) ✅ TERMINÉ
+
+* **Type** : cross-borough (slider pilote, noyau édité), packaging + tests.
+* **Livrable noyau** : `RevealJsRuntime` (runtime **Reveal.js 5.2.1** : dist/thèmes/polices + licence MIT, manifeste) et `RevealJsConverter` (converter **`asciidoctor-revealjs` 5.2.0** : gem home matérialisé à la demande, gemspec sans dépendance) ; `AsciidoctorJRevealJsRenderer.withBundledConverter()`.
+* **Contrat** : le rendu réel n'est plus skip-gated — exécuté en CI via le converter embarqué (override `-Drevealjs.gem.home` conservé).
+* **Preuves** : CI noyau verte `49157393796` (runtime) et `49157772630` (converter + contrat réel). Commits `48388d8`, `67a9497`.
+* **Suite** : release `0.1.3` (AK-RJ-6 + MEMPHIS) puis adoption slider (S-091).
+
 == Session 089 (2026-12-13) — AK-REVEALJS : contrat + adapter AsciidoctorJ (cross-borough) ✅ TERMINÉ
 
 * **Type** : cross-borough (slider pilote, noyau `asciidoc-kernel` édité),

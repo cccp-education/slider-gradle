@@ -33,3 +33,12 @@
   ignoré) ; runtime Reveal.js non livré par le gem → **AK-RJ-2b (D8)**.
 * Commits noyau `8cc4c1d`, `4da80d1`. Compile/ktlint/assemble VERTS (noyau).
   Rapport `.agents/sessions/089-ak-revealjs-contract-adapter.adoc`.
+
+== Session 090 — 2026-12-13 — AK-RJ-2b/2c : runtime + converter embarqués (cross-borough)
+
+* Noyau : runtime **Reveal.js 5.2.1** pinné en ressources (dist/thèmes/polices +
+  MIT, `RevealJsRuntime`) et converter **`asciidoctor-revealjs` 5.2.0** en gem
+  home (gemspec sans dépendance, `RevealJsConverter`, `withBundledConverter()`).
+* Le contrat réel tourne en CI sans gem externe (CI `49157393796`,
+  `49157772630`). Commits `48388d8`, `67a9497`.
+* Suite : release `0.1.3` (AK-RJ-6 + MEMPHIS) puis adoption slider.

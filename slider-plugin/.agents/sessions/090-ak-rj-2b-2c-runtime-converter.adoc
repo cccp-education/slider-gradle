@@ -1,0 +1,64 @@
+= Session 090 — AK-RJ-2b/2c : runtime Reveal.js + converter embarqués (cross-borough)
+:date: 2026-12-13
+:borough: slider (N2) — pilotage ; noyau `asciidoc-kernel` (N1) édité
+:score: 9/10
+
+== Mission
+
+Suite de S-089 : rendre l'adapter Reveal.js du noyau **auto-suffisant** avant
+l'adoption slider — embarquer le runtime Reveal.js (D8) puis le converter
+`asciidoctor-revealjs`, et faire tourner le contrat réel en CI sans gem externe.
+
+== Livré (noyau `asciidoc-kernel`, N1)
+
+* **AK-RJ-2b** (commit `48388d8`) — runtime **Reveal.js 5.2.1** pinné en
+  ressources (`asciidoc/kernel/revealjs/runtime`) : `dist/reveal.js`,
+  `reveal.css`, `reset.css`, thèmes CSS + polices, licence MIT, manifeste
+  `runtime-index.txt`. `RevealJsRuntime` copie le runtime à côté du HTML ;
+  les assets du consommateur **surchargent** le runtime (override).
+  Jar : ~1,5 Mo compressé (2,5 Mo de ressources).
+* **AK-RJ-2c** (commit `67a9497`) — converter **`asciidoctor-revealjs` 5.2.0**
+  embarqué en gem home (`lib/` + `templates/` + gemspec sans dépendance runtime
+  + licence MIT), matérialisé à la demande (`RevealJsConverter.cachedGemHome()`,
+  cache `java.io.tmpdir`). `AsciidoctorJRevealJsRenderer.withBundledConverter()`
+  crée l'engine AsciidoctorJ prêt à rendre, **sans chaîne Ruby externe**.
+* Suite de contrat : **le contrat réel n'est plus skip-gated** — il rend via le
+  converter embarqué en CI (override `-Drevealjs.gem.home` conservé).
+* Tests : `RevealJsRuntimeTest` (5) + `RevealJsConverterTest` (4) ; contrat
+  réel 2/2 exécuté.
+
+== Découvertes
+
+* Le gem `asciidoctor-revealjs` ne publie **ni** runtime **ni** artefact JVM :
+  tout le provisioning (runtime + converter) est désormais assuré par le noyau.
+* Le converter n'a besoin que d'`asciidoctor`/`json` (fournis par AsciidoctorJ :
+  `asciidoctor 2.0.26`, `slim 4.1.0`, `tilt 2.0.11`) → gemspec **sans**
+  dépendance runtime pour éviter une activation RubyGems.
+* Le `talaria.css` du slider était copié mais jamais lié (`revealjs_customcss`
+  ignoré) ; le contrat mappe `customCss` → `customcss` (CSS additionnelle).
+
+== Décisions
+
+* Le noyau embarque les deux briques (runtime + converter) : N1 auto-suffisant,
+  zéro téléchargement, goldens déterministes, licence MIT conservée dans les
+  ressources.
+* Le converter est matérialisé dans un cache temporaire idempotent, pas dans
+  l'arbre de build du consommateur.
+* L'adapter accepte toujours un `Asciidoctor` injecté : un consommateur peut
+  fournir son propre gem home (property `revealjs.gem.home`).
+
+== Gates
+
+* `compileKotlin`, `compileTestKotlin`, `ktlintCheck`, `detekt`, `assemble`
+  VERTS.
+* **CI noyau verte `49157393796`** (runtime) puis **`49157772630`** (converter +
+  contrat réel exécuté) — preuve des deux lots.
+
+== Suite (S-091)
+
+. **Publication `asciidoc-kernel 0.1.3`** (AK-RJ-6 : Central/Portal + catalogue
+  MEMPHIS, ordre DAG N0→N1).
+. **SLD-ASCIIDOCTORJ-1** : adopter `RevealJsRenderer` dans la tâche
+  `asciidoctorRevealJs`, supprimer `asciidoctor-gradle`/grolifant.
+. **SLD-ASCIIDOCTORJ-2/3** : parité rendu (golden) + **réactivation Isolated
+  Projects** + CI.
