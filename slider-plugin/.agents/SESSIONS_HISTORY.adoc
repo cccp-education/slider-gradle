@@ -2,6 +2,16 @@
 
 _Date creation_ : 2026-05-10
 
+== Session 094 (2026-12-14) — opt-in asciidoc-kmp + release slider-plugin 0.0.22 ✅ TERMINÉ
+
+* `-Prevealjs.engine=kmp` (moteur expérimental du noyau `asciidoc-kernel 0.1.4`,
+  options non supportées désactivées et déclarées) ; défaut AsciidoctorJ.
+* TestKit `RenderRevealJsFunctionalTest` (les deux moteurs, assets, customCSS,
+  RTL) ; README mis à jour.
+* Publication `0.0.22` Central (bundle `c79820aa`) + Portal (marker 200) ;
+  consommateur racine `0.0.22` ; catalogue MEMPHIS `0.0.210`. CI verte
+  `49203189919` / `49205048123`. Rapport `.agents/sessions/094-optin-kmp-release-0.0.22.adoc`.
+
 == Session 093 (2026-12-14) — verdict US-4 (kmp) CADUQUE, EPIC clos ✅ TERMINÉ
 
 * `asciidoc-kmp` ne publie aucun renderer HTML (`AsciidocRenderer` = round-trip

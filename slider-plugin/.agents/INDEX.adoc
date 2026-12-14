@@ -2,6 +2,9 @@
 :toc:
 
 _Regles absolues_ : voir `AGENT.adoc`
+_Derniere mise a jour : 2026-12-14 — Session **094** — **opt-in `asciidoc-kmp` + release `0.0.22`** : `-Prevealjs.engine=kmp` (noyau `AsciidocKmpRevealJsRenderer`), TestKit de rendu réel (deux moteurs), README ; `slider-plugin 0.0.22` publié **Central + Portal**, consommateur `0.0.22`, catalogue MEMPHIS `0.0.210` (`slider 0.0.22` + `asciidoc-kernel 0.1.4`). CI verte `49203189919`, `49205048123`. Rapport `.agents/sessions/094-optin-kmp-release-0.0.22.adoc`.
+_Prochaine session_ : **095** — aucun EPIC ouvert ; maintenance optionnelle.
+
 _DAG_ : N2 — Plugin Gradle de generation de presentations (Regle 4bis)
 
 _Derniere mise a jour : 2026-12-14 — Session **093** — **verdict US-4 (engine kmp) : CADUQUE** : `asciidoc-kmp` ne publie aucun renderer HTML (`AsciidocRenderer` = round-trip AsciiDoc source ; preuves noyau S-009). **EPIC `SLD-ASCIIDOCTORJ` intégralement clos** (US-0/1/2/3 ✅, US-4 caduque). État courant : `slider-plugin 0.0.21`, `asciidoc-kernel 0.1.3`, catalogue `0.0.209`. Rapport `.agents/sessions/093-verdict-us4-kmp.adoc`.

@@ -1,0 +1,51 @@
+= Session 094 — Opt-in `asciidoc-kmp` engine + release `slider-plugin 0.0.22`
+:date: 2026-12-14
+:borough: slider (N2) — release + feature (cross-borough avec le noyau)
+:score: 9/10
+
+== Mission
+
+Utiliser la mise à jour `asciidoc-kmp` (`html-renderer`) livrée côté noyau
+(AK-RJ-4, S-010) : exposer l'opt-in `-Prevealjs.engine=kmp` dans slider et
+publier la version qui l'embarque (kernel `0.1.4`).
+
+== Livré
+
+* **Opt-in moteur** (`RevealJsRenderSettings` + `RenderRevealJsTask`) :
+  `-Prevealjs.engine=kmp` sélectionne `AsciidocKmpRevealJsRenderer` ; les
+  options non supportées par ce moteur (syntax highlighter, TOC, icons, docinfo)
+  sont **blanches** dans les settings pour obtenir un rendu `Rendered` (le noyau
+  les déclare `Degraded` sinon). Défaut inchangé : AsciidoctorJ (parité).
+* **Couverture CI du rendu** : `RenderRevealJsFunctionalTest` (TestKit) rend un
+  deck minimal avec **les deux moteurs** et vérifie `.reveal`/`.slides`, thème,
+  `talaria.css`, viewport 960×700, runtime `reveal.js/dist`, image copiée, et
+  `rtl: true` sur `-Planguage=ar` — comble le trou « tâche non exercée en CI ».
+  Le shard `Functional · wiring+i18n` l'exécute (garde de partition à jour).
+* **README** : section dépendances remplacée (asciidoc-kernel + runtime +
+  converter embarqués, no grolifant/gem) + mention de l'opt-in.
+* **Publication `slider-plugin 0.0.22`** : Central (bundle nmcp
+  `c79820aa-3b12-48a9-b7d1-b4ad838b92c4`, propagation repo1 200) + **Portal**
+  (marker 200). Consommateur racine bumpé `0.0.22` (`help` VERT).
+* **Catalogue MEMPHIS `0.0.210`** (`slider-plugin 0.0.22` + `asciidoc-kernel
+  0.1.4`, bundle `9329cfc1`), CI MEMPHIS verte `49205048123`.
+
+== Gates
+
+* Plugin : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`,
+  `ktlintCheck` VERTS ; **CI slider verte `49203189919`** (unit + BDD +
+  functional, dont le nouveau TestKit kmp). Un shard BDD a d'abord échoué sur la
+  propagation `asciidoc-kernel 0.1.4` (cache de config non résolu) puis re-run
+  vert.
+* Noyau : CI verte `49202004170` ; release `0.1.4` (bundle `101065f1`).
+* Consommateur racine : `help` VERT avec `0.0.22` ; catalogue `0.0.210` publié.
+
+== Limites déclarées (moteur kmp)
+
+* Syntax highlighting, TOC, icons, docinfo non supportés → `Degraded` explicite
+  (le consumer doit les désactiver ; slider le fait pour l'opt-in).
+* Moteur **expérimental** : AsciidoctorJ reste la référence par défaut.
+
+== Suite
+
+* Aucun EPIC feature ouvert. Maintenance optionnelle : revue P2 restante
+  (dette N0 pins déjà traitée en 0.0.210 ; README legacy, wiring gems mort).

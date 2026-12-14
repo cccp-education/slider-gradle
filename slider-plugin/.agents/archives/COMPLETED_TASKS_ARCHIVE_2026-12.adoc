@@ -62,3 +62,8 @@
 
 * `asciidoc-kmp` sans renderer HTML (round-trip AsciiDoc) → US-4 CADUQUE ;
   EPIC SLD-ASCIIDOCTORJ intégralement clos. Zéro code, zéro publication.
+
+== Session 094 — 2026-12-14 — opt-in asciidoc-kmp + release 0.0.22
+
+* `-Prevealjs.engine=kmp` (kernel 0.1.4) ; TestKit de rendu (2 moteurs) ; README.
+* `slider-plugin 0.0.22` Central + Portal ; racine 0.0.22 ; catalogue 0.0.210.

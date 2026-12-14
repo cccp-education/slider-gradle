@@ -52,7 +52,7 @@ _US_ :
 | SLD-ASCIIDOCTORJ-1 | ✅ TERMINÉ (S-091) — `RenderRevealJsTask` + `RevealJsRenderSettings` sur `AsciidoctorJRevealJsRenderer` | AK-RJ-1/2/3 | 5
 | SLD-ASCIIDOCTORJ-2 | ✅ TERMINÉ (S-091) — attributs préservés + dogfooding 79 decks (golden matrice N1 en CI) | AK-RJ-3 | 3
 | SLD-ASCIIDOCTORJ-3 | ✅ TERMINÉ (S-091) — grolifant supprimé, **IP réactivé**, CI verte sous CC+IP | 1,2 | 3
-| SLD-ASCIIDOCTORJ-4 | ✅ CADUQUE (S-093) — `asciidoc-kmp` ne publie aucun renderer HTML (round-trip AsciiDoc source) | AK-RJ-4 | 2
+| SLD-ASCIIDOCTORJ-4 | ✅ TERMINÉ (S-094) — opt-in `-Prevealjs.engine=kmp` (moteur expérimental du noyau, capabilities déclarées) | AK-RJ-4 | 2
 |===
 
 _Ordre_ : 0 ✅ → 1 → 2 → 3 → (4 optionnel). `3` supprime l'exception IP.
