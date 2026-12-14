@@ -1,0 +1,51 @@
+= Session 097 — maintenance : asciidoc-kernel 0.1.5 + hygiène (release 0.0.24)
+:date: 2026-12-14
+:borough: slider (N2) — maintenance + release
+:score: 9/10
+
+== Mission
+
+Maintenance demandée par le pilote après la release N1 `asciidoc-kernel 0.1.5`
+(adoption `asciidoc-kmp 0.3.0` + projection `InlineReplacement` → author text,
+session asciidoc-kernel S-011) : consommer le noyau à jour, nettoyer la
+gouvernance périmée, publier `slider-plugin 0.0.24` et cataloguer côté MEMPHIS.
+
+== Livré
+
+* `slider-plugin/gradle/libs.versions.toml` : `asciidoc-kernel 0.1.4 → 0.1.5`.
+* Hygiène : `[versions].slider` aligné `0.0.14 → 0.0.24` (entrée **utilisée** par
+  `libs.plugins.slider.pluginId` — ne pas la supprimer).
+* `INDEX.adoc` : Decision 002 « 🟡 EN COURS » → ✅ ADOPTÉE (SLD-8 ✅ S-065) ;
+  parenthetical périmée de SLD-3.4 retirée (US-3.4-bis ✅ S-021, US-3.6 ✅ S-020).
+* Bump `slider-plugin` `0.0.23 → 0.0.24` ; consommateur racine `slider = 0.0.24`.
+* **Maven Central** : bundle nmcp **`e67b0906-2aac-4985-b063-89b28221165c`**
+  (AUTOMATIC) ; propagation repo1 200 POM/JAR/`.module`/marker
+  `education.cccp.slider`.
+* **Gradle Plugin Portal** : `publishPlugins` VERT (`PLUGIN COMPATIBILITY OK :
+  2 plugin declaration(s)`).
+* POM `0.0.24` vérifié : dépendance runtime `education.cccp:asciidoc-kernel:0.1.5`.
+* **Catalogue MEMPHIS `0.0.215`** : `slider-plugin = 0.0.24` (bundle `da9d4e0b`,
+  repo1 200 BOM + catalogue) — voir session MEMPHIS S-407.
+
+== Gates
+
+* Local = Build : `compileKotlin`/`compileTestKotlin`, `validatePlugins`,
+  `publishToMavenLocal` VERTS ; aucun test lancé localement.
+* CI `Full Tests` **verte `49248817081`** (11/11 jobs) après deux re-runs
+  transitoires (voir ci-dessous).
+
+== Constats
+
+* `compileKotlin` reste UP-TO-DATE au bump 0.1.5 : l'ABI publique du noyau est
+  inchangée — seul l'adaptateur interne `AsciidocKmpEngine` change.
+* Deux échecs CI **non imputables au code** : (1) `Could not find
+  education.cccp:asciidoc-kernel:0.1.5` sur 3 shards (négatif de cache/CDN) —
+  verts au re-run ; (2) `429 Too Many Requests` de `repo.maven.apache.org` sur
+  `Functional · core` — vert au re-run.
+* Aucun EPIC feature ouvert ; reste la dette N0 MEMPHIS (garde par release).
+
+== Suite
+
+* Dette N0 MEMPHIS : dériver `PlatformCatalogAlignmentTest` (pins par release)
+  et rendre `verifyCatalogueChannels` cache-compatible.
+* `asciidoc-kmp` reste opt-in (`-Prevealjs.engine=kmp`), limites déclarées.

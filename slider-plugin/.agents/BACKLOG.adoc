@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-13 — EPIC `SLD-ASCIIDOCTORJ` cadré + exception IP documentée.
+:last_update: 2026-12-14 — maintenance S-097 : `asciidoc-kernel 0.1.5` + release `slider-plugin 0.0.24`.
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -96,5 +96,18 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 | Limites moteur `asciidoc-kmp` | ✅ documentées (S-094)
 |===
 
-_Prochaine release_ : aucune en attente — `slider-plugin 0.0.23` publié (S-096,
-Central + Portal).
+== ✅ Maintenance S-097 — asciidoc-kernel 0.1.5 + hygiène (TERMINÉ)
+
+[cols="4,1", options="header"]
+|===
+| Item | Statut
+
+| Adopter `asciidoc-kernel 0.1.5` (`asciidoc-kmp 0.3.0`, `InlineReplacement` → author text) | ✅ (S-097)
+| Aligner `[versions].slider` (`0.0.14` → `0.0.24`, entrée utilisée par `libs.plugins.slider`) | ✅ (S-097)
+| Nettoyer les marqueurs INDEX périmés (Decision 002 🟡, parenthetical SLD-3.4) | ✅ (S-097)
+| Release `slider-plugin 0.0.24` (Central bundle `e67b0906` + Portal) + consommateur racine + catalogue MEMPHIS `0.0.215` | ✅ (S-097)
+| Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur, `verifyCatalogueChannels` sous CC) | 🟡 hors dépôt slider (MEMPHIS)
+|===
+
+_Prochaine release_ : aucune en attente — `slider-plugin 0.0.24` servi
+(Central bundle `e67b0906` + Portal) ; tout nouveau delta exige `0.0.25`.

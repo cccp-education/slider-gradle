@@ -2,6 +2,16 @@
 
 _Date creation_ : 2026-05-10
 
+== Session 097 (2026-12-14) — maintenance asciidoc-kernel 0.1.5 + release slider-plugin 0.0.24 ✅ TERMINÉ
+
+* `asciidoc-kernel 0.1.4 → 0.1.5` (noyau `asciidoc-kmp 0.3.0`, `InlineReplacement`
+  → author text) ; `[versions].slider` aligné `0.0.14 → 0.0.24` ; INDEX nettoyé
+  (Decision 002 ✅, SLD-3.4 sans marqueur périmé).
+* CI `Full Tests` verte `49248817081` (11/11, après re-runs transitoires 429) ;
+  Central bundle `e67b0906` + Portal `publishPlugins` ; propagation repo1 200 ×4.
+* Consommateur racine `0.0.24` ; catalogue MEMPHIS `0.0.215` (bundle `da9d4e0b`).
+* Rapport `.agents/sessions/097-maintenance-asciidoc-kernel-0.1.5.adoc`.
+
 == Session 094 (2026-12-14) — opt-in asciidoc-kmp + release slider-plugin 0.0.22 ✅ TERMINÉ
 
 * `-Prevealjs.engine=kmp` (moteur expérimental du noyau `asciidoc-kernel 0.1.4`,
