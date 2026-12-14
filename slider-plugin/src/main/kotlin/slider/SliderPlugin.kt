@@ -9,7 +9,6 @@ import slider.scaffold.SliderScaffoldRegistrar.scaffoldDeckContextIfAbsent
 import slider.scaffold.SliderScaffoldRegistrar.scaffoldSlidesContextIfAbsent
 import slider.scaffold.SliderScaffoldRegistrar.scaffoldSlidesIfAbsent
 import slider.wiring.SliderWiringRegistrar.applyPlugins
-import slider.wiring.SliderWiringRegistrar.configureDependencies
 import slider.wiring.SliderWiringRegistrar.configureRepositories
 
 class SliderPlugin : Plugin<Project> {
@@ -21,7 +20,6 @@ class SliderPlugin : Plugin<Project> {
             scaffoldDeckContextIfAbsent(this)
             configureRepositories(this)
             applyPlugins(this)
-            configureDependencies(this)
             SliderExtensionRegistrar.register(this)
             SliderTasks.registerTasks(this)
             afterEvaluate { createChatTasks() }

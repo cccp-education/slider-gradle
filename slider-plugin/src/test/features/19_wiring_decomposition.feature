@@ -2,36 +2,18 @@
 Feature: Wiring domain decomposition (SLD-6.5)
 
   As a slider-gradle maintainer
-  I want the Repositories, Plugins, and Dependencies logic extracted into the slider.wiring domain
-  So that SliderManager nested objects become thin Gradle adapters delegating pure logic
-
-  # GroupRouting ------------------------------------------------------------------------------
-
-  Scenario: An include group routing keeps its group name
-    When an include group routing is built for "rubygems"
-    Then the routing group should be "rubygems"
-
-  Scenario: An exclude group routing keeps its group name
-    When an exclude group routing is built for "rubygems"
-    Then the routing group should be "rubygems"
-
-  Scenario: A blank include group is rejected
-    When an include group routing is built with a blank group
-    Then the routing construction should fail with a validation error
-
-  Scenario: A blank exclude group is rejected
-    When an exclude group routing is built with a blank group
-    Then the routing construction should fail with a validation error
+  I want the repository and plugin wiring extracted into the slider.wiring domain
+  So that SliderPlugin delegates pure logic to thin Gradle adapters
 
   # RepositorySpec ---------------------------------------------------------------------------
 
-  Scenario: A Maven repository spec keeps its url and routing
-    When a Maven repository spec is built with url "https://plugins.gradle.org/m2/" and no routing
+  Scenario: A Maven repository spec keeps its url
+    When a Maven repository spec is built with url "https://plugins.gradle.org/m2/"
     Then the repository url should be "https://plugins.gradle.org/m2/"
     And the repository kind should be "MAVEN"
 
   Scenario: A MavenCentral repository spec has no url
-    When a MavenCentral repository spec is built excluding "rubygems"
+    When a MavenCentral repository spec is built with a null url
     Then the repository url should be null
     And the repository kind should be "MAVEN_CENTRAL"
 
@@ -53,37 +35,26 @@ Feature: Wiring domain decomposition (SLD-6.5)
     When a plugin spec is built with a blank id
     Then the plugin construction should fail with a validation error
 
-  # GemDependency ----------------------------------------------------------------------------
-
-  Scenario: A gem dependency renders its ivy coordinates
-    When a gem dependency is built with group "rubygems" name "asciidoctor-revealjs" version "5.2.0" classifier "gem"
-    Then the gem coordinates should be "rubygems:asciidoctor-revealjs:5.2.0@gem"
-
-  Scenario: A gem dependency rejects a blank name
-    When a gem dependency is built with a blank name
-    Then the gem construction should fail with a validation error
-
   # WiringSpec DEFAULT -----------------------------------------------------------------------
 
-  Scenario: The default wiring spec declares six repositories
+  Scenario: The default wiring spec declares two repositories
     When the default wiring spec is built
-    Then the spec should declare 6 repositories
+    Then the spec should declare 2 repositories
+
+  Scenario: The default wiring spec targets the plugins portal first
+    When the default wiring spec is built
+    Then the first repository url should be "https://plugins.gradle.org/m2/"
+    And the first repository kind should be "MAVEN"
+
+  Scenario: The default wiring spec targets mavenCentral
+    When the default wiring spec is built
+    Then the spec should contain a "MAVEN_CENTRAL" repository
 
   Scenario: The default wiring spec declares one plugin
     When the default wiring spec is built
     Then the spec should declare 1 plugin
     And the first plugin id should be "com.github.node-gradle.node"
 
-  Scenario: The default wiring spec declares no gem dependency
+  Scenario: The default wiring spec declares no Ruby gem repository
     When the default wiring spec is built
-    Then the spec should declare 0 gems
-
-  Scenario: The default wiring spec routes rubygems with both include and exclude groups
-    When the default wiring spec is built
-    Then the spec should include the "rubygems" group on at least one repository
-    And the spec should exclude the "rubygems" group on at least one repository
-
-  Scenario: The default wiring spec targets the rubygems Ivy repository last
-    When the default wiring spec is built
-    Then the last repository should be an Ivy repository
-    And the last repository url should be "https://rubygems.org/gems/"
+    Then the spec should declare no "rubygems" repository

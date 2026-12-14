@@ -14,10 +14,4 @@ object SliderWiringRegistrar {
             project = project,
             plugins = WiringSpec.DEFAULT.plugins,
         )
-
-    fun configureDependencies(project: Project) =
-        GradleWiring.configureDependencies(
-            project = project,
-            gems = WiringSpec.DEFAULT.gems,
-        )
 }

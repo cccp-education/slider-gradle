@@ -1,5 +1,17 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 095_ : maintenance (wiring mort, docs legacy, gardes de
+rendu). Tests **modifiés/ajoutés** : `WiringSpecTest` 28 → 12 unit (-16, types
+morts supprimés : `GroupRouting`, `RepositoryKind.IVY`, `IvyMetadataSource`,
+`GemDependency` ; les défauts couvrent 2 dépôts + `node-gradle` + absence de
+dépôt rubygems) ; `19_wiring_decomposition.feature` 17 → 10 scénarios (-7,
+routing/gem retirés) ; `WiringDecompositionSteps` réécrit (steps routing/gem
+supprimés) ; **+3 unit** `RevealJsAssetsTest` (copie récursive, purge des images
+disparues, suppression du répertoire sans source) prouvant l'extraction pure de
+la purge ; `RenderRevealJsFunctionalTest` +1 TestKit (`stale images are purged
+from the output directory`). Aucun test local (Local = Build) : la preuve
+exécutable est la CI du commit poussé (unit 7 shards BDD + functional).
+
 _Statut session 086_ : aucun test créé/modifié. Correctif build-only (résolution
 du plugin racine : `mavenCentral()` + force classpath). Preuves : `./gradlew help`
 VERT, CI `Full Tests` `46694387601` verte, MEMPHIS `Check · slider` success

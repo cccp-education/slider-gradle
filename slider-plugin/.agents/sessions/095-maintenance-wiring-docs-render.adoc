@@ -1,0 +1,79 @@
+= Session 095 — Maintenance post-S-091 : wiring mort, docs legacy, gardes de rendu
+:date: 2026-12-14
+:borough: slider (N2) — maintenance (zéro publication)
+:score: 9/10
+
+== Mission
+
+Traiter la dette de maintenance listée par S-094, sans rouvrir d'EPIC clos :
+(1) docs legacy encore sur `asciidoctor-gradle`/gem, (2) wiring mort
+(`GemDependency`, `configureDependencies`, dépôts rubygems/miroirs),
+(3) littéral `"asciidoctorRevealJs"` dans `PublishTaskRegistrar`,
+(4) `RenderRevealJsTask` : `talaria.css` manquant silencieux et images
+obsolètes non purgées.
+
+Décision pilote : suppression du wiring mort (pas seulement documentation),
+avec mise à jour des tests/feature ; les pins N0 MEMPHIS restent hors périmètre
+(autre dépôt), les limites du moteur kmp restent documentées (S-094).
+
+== Livré
+
+* **Wiring mort supprimé** (`slider.wiring`) :
+  * `WiringSpec.DEFAULT` ne déclare plus que 2 dépôts (Gradle Plugin Portal +
+    Maven Central) et 1 plugin (`node-gradle`) ;
+  * suppression de `GemDependency`, `GroupRouting`, `IvyMetadataSource`,
+    `RepositoryKind.IVY`, du champ `WiringSpec.gems`, de
+    `GradleWiring.configureDependencies`/`configure`-des-gems et de
+    `SliderWiringRegistrar.configureDependencies` ;
+  * `SliderPlugin.apply` ne câble plus la configuration `asciidoctorGems`
+    (aucun consommateur ne reçoit plus les miroirs `repo.gradle.org`, xillio
+    ou le dépôt Ivy `rubygems`).
+  * Mise à jour `WiringSpecTest`, `19_wiring_decomposition.feature`,
+    `WiringDecompositionSteps` (10 scénarios : specs, validation, défauts).
+* **Constante de tâche** : `PublishTaskRegistrar` dépend de
+  `TASK_ASCIIDOCTOR_REVEALJS` (plus de littéral).
+* **Gardes de rendu** (`RenderRevealJsTask`) :
+  * `talaria.css` absent du classpath → `GradleException` explicite (plus de
+    no-op silencieux) ;
+  * purge de `output/images` avant copie, extraite dans l'objet pur
+    `RevealJsAssets` (3 unit tests : copie récursive, purge des images
+    disparues, suppression du répertoire quand la source n'a plus d'images) →
+    une image supprimée côté source ne survit plus au rendu (TestKit :
+    `stale images are purged from the output directory`).
+* **Bonus découvert** : `validatePlugins` était **rouge à HEAD**
+  (`RenderRevealJsTask` sans annotation de cacheabilité). Ajout de
+  `@DisableCachingByDefault` (AsciidoctorJ peut embarquer des métadonnées de
+  rendu → cache explicitement désactivé pour ne pas servir un deck périmé).
+* **Docs legacy** : `README.adoc.txt`, `README_fr.adoc.txt` et les 9
+  `README.plugin/README.<lang>.md` ne mentionnent plus `asciidoctor-gradle`,
+  grolifant, JRuby `OUT_OF_PROCESS`, ni gem/Ivy `rubygems` ;
+  `configurationCache = false` → `configurationCache = true;
+  isolatedProjects = true`. Identité consommateur corrigée
+  (`education.cccp.slider`). `README.md` : versions clés réalignées sur
+  `libs.versions.toml` (kernel 0.1.4, codebase 0.0.18, langchain4j 1.22.0,
+  JGit 7.8, Jackson 2.21.2, Arrow 2.3.0, asciidoctorj-diagram 3.2.1/1.2026.2).
+
+== Gates (Local = Build)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin` VERTS.
+* `ktlintCheck`, `assemble`, `validatePlugins` VERTS.
+* Zéro test local (règle Eager) : la preuve exécutable est la CI du push.
+* Zéro secret, zéro version bump (prochaine release = `0.0.23`), zéro
+  publication.
+
+== Décisions
+
+* La suppression est préférée à la documentation du wiring mort : ces dépôts
+  étaient ajoutés à **chaque** projet consommateur alors qu'ils ne servaient
+  qu'à la résolution des gems supprimée en S-091.
+* `WiringSpec` reste public (jar) mais `slider.wiring` est une implémentation
+  interne : aucun consommateur ne référence ces types ; le DSL public
+  (`slider { }`) est inchangé.
+* La tâche `asciidoctorRevealJs` conserve son nom et ses entrées/sorties ; la
+  purge des images aligne sa fraîcheur sur ses entrées, sans `cleanBuild`.
+
+== Suite
+
+* S-096 : release `slider-plugin 0.0.23` (DAG MEMPHIS catalogue) si le pilote
+  la demande ; sinon dette N0 `PlatformCatalogAlignmentTest` côté MEMPHIS.
+* CI slider à vérifier sur le commit poussé (unit + BDD + functional).

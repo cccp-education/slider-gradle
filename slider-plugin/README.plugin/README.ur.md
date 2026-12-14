@@ -79,11 +79,10 @@ slider-plugin/
 
 `slider/build.gradle.kts` `slider-plugin/gradle/libs.versions.toml` سے ورژن حل کرتا ہے:
 
-- **asciidoctor-gradle** `5.0.0-alpha.1` — `asciidoctor-gradle-jvm-slides`,
-  `asciidoctor-gradle-jvm-gems`, `asciidoctor-gradle-jvm` (plugin IDs
-  `org.asciidoctor.jvm.revealjs.classic` اور `org.asciidoctor.jvm.gems.classic` کے طور پر لاگو)。
-- **asciidoctor-revealjs gem** `5.2.0` Reveal.js template
-  `hakimel/reveal.js` tag `5.2.1` کے مقابلے میں مقفل。
+- **asciidoc-kernel** `0.1.4` — engine-غیر جانبدار Reveal.js renderer
+  (`AsciidoctorJRevealJsRenderer`)، `asciidoctor-revealjs` 5.2.0 converter اور
+  Reveal.js 5.2.1 runtime شامل (MIT)؛ کوئی `asciidoctor-gradle`، grolifant یا
+  Ruby gem انسٹال نہیں۔ opt-in `-Prevealjs.engine=kmp`۔
 - **asciidoctorj-diagram** `3.2.0` + **asciidoctorj-diagram-plantuml** `1.2025.3`。
 - **node-gradle** `7.1.0` — `serveSlides`, `installPlaywright`, `visualTest` کے لیے `NpxTask`。
 - **langchain4j** `1.14.1` + **langchain4j-beta** `1.14.1-beta24` — `langchain4j`,
@@ -174,9 +173,8 @@ classpath binding تنازعات سے بچنے کے لیے `logback-classic` خ�
   `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL` کے ساتھ۔
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`,
   `website = "https://cccp.education"`۔
-- `compatibility { features { configurationCache = false } }`
-  (`asciidoctorRevealJs` کام JRuby کے ذریعے `OUT_OF_PROCESS` چلتا ہے اور
-  Configuration Cache کے ساتھ غیر مطابق ہے)۔
+- `compatibility { features { configurationCache = true; isolatedProjects = true } }`
+  (`asciidoc-kernel` کے ذریعے in-process رینڈرنگ؛ JRuby نہیں)۔
 - POM Apache 2.0، ڈویلپر `cccp-education`، SCM کا اعلان کرتا ہے جو
   `github.com/cheroliv/slider-gradle` کی نشاندہی کرتا ہے۔
 - سائننگ `useGpgCmd()` استعمال کرتی ہے اور non-CI, non-SNAPSHOT بلڈز پر پبلیکیشنز سائن کرتی ہے۔

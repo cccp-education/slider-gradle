@@ -2,101 +2,46 @@ package slider.steps
 
 import io.cucumber.java8.En
 import org.assertj.core.api.Assertions.assertThat
-import slider.wiring.GemDependency
-import slider.wiring.GroupRouting
 import slider.wiring.PluginSpec
 import slider.wiring.RepositoryKind
 import slider.wiring.RepositorySpec
 import slider.wiring.WiringSpec
 
 class WiringDecompositionSteps : En {
-    private var routing: GroupRouting? = null
-    private var routingError: Throwable? = null
     private var repository: RepositorySpec? = null
     private var repositoryError: Throwable? = null
     private var plugin: PluginSpec? = null
     private var pluginError: Throwable? = null
-    private var gem: GemDependency? = null
-    private var gemError: Throwable? = null
     private var spec: WiringSpec? = null
 
     init {
 
         // -------------------------------------------------------------------------
-        // GroupRouting
-        // -------------------------------------------------------------------------
-
-        When("an include group routing is built for {string}") { group: String ->
-            routing = GroupRouting.IncludeGroup(group)
-            routingError = null
-        }
-
-        When("an exclude group routing is built for {string}") { group: String ->
-            routing = GroupRouting.ExcludeGroup(group)
-            routingError = null
-        }
-
-        When("an include group routing is built with a blank group") {
-            try {
-                GroupRouting.IncludeGroup("")
-            } catch (e: Throwable) {
-                routingError = e
-            }
-        }
-
-        When("an exclude group routing is built with a blank group") {
-            try {
-                GroupRouting.ExcludeGroup("   ")
-            } catch (e: Throwable) {
-                routingError = e
-            }
-        }
-
-        Then("the routing group should be {string}") { expected: String ->
-            val actual =
-                when (val r = routing) {
-                    is GroupRouting.IncludeGroup -> r.group
-                    is GroupRouting.ExcludeGroup -> r.group
-                    GroupRouting.None -> null
-                    null -> null
-                }
-            assertThat(actual).isEqualTo(expected)
-        }
-
-        Then("the routing construction should fail with a validation error") {
-            assertThat(routingError)
-                .isNotNull()
-                .isInstanceOf(IllegalArgumentException::class.java)
-        }
-
-        // -------------------------------------------------------------------------
         // RepositorySpec
         // -------------------------------------------------------------------------
 
-        When("a Maven repository spec is built with url {string} and no routing") { url: String ->
+        When("a Maven repository spec is built with url {string}") { url: String ->
             repository =
                 RepositorySpec(
                     kind = RepositoryKind.MAVEN,
                     url = url,
-                    routing = GroupRouting.None,
                 )
             repositoryError = null
         }
 
         When("a Maven repository spec is built with a blank url") {
             try {
-                RepositorySpec(kind = RepositoryKind.MAVEN, url = "", routing = GroupRouting.None)
+                RepositorySpec(kind = RepositoryKind.MAVEN, url = "")
             } catch (e: Throwable) {
                 repositoryError = e
             }
         }
 
-        When("a MavenCentral repository spec is built excluding {string}") { group: String ->
+        When("a MavenCentral repository spec is built with a null url") {
             repository =
                 RepositorySpec(
                     kind = RepositoryKind.MAVEN_CENTRAL,
                     url = null,
-                    routing = GroupRouting.ExcludeGroup(group),
                 )
             repositoryError = null
         }
@@ -106,7 +51,6 @@ class WiringDecompositionSteps : En {
                 RepositorySpec(
                     kind = RepositoryKind.MAVEN_CENTRAL,
                     url = url,
-                    routing = GroupRouting.None,
                 )
             } catch (e: Throwable) {
                 repositoryError = e
@@ -126,7 +70,6 @@ class WiringDecompositionSteps : En {
                 when (repository?.kind) {
                     RepositoryKind.MAVEN -> "MAVEN"
                     RepositoryKind.MAVEN_CENTRAL -> "MAVEN_CENTRAL"
-                    is RepositoryKind.IVY -> "IVY"
                     null -> null
                 }
             assertThat(actual).isEqualTo(expected)
@@ -166,49 +109,6 @@ class WiringDecompositionSteps : En {
         }
 
         // -------------------------------------------------------------------------
-        // GemDependency
-        // -------------------------------------------------------------------------
-
-        When("a gem dependency is built with group {string} name {string} version {string} classifier {string}") {
-            group: String,
-            name: String,
-            version: String,
-            classifier: String,
-            ->
-            gem =
-                GemDependency(
-                    group = group,
-                    name = name,
-                    version = version,
-                    classifier = classifier,
-                )
-            gemError = null
-        }
-
-        When("a gem dependency is built with a blank name") {
-            try {
-                GemDependency(
-                    group = "rubygems",
-                    name = "",
-                    version = "1.0",
-                    classifier = "gem",
-                )
-            } catch (e: Throwable) {
-                gemError = e
-            }
-        }
-
-        Then("the gem coordinates should be {string}") { expected: String ->
-            assertThat(gem?.toCoordinates()).isEqualTo(expected)
-        }
-
-        Then("the gem construction should fail with a validation error") {
-            assertThat(gemError)
-                .isNotNull()
-                .isInstanceOf(IllegalArgumentException::class.java)
-        }
-
-        // -------------------------------------------------------------------------
         // WiringSpec DEFAULT
         // -------------------------------------------------------------------------
 
@@ -224,39 +124,38 @@ class WiringDecompositionSteps : En {
             assertThat(spec?.plugins).hasSize(count)
         }
 
-        Then("the spec should declare {int} gem(s)") { count: Int ->
-            assertThat(spec?.gems).hasSize(count)
-        }
-
         Then("the first plugin id should be {string}") { expected: String ->
             assertThat(spec?.plugins?.first()?.id).isEqualTo(expected)
         }
 
-        Then("the spec should include the {string} group on at least one repository") { group: String ->
-            val hasInclude =
-                spec?.repositories.orEmpty().any { repo ->
-                    repo.routing is GroupRouting.IncludeGroup &&
-                        repo.routing.group == group
+        Then("the first repository url should be {string}") { expected: String ->
+            assertThat(spec?.repositories?.first()?.url).isEqualTo(expected)
+        }
+
+        Then("the first repository kind should be {string}") { expected: String ->
+            val actual =
+                when (spec?.repositories?.first()?.kind) {
+                    RepositoryKind.MAVEN -> "MAVEN"
+                    RepositoryKind.MAVEN_CENTRAL -> "MAVEN_CENTRAL"
+                    null -> null
                 }
-            assertThat(hasInclude).isTrue()
+            assertThat(actual).isEqualTo(expected)
         }
 
-        Then("the spec should exclude the {string} group on at least one repository") { group: String ->
-            val hasExclude =
-                spec?.repositories.orEmpty().any { repo ->
-                    repo.routing is GroupRouting.ExcludeGroup &&
-                        repo.routing.group == group
+        Then("the spec should contain a {string} repository") { kind: String ->
+            val kinds =
+                spec?.repositories.orEmpty().map {
+                    when (it.kind) {
+                        RepositoryKind.MAVEN -> "MAVEN"
+                        RepositoryKind.MAVEN_CENTRAL -> "MAVEN_CENTRAL"
+                    }
                 }
-            assertThat(hasExclude).isTrue()
+            assertThat(kinds).contains(kind)
         }
 
-        Then("the last repository should be an Ivy repository") {
-            assertThat(spec?.repositories?.last()?.kind)
-                .isInstanceOf(RepositoryKind.IVY::class.java)
-        }
-
-        Then("the last repository url should be {string}") { expected: String ->
-            assertThat(spec?.repositories?.last()?.url).isEqualTo(expected)
+        Then("the spec should declare no {string} repository") { fragment: String ->
+            val urls = spec?.repositories.orEmpty().mapNotNull { it.url }
+            assertThat(urls).noneMatch { it.contains(fragment) }
         }
     }
 }

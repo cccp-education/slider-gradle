@@ -4,6 +4,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.register
 import slider.SliderConfig.localConf
+import slider.Slides.RevealJsSlides.TASK_ASCIIDOCTOR_REVEALJS
 import slider.Slides.RevealJsSlides.TASK_PUBLISH_SLIDES
 import slider.i18n.SliderMessages
 
@@ -28,7 +29,7 @@ object PublishTaskRegistrar {
         project.tasks.register<DefaultTask>(TASK_PUBLISH_SLIDES) {
             group = SliderMessages.get("task.group.deploy", lang)
             description = SliderMessages.get("task.deploySlides.description", lang)
-            dependsOn("asciidoctorRevealJs")
+            dependsOn(TASK_ASCIIDOCTOR_REVEALJS)
             doFirst { task ->
                 logger.info("Task description :\n\t${task.description}")
             }

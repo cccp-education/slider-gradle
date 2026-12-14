@@ -2,23 +2,20 @@
 :toc:
 :last_update: 2026-12-13 — EPIC `SLD-ASCIIDOCTORJ` cadré + exception IP documentée.
 
-== ⚠️ Exception Isolated Projects (grolifant5 / asciidoctor) — état actuel
+== ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
-Le build **consommateur** `slider-gradle/` applique `education.cccp.slider`, qui
-applique `org.asciidoctor.jvm.revealjs`. Ce plugin tire
-`org.ysb33r.gradle:grolifant5`, dont `GrolifantServicePlugin` appelle
-`Gradle.addProjectEvaluationListener` — **interdit par Isolated Projects**.
-
-* **Portée** : **1 seul build** (`slider-gradle/`). Aucun autre borough n'applique
-  le plugin slider ; `capsule` n'utilise pas grolifant ; `plantuml`/`readme`
-  utilisent `asciidoctorj` (bibliothèque), pas le plugin.
-* **Mitigation actuelle** : `org.gradle.unsafe.isolated-projects=false` dans
-  `slider-gradle/gradle.properties` (commenté), **Configuration Cache conservé**.
-* **Non réparable par upgrade** : `grolifant5-core` 5.4.0 **et** 5.13.0 contiennent
-  l'appel (`javap`) ; dépôt grolifant **archivé** (2024-08) → pas de correctif amont.
-* **Correctif durable** : EPIC `SLD-ASCIIDOCTORJ` ci-dessous (consommer la capacité
-  Reveal.js engine-neutre du noyau `asciidoc-kernel`, AsciidoctorJ direct, sans
-  grolifant → IP réactivable).
+* **État actuel** : `org.gradle.unsafe.isolated-projects=true` (Configuration
+  Cache conservé). Depuis S-091, slider n'applique plus
+  `org.asciidoctor.jvm.revealjs` : le rendu passe par `asciidoc-kernel`, donc
+  **plus de grolifant5** et plus de mitigation.
+* **Portée historique** : **1 seul build** (`slider-gradle/`). Aucun autre
+  borough n'appliquait le plugin slider ; `capsule` n'utilise pas grolifant ;
+  `plantuml`/`readme` utilisent `asciidoctorj` (bibliothèque), pas le plugin.
+* **Pourquoi aucun upgrade n'était possible** : `grolifant5-core` 5.4.0 **et**
+  5.13.0 appelaient `Gradle.addProjectEvaluationListener` (`javap`) ; dépôt
+  grolifant **archivé** (2024-08) → pas de correctif amont.
+* **Correctif appliqué** : EPIC `SLD-ASCIIDOCTORJ` (consommation du port
+  `RevealJsRenderer` du noyau, AsciidoctorJ direct) — ✅ terminé S-091/S-094.
 
 == ✅ EPIC SLD-ASCIIDOCTORJ — Reveal.js via le noyau (sans grolifant) — TERMINÉ (S-091)
 
@@ -80,4 +77,23 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 * **SLD-PUB ✅ (S-092)** : `slider-plugin 0.0.21` publié Central + Portal ;
   consommateur racine bumpé.
 * **Tout est clos (S-092/S-093)** : `slider-plugin 0.0.21`, `asciidoc-kernel
-  0.1.3`, catalogue MEMPHIS `0.0.209` (CI verte `49199535196`) ; US-4 CADUQUE.
+  0.1.3`, catalogue MEMPHIS `0.0.209` (CI verte `49199535196`).
+* **US-4 ✅ TERMINÉ (S-094)** — opt-in `-Prevealjs.engine=kmp` (noyau
+  `asciidoc-kernel 0.1.4`), TestKit de rendu deux moteurs ; `slider-plugin
+  0.0.22` publié Central + Portal (rapport S-094).
+
+== ✅ Maintenance S-095 — dette post-S-091 (TERMINÉ)
+
+[cols="4,1", options="header"]
+|===
+| Item | Statut
+
+| Wiring mort : `GemDependency`, `GroupRouting`, `IvyMetadataSource`, `RepositoryKind.IVY`, champ `gems`, `configureDependencies`, dépôts rubygems/miroirs | ✅ supprimé (S-095)
+| `PublishTaskRegistrar` : littéral `"asciidoctorRevealJs"` → `TASK_ASCIIDOCTOR_REVEALJS` | ✅ (S-095)
+| `RenderRevealJsTask` : `talaria.css` manquant = no-op silencieux → `GradleException` ; purge `output/images` | ✅ (S-095)
+| Docs legacy `README*.adoc.txt` + 9 `README.plugin/*` + `README.md` (plus d'`asciidoctor-gradle`/gem, CC+IP, versions) | ✅ (S-095)
+| Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur) | 🟡 hors dépôt slider (MEMPHIS)
+| Limites moteur `asciidoc-kmp` | ✅ documentées (S-094)
+|===
+
+_Prochaine release_ : `slider-plugin 0.0.23` (le delta S-095 est non publié).

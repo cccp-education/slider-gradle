@@ -1620,3 +1620,18 @@ test, aucune publication. Rapport
 == Session 388 — maintenance transverse (2026-12-12)
 
 BUMP-KLG-3 : `langchain4j 1.22.0` / beta `1.22.0-beta32` ; CI verte.
+
+'''
+
+== Session 095 — maintenance post-S-091 (2026-12-14)
+
+Wiring mort supprimé : `WiringSpec.DEFAULT` = Plugin Portal + Maven Central +
+`node-gradle` ; `GemDependency`, `GroupRouting`, `IvyMetadataSource`,
+`RepositoryKind.IVY`, champ `gems`, `configureDependencies` et les miroirs
+`repo.gradle.org`/xillio/Ivy `rubygems` retirés. `PublishTaskRegistrar` dépend de
+`TASK_ASCIIDOCTOR_REVEALJS`. `RenderRevealJsTask` échoue si `talaria.css` manque
+et purge `output/images` avant copie (TestKit). Docs legacy (2 `.adoc.txt` + 9
+`README.plugin/*`) et `README.md` réalignés (no `asciidoctor-gradle`/gem,
+CC+IP `true`, versions clés). Compiles ×3 + `ktlintCheck` VERTS ; zéro test
+local, zéro bump, zéro publication. Rapport
+`.agents/sessions/095-maintenance-wiring-docs-render.adoc`.

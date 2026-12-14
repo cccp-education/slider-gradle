@@ -72,7 +72,7 @@ slider-plugin/
 
 ## Consumed plugin (N2 → N2 dependency)
 
-- `education.cccp.codebase` version `0.0.5` (catalog alias
+- `education.cccp.codebase` version `0.0.18` (catalog alias
   `libs.plugins.codebase` in `slider-plugin/gradle/libs.versions.toml`) — applied
   as a sibling plugin in `slider/build.gradle.kts`. It provides the EAGER/RAG
   ingestion primitives reused by `RagManager`.
@@ -81,23 +81,23 @@ slider-plugin/
 
 `slider/build.gradle.kts` resolves versions from `slider-plugin/gradle/libs.versions.toml`:
 
-- **asciidoc-kernel** `0.1.3` — engine-neutral Reveal.js renderer
+- **asciidoc-kernel** `0.1.4` — engine-neutral Reveal.js renderer
   (`AsciidoctorJRevealJsRenderer`), with the **`asciidoctor-revealjs` 5.2.0**
   converter and the **Reveal.js 5.2.1** runtime embedded (MIT). No
   `asciidoctor-gradle`, no grolifant, no Ruby gem install; Isolated Projects is
   enabled. Opt-in `-Prevealjs.engine=kmp` renders with the experimental
   asciidoc-kmp HTML renderer (syntax highlighting, TOC, icons and docinfo are
   disabled and reported as a declared degradation).
-- **asciidoctorj-diagram** `3.2.0` + **asciidoctorj-diagram-plantuml** `1.2025.3`.
+- **asciidoctorj-diagram** `3.2.1` + **asciidoctorj-diagram-plantuml** `1.2026.2`.
 - **node-gradle** `7.1.0` — `NpxTask` for `serveSlides`, `installPlaywright`, `visualTest`.
-- **langchain4j** `1.14.1` + **langchain4j-beta** `1.14.1-beta24` — `langchain4j`,
+- **langchain4j** `1.22.0` + **langchain4j-beta** `1.22.0-beta32` — `langchain4j`,
   `langchain4j-ollama`, `langchain4j-open-ai`, `langchain4j-google-ai-gemini`,
   `langchain4j-mistral-ai`, `langchain4j-pgvector`, `langchain4j-embeddings-all-minilm-l6-v2`.
-- **JGit** `7.5.0.202512021534-r` — `org.eclipse.jgit`, `jgit.ssh.jsch`,
+- **JGit** `7.8.0.202609011348-r` — `org.eclipse.jgit`, `jgit.ssh.jsch`,
   `jgit.archive` (bundle).
 - **docker-java** `3.7.0` + **testcontainers-postgresql** `1.21.4` — pgvector lifecycle.
-- **Jackson** `2.21.1` — `jackson-module-kotlin`, `jackson-dataformat-yaml`.
-- **Arrow** `2.2.2` + `arrow-integrations-jackson-module` `0.15.1` — typed FP helpers.
+- **Jackson** `2.21.2` — `jackson-module-kotlin`, `jackson-dataformat-yaml`.
+- **Arrow** `2.3.0` + `arrow-integrations-jackson-module` `0.15.1` — typed FP helpers.
 - **kotlinx-coroutines** `1.10.2` — async test fixtures (`core`, `jdk8`, `test`).
 - **Playwright** `1.52.0` — visual E2E tests (`testImplementation`).
 - **commons-io** `2.13.0`, **slf4j** `2.0.17`, **logback** `1.5.32`.
@@ -178,9 +178,8 @@ The `slider/build.gradle.kts` plugin block wires:
   `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL`.
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`,
   `website = "https://cccp.education"`.
-- `compatibility { features { configurationCache = false } }` (the
-  `asciidoctorRevealJs` task runs `OUT_OF_PROCESS` via JRuby and is incompatible
-  with the Configuration Cache).
+- `compatibility { features { configurationCache = true; isolatedProjects = true } }`
+  (rendering runs in-process through `asciidoc-kernel`; no JRuby).
 - POM declares Apache 2.0, developer `cccp-education`, SCM pointing to
   `github.com/cheroliv/slider-gradle`.
 - Signing uses `useGpgCmd()` and signs publications on non-CI, non-SNAPSHOT builds.

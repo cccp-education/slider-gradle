@@ -81,11 +81,10 @@ slider-plugin/
 
 `slider/build.gradle.kts` 从 `slider-plugin/gradle/libs.versions.toml` 解析版本：
 
-- **asciidoctor-gradle** `5.0.0-alpha.1` — `asciidoctor-gradle-jvm-slides`,
-  `asciidoctor-gradle-jvm-gems`, `asciidoctor-gradle-jvm`（以 plugin ID
-  `org.asciidoctor.jvm.revealjs.classic` 和 `org.asciidoctor.jvm.gems.classic` 应用）。
-- **asciidoctor-revealjs gem** `5.2.0` 固定对应 Reveal.js 模板
-  `hakimel/reveal.js` 标签 `5.2.1`。
+- **asciidoc-kernel** `0.1.4` — 引擎无关的 Reveal.js 渲染器
+  (`AsciidoctorJRevealJsRenderer`)，内嵌 `asciidoctor-revealjs` 5.2.0 转换器与
+  Reveal.js 5.2.1 运行时（MIT）；无需 `asciidoctor-gradle`、grolifant 或安装
+  Ruby gem。可选 `-Prevealjs.engine=kmp`。
 - **asciidoctorj-diagram** `3.2.0` + **asciidoctorj-diagram-plantuml** `1.2025.3`。
 - **node-gradle** `7.1.0` — 用于 `serveSlides`、`installPlaywright`、`visualTest` 的 `NpxTask`。
 - **langchain4j** `1.14.1` + **langchain4j-beta** `1.14.1-beta24` — `langchain4j`,
@@ -176,9 +175,8 @@ classpath 排除 `logback-classic` 以避免绑定冲突。
   `mistal-ai`、`huggingface`、`gemini`、`kotlin-DSL`。
 - `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`、
   `website = "https://cccp.education"`。
-- `compatibility { features { configurationCache = false } }`（
-  `asciidoctorRevealJs` 任务通过 JRuby 以 `OUT_OF_PROCESS` 运行，与
-  Configuration Cache 不兼容）。
+- `compatibility { features { configurationCache = true; isolatedProjects = true } }`（
+  通过 `asciidoc-kernel` 在进程内渲染；不涉及 JRuby）。
 - POM 声明 Apache 2.0、开发者 `cccp-education`、指向
   `github.com/cheroliv/slider-gradle` 的 SCM。
 - 签名使用 `useGpgCmd()`，并在非 CI、非 SNAPSHOT 构建上签署发布。

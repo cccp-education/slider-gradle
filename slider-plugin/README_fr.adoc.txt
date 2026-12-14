@@ -22,7 +22,7 @@ image:https://img.shields.io/badge/License-Apache%202.0-blue.svg[License]
 
 == Description
 
-`com.cheroliv.slider` est un plugin Gradle qui encapsule l'intégralité du cycle de vie de génération de présentations *AsciidoctorJ Reveal.js*.
+`education.cccp.slider` est un plugin Gradle qui encapsule l'intégralité du cycle de vie de génération de présentations *AsciidoctorJ Reveal.js*.
 Il expose un DSL minimal au consommateur et gère en interne toute la configuration des dépôts, dépendances et tâches.
 Il intègre un pipeline RAG (Retrieval-Augmented Generation) à deux étapes pour la génération automatisée de decks AsciiDoc/Reveal.js via plusieurs fournisseurs LLM.
 
@@ -69,49 +69,21 @@ image::images/fr/diag-plantuml-md5-3b0343a07def68f0045b6332de5c508c.png[]
 
 == Décisions techniques clés
 
-=== IDs de plugin — suffixe `.classic`
-Depuis `asciidoctor-gradle-jvm-slides:5.0.0-alpha.1`, les IDs de plugin ont changé :
+=== Rendu Reveal.js — moteur `asciidoc-kernel` embarqué
+Depuis la migration `SLD-ASCIIDOCTORJ`, `asciidoctorRevealJs` est une tâche
+slider (`RenderRevealJsTask`) qui appelle le port engine-neutre
+`RevealJsRenderer` de `asciidoc-kernel`. Le moteur par défaut est AsciidoctorJ ;
+le converter `asciidoctor-revealjs` 5.2.0 et le runtime Reveal.js 5.2.1 sont
+embarqués dans l'artefact du noyau (MIT). Aucun `asciidoctor-gradle`, aucun
+grolifant et aucune installation de gem Ruby ne sont nécessaires : Isolated
+Projects et le Configuration Cache sont activés. `-Prevealjs.engine=kmp`
+active le moteur expérimental asciidoc-kmp (syntax highlighting, TOC, icons et
+docinfo sont désactivés et signalés comme dégradation déclarée).
 
-[cols="1,1"]
-|===
-| Ancien (4.x) | Actuel (5.x)
-
-| `org.asciidoctor.jvm.gems`
-| `org.asciidoctor.jvm.gems.classic`
-
-| `org.asciidoctor.jvm.revealjs`
-| `org.asciidoctor.jvm.revealjs.classic`
-|===
-
-=== Mode d'exécution — `OUT_OF_PROCESS`
-`JAVA_EXEC` a été supprimé dans `5.0.0-alpha.1` suite aux changements de l'API Gradle sur la sérialisation des closures.
-`OUT_OF_PROCESS` est le remplacement correct et fonctionne sur Gradle 9 + Java 25.
-
-=== Dépôt pluginManagement — `repo.gradle.org`
-La dépendance transitive `grolifant:0.12` (requise par `jruby-gradle-core-plugin`) n'est disponible que sur :
-
-[source]
-----
-https://repo.gradle.org/gradle/libs-releases/
-----
-Ce dépôt doit être déclaré dans le `pluginManagement.repositories` du consommateur.
-
-=== Dépôt Ivy pour les gems Ruby
-La gem `asciidoctor-revealjs` est résolue via un dépôt Ivy dédié :
-[source,kotlin]
-----
-project.repositories.ivy { repo ->
-    repo.url = project.uri("https://rubygems.org/gems/")
-    repo.patternLayout { layout -> layout.artifact("[module]-[revision].gem") }
-    repo.metadataSources { s -> s.artifact() }
-    repo.content { c -> c.includeGroup("rubygems") }
-}
-----
-Le qualificateur `@gem` est obligatoire :
-[source,kotlin]
-----
-project.dependencies.add("asciidoctorGems", "rubygems:asciidoctor-revealjs:3.1.0@gem")
-----
+=== Aucun dépôt à configurer côté consommateur
+Le plugin déclare les dépôts dont il a besoin (Gradle Plugin Portal + Maven
+Central) et applique `node-gradle` pour `NpxTask`. Le consommateur n'a besoin ni
+de `repo.gradle.org` dans `pluginManagement`, ni d'un dépôt Ivy `rubygems`.
 
 === PgVectorService — BuildService Gradle + docker-java
 
@@ -196,7 +168,6 @@ override fun apply(project: Project) {
         scaffoldDeckContextIfAbsent()
         configureRepositories()
         applyPlugins()
-        configureDependencies()
         configureExtensions()
         registerTasks()
         afterEvaluate { createChatTasks() }  // enregistre toutes les tâches IA
@@ -537,11 +508,8 @@ Les trois fonctions sont des no-ops si la ressource existe déjà — le contenu
 |===
 | Dépendance | Rôle
 
-| `org.asciidoctor:asciidoctor-gradle-jvm-slides:5.0.0-alpha.1`
-| Génération des slides Reveal.js
-
-| `org.asciidoctor:asciidoctor-gradle-jvm-gems:5.0.0-alpha.1`
-| Gestion des gems JRuby
+| `education.cccp:asciidoc-kernel`
+| Rendu Reveal.js engine-neutre (converter + runtime embarqués)
 
 | `com.github.node-gradle:gradle-node-plugin:7.1.0`
 | Intégration Node.js / npx
@@ -619,7 +587,7 @@ slider {
 slider = "{plugin-version}"
 
 [plugins]
-slider = { id = "com.cheroliv.slider", version.ref = "slider" }
+slider = { id = "education.cccp.slider", version.ref = "slider" }
 ----
 
 === gradle.properties (recommandé)
@@ -631,6 +599,10 @@ org.gradle.daemon=false
 
 == Compatibilité des fonctionnalités Gradle
 
+La tâche de rendu n'exécute plus JRuby hors processus : `RenderRevealJsTask`
+appelle le renderer `asciidoc-kernel` en processus, donc le Configuration Cache
+et Isolated Projects sont supportés. Le plugin déclare :
+
 [source,kotlin]
 ----
 gradlePlugin {
@@ -638,9 +610,8 @@ gradlePlugin {
         create("slider") {
             compatibility {
                 features {
-                    // asciidoctorRevealJs tourne OUT_OF_PROCESS via JRuby —
-                    // incompatible avec le Configuration Cache.
-                    configurationCache = false
+                    configurationCache = true
+                    isolatedProjects = true
                 }
             }
         }
@@ -649,7 +620,6 @@ gradlePlugin {
 ----
 
 == Roadmap
-* Support du Configuration Cache — bloqué sur la version stable d'asciidoctor-gradle `5.x`.
 * DSL étendu — thème, transition, répertoire source configurables.
 * Tests Cucumber couvrant le scaffold, `generateDeckContext` et `generateDeck`.
 * `generateCapsule` — génération de capsules vidéo depuis les slides.

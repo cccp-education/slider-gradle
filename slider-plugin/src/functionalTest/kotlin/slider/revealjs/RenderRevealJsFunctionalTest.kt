@@ -110,4 +110,17 @@ class RenderRevealJsFunctionalTest {
 
         assertThat(outputDir().resolve("tiny-deck.html").readText()).contains("rtl: true")
     }
+
+    @Test
+    fun `stale images are purged from the output directory`() {
+        writeConsumer()
+        val stale = outputDir().resolve("images/stale.svg")
+        stale.parentFile.mkdirs()
+        stale.writeText("<svg/>")
+
+        run("asciidoctorRevealJs")
+
+        assertThat(stale).doesNotExist()
+        assertThat(outputDir().resolve("images/logo.svg")).exists()
+    }
 }

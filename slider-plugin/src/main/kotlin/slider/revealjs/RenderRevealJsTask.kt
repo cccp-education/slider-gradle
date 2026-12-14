@@ -16,10 +16,9 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import slider.i18n.RevealRtlResolver
 import java.io.File
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
 
 /**
  * Renders every `.adoc` deck of [sourceDir] into a Reveal.js HTML presentation
@@ -31,6 +30,9 @@ import java.nio.file.StandardCopyOption
  * which pulled `grolifant5` and prevented Isolated Projects. The task keeps the
  * public name `asciidoctorRevealJs` and the same output layout.
  */
+@DisableCachingByDefault(
+    because = "AsciidoctorJ may embed render-time metadata in the generated HTML; caching could serve stale decks.",
+)
 abstract class RenderRevealJsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -67,7 +69,7 @@ abstract class RenderRevealJsTask : DefaultTask() {
                 engine = engineId,
             )
         writeTalariaCss(output)
-        copyImages(sourceRoot, output)
+        RevealJsAssets.copy(sourceRoot, output)
 
         val renderer =
             if (engineId.equals(RevealJsRenderSettings.ENGINE_ASCIIIDOC_KMP, ignoreCase = true)) {
@@ -104,32 +106,17 @@ abstract class RenderRevealJsTask : DefaultTask() {
     }
 
     private fun writeTalariaCss(output: File) {
-        val resource = javaClass.getResourceAsStream("/revealjs/theme/talaria.css") ?: return
+        val resource =
+            javaClass.getResourceAsStream("/revealjs/theme/talaria.css")
+                ?: throw GradleException(
+                    "Bundled stylesheet /revealjs/theme/talaria.css is missing from the plugin classpath",
+                )
         resource.use { input ->
             output.resolve(TALARIA_CSS).outputStream().use { stream -> input.copyTo(stream) }
         }
     }
 
-    private fun copyImages(
-        sourceRoot: File,
-        output: File,
-    ) {
-        val images = sourceRoot.resolve(IMAGES_DIR)
-        if (!images.isDirectory) return
-        val root = images.toPath()
-        Files.walk(root).use { paths ->
-            paths
-                .filter { Files.isRegularFile(it) }
-                .forEach { source ->
-                    val target = output.toPath().resolve(IMAGES_DIR).resolve(root.relativize(source))
-                    Files.createDirectories(target.parent)
-                    Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING)
-                }
-        }
-    }
-
     private companion object {
-        const val IMAGES_DIR = "images"
         const val TALARIA_CSS = "talaria.css"
     }
 }
