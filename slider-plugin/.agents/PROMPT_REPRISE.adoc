@@ -1,28 +1,28 @@
 = PROMPT_REPRISE — Slider Gradle
 
-_Session terminee_ : **095** — **maintenance post-S-091** : suppression du
-wiring mort (gems/rubygems/miroirs/IVY/routing + `configureDependencies`),
-`PublishTaskRegistrar` sur la constante de tâche, `RenderRevealJsTask`
-fail-fast sur `talaria.css` manquant + purge des images obsolètes, docs legacy
-(`README*.adoc.txt` + 9 `README.plugin/*`) et `README.md` réalignés (plus
-d'`asciidoctor-gradle`/gem, CC+IP `true`, versions clés). Compiles ×3 +
-`ktlintCheck` VERTS ; zéro test local (Local = Build) ; zéro bump, zéro
-publication. Rapport `.agents/sessions/095-maintenance-wiring-docs-render.adoc`.
-_Prochaine session_ : **096** — release `slider-plugin 0.0.23` (DAG MEMPHIS) si
-demandée, sinon dette N0 MEMPHIS ; aucun EPIC feature ouvert.
+_Session terminee_ : **096** — **release `slider-plugin 0.0.23`** (delta S-095 :
+wiring mort supprimé, gardes de rendu, docs legacy). Code `f14631d` validé par
+CI **`49209234611`** (11/11) ; N0 MEMPHIS `0.0.211` publié avant le plugin ;
+**Central** bundle `45f7d3a3` (propagation repo1 200 POM/JAR/module/marker) +
+**Portal** `publishPlugins` (CC+IP OK) ; consommateur racine `0.0.23`
+(`help` VERT). Rapport `.agents/sessions/096-release-0.0.23.adoc`.
+_Prochaine session_ : **097** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
+(pins par release) ou maintenance optionnelle. Ne pas rouvrir les US closes.
 
 == État du code (sortie de session)
 
-* Version locale **`0.0.22`** = publiée (Central + Portal) ; le delta S-095 est
-  **non publié** → prochaine release = `0.0.23`.
+* Version locale **`0.0.23`** = publiée **Central + Portal** ; consommateur
+  racine `0.0.23`.
 * **Isolated Projects + Configuration Cache** activés ; zéro grolifant.
 * Noyau **`asciidoc-kernel 0.1.4`** : AsciidoctorJ = moteur défaut ;
   `asciidoc-kmp` = opt-in `-Prevealjs.engine=kmp` (expérimental, limites
   déclarées). Converter `asciidoctor-revealjs` 5.2.0 + runtime Reveal.js 5.2.1
   embarqués (MIT).
+* **S-095** : `slider.wiring` = 2 dépôts (Plugin Portal + Maven Central) +
+  `node-gradle` ; plus de gem/IVY/routing ni `asciidoctorGems` ;
+  `RenderRevealJsTask` fail-fast `talaria.css` + purge `RevealJsAssets`
+  (3 unit + 1 TestKit) + `@DisableCachingByDefault`.
 * `codebase 0.0.18`, `koog 1.3.0`, conventions `0.0.31`, Kotlin 2.5.0.
-* `slider.wiring` : **2 dépôts** (Plugin Portal + Maven Central), **1 plugin**
-  (`node-gradle`), plus de gem/IVY/routing ni `asciidoctorGems`.
 * Langues : `LanguageCatalog` N0 (22 langues, RTL `ar`/`ur`/`fa`).
 * Tâche `asciidoctorRevealJs` = `RenderRevealJsTask` ; `deploySlides` en
   dépend (constante `TASK_ASCIIDOCTOR_REVEALJS`) ; `check` racine rend les 79
@@ -30,15 +30,11 @@ demandée, sinon dette N0 MEMPHIS ; aucun EPIC feature ouvert.
 
 == Dette restante
 
-1. **Release `0.0.23`** : bump + `publishToMavenLocal` + Central/Portal +
-   consommateur racine + catalogue MEMPHIS (ordre DAG N0 → N2). Accord pilote
-   permanent (Règle 2) mais session dédiée.
-2. **N0 (MEMPHIS, hors dépôt)** : `PlatformCatalogAlignmentTest` épingle chaque
+1. **N0 (MEMPHIS, hors dépôt)** : `PlatformCatalogAlignmentTest` épingle chaque
    release en dur → dériver les versions (cause de deux échecs N0 consécutifs).
-3. **Moteur `asciidoc-kmp`** : limites déclarées (syntax/TOC/icons/docinfo) ;
+2. **Moteur `asciidoc-kmp`** : limites déclarées (syntax/TOC/icons/docinfo) ;
    ne pas promouvoir en défaut sans décision pilote.
-4. **CI** : vérifier le run du commit poussé (unit + 7 shards BDD + functional,
-   dont le TestKit purge d'images et le rendu deux moteurs).
+3. **CI** : vérifier le run du commit de release s'il n'est pas en `[skip ci]`.
 
 == Rappels
 

@@ -1635,3 +1635,13 @@ et purge `output/images` avant copie (TestKit). Docs legacy (2 `.adoc.txt` + 9
 CC+IP `true`, versions clés). Compiles ×3 + `ktlintCheck` VERTS ; zéro test
 local, zéro bump, zéro publication. Rapport
 `.agents/sessions/095-maintenance-wiring-docs-render.adoc`.
+
+'''
+
+== Session 096 — release 0.0.23 (2026-12-14)
+
+Publication du delta S-095. Code `f14631d` validé par CI `49209234611` (11/11).
+N0 MEMPHIS `0.0.211` (bundle `c23446cf`) publié avant le plugin ; Central
+`slider-plugin 0.0.23` bundle `45f7d3a3` (repo1 200 POM/JAR/module + marker) ;
+Portal `publishPlugins` (compatibilité CC+IP) ; consommateur racine `0.0.23`
+(`help` VERT). Rapport `.agents/sessions/096-release-0.0.23.adoc`.

@@ -76,3 +76,10 @@
 * `RenderRevealJsTask` : `talaria.css` fail-fast + purge `output/images`.
 * Docs legacy + `README.md` réalignés (no `asciidoctor-gradle`/gem, CC+IP `true`).
 * Compiles ×3 + `ktlintCheck` VERTS ; zéro bump, zéro publication.
+
+== Session 096 — 2026-12-14 — release slider-plugin 0.0.23
+
+* Delta S-095 publié : Central bundle `45f7d3a3` (repo1 200 POM/JAR/module/marker)
+  + Portal (`publishPlugins`, CC+IP OK).
+* N0 MEMPHIS `0.0.211` (bundle `c23446cf`) avant le plugin ; consommateur racine `0.0.23`.
+* Code `f14631d` validé par CI `49209234611` (11/11).

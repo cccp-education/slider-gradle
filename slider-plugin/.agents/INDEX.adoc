@@ -2,6 +2,9 @@
 :toc:
 
 _Regles absolues_ : voir `AGENT.adoc`
+_Derniere mise a jour : 2026-12-14 — Session **096** — **release `slider-plugin 0.0.23`** (delta S-095) : code `f14631d` validé par CI `49209234611` (11/11), N0 MEMPHIS `0.0.211` publié avant le plugin, **Central** bundle `45f7d3a3` (repo1 200 POM/JAR/module/marker) + **Portal** (CC+IP OK), consommateur racine `0.0.23` (`help` VERT). Rapport `.agents/sessions/096-release-0.0.23.adoc`.
+_Prochaine session_ : **097** — aucun EPIC ouvert ; dette N0 MEMPHIS (pins par release) ou maintenance.
+
 _Derniere mise a jour : 2026-12-14 — Session **095** — **maintenance post-S-091** : wiring mort supprimé (`GemDependency`/`GroupRouting`/IVY/`configureDependencies`, dépôts rubygems/miroirs retirés ; 2 dépôts + `node-gradle` seulement), `PublishTaskRegistrar` sur `TASK_ASCIIDOCTOR_REVEALJS`, `RenderRevealJsTask` fail-fast `talaria.css` + purge `output/images`, docs legacy (2 `.adoc.txt` + 9 `README.plugin/*`) et `README.md` réalignés (no `asciidoctor-gradle`/gem, CC+IP `true`, versions). Compiles ×3 + `ktlintCheck`/`validatePlugins` VERTS ; zéro bump/publication. Rapport `.agents/sessions/095-maintenance-wiring-docs-render.adoc`.
 _Prochaine session_ : **096** — release `slider-plugin 0.0.23` (DAG MEMPHIS) si demandée ; sinon dette N0 MEMPHIS. Aucun EPIC ouvert.
 
@@ -55,6 +58,8 @@ _Resume public_ : link:../../BACKLOG.adoc[BACKLOG.adoc racine]
 
 |===
 | # | Date | Type | Sujet | Score
+
+| 096 | 2026-12-14 | release | **`slider-plugin 0.0.23`** — publication du delta S-095 : code `f14631d` (CI `49209234611` 11/11), N0 MEMPHIS `0.0.211` (bundle `c23446cf`), Central nmcp bundle `45f7d3a3` (repo1 200 POM/JAR/module + marker), Portal `publishPlugins` (compatibilité CC+IP), consommateur racine `0.0.23` (`help` VERT). Rapport `.agents/sessions/096-release-0.0.23.adoc`. | ✅ 9/10
 
 | 095 | 2026-12-14 | maintenance | **Maintenance post-S-091** — wiring mort supprimé (`GemDependency`, `GroupRouting`, `IvyMetadataSource`, `RepositoryKind.IVY`, champ `gems`, `configureDependencies` ; `WiringSpec.DEFAULT` = Plugin Portal + Maven Central + `node-gradle`), `PublishTaskRegistrar` utilise `TASK_ASCIIDOCTOR_REVEALJS`, `RenderRevealJsTask` échoue si `talaria.css` manque et purge `output/images` avant copie (TestKit `stale images are purged`), docs legacy (`README.adoc.txt`, `README_fr.adoc.txt`, 9 `README.plugin/*`) et `README.md` réalignés (plus d'`asciidoctor-gradle`/gem, CC+IP `true`, versions clés). Tests unit/BDD/functional de wiring réécrits (10 scénarios). Gates : compiles ×3 + `ktlintCheck`/`validatePlugins` VERTS ; zéro test local (Local = Build) ; zéro bump, zéro publication. Rapport `.agents/sessions/095-maintenance-wiring-docs-render.adoc`. | ✅ 9/10
 

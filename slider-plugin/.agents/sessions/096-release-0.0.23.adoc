@@ -1,0 +1,43 @@
+= Session 096 — Release `slider-plugin 0.0.23` (Maven Central + Portal)
+:date: 2026-12-14
+:borough: slider (N2) — release (session pilotée, chaînée après S-095)
+:score: 9/10
+
+== Mission
+
+Publier le delta S-095 (wiring mort supprimé, gardes de rendu, docs) sous
+`slider-plugin 0.0.23`, après un run CI vert du commit de code, et propager le
+DAG (catalogue N0 MEMPHIS → plugin N2 → consommateur racine).
+
+== Prérequis
+
+* Commit de code `f14631d` (`refactor(wiring): drop dead gem wiring…`) ;
+  CI `Full Tests` **verte `49209234611`** (11/11 jobs).
+* Catalogue N0 MEMPHIS **`0.0.211`** publié avant le plugin (bundle
+  `c23446cf`, `slider-plugin 0.0.23` déclaré + contraint).
+* `validatePlugins` VERT (désormais exigé par `publishPlugins`).
+
+== Livré
+
+* Bump `slider-plugin` `0.0.22 → 0.0.23` (`slider-plugin/build.gradle.kts`).
+* `publishToMavenLocal` VERT (artefacts signés GPG `CBE2926CD46D8E8B`).
+* **Maven Central** : bundle nmcp **`45f7d3a3-0340-43ad-be7c-661a87eab099`**
+  (AUTOMATIC) ; propagation repo1 HTTP 200 : POM, JAR, `.module`, marker
+  `education.cccp.slider`.
+* **Gradle Plugin Portal** : `publishPlugins` VERT (`PLUGIN COMPATIBILITY OK :
+  2 plugin declaration(s)` — CC + IP `true`).
+* Consommateur racine : `gradle/libs.versions.toml` `slider = 0.0.23` ;
+  `./gradlew help` VERT.
+
+== DAG / propagation
+
+* N0 MEMPHIS `0.0.211` : POM + catalogue toml repo1 200 (catalogue
+  `slider-plugin = "0.0.23"`, BOM contraint `0.0.23`).
+* N2 slider `0.0.23` : POM/JAR/`.module`/marker repo1 200 ; marker Portal 200.
+* POM slider n'importe pas le BOM (versions explicites ; identique aux releases
+  précédentes), le BOM reste le point d'alignement consommateur.
+
+== Suite
+
+* Aucun EPIC ouvert. Dette restante : pins N0 MEMPHIS (test libellé par release)
+  et limite expérimentale du moteur `asciidoc-kmp` (ne pas promouvoir en défaut).

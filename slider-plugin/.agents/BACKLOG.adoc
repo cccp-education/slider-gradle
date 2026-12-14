@@ -96,4 +96,5 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 | Limites moteur `asciidoc-kmp` | ✅ documentées (S-094)
 |===
 
-_Prochaine release_ : `slider-plugin 0.0.23` (le delta S-095 est non publié).
+_Prochaine release_ : aucune en attente — `slider-plugin 0.0.23` publié (S-096,
+Central + Portal).
