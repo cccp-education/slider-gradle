@@ -2,6 +2,9 @@
 :toc:
 
 _Regles absolues_ : voir `AGENT.adoc`
+_Derniere mise a jour : 2026-12-14 — Session **097** — **maintenance + release `slider-plugin 0.0.24`** : adoption `asciidoc-kernel 0.1.5` (`asciidoc-kmp 0.3.0`, `InlineReplacement` → author text), hygiène INDEX (Decision 002 ✅, SLD-3.4), code `f323acb` validé par CI `49248817081` (11/11), **Central** bundle `e67b0906` (repo1 200 POM/JAR/module/marker) + **Portal** `publishPlugins` (CC+IP), consommateur racine `0.0.24`, catalogue MEMPHIS `0.0.215` (bundle `da9d4e0b`). Rapport `.agents/sessions/097-maintenance-asciidoc-kernel-0.1.5.adoc`.
+_Prochaine session_ : **098** — aucun EPIC ouvert ; maintenance optionnelle (la dette N0 MEMPHIS est résorbée par S-409).
+
 _Derniere mise a jour : 2026-12-14 — Session **096** — **release `slider-plugin 0.0.23`** (delta S-095) : code `f14631d` validé par CI `49209234611` (11/11), N0 MEMPHIS `0.0.211` publié avant le plugin, **Central** bundle `45f7d3a3` (repo1 200 POM/JAR/module/marker) + **Portal** (CC+IP OK), consommateur racine `0.0.23` (`help` VERT). Rapport `.agents/sessions/096-release-0.0.23.adoc`.
 _Prochaine session_ : **097** — aucun EPIC ouvert ; dette N0 MEMPHIS (pins par release) ou maintenance.
 

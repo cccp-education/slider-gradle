@@ -81,7 +81,7 @@ slider-plugin/
 
 `slider/build.gradle.kts` resolves versions from `slider-plugin/gradle/libs.versions.toml`:
 
-- **asciidoc-kernel** `0.1.4` — engine-neutral Reveal.js renderer
+- **asciidoc-kernel** `0.1.5` — engine-neutral Reveal.js renderer
   (`AsciidoctorJRevealJsRenderer`), with the **`asciidoctor-revealjs` 5.2.0**
   converter and the **Reveal.js 5.2.1** runtime embedded (MIT). No
   `asciidoctor-gradle`, no grolifant, no Ruby gem install; Isolated Projects is
