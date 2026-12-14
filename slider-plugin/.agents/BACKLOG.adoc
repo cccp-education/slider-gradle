@@ -92,7 +92,7 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 | `PublishTaskRegistrar` : littéral `"asciidoctorRevealJs"` → `TASK_ASCIIDOCTOR_REVEALJS` | ✅ (S-095)
 | `RenderRevealJsTask` : `talaria.css` manquant = no-op silencieux → `GradleException` ; purge `output/images` | ✅ (S-095)
 | Docs legacy `README*.adoc.txt` + 9 `README.plugin/*` + `README.md` (plus d'`asciidoctor-gradle`/gem, CC+IP, versions) | ✅ (S-095)
-| Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur) | 🟡 hors dépôt slider (MEMPHIS)
+| Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur) | ✅ résorbée (MEMPHIS S-409 : pins dérivés)
 | Limites moteur `asciidoc-kmp` | ✅ documentées (S-094)
 |===
 
@@ -106,7 +106,7 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 | Aligner `[versions].slider` (`0.0.14` → `0.0.24`, entrée utilisée par `libs.plugins.slider`) | ✅ (S-097)
 | Nettoyer les marqueurs INDEX périmés (Decision 002 🟡, parenthetical SLD-3.4) | ✅ (S-097)
 | Release `slider-plugin 0.0.24` (Central bundle `e67b0906` + Portal) + consommateur racine + catalogue MEMPHIS `0.0.215` | ✅ (S-097)
-| Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur, `verifyCatalogueChannels` sous CC) | 🟡 hors dépôt slider (MEMPHIS)
+| Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur, `verifyCatalogueChannels` sous CC) | ✅ résorbée (MEMPHIS S-409 : pins dérivés, gardes cache-compatibles)
 |===
 
 _Prochaine release_ : aucune en attente — `slider-plugin 0.0.24` servi

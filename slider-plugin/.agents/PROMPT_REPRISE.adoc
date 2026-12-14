@@ -30,9 +30,9 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
 
 == Dette restante
 
-1. **N0 (MEMPHIS, hors dépôt)** : `PlatformCatalogAlignmentTest` épingle chaque
-   release en dur → dériver les versions ; `verifyCatalogueChannels` n'est pas
-   cache-compatible.
+1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
+   `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)
+   et `verifyCatalogueChannels`/`verifyBomChannel` cache-compatibles (`buildSrc`).
 2. **Moteur `asciidoc-kmp`** : limites déclarées (syntax/TOC/icons/docinfo) ;
    ne pas promouvoir en défaut sans décision pilote.
 3. **Publication** : `0.0.24` déjà servi — tout nouveau delta exige `0.0.25`
