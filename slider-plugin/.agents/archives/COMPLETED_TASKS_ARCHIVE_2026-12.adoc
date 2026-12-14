@@ -57,3 +57,8 @@
 * `slider-plugin 0.0.21` publié Central (propagation repo1 200) + Portal
   (marker 200) ; consommateur racine bumpé `0.0.21`, `help` VERT.
 * Catalogue MEMPHIS reporté (WIP tiers non committé).
+
+== Session 093 — 2026-12-14 — verdict US-4 (engine kmp) CADUQUE
+
+* `asciidoc-kmp` sans renderer HTML (round-trip AsciiDoc) → US-4 CADUQUE ;
+  EPIC SLD-ASCIIDOCTORJ intégralement clos. Zéro code, zéro publication.

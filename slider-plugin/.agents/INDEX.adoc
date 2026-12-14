@@ -4,6 +4,9 @@
 _Regles absolues_ : voir `AGENT.adoc`
 _DAG_ : N2 — Plugin Gradle de generation de presentations (Regle 4bis)
 
+_Derniere mise a jour : 2026-12-14 — Session **093** — **verdict US-4 (engine kmp) : CADUQUE** : `asciidoc-kmp` ne publie aucun renderer HTML (`AsciidocRenderer` = round-trip AsciiDoc source ; preuves noyau S-009). **EPIC `SLD-ASCIIDOCTORJ` intégralement clos** (US-0/1/2/3 ✅, US-4 caduque). État courant : `slider-plugin 0.0.21`, `asciidoc-kernel 0.1.3`, catalogue `0.0.209`. Rapport `.agents/sessions/093-verdict-us4-kmp.adoc`.
+_Prochaine session_ : **094** — aucun EPIC ouvert ; maintenance optionnelle. Ne pas rouvrir US-4.
+
 _Derniere mise a jour : 2026-12-13 — Session **092** — **SLD-PUB `slider-plugin 0.0.21`** publié **Central (nmcp) + Gradle Plugin Portal** (markers repo1/plugins.gradle.org HTTP 200) ; consommateur racine `0.0.20 → 0.0.21` (`help` VERT). Contenu = adoption `asciidoc-kernel` S-091 (grolifant supprimé, IP réactivé). Catalogue MEMPHIS reporté (arbre sale). Rapport `.agents/sessions/092-sld-pub-0.0.21.adoc`.
 _Prochaine session_ : **093** — MEMPHIS (catalogue `slider-plugin 0.0.21` + `asciidoc-kernel 0.1.3`) sur arbre propre ; sinon AK-RJ-3 (noyau).
 

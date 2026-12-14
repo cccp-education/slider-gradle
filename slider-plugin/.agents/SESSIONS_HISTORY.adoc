@@ -2,6 +2,13 @@
 
 _Date creation_ : 2026-05-10
 
+== Session 093 (2026-12-14) — verdict US-4 (kmp) CADUQUE, EPIC clos ✅ TERMINÉ
+
+* `asciidoc-kmp` ne publie aucun renderer HTML (`AsciidocRenderer` = round-trip
+  AsciiDoc, 0 balise HTML ; versions 0.2.0/0.3.0) → US-4 CADUQUE (dépendait
+  d'AK-RJ-4). EPIC `SLD-ASCIIDOCTORJ` intégralement clos.
+* Zéro code, zéro publication. Rapport `.agents/sessions/093-verdict-us4-kmp.adoc`.
+
 == Session 092 (2026-12-13) — SLD-PUB `slider-plugin 0.0.21` (Central + Portal) ✅ TERMINÉ
 
 * Publication dual-canal : nmcp Central (propagation repo1 POM/marker 200) +

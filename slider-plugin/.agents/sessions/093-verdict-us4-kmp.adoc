@@ -1,0 +1,43 @@
+= Session 093 — Verdict US-4 (engine kmp) : CADUQUE, EPIC intégralement clos
+:date: 2026-12-14
+:borough: slider (N2) — pilotage ; constat N1 `asciidoc-kernel`
+:score: 9/10
+
+== Mission
+
+Statuer sur la dernière US optionnelle ouverte de `SLD-ASCIIDOCTORJ` :
+`SLD-ASCIIDOCTORJ-4` (`-Prevealjs.engine=kmp`), qui dépendait d'AK-RJ-4.
+Attaquer ce qui bloquait.
+
+== Constat (décisif)
+
+* `asciidoc-kmp` **ne publie aucun renderer HTML**. Artefacts `org.markup-poet`
+  (`asciidoc-parser`, `asciidoc-asg`, `document-processing`) jusqu'à `0.3.0` :
+  `document-processing` expose `AsciidocRenderer.render(AsgDocument): String`
+  qui rend de l'**AsciiDoc source** (`=`, `----`, `[source]`, zéro balise HTML).
+  Aucune classe `Html`/`Slide`/`Template`.
+* Conséquence : un adapter `asciidoc-kmp` reveal.js exigerait de réécrire un
+  renderer complet dans le noyau (hors périmètre, doublon d'AsciidoctorJ).
+
+== Décisions
+
+* **AK-RJ-4 CADUQUE** (noyau), **SLD-ASCIIDOCTORJ-4 CADUQUE** (slider).
+* **AK-RJ-5 CADUQUE** (legacy `asciidoctor-gradle` : incompatible Isolated
+  Projects + sans consommateur).
+* **AK-RJ-3 ✅** : la suite de contrat réutilisable est déjà livrée et exécutée
+  en CI ; sans second moteur viable, « inter-moteurs » n'a plus d'objet.
+* **EPIC `SLD-ASCIIDOCTORJ` intégralement clos** (US-0/1/2/3 ✅, US-4 caduque).
+  Le moteur de référence unique est AsciidoctorJ (embarqué dans le noyau).
+
+== Gates
+
+* Zéro code modifié (décision documentaire, preuves au rapport noyau S-009).
+* Aucune publication nécessaire : `slider-plugin 0.0.21` + `asciidoc-kernel
+  0.1.3` + catalogue `0.0.209` restent les versions courantes.
+
+== Suite
+
+* Aucun EPIC feature ouvert sur slider.
+* Optionnel — revue P2 (TestKit de rendu, README obsolète, catch I/O noyau,
+  `h.v`, cache atomique, sourcesJar, `api(asciidoctorj)`, wiring gems mort).
+* Dette N0 : `PlatformCatalogAlignmentTest` à dériver (pins figés).

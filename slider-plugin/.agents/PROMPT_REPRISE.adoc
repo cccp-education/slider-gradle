@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — Slider Gradle
 
-_Session terminee_ : **092** — **SLD-PUB : `slider-plugin 0.0.21` publié** (Central nmcp + Gradle Plugin Portal, markers 200) ; consommateur racine bumpé `0.0.21` (`help` VERT). Contenu : adoption `asciidoc-kernel` (S-091), grolifant supprimé, IP réactivé. Rapport `.agents/sessions/092-sld-pub-0.0.21.adoc`.
-_Prochaine session_ : **093** — **catalogue MEMPHIS** (`slider-plugin 0.0.21` + `asciidoc-kernel 0.1.3`, BOM/catalog) *quand l'arbre MEMPHIS est propre* (WIP `0.0.206`/`bakery 0.0.69` constaté) ; sinon AK-RJ-3 (noyau) ou US-4 kmp (optionnelle).
+_Session terminee_ : **093** — **verdict US-4 : CADUQUE** (`-Prevealjs.engine=kmp` dépendait d AK-RJ-4 ; `asciidoc-kmp` ne publie aucun renderer HTML — `AsciidocRenderer` = round-trip AsciiDoc, preuves noyau S-009). **EPIC `SLD-ASCIIDOCTORJ` intégralement clos** (US-0/1/2/3 ✅, US-4 caduque). `slider-plugin 0.0.21` + `asciidoc-kernel 0.1.3` + catalogue `0.0.209` = état courant. Rapport `.agents/sessions/093-verdict-us4-kmp.adoc`.
+_Prochaine session_ : **094** — aucun EPIC feature ouvert ; maintenance optionnelle (revue P2 : TestKit rendu, README obsolète ; dette N0 pins). Ne pas rouvrir US-4.
 
 _Session terminee_ : **088** — **EPIC `SLD-ASCIIDOCTORJ` cadré** + exception IP documentée : `slider-gradle/` garde **Configuration Cache**, **IP désactivé** (grolifant5 via asciidoctor, **1 seul build**) ; correctif durable = consommer `RevealJsRenderer` du noyau. Voir `.agents/BACKLOG.adoc`.
 _Prochaine session_ : 089 — session cross-borough pilotée depuis slider (AK-RJ-1/2 + adoption).

@@ -52,7 +52,7 @@ _US_ :
 | SLD-ASCIIDOCTORJ-1 | ✅ TERMINÉ (S-091) — `RenderRevealJsTask` + `RevealJsRenderSettings` sur `AsciidoctorJRevealJsRenderer` | AK-RJ-1/2/3 | 5
 | SLD-ASCIIDOCTORJ-2 | ✅ TERMINÉ (S-091) — attributs préservés + dogfooding 79 decks (golden matrice N1 en CI) | AK-RJ-3 | 3
 | SLD-ASCIIDOCTORJ-3 | ✅ TERMINÉ (S-091) — grolifant supprimé, **IP réactivé**, CI verte sous CC+IP | 1,2 | 3
-| SLD-ASCIIDOCTORJ-4 | (optionnel) `-Prevealjs.engine=kmp` — AK-RJ-4 côté noyau | AK-RJ-4 | 2
+| SLD-ASCIIDOCTORJ-4 | ✅ CADUQUE (S-093) — `asciidoc-kmp` ne publie aucun renderer HTML (round-trip AsciiDoc source) | AK-RJ-4 | 2
 |===
 
 _Ordre_ : 0 ✅ → 1 → 2 → 3 → (4 optionnel). `3` supprime l'exception IP.
@@ -79,5 +79,5 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
   verte `49160265811`.
 * **SLD-PUB ✅ (S-092)** : `slider-plugin 0.0.21` publié Central + Portal ;
   consommateur racine bumpé.
-* **Reste** : catalogue MEMPHIS (`slider-plugin 0.0.21`, `asciidoc-kernel 0.1.3`)
-  quand l'arbre MEMPHIS est propre ; US-4 optionnelle (engine kmp).
+* **Tout est clos (S-092/S-093)** : `slider-plugin 0.0.21`, `asciidoc-kernel
+  0.1.3`, catalogue MEMPHIS `0.0.209` (CI verte `49199535196`) ; US-4 CADUQUE.
