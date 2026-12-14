@@ -12,9 +12,19 @@ buildscript {
 }
 
 plugins {
+    base
     alias(libs.plugins.slider)
     alias(libs.plugins.readme)
     // id("education.cccp.capsule")  // Temporarily removed to break circular dependency
+}
+
+// The root consumer is a dogfooding gate: `check` renders every deck through
+// the slider plugin (embedded asciidoc-kernel converter + runtime), which is
+// what the cross-borough `Check · slider` job exercises.
+tasks.named("check") {
+    group = "verification"
+    description = "Dogfood: render every deck through the slider plugin."
+    dependsOn("asciidoctorRevealJs")
 }
 
 repositories {
@@ -30,8 +40,8 @@ slider {
 
 // ── Playwright visual test fixtures ──────────────────────────────────────────
 // Pre-generates the two Reveal.js HTML decks consumed by the Playwright-jvm
-// tests in slider-plugin. The root project uses the real Gradle home
-// (JRuby gem present), avoiding the isolated-Jruby issue diagnosed in S-023.
+// tests in slider-plugin. The root project renders through the embedded
+// asciidoc-kernel converter and runtime (no JRuby gem install, no grolifant).
 //
 // Fixtures:
 //   build/playwright-fixtures/ltr/capsule-feed-demo-en-deck.html  (LTR)
