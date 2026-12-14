@@ -182,7 +182,7 @@ _Resume public_ : link:../../BACKLOG.adoc[BACKLOG.adoc racine]
 
 Voir `slider-plugin/.agents/DECISIONS_ARCHITECTURE.adoc` (convention ADR workspace) :
 * **Decision 001** — PicoContainer : rejet assumé de la DI conteneur (✅ ADOPTÉE, S-046)
-* **Decision 002** — Consommer codebase (N1) comme socle LLM unifié (🟡 EN COURS, S-046)
+* **Decision 002** — Consommer codebase (N1) comme socle LLM unifié (✅ ADOPTÉE, S-046 ; généralisée par SLD-8 ✅ S-065)
 
 _Discussion architecturale complète_ : `slider-plugin/.agents/ARCHITECTURE_DISCUSSION_SLD8.adoc`
 (audit éparpillement 8 boroughs, gap codebase, stratégie transferts unitaires, risques).
@@ -234,7 +234,7 @@ _Dependance_ : i18n-contracts N0 (workspace-bom MEM-3, mavenLocal, publication C
 | SLD-3.1 | Configuration layer — DSL `language`/`supportedLanguages` + cascade 5 couches (CLI `-Planguage` > gradle.properties > DSL > deck-context.yml > default "fr") + `I18nConfig.validate()` | ✅ TERMINÉ (S-015) | 3 pts
 | SLD-3.2 | TranslatorManager modernisation — remplacer `setOf(FRENCH, ENGLISH)` par `LanguageCatalog.ALL` (2→10 langues) + system prompt LLM adaptatif par langue | ✅ TERMINÉ (S-018) | 3 pts
 | SLD-3.3 | Reveal.js UI i18n — générer `messages_{code}.js` pour 10 langues (navigation, contrôles, tooltips) + injecter `lang: {code}` dans config Reveal.js | ✅ TERMINÉ (S-019) | 2 pts
-| SLD-3.4 | RTL support — slides arabe/ourdou avec `rtl: true` + layout CSS RTL + validation visuelle Playwright | ✅ TERMINÉ (S-019, resolver + câblage, validation Playwright deck complète restante US-3.6) | 2 pts
+| SLD-3.4 | RTL support — slides arabe/ourdou avec `rtl: true` + layout CSS RTL + validation visuelle Playwright | ✅ TERMINÉ (S-019, resolver + câblage ; validation Playwright deck = US-3.4-bis ✅ S-021) | 2 pts
 | SLD-3.5 | Tests Cucumber BDD — scénarios i18n (génération par langue, RTL, fallback, validation config) | ✅ TERMINÉ (S-019) | 2 pts
 | SLD-3.6 | Documentation + dogfooding — deck multilingue de démonstration (fr+en+ar) + CapsuleFeedDemoDeckTest (4 unit) + 4 scénarios Cucumber dogfood | ✅ TERMINÉ (S-020) | 1 pt
 |===
