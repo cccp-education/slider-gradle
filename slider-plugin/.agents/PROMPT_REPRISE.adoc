@@ -1,35 +1,35 @@
 = PROMPT_REPRISE — Slider Gradle
 
-_Session terminee_ : **094** — **opt-in `asciidoc-kmp` + release `slider-plugin 0.0.22`** : `-Prevealjs.engine=kmp` (moteur expérimental du noyau, options non supportées désactivées) ; TestKit de rendu réel (les deux moteurs) ; README ; publication **Central (bundle `c79820aa`) + Portal**, consommateur racine `0.0.22`, catalogue MEMPHIS `0.0.210` (`slider 0.0.22` + `asciidoc-kernel 0.1.4`), CI verte `49203189919` / `49205048123`. Rapport `.agents/sessions/094-optin-kmp-release-0.0.22.adoc`.
-_Prochaine session_ : **095** — aucun EPIC ouvert ; maintenance optionnelle (README legacy, wiring gems mort, dette N0 résiduelle). Ne pas rouvrir les US clos.
-
-_Session terminee_ : **088** — **EPIC `SLD-ASCIIDOCTORJ` cadré** + exception IP documentée : `slider-gradle/` garde **Configuration Cache**, **IP désactivé** (grolifant5 via asciidoctor, **1 seul build**) ; correctif durable = consommer `RevealJsRenderer` du noyau. Voir `.agents/BACKLOG.adoc`.
-_Prochaine session_ : 089 — session cross-borough pilotée depuis slider (AK-RJ-1/2 + adoption).
-
-_Session terminee_ : **087** — **Kotlin 2.5.0 alignment (cross-borough)** : toml `2.4.10 → 2.5.0`, conventions `0.0.27 → 0.0.28`, force `kotlin-stdlib 2.5.0` ; compiles + CI. Rapport `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc`.
-
-_Session terminee_ : **086** — **`Check · slider` débloqué** (dogfood racine) : `pluginManagement` racine déclare `mavenCentral()` (marker `education.cccp.slider:0.0.20`) + `buildscript` force `kotlin-stdlib 2.4.21`/`annotations 26.0.2-1` (verrou Gradle `strictly 13.0`). `./gradlew help` VERT ; CI slider `46694387601` verte ; MEMPHIS `runAllTests` `46694391083` verte. Rapport `.agents/sessions/086-dogfood-maven-central-plugin-resolution.adoc`.
-
-_Session terminee_ : **084** — **GBL-014-4 + GBL-013-10** : shim `conventions-plugin 0.0.19`, actions `node24`-natives et digest image `sha256:03ead378…` (Node 26.13.1). CI `43674487235`, `43683419555`, `43688243655`, `43690101435` vertes.
+_Session terminee_ : **094** — **opt-in `asciidoc-kmp` + release `slider-plugin 0.0.22`** : `-Prevealjs.engine=kmp` (moteur expérimental du noyau, options non supportées désactivées), TestKit de rendu réel (deux moteurs), README ; publication **Central (bundle `c79820aa`) + Portal**, consommateur racine `0.0.22`, catalogue MEMPHIS `0.0.210` (`slider 0.0.22` + `asciidoc-kernel 0.1.4`). CI verte `49203189919` / `49205048123`. Rapport `.agents/sessions/094-optin-kmp-release-0.0.22.adoc`.
+_Prochaine session_ : **095** — aucun EPIC feature ouvert ; maintenance optionnelle (voir ci-dessous). **Ne pas rouvrir** les US closes, ni AK-RJ-5.
 
 == État du code (sortie de session)
 
-* Version locale `0.0.20` ; publication par tag `vX.Y.Z` (canal `central` par défaut ; JitPack legacy désactivé).
+* Version locale **`0.0.22`** = publiée **Central + Portal** (markers 200) ; consommateur racine `0.0.22` (`help` VERT).
+* **Isolated Projects réactivé** (`org.gradle.unsafe.isolated-projects=true`) ; Configuration Cache conservé. Zéro grolifant.
+* Noyau **`asciidoc-kernel 0.1.4`** (Central, bundle `101065f1`) :
+  * AsciidoctorJ = moteur **défaut** (parité) ; `asciidoc-kmp` = **opt-in** expérimental ;
+  * runtime Reveal.js 5.2.1 + converter `asciidoctor-revealjs` 5.2.0 embarqués (MIT) ;
+  * contrat réel exécuté en CI (les deux moteurs).
 * `codebase 0.0.18`, `koog 1.3.0`, conventions `0.0.28` (Kotlin 2.5.0).
 * Langues : `LanguageCatalog` N0 (22 langues, RTL `ar`/`ur`/`fa`).
-* Domaines DDD : `slider.repository`, `rtl`, `i18n`, `translation`, `scaffold`, `config`, `prerequisite`, `extension`, `wiring`, `revealjs`, `playwright`, `content`, `pipeline` (+ `slider.ai` via adapter N1 codebase).
-* `org.gradle.unsafe.isolated-projects=false` (exception grolifant) ; CC conservé.
-* Noyau `asciidoc-kernel` : contrat Reveal.js + adapter AsciidoctorJ livrés, **non publiés** (0.1.2 = dernier servi).
+* Tâche `asciidoctorRevealJs` = `RenderRevealJsTask` (N1 `RevealJsFiles` + renderer) ;
+  `deploySlides` en dépend ; `check` racine rend les 79 decks (dogfooding).
 
-== Reprise — points durs identifiés
+== Maintenance restante (S-095, optionnelle, non bloquante)
 
-* **Runtime Reveal.js absent du gem** : l'adapter produit le HTML mais pas le
-  `dist/`/plugins. D8 = embarquer 5.2.1 pinné en ressources du noyau (licence
-  MIT) avant l'adoption ; sinon decks sans assets.
-* **`customcss`** (pas `revealjs_customcss`) : l'adoption corrigera le bug
-  latent (talaria.css jamais liée).
-* **Parité** : la matrice d'options du contrat est prouvée skip-gated
-  (`-Drevealjs.gem.home`) ; D8 rendra le test exécutable en CI.
+1. **Docs legacy** : `README*.adoc.txt`, `README.plugin/*` mentionnent encore
+   `asciidoctor-gradle`/gem ; `README.md` est à jour.
+2. **Wiring mort** : `GemDependency`, `GradleWiring.configureDependencies` et les
+   repos rubygems ne servent plus (supprimer ou documenter).
+3. `PublishTaskRegistrar` : littéral `"asciidoctorRevealJs"` → constante.
+4. `RenderRevealJsTask` : `talaria.css` manquant = no-op silencieux ; images
+   obsolètes non purgées hors `cleanBuild` (mineur).
+5. **N0 (MEMPHIS)** : `PlatformCatalogAlignmentTest` épingle chaque release en
+   dur (`workspace-bom`, `bakery`, `plantuml`, `document`, `codebase`,
+   `conventions`) → les dériver (cause de deux échecs N0 consécutifs).
+6. Moteur `asciidoc-kmp` : limites déclarées (syntax/TOC/icons/docinfo) ;
+   ne pas promouvoir en défaut sans décision pilote.
 
 == Rappels
 
