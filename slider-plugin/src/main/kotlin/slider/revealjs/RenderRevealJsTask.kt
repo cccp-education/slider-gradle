@@ -1,6 +1,7 @@
 package slider.revealjs
 
 import asciidoc.kernel.AsciiDocSource
+import asciidoc.kernel.revealjs.AsciidocKmpRevealJsRenderer
 import asciidoc.kernel.revealjs.AsciidoctorJRevealJsRenderer
 import asciidoc.kernel.revealjs.RevealJsOutcome
 import asciidoc.kernel.revealjs.RevealJsRequest
@@ -47,6 +48,9 @@ abstract class RenderRevealJsTask : DefaultTask() {
     @get:Input
     abstract val buildGradleFile: Property<String>
 
+    @get:Input
+    abstract val engine: Property<String>
+
     @TaskAction
     fun render() {
         val sourceRoot = sourceDir.get().asFile
@@ -54,16 +58,23 @@ abstract class RenderRevealJsTask : DefaultTask() {
         output.mkdirs()
         val requestedLanguage = language.get()
         val resolvedLanguage = requestedLanguage.ifBlank { "en" }
+        val engineId = engine.get().ifBlank { RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ }
         val settings =
             RevealJsRenderSettings.from(
                 attributes = attributes.get(),
                 rightToLeft = RevealRtlResolver.resolveRtl(requestedLanguage),
                 buildGradleFile = buildGradleFile.get(),
+                engine = engineId,
             )
         writeTalariaCss(output)
         copyImages(sourceRoot, output)
 
-        val renderer = AsciidoctorJRevealJsRenderer.withBundledConverter()
+        val renderer =
+            if (engineId.equals(RevealJsRenderSettings.ENGINE_ASCIIIDOC_KMP, ignoreCase = true)) {
+                AsciidocKmpRevealJsRenderer.withBundledRenderer()
+            } else {
+                AsciidoctorJRevealJsRenderer.withBundledConverter()
+            }
         val failures = mutableListOf<String>()
         val decks = sourceRoot.listFiles { file -> file.isFile && file.extension == "adoc" }.orEmpty().sortedBy { it.name }
         decks.forEach { deck ->

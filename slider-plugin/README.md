@@ -81,11 +81,13 @@ slider-plugin/
 
 `slider/build.gradle.kts` resolves versions from `slider-plugin/gradle/libs.versions.toml`:
 
-- **asciidoctor-gradle** `5.0.0-alpha.1` — `asciidoctor-gradle-jvm-slides`,
-  `asciidoctor-gradle-jvm-gems`, `asciidoctor-gradle-jvm` (applied as plugin IDs
-  `org.asciidoctor.jvm.revealjs.classic` and `org.asciidoctor.jvm.gems.classic`).
-- **asciidoctor-revealjs gem** `5.2.0` pinned against Reveal.js template
-  `hakimel/reveal.js` tag `5.2.1`.
+- **asciidoc-kernel** `0.1.3` — engine-neutral Reveal.js renderer
+  (`AsciidoctorJRevealJsRenderer`), with the **`asciidoctor-revealjs` 5.2.0**
+  converter and the **Reveal.js 5.2.1** runtime embedded (MIT). No
+  `asciidoctor-gradle`, no grolifant, no Ruby gem install; Isolated Projects is
+  enabled. Opt-in `-Prevealjs.engine=kmp` renders with the experimental
+  asciidoc-kmp HTML renderer (syntax highlighting, TOC, icons and docinfo are
+  disabled and reported as a declared degradation).
 - **asciidoctorj-diagram** `3.2.0` + **asciidoctorj-diagram-plantuml** `1.2025.3`.
 - **node-gradle** `7.1.0` — `NpxTask` for `serveSlides`, `installPlaywright`, `visualTest`.
 - **langchain4j** `1.14.1` + **langchain4j-beta** `1.14.1-beta24` — `langchain4j`,

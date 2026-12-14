@@ -19,7 +19,9 @@ data class RevealJsRenderSettings(
             attributes: Map<String, String>,
             rightToLeft: Boolean,
             buildGradleFile: String,
+            engine: String = ENGINE_ASCIIDOCTORJ,
         ): RevealJsRenderSettings {
+            val kmp = engine.equals(ENGINE_ASCIIIDOC_KMP, ignoreCase = true)
             val options =
                 RevealJsOptions(
                     theme = attributes[RevealJsAttributeKeys.REVEALJS_THEME] ?: "black",
@@ -33,10 +35,10 @@ data class RevealJsRenderSettings(
                     fragmentInURL = false,
                     customCss = attributes[RevealJsAttributeKeys.REVEALJS_CUSTOMCSS],
                     imagesDir = attributes[RevealJsAttributeKeys.IMAGEDIR] ?: "./images",
-                    syntaxHighlighter = attributes[RevealJsAttributeKeys.SOURCE_HIGHLIGHTER] ?: "coderay",
-                    toc = attributes[RevealJsAttributeKeys.TOC] ?: "",
-                    icons = attributes[RevealJsAttributeKeys.ICONS] ?: "",
-                    docInfo = attributes[RevealJsAttributeKeys.DOCINFO] ?: "",
+                    syntaxHighlighter = if (kmp) "" else attributes[RevealJsAttributeKeys.SOURCE_HIGHLIGHTER] ?: "coderay",
+                    toc = if (kmp) "" else attributes[RevealJsAttributeKeys.TOC] ?: "",
+                    icons = if (kmp) "" else attributes[RevealJsAttributeKeys.ICONS] ?: "",
+                    docInfo = if (kmp) "" else attributes[RevealJsAttributeKeys.DOCINFO] ?: "",
                 )
             val residual = attributes.toMutableMap()
             residual.remove(RevealJsAttributeKeys.REVEALJS_CUSTOMCSS)
@@ -46,5 +48,8 @@ data class RevealJsRenderSettings(
             }
             return RevealJsRenderSettings(options = options, attributes = residual)
         }
+
+        const val ENGINE_ASCIIDOCTORJ: String = "asciidoctorj"
+        const val ENGINE_ASCIIIDOC_KMP: String = "kmp"
     }
 }

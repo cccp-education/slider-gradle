@@ -154,7 +154,7 @@ jobs:
           - name: "Functional · core"
             tests: "--tests slider.RevealUiMessagesFunctionalTest --tests slider.SlideDeploymentFunctionalTest"
           - name: "Functional · wiring+i18n"
-            tests: "--tests slider.GradleWiringFunctionalTest --tests slider.i18n.TaskDescriptionsI18nFunctionalTest --tests slider.i18n.AssistantManagerI18nFunctionalTest"
+            tests: "--tests slider.GradleWiringFunctionalTest --tests slider.revealjs.RenderRevealJsFunctionalTest --tests slider.i18n.TaskDescriptionsI18nFunctionalTest --tests slider.i18n.AssistantManagerI18nFunctionalTest"
           - name: "Functional · translate+pipeline"
             tests: "--tests slider.TranslateDeckFunctionalTest --tests slider.TranslatorFunctionalTest --tests slider.GenerateDeckPipelineFunctionalTest"
     steps:

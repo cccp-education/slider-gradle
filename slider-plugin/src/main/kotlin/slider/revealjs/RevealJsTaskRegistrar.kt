@@ -95,6 +95,7 @@ object RevealJsTaskRegistrar {
             this.outputDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             this.attributes.set(attributes)
             language.set(project.findProperty("language") as? String ?: "")
+            engine.set(project.findProperty("prevealjs.engine") as? String ?: RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ)
             buildGradleFile.set(
                 project.layout.projectDirectory
                     .file("build.gradle.kts")

@@ -68,6 +68,24 @@ class RevealJsRenderSettingsTest {
     }
 
     @Test
+    fun `the kmp engine blanks the option surface it does not support`() {
+        val settings =
+            RevealJsRenderSettings.from(
+                defaults,
+                rightToLeft = false,
+                buildGradleFile = "/tmp/build.gradle.kts",
+                engine = RevealJsRenderSettings.ENGINE_ASCIIIDOC_KMP,
+            )
+
+        assertEquals("", settings.options.syntaxHighlighter)
+        assertEquals("", settings.options.toc)
+        assertEquals("", settings.options.icons)
+        assertEquals("", settings.options.docInfo)
+        assertEquals("black", settings.options.theme)
+        assertEquals("./images", settings.options.imagesDir)
+    }
+
+    @Test
     fun `missing optional attributes fall back to the gem defaults`() {
         val settings = RevealJsRenderSettings.from(emptyMap(), rightToLeft = false, buildGradleFile = "/tmp/build.gradle.kts")
 
