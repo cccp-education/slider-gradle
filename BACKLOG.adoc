@@ -712,9 +712,9 @@ consommation de services** (zéro `BuildService`, zéro `Provider<ChatModel>`, d
 langchain4j/koog en `implementation`). L'US-8.1 lève ce gap — contrat de service
 + deps exposées en `api` — tracé ici comme dépendance cross-borough (Queens).
 
-[cols="2,3,2,2", options="header"]
+[cols="2,3,2,2,2", options="header"]
 |===
-| US | Description | Pts | Priorité
+| US | Description | Pts | Priorité |
 | SLD-8.0 | Cadrage contrat de consommation — périmètre slider (`AssistantManager` 4 factories → câblage, `RagManager`, `OllamaLanguageModelAdapter`) + contrat service codebase consommable (N0 `llm-pool-contracts`/`codebase-contracts`) | 1 | P0 | ✅ TERMINÉ (S-046)
 | SLD-8.1 | **Côté codebase (N1, Queens)** — exposer un `BuildService` LLM consommable : `Provider<ChatModel>` via `LlmProviderResolver`/`OllamaPool` ; koog-agents/langchain4j en `api` → slider n'ajoute pas koog via BOM, il le consomme transitivement | 3 | P0 | ✅ TERMINÉ (S-176)
 | SLD-8.2 | slider consomme le service codebase via `@Inject` — `AssistantManager` réduit à du câblage, suppression factories 4 providers + dispatch `ai.provider` + pools | 2 | P0 | ✅ TERMINÉ (S-060)
@@ -748,9 +748,9 @@ codebase. Les strings hardcodées de `AssistantManager` sont remplacées par des
 appels `SliderMessages.get()`, les clés sont ajoutées aux 10 fichiers properties,
 les traductions sont générées par LLM et validées par tests.
 
-[cols="2,3,2,2", options="header"]
+[cols="2,3,2,2,2", options="header"]
 |===
-| US | Description | Pts | Priorité
+| US | Description | Pts | Priorité |
 | SLD-9.0 | Cadrage — inventaire exhaustif des strings non i18nisées + contrat de complétion | 1 | P0 | ✅ TERMINÉ (S-047)
 | SLD-9.1 | i18niser `AssistantManager` — 13 clés → `Messages_*.properties` 10 langues (générées par LLM), remplacer strings hardcodées par `SliderMessages.get()` | 3 | P0 | ✅ TERMINÉ (S-047, +47 tests)
 | SLD-9.2 | Tests de traduction par langue — 9 classes paramétrées (zh/hi/es/ar/bn/pt/ru/ur + en référence), pattern `MessagesFrTranslationTest`, vérification que chaque clé diffère de l'anglais | 2 | P1 | ✅ TERMINÉ (S-057, +366 unit)
