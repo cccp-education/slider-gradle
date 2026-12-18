@@ -1,5 +1,10 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 101 — 2026-12-18
+
+Titre:: Re-pin catalogue 0.0.250
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+
 _Date creation_ : 2026-05-10
 
 == Session 097 (2026-12-14) — maintenance asciidoc-kernel 0.1.5 + release slider-plugin 0.0.24 ✅ TERMINÉ

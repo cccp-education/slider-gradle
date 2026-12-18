@@ -1,6 +1,9 @@
 = INDEX — Slider Gradle
+
 :toc:
 
+
+_Derniere mise a jour_ : 2026-12-18 — Session 101 — Re-pin catalogue 0.0.250. Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
 _Regles absolues_ : voir `AGENT.adoc`
 _Derniere mise a jour : 2026-12-16 — Session **098** — hygiène AsciiDoc (0 ERROR/0 WARNING sur `BACKLOG.adoc`, `slider-plugin/.agents/INDEX.adoc`)._
 _Derniere mise a jour : 2026-12-14 — Session **097** — **maintenance + release `slider-plugin 0.0.24`** : adoption `asciidoc-kernel 0.1.5` (`asciidoc-kmp 0.3.0`, `InlineReplacement` → author text), hygiène INDEX (Decision 002 ✅, SLD-3.4), code `f323acb` validé par CI `49248817081` (11/11), **Central** bundle `e67b0906` (repo1 200 POM/JAR/module/marker) + **Portal** `publishPlugins` (CC+IP), consommateur racine `0.0.24`, catalogue MEMPHIS `0.0.215` (bundle `da9d4e0b`). Rapport `.agents/sessions/097-maintenance-asciidoc-kernel-0.1.5.adoc`.

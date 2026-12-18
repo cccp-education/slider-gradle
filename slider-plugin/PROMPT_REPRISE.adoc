@@ -5,3 +5,8 @@ _La version canonique de ce document vit dans `.agents/PROMPT_REPRISE.adoc`._
 Cette copie racine est conservée comme pointeur pour les anciens liens ; elle
 n'est plus mise à jour. Ouvrir `.agents/PROMPT_REPRISE.adoc` à l'ouverture de
 session (SESSION_CHECKLIST).
+
+== Clôture S-101 — Re-pin catalogue 0.0.250
+
+Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
+Rapport : `.agents/sessions/101-catalog-0.0.250.adoc`.
