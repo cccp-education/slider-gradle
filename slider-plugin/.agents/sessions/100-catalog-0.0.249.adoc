@@ -1,0 +1,14 @@
+= Session 100 — Re-pin catalogue 0.0.249
+:session: 100
+:borough: MIAMI — slider-gradle
+:date: 2026-12-18
+
+== Mission
+Activer la vague 0.0.249 chez le consommateur slider (le stdlib `compileOnly` a été livré S-? commit `059a5e6`).
+
+== Correctif
+* `settings.gradle.kts` catalogue `0.0.248 → 0.0.249` (commit `f416400`) ; compiles VERTS.
+* Tag de release `v0.0.24` (manquant) créé sur `f323acb` et poussé pour la garde de train.
+
+== Vérifications
+* CI `test.yml` verte. Zéro test local, zéro publication.
