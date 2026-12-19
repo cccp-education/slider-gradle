@@ -1,5 +1,11 @@
 = PROMPT_REPRISE — Slider Gradle
 
+== Session 102 — re-pin catalogue/BOM 0.0.251 (2026-12-19)
+
+* Catalogue/BOM `0.0.250 → 0.0.251` (train bakery `0.0.85`) ; `help` VERT ; aucune publication.
+
+
+
 _Session terminee_ : **097** — **maintenance + release `slider-plugin 0.0.24`** :
 adoption `asciidoc-kernel 0.1.5` (noyau `asciidoc-kmp 0.3.0`, `InlineReplacement`
 → author text), hygiène des marqueurs périmés de l'INDEX. Code `f323acb` validé

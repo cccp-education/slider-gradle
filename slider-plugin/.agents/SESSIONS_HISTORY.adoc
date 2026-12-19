@@ -1666,3 +1666,5 @@ Portal `publishPlugins` (compatibilité CC+IP) ; consommateur racine `0.0.23`
 `BACKLOG.adoc` (racine) et `.agents/INDEX.adoc` réparés (structure AsciiDoc),
 chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `6db4cf5`.
 Rapport `.agents/sessions/098-hygiene-asciidoc.adoc`.
+
+[2026-12-19] Session 102 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/102-catalog-0.0.251.adoc`.
