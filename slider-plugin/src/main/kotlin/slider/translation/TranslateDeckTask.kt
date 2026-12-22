@@ -1,7 +1,6 @@
 package slider.translation
 
 import codebase.koog.llm.service.LlmBuildService
-import contracts.i18n.LanguageCatalog
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
@@ -12,13 +11,10 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.api.tasks.options.Option
 import org.gradle.kotlin.dsl.register
 import org.gradle.work.DisableCachingByDefault
-import slider.DeckContext
-import slider.SliderConfig.yamlMapper
 import slider.Slides.RevealJsSlides.TASK_TRANSLATE_DECK
 import slider.ai.AssistantManager.aiProvider
 import slider.ai.AssistantManager.resolveModel
 import slider.i18n.SliderMessages
-import java.io.File
 
 /**
  * Gradle task: `translateDeck`
@@ -69,32 +65,13 @@ abstract class TranslateDeckTask : DefaultTask() {
     fun run() {
         val lang = SliderMessages.resolveLanguage(project)
 
-        val contextFile =
-            File(deckContextPath)
-                .also { require(it.exists()) { SliderMessages.format("translate.error.deckContextNotFound", lang, deckContextPath) } }
-
-        val sourceDeck: DeckContext = yamlMapper.readValue(contextFile, DeckContext::class.java)
-        sourceDeck.requireValidLanguage()
-
-        val adocFile =
-            deckAdocPath?.let(::File)
-                ?: contextFile.parentFile.resolve(sourceDeck.outputFile)
-        require(adocFile.exists()) {
-            SliderMessages.format("translate.error.adocNotFound", lang, adocFile.absolutePath)
-        }
-        val adocContent = adocFile.readText()
-
-        val targetLanguages =
-            targetLanguagesRaw
-                ?.split(",")
-                ?.map { it.trim().lowercase() }
-                ?.filter { it.isNotEmpty() }
-                ?: LanguageCatalog.supportedCodes().toList()
+        val source = TranslateDeckInputs.resolve(deckContextPath, deckAdocPath, targetLanguagesRaw, lang)
+        val sourceDeck = source.sourceDeck
 
         val request =
             TranslationRequest(
                 sourceDeck = sourceDeck,
-                targetLanguages = targetLanguages,
+                targetLanguages = source.targetLanguages,
             )
         val plan = DeckTranslationPlan.from(request)
 
@@ -106,7 +83,7 @@ abstract class TranslateDeckTask : DefaultTask() {
         val provider = project.aiProvider
         val model = project.resolveModel(provider, llmService)
         val adapter = OllamaLanguageModelAdapter(model)
-        val translator = DeckTranslator(adapter, adocContent)
+        val translator = DeckTranslator(adapter, source.adocContent)
 
         logger.lifecycle(SliderMessages.format("task.translateDeck.translating", lang, sourceDeck.subject, plan.sourceLanguage, plan.tasks.size))
         logger.lifecycle(SliderMessages.format("task.translateDeck.provider", lang, provider))
@@ -114,18 +91,8 @@ abstract class TranslateDeckTask : DefaultTask() {
 
         val outcome = translator.translate(plan)
 
-        val outputDir = contextFile.parentFile
-        outcome.translatedResults().forEach { result ->
-            val ctxFile =
-                outputDir.resolve(
-                    result.translatedDeck.outputFile.replace(".adoc", "-context.yml"),
-                )
-            yamlMapper.writeValue(ctxFile, result.translatedDeck)
-
-            val adocOut = outputDir.resolve(result.translatedDeck.outputFile)
-            adocOut.writeText(result.translatedAdoc)
-
-            logger.lifecycle(SliderMessages.format("task.translateDeck.translated", lang, result.targetLanguage, adocOut.name))
+        TranslateDeckWriter.write(outcome, source.contextFile.parentFile).forEach { (target, adocOut) ->
+            logger.lifecycle(SliderMessages.format("task.translateDeck.translated", lang, target, adocOut.name))
         }
 
         outcome.failures().forEach { failure ->
