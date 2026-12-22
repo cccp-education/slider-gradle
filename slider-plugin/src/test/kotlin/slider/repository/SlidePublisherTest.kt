@@ -28,6 +28,7 @@ class SlidePublisherTest {
         val slidesDir = File(dir, "docs/asciidocRevealJs").apply { mkdirs() }
         File(slidesDir, "index.html").writeText("<html>slides</html>")
         val repoDir = File(dir, "build/slides-repo")
+        File(dir, "build").mkdirs()
         val config =
             SlidesConfiguration(
                 srcPath = "docs/asciidocRevealJs",

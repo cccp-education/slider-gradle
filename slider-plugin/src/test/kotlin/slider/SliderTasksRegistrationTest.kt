@@ -26,7 +26,7 @@ class SliderTasksRegistrationTest {
         }
 
         val reportTests = project.tasks.getByName("reportTests") as Exec
-        assertThat(reportTests.commandLine.joinToString(" ")).contains("reportTests")
+        assertThat(reportTests.commandLine.joinToString(" ")).contains("reports/tests/test/index.html")
 
         val functional = project.tasks.getByName("reportFunctionalTests") as Exec
         assertThat(functional.commandLine.joinToString(" ")).contains("functionalTest")
