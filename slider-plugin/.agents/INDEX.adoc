@@ -1,4 +1,6 @@
 = INDEX — Slider Gradle
+_Derniere mise a jour_ : 2026-12-22 — Session **117** — **`SLD-COVERAGE-5` TERMINÉ + EPIC `SLD-COVERAGE` CLOS** : couverture **85,35 %**, gate Kover porté à **85.0**, contraste Playwright raccordé (`ContrastReport` + `auditDeckRender`), bug `RagIndexing` `minScore` corrigé ; CI `Full Tests` `51083871425` verte. Rapport `.agents/sessions/117-sld-coverage-5-gate-85-contrast.adoc`._
+
 _Derniere mise a jour_ : 2026-12-22 — Session **116** — **`SLD-COVERAGE-4` TERMINÉ** : tests `ProjectBuilder` (`GradleWiring`, `SliderScaffoldRegistrar`, `PlaywrightTaskRegistrar`, `PublishTaskRegistrar`, `RevealJsRegistrar`, +12 unit) ; `repository` 64,94 %, `scaffold` 91,40 %, `wiring` 95,65 %, `playwright` 98,24 %, `revealjs` 67,72 %, global **70,43 %** ; CI `Full Tests` `51073302420` verte. Rapport `.agents/sessions/116-sld-coverage-4-registrars.adoc`._
 
 _Derniere mise a jour_ : 2026-12-22 — Session **115** — **`SLD-COVERAGE-3` TERMINÉ** : `RevealJsDeckPipeline`/`RevealJsStaticAssets`, `DeckRenderAuditRunner`, `GenerateDeckPipelineSupport`, `PipelineAdaptersTest`, `TranslatorManagerTest` (+18 unit) ; `revealjs` 48,03 % → **56,22 %**, `pipeline` 53,74 % → **72,04 %**, `translate` 33,27 %, global **65,53 %** ; CI `Full Tests` `51069339125` verte. Rapport `.agents/sessions/115-sld-coverage-3-revealjs-pipeline-translate.adoc`._

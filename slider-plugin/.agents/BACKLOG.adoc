@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %).
+:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ).
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -146,7 +146,7 @@ de **53,29 %** (52 460 instructions couvertes / 45 990 manquées). Le seuil est
 ramené au **plancher honnête `50.0`** (CI `Coverage gate`, `full-tests.yml`) et
 l'écart vers la cible Bakery `85 %` est tracé dans l'EPIC `SLD-COVERAGE`.
 
-== 🟡 EPIC SLD-COVERAGE — porter la couverture mesurée de 53,29 % à ≥ 85 % (2026-12-22)
+== ✅ EPIC SLD-COVERAGE — porter la couverture mesurée de 53,29 % à ≥ 85 % — TERMINÉ (S-117)
 
 _Cadrage_ : constat S-112 (couverture CI réelle 53,29 %, cible Bakery 85 % non
 atteinte). CI `Coverage gate` (`koverThresholdCheck`, agrégation de tous les
@@ -161,7 +161,7 @@ Test tasks) ; plancher `50.0` = verrou anti-régression.
 | SLD-COVERAGE-2 | Couvrir `slider/translation/variant` (35,19 %) et `slider/translation` (51,89 %) : scan/repair/reopen, plan, exécution `TranslateDeckTask` | 4 | ✅ TERMINÉ (S-114, CI verte) — variant 71,35 %, translation 73,94 %, +14 UT
 | SLD-COVERAGE-3 | Couvrir `slider/revealjs` (48,03 %), `slider/pipeline` (53,74 %), `slider/translate` (30,95 %) | 4 | ✅ TERMINÉ (S-115, CI verte) — revealjs 56,22 %, pipeline 72,04 %, translate 33,27 %, +18 UT
 | SLD-COVERAGE-4 | Couvrir `slider/repository` (57,16 %), `slider/wiring` (62,61 %), `slider/scaffold` (62,68 %), `slider/playwright` (46,15 %) | 3 | ✅ TERMINÉ (S-116, CI verte) — repository 64,94 %, wiring 95,65 %, scaffold 91,40 %, playwright 98,24 %, +12 UT
-| SLD-COVERAGE-5 | Relever le plancher à `85.0` une fois la mesure ≥ 85 % (jamais masquer un manque) + raccorder le contraste Playwright au rapport `auditDeckRender` | 2 | 🟡 À FAIRE
+| SLD-COVERAGE-5 | Relever le plancher à `85.0` une fois la mesure ≥ 85 % (jamais masquer un manque) + raccorder le contraste Playwright au rapport `auditDeckRender` | 2 | ✅ TERMINÉ (S-117, CI verte) — mesure 85,35 %, gate 85,0, `ContrastReport` + `auditDeckRender`
 |===
 
 _Preuves_ : `Deliverable smoke` `51058758884` (9/9, 22 langues), `Coverage gate`

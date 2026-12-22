@@ -1,5 +1,15 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 117 (2026-12-22) — SLD-COVERAGE-5 : plancher 85 % + contraste Playwright ✅ TERMINÉ
+
+* Couverture 70,43 % → **85,35 %** ; `SliderSmokeRunner`, `TranslateDeckRunner`,
+  `RagFlows`/`RagIndexing`, seams de tâches, registrars, `SlidePublisher` local.
+* Bug corrigé : `RagIndexing.isAlreadyIndexed` (`minScore=-1.0` invalide → `0.0`).
+* `ContrastReport` + `auditDeckRender` consomme `contrast-report.json` ;
+  gate Kover porté à `85.0` ; CI `Full Tests` `51083871425` verte.
+* **EPIC `SLD-COVERAGE` TERMINÉ (US-0→US-5)**.
+* Rapport `.agents/sessions/117-sld-coverage-5-gate-85-contrast.adoc`.
+
 == Session 116 (2026-12-22) — SLD-COVERAGE-4 : repository, wiring, scaffold, playwright ✅ TERMINÉ
 
 * Tests `ProjectBuilder` des registrars (`GradleWiring`, scaffold, playwright,

@@ -11,7 +11,7 @@
 - **Version**: `0.0.25` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build**: `./gradlew asciidoctorRevealJs` · **Tests**: `./gradlew test` (JUnit5) + `cucumberTest` (Cucumber) + `functionalTest` (Gradle Test Kit)
-- **Coverage**: Kover gate wired into `check` and CI (≥ 50 %, measured 70.43 %, target 85 %)
+- **Coverage**: Kover gate wired into `check` and CI (≥ 85 %, measured 85.35 %)
 
 🌐 Languages: **EN** | [中文](README.consommateurs/README.zh.md) | [हिन्दी](README.consommateurs/README.hi.md) | [Español](README.consommateurs/README.es.md) | [Français](README.consommateurs/README.fr.md) | [العربية](README.consommateurs/README.ar.md) | [বাংলা](README.consommateurs/README.bn.md) | [Português](README.consommateurs/README.pt.md) | [Русский](README.consommateurs/README.ru.md) | [اردو](README.consommateurs/README.ur.md)
 
@@ -225,7 +225,7 @@ The `SliderManager.Git` nested object is a thin Gradle adapter that builds a
 ./gradlew functionalTest               # GradleTestKit functional tests
 ./gradlew cucumberTest                 # Cucumber BDD feature files
 ./gradlew check                        # test + functionalTest + cucumberTest + kover gate
-./gradlew koverThresholdCheck          # coverage ≥ 50 % (measured 70.43 %, target 85 %)
+./gradlew koverThresholdCheck          # coverage ≥ 85 % (measured 85.35 %)
 ./gradlew publishToMavenLocal          # local publish
 ```
 

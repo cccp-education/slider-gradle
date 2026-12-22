@@ -6,13 +6,13 @@
 [![Maven Central](https://img.shields.io/maven-central/v/education.cccp/slider-plugin.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/education.cccp/slider-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.slider.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.slider)
 [![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/slider-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/slider-gradle/actions/workflows/test.yml)
-[![Coverage](https://img.shields.io/static/v1?label=coverage&message=%E2%89%A550%25&color=green)]()
+[![Coverage](https://img.shields.io/static/v1?label=coverage&message=%E2%89%A585%25&color=green)]()
 [![License](https://img.shields.io/github/license/cccp-education/slider-gradle?label=License)](../LICENCE)
 
 - **Version**: `0.0.25` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build**: `./gradlew build -x test` · **Tests**: `./gradlew test` + `functionalTest` + `cucumberTest` (wired into `check`)
-- **Coverage gate**: Kover ≥ 50 % (measured 70.43 %, target 85 %), wired into `check` and CI
+- **Coverage gate**: Kover ≥ 85 % (measured 85.35 %), wired into `check` and CI
 
 🌐 Languages: **EN** | [中文](README.plugin/README.zh.md) | [हिन्दी](README.plugin/README.hi.md) | [Español](README.plugin/README.es.md) | [Français](README.plugin/README.fr.md) | [العربية](README.plugin/README.ar.md) | [বাংলা](README.plugin/README.bn.md) | [Português](README.plugin/README.pt.md) | [Русский](README.plugin/README.ru.md) | [اردو](README.plugin/README.ur.md)
 
@@ -103,7 +103,7 @@ Locally available models catalogued in `AssistantManager.localModels`:
 | `test` | JUnit5 unit tests | excludes `slider.steps.**` (Cucumber) and `SliderPluginFunctionalTests` |
 | `functionalTest` | GradleTestKit functional tests | own source set, depends on `test` impl via `extendsFrom` trick |
 | `cucumberTest` | Cucumber BDD feature files | uses JUnit Platform suite engine, excludes `junit-jupiter` |
-| `koverThresholdCheck` | coverage gate | ≥ 50 % (measured 70.43 %, target 85 %), wired into `check` and CI |
+| `koverThresholdCheck` | coverage gate | ≥ 85 % (measured 85.35 %), wired into `check` and CI |
 | `check` | aggregates | `test + functionalTest + cucumberTest + koverThresholdCheck` |
 
 `tasks.withType<Test>` enables `useJUnitPlatform()`, full exception logging and
@@ -134,7 +134,7 @@ integrity gates).
 ./gradlew test                         # JUnit5 unit tests
 ./gradlew functionalTest               # GradleTestKit functional tests
 ./gradlew cucumberTest                 # Cucumber BDD scenarios
-./gradlew koverThresholdCheck          # coverage ≥ 50 % (measured 70.43 %, target 85 %)
+./gradlew koverThresholdCheck          # coverage ≥ 85 % (measured 85.35 %)
 ./gradlew check                         # test + functionalTest + cucumberTest + kover gate
 ./gradlew asciidoctorRevealJs           # build slides from bundled sources
 ./gradlew publishToMavenLocal          # local publish

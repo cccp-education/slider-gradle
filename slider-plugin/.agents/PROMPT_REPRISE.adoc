@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 117 — SLD-COVERAGE-5 : plancher 85 % + contraste Playwright (2026-12-22)
+
+* Couverture 70,43 % → **85,35 %** (`SliderSmokeRunner`, `TranslateDeckRunner`,
+  `RagFlows`/`RagIndexing`, seams de tâches, registrars, `SlidePublisher`
+  local, `DeckMaintenanceTaskRegistrar`).
+* Bug corrigé : `RagIndexing.isAlreadyIndexed` utilisait `minScore=-1.0`
+  (hors `[0,1]`) → skip incrémental inactif ; passé à `0.0`.
+* Contraste Playwright raccordé : `ContrastReport` + `auditDeckRender` consomme
+  `build/slider/contrast-report.json` (`@Optional @InputFile`), test LTR écrit
+  le rapport.
+* **Gate Kover porté à `85.0`** ; CI `Full Tests` `51083871425` verte
+  (85,35 % ≥ 85 %). **EPIC `SLD-COVERAGE` TERMINÉ (US-0→US-5)**.
+* Rapport `.agents/sessions/117-sld-coverage-5-gate-85-contrast.adoc`.
+
 == Session 116 — SLD-COVERAGE-4 : repository, wiring, scaffold, playwright (2026-12-22)
 
 * Tests `ProjectBuilder` : `GradleWiringTest`, `SliderScaffoldRegistrarTest`,
@@ -211,14 +225,13 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
 
 == Dette restante
 
-0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **70,43 %**
-   (gate plancher `50.0`), cible Bakery `85 %` non atteinte — `slider/ai` 30,33 %
-   (US-1 ✅ S-113), `translation/variant` 71,35 % + `translation` 73,94 %
-   (US-2 ✅ S-114), `revealjs` 67,72 % + `pipeline` 72,04 % + `translate` 33,27 %
-   (US-3 ✅ S-115), `repository` 64,94 % + `scaffold` 91,40 % + `wiring` 95,65 %
-   + `playwright` 98,24 % (US-4 ✅ S-116). **Reste US-5** (plancher 85 % +
-   contraste Playwright dans `auditDeckRender`). Smoke CI 22 langues + coverage
-   job dans `full-tests.yml`, CI vertes.
+0. **Couverture : ✅ EPIC `SLD-COVERAGE` TERMINÉ (S-112→S-117)** — mesure CI
+   **85,35 %**, gate Kover **85.0** (aligné Bakery) ; contraste Playwright
+   raccordé à `auditDeckRender` (`ContrastReport`, rapport optionnel
+   `build/slider/contrast-report.json`) ; bug latéral corrigé
+   (`RagIndexing.isAlreadyIndexed` `minScore` invalide). Smoke CI 22 langues +
+   coverage job dans `full-tests.yml`, CI vertes. Reste assumé : glue
+   Gradle/Docker/LLM (TestKit non instrumenté).
 
 1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
    `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)

@@ -1,5 +1,14 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 117_ : `SLD-COVERAGE-5` — couverture **85,35 %** (`missed=14 750`,
+`covered=85 900`), gate Kover **85.0** ; tests `SliderSmokeRunnerTest`,
+`TranslateDeckRunnerTest`, `RagFlowsTest`, `RagIndexingTest`,
+`RagTaskActionsTest`, `PipelineTaskExecuteTest`, `RevealTaskSeamTest`,
+`SliderTasksRegistrationTest`, `TranslatorTasksTest`, `SlidePublisherTest`,
+`DeckMaintenanceTaskRegistrarTest`, `RevealJsTaskExecutionTest`,
+`ContrastReportTest`. Bug corrigé `RagIndexing` `minScore` ; contraste
+Playwright raccordé à `auditDeckRender`. **EPIC TERMINÉ**.
+
 _Statut session 116_ : `SLD-COVERAGE-4` — `GradleWiringTest` (3 UT),
 `SliderScaffoldRegistrarTest` (3 UT), `PlaywrightTaskRegistrarTest` (3 UT),
 `PublishTaskRegistrarTest` (1 UT), `RevealJsRegistrarTest` (3 UT) ; `repository`

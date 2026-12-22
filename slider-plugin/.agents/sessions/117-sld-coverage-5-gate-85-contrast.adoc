@@ -1,0 +1,54 @@
+= Session 117 — SLD-COVERAGE-5 : plancher 85 % + contraste Playwright
+:session: 117
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: tests / gate / clôture EPIC
+
+== Mission
+
+`SLD-COVERAGE-5` (dernière US de l'EPIC `SLD-COVERAGE`) : relever le plancher
+Kover à `85.0` une fois la mesure ≥ 85 % et raccorder le contraste Playwright
+au rapport `auditDeckRender`.
+
+== Livré
+
+* **Couverture 70,43 % → 85,35 %** (`missed=14 750`, `covered=85 900`) :
+  * `SliderSmokeRunner` (déplacement complet du smoke hors tâche Gradle, testé
+    avec faux `RevealJsRenderer` ; `SliderSmokeTask.smokeWith`),
+    `TranslateDeckRunner` (+ `task.runWith`), `SliderSmokeTask`/`RenderRevealJsTask`
+    seams testables (`smokeWith`/`renderWith`), `GenerateDeckPipelineTask.execute`,
+    `ProposeDeckContextTask.runWith`, `GenerateDeckTask.runWith` ;
+  * `RagFlows` (`ProposeDeckInputsResolver`, `ProposeDeckFlow`, `GenerateDeckFlow`,
+    `ChatModelRagChat`), `RagIndexing` (indexation incrémentale port/testable) ;
+  * `SliderTasks` (3 registrars rendus `internal` + testés), `TranslatorManager`
+    (enregistrement legacy testé), `SlidePublisher` (publication réelle vers un
+    remote Git nu local + nettoyage), `DeckMaintenanceTaskRegistrar` (6 tâches
+    exécutées), `RevealJsTaskRegistrar` (dashboard/clean/audit exécutés).
+* **Bug réel corrigé** : `RagIndexing.isAlreadyIndexed` construisait
+  `EmbeddingSearchRequest(minScore = -1.0)` ; langchain4j exige `[0,1]` →
+  exception avalée par `runCatching` → le skip incrémental ne s'appliquait
+  jamais. Corrigé à `0.0` (détecté par le test d'indexation).
+* **Contraste Playwright raccordé** : `ContrastReport` (`ContrastMeasurement`,
+  JSON `[{slide, ratio}]`, seuil WCAG AA 4.5, `finding`) ; `auditDeckRender`
+  consomme `build/slider/contrast-report.json` (optionnel, `@Optional @InputFile`)
+  et ajoute `CONTRAST OK/FAIL` au rapport + findings ; le test Playwright LTR
+  écrit le rapport après `ContentRenderAssertion.assertAll`.
+* **Gate** : `koverConventions { enabled = true; threshold = 85.0 }` — CI
+  `Coverage gate` **85,35 % ≥ 85 %**.
+* **CI** : `Full Tests` `51083871425` **verte** (smoke 9/9, coverage 85,35 %).
+
+== Clôture EPIC `SLD-COVERAGE`
+
+US-0 (S-112) → US-5 (S-117) **TERMINÉ** — couverture mesurée CI **53,29 % →
+85,35 %**, plancher verrouillé à `85.0`, contraste Playwright intégré.
+Reste assumé : classes glue Gradle/Docker/LLM (TestKit non instrumenté) — le
+plancher 85 % est désormais la barrière anti-régression.
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/{revealjs,ai,translation,pipeline,repository}/…`
+* `slider-plugin/src/main/kotlin/slider/revealjs/ContrastReport.kt` (créé)
+* `slider-plugin/src/test/kotlin/slider/…` (smoke runner, rag flows/indexing,
+  seams de tâches, registrars, publish local, contraste)
+* `slider-plugin/build.gradle.kts` (threshold 85.0)
+* `slider-plugin/src/test/kotlin/slider/ContentPlaywrightFunctionalTest.kt`
