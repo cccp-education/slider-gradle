@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ.
+:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert.
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -139,3 +139,30 @@ _Artefact cross-borough_ : GBL-035 (BACKLOG racine) ; backlogs impactés
 consommés le même jour : `asciidoc-kernel` (`AK-SLD-1`), `document`
 (`DOC-SLD-1`), `capsule` (`CAP-SLD-1`), `training` (`TRN-SLD-1`), `runner`
 (`RUN-SLD-1`), `workspace-bom` (`MEM-SLD-1`).
+
+_Constat S-112_ : le plancher Kover `75 %` posé par `SLD-MATURITY-1` n'avait
+jamais été exécuté (aucun job CI ne lançait `check`) ; la mesure CI réelle est
+de **53,29 %** (52 460 instructions couvertes / 45 990 manquées). Le seuil est
+ramené au **plancher honnête `50.0`** (CI `Coverage gate`, `full-tests.yml`) et
+l'écart vers la cible Bakery `85 %` est tracé dans l'EPIC `SLD-COVERAGE`.
+
+== 🟡 EPIC SLD-COVERAGE — porter la couverture mesurée de 53,29 % à ≥ 85 % (2026-12-22)
+
+_Cadrage_ : constat S-112 (couverture CI réelle 53,29 %, cible Bakery 85 % non
+atteinte). CI `Coverage gate` (`koverThresholdCheck`, agrégation de tous les
+Test tasks) ; plancher `50.0` = verrou anti-régression.
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-COVERAGE-0 | Plancher mesuré en CI (`50.0`) + visibilité du chiffre dans le job `Coverage gate` | 1 | ✅ S-112
+| SLD-COVERAGE-1 | Couvrir `slider/ai` (0,91 % — `AssistantManager`, `RagTask`, `PgVectorService`, `GenerateDeckTask`) par des tests unitaires purs (extraire la logique testable, sans I/O LLM) | 5 | 🟡 À FAIRE
+| SLD-COVERAGE-2 | Couvrir `slider/translation/variant` (35,19 %) et `slider/translation` (51,89 %) : scan/repair/reopen, plan, exécution `TranslateDeckTask` | 4 | 🟡 À FAIRE
+| SLD-COVERAGE-3 | Couvrir `slider/revealjs` (48,03 %), `slider/pipeline` (53,74 %), `slider/translate` (30,95 %) | 4 | 🟡 À FAIRE
+| SLD-COVERAGE-4 | Couvrir `slider/repository` (57,16 %), `slider/wiring` (62,61 %), `slider/scaffold` (62,68 %), `slider/playwright` (46,15 %) | 3 | 🟡 À FAIRE
+| SLD-COVERAGE-5 | Relever le plancher à `85.0` une fois la mesure ≥ 85 % (jamais masquer un manque) + raccorder le contraste Playwright au rapport `auditDeckRender` | 2 | 🟡 À FAIRE
+|===
+
+_Preuves_ : `Deliverable smoke` `51058758884` (9/9, 22 langues), `Coverage gate`
+`51058758884` (53,29 % ≥ 50 %).

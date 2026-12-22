@@ -1,5 +1,16 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 112 (2026-12-22) — Smoke CI 22 langues + gate de couverture mesurée ✅ TERMINÉ
+
+* Drifts clôture S-111 corrigés (slider + `CAP/TRN/MEM/RUN-SLD-1` cross-borough).
+* `SliderSmokeLanguages` pur (22 langues N0, RTL `ar`/`ur`/`fa`) + `SliderSmokeTask`
+  étendu (9/9 checks) ; job CI `Deliverable smoke` (publishToMavenLocal + root
+  `smokeTest`).
+* Job CI `Coverage gate` : **53,29 %** mesuré, plancher `50.0` (le `75 %`
+  jamais exécuté était faux) ; **EPIC `SLD-COVERAGE` ouvert** (cible 85 %).
+* CI `Full Tests` `51058758884` + `Test` `51059139922` vertes (commit `7e332a6`).
+* Rapport `.agents/sessions/112-smoke-ci-coverage-gate.adoc`.
+
 == Session 101 — 2026-12-18
 
 Titre:: Re-pin catalogue 0.0.250

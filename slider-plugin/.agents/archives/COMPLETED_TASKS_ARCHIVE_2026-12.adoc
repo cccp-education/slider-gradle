@@ -1,5 +1,13 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 112 — 2026-12-22 — Smoke CI 22 langues + coverage gate mesurée
+
+* Drifts clôture S-111 corrigés (slider + `CAP/TRN/MEM/RUN-SLD-1`).
+* `SliderSmokeLanguages` + `SliderSmokeTask` (22 langues, 9/9 checks) ; jobs CI
+  `Deliverable smoke` et `Coverage gate` ; couverture mesurée 53,29 % (plancher
+  50,0) ; EPIC `SLD-COVERAGE` ouvert.
+* CI `Full Tests` `51058758884` + `Test` `51059139922` vertes (`7e332a6`).
+
 == Session 102 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 
 === Fait

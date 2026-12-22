@@ -1,4 +1,14 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 112 — Smoke CI 22 langues + gate de couverture mesurée (2026-12-22)
+
+* Drifts de clôture corrigés (slider + 4 backlogs cross-borough `CAP/TRN/MEM/RUN-SLD-1`).
+* `smokeTest` CI (job `Deliverable smoke`) : 22 langues + RTL, 9/9 checks,
+  `SliderSmokeLanguages` pur ; plugin publié mavenLocal puis rendu racine.
+* Coverage gate CI (job `Coverage gate`) : **53,29 % mesuré** ; seuil plancher
+  `50.0` (le 75 % jamais exécuté était faux) ; **EPIC `SLD-COVERAGE` ouvert**
+  (cible 85 %). CI `Full Tests` `51058758884` + `Test` `51059139922` vertes.
+* Rapport `.agents/sessions/112-smoke-ci-coverage-gate.adoc`.
+
 == Session 111 — Release 0.0.25 + clôture GBL-035 (2026-12-22)
 
 * Release `0.0.25` Central + Portal, tag `v0.0.25`, CI verte, train `0.0.257`.
@@ -155,6 +165,13 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
   désormais alignée sur `0.0.25`.
 
 == Dette restante
+
+0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **53,29 %**
+   (gate plancher `50.0`), cible Bakery `85 %` non atteinte — trous majeurs
+   `slider/ai` 0,91 %, `translate` 30,95 %, `translation/variant` 35,19 %,
+   `revealjs` 48,03 %, `pipeline` 53,74 %. Smoke CI 22 langues + coverage job
+   dans `full-tests.yml`, CI vertes S-112. Contraste Playwright non raccordé
+   au rapport `auditDeckRender` (limite connue).
 
 1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
    `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)

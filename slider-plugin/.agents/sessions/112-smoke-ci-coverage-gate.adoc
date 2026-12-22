@@ -1,0 +1,81 @@
+= Session 112 — Smoke CI 22 langues + gate de couverture mesurée
+:session: 112
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: ci / preuves / gouvernance
+
+== Mission
+
+Suite de la clôture `SLD-MATURITY` : attaquer les écarts restants vs Bakery —
+drifts de clôture cross-borough, smoke de livrable non exécuté en CI, variante
+22 langues non couverte, gate Kover branché à `check` mais jamais mesuré en CI.
+
+== Livré
+
+* **Drift de clôture (étape 7)** :
+  * `slider-plugin/.agents/BACKLOG.adoc` : `:last_update:` S-109→S-111,
+    en-tête `SLD-MATURITY` passé `✅ … TERMINÉ (S-111)`, prochaine version
+    `0.0.25` servie / delta `0.0.26` ;
+  * `slider-plugin/.agents/PROMPT_REPRISE.adoc` : état code `0.0.25`,
+    `asciidoc-kernel 0.1.6`, conventions `0.0.32`, alignement toml `0.0.25` ;
+  * cross-borough : en-têtes `CAP-SLD-1` (capsule `1732a83`), `TRN-SLD-1`
+    (training `e8df7bc`), `MEM-SLD-1` (workspace-bom `06ed0ad`), `RUN-SLD-1`
+    (runner `c045bb9`) passés de `🟡` à `✅ … TERMINÉ`.
+* **Smoke de livrable 22 langues** :
+  * `slider.revealjs.SliderSmokeLanguages` (objet pur) : matrice dérivée du
+    contrat N0 `LanguageCatalog` (22 langues, RTL `ar`/`ur`/`fa`), fixture
+    réduite avec `:lang: <code>` et `:revealjs_direction: rtl` pour les RTL ;
+  * `SliderSmokeTask` étendu : rend le deck réduit + les 22 langues, vérifie
+    rendu, audit `DeckRenderAudit`, `<html lang="<code>">`, direction RTL →
+    **9 checks / 9**, rapport `build/smoke/report.json` ;
+  * `SliderSmokeLanguagesTest` (4 unit) : matrice exhaustive, RTL N0, fixtures,
+    nommage `DeckVariantLayout` ;
+  * `full-tests.yml` : job **Deliverable smoke** — publie le plugin en
+    mavenLocal (`CI=true`, sans signature) puis exécute `smokeTest` sur le
+    consommateur racine (dogfooding du code source courant).
+* **Gate de couverture mesurée** :
+  * `full-tests.yml` : job **Coverage gate** — pré-pull pgvector +
+    `koverThresholdCheck` (tous les Test tasks agrégés par Kover) ;
+  * **Mesure réelle CI : 53.29 %** (covered 52 460 / missed 45 990). Le
+    plancher `75 %` n'était jamais exécuté et aurait échoué : seuil abaissé au
+    **plancher honnête `50.0`** pour verrouiller la baseline, cible `85 %`
+    conservée mais **non atteinte** ; README réalignés ;
+  * **Nouvel EPIC `SLD-COVERAGE`** ouvert au BACKLOG (atteindre ≥ 85 % :
+    `slider/ai` 0,91 %, `slider/translate` 30,95 %, `slider/translation/variant`
+    35,19 %, `slider/playwright` 46,15 %, `slider/revealjs` 48,03 %,
+    `slider/translation` 51,89 %, `slider/pipeline` 53,74 %, `slider/repository`
+    57,16 %, `slider/wiring` 62,61 %, `slider/scaffold` 62,68 %).
+* **Preuves CI** :
+  * `Full Tests` `51058758884` (commit `7e332a6`) **verte** — 14 jobs dont
+    `Deliverable smoke` (9/9, 22 langues) et `Coverage gate` (53,29 % ≥ 50 %) ;
+  * `Test` `51059139922` (commit `7e332a6`) **verte**.
+
+== Découverte majeure
+
+Le smoke ne pouvait pas s'exécuter depuis `slider-plugin/` : la tâche est
+enregistrée par le plugin sur son **build consommateur** (racine dogfooding).
+Le job CI publie donc le plugin courant en mavenLocal puis rend le deck réel à
+la racine — preuve du code source, pas de l'artefact publié.
+
+Le seuil Kover `75 %` posé en S-104 n'avait jamais été exécuté (aucun job ne
+lançait `check`) : la couverture réelle est de **53.29 %**. Le seuil est ramené
+à un plancher mesuré `50.0` et l'écart vers `85 %` est tracé (`SLD-COVERAGE`).
+
+== Reste / dette
+
+* `SLD-COVERAGE` : porter la couverture mesurée en CI de 53,29 % à ≥ 85 %.
+* Contraste Playwright : toujours couvert par `ContentRenderAssertion`, non
+  raccordé au rapport `auditDeckRender` (limite connue).
+* Aucun bump de version, aucune publication (le delta est CI/preuves/tests).
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/revealjs/SliderSmokeTask.kt`
+* `slider-plugin/src/main/kotlin/slider/revealjs/SliderSmokeLanguages.kt` (créé)
+* `slider-plugin/src/test/kotlin/slider/revealjs/SliderSmokeLanguagesTest.kt` (créé)
+* `slider-plugin/build.gradle.kts`
+* `slider-plugin/README.md`, `README.md`
+* `.github/workflows/full-tests.yml`
+* `slider-plugin/.agents/{BACKLOG,PROMPT_REPRISE,INDEX,SESSIONS_HISTORY,TEST_COVERAGE_ANALYSIS}.adoc`
+* `slider-plugin/.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* Backlogs cross-borough : capsule, training, workspace-bom, runner.

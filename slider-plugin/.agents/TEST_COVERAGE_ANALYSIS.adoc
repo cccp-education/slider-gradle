@@ -1,5 +1,13 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 112_ : smoke CI 22 langues + gate de couverture mesurée.
+Tests ajoutés : `SliderSmokeLanguagesTest` (4 unit — matrice 22 langues N0, RTL
+`ar`/`ur`/`fa`, fixtures, nommage `DeckVariantLayout`). **Couverture CI réelle
+mesurée par Kover : 53,29 %** (52 460 / 98 450 instructions) via le job
+`Coverage gate` ; le plancher `75 %` posé S-104 n'avait jamais été exécuté et
+était faux → plancher ramené à `50.0` ; écart vers 85 % tracé `SLD-COVERAGE`.
+`Deliverable smoke` `51058758884` (9/9) ; `Coverage gate` `51058758884`.
+
 _Statut session 095_ : maintenance (wiring mort, docs legacy, gardes de
 rendu). Tests **modifiés/ajoutés** : `WiringSpecTest` 28 → 12 unit (-16, types
 morts supprimés : `GroupRouting`, `RepositoryKind.IVY`, `IvyMetadataSource`,

@@ -1,4 +1,6 @@
 = INDEX — Slider Gradle
+_Derniere mise a jour_ : 2026-12-22 — Session **112** — **Smoke CI 22 langues + coverage gate mesurée** : `SliderSmokeLanguages` (22 langues, RTL `ar`/`ur`/`fa`, 9/9 checks), jobs CI `Deliverable smoke` + `Coverage gate` ; couverture réelle **53,29 %**, seuil plancher `50.0`, **EPIC `SLD-COVERAGE` ouvert** (cible 85 %) ; drifts clôture S-111 corrigés (4 backlogs cross-borough) ; CI `Full Tests` `51058758884` + `Test` `51059139922` vertes. Rapport `.agents/sessions/112-smoke-ci-coverage-gate.adoc`._
+
 _Derniere mise a jour_ : 2026-12-22 — Session **111** — **`SLD-MATURITY` / GBL-035 TERMINÉ** : release `slider-plugin 0.0.25` (Central `eb72fa3a` + Portal), tag `v0.0.25`, train `0.0.257`, CI Test/Full vertes ; US-0→US-6 clos. Rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`._
 _Derniere mise a jour_ : 2026-12-22 — Session **110** — **`SLD-MATURITY-5` (suite)** : `smokeTest` étendu à une variante RTL `ar` (rendu réel, `rtl: true`, audit) → 8 checks au total dans `build/smoke/report.json` ; compiles + `ktlintCheck` + `validatePlugins` VERTS. Rapport `.agents/sessions/110-sld-maturity-5-smoke-rtl.adoc`._
 
