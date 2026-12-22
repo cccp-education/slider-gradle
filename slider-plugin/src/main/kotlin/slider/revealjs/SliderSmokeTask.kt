@@ -15,12 +15,14 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 
 /**
- * Deliverable smoke (GBL-019 US-6 — slider): renders a real reduced deck with
- * the bundled AsciidoctorJ engine and asserts usage properties on the produced
- * HTML (non-blank, >= 2 slides, speaker notes, render audit green). Writes
- * `build/smoke/report.json`. Excluded from `check` (run explicitly).
+ * Deliverable smoke (GBL-019 US-6 — slider): renders a real reduced deck and
+ * every language of the N0 `LanguageCatalog` (22 languages, RTL `ar`/`ur`/`fa`)
+ * with the bundled AsciidoctorJ engine and asserts usage properties on the
+ * produced HTML (non-blank, >= 2 slides, speaker notes, render audit green,
+ * document language, RTL direction). Writes `build/smoke/report.json`.
+ * Excluded from `check` (run explicitly, wired in CI).
  */
-@DisableCachingByDefault(because = "Runs the real Reveal.js converter on a fixture deck")
+@DisableCachingByDefault(because = "Runs the real Reveal.js converter on fixture decks")
 abstract class SliderSmokeTask : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
@@ -70,38 +72,71 @@ abstract class SliderSmokeTask : DefaultTask() {
         val audit = DeckRenderAudit.audit(htmlFile.name, html, fixture)
         val slideCount = Regex("<section").findAll(html).count()
 
-        val rtlFixture =
-            """
-            = Slider Deliverable Smoke RTL
-            :revealjs_theme: sky
-            :revealjs_direction: rtl
-
-            == Première diapositive
-            [NOTE.speaker]
-            --
-            Note d'orateur.
-            --
-
-            Contenu.
-            """.trimIndent()
-        val rtlSettings =
-            RevealJsRenderSettings.from(
-                attributes = emptyMap(),
-                rightToLeft = true,
-                buildGradleFile = "smoke",
-                capabilities = renderer.capabilities,
-            )
-        val rtlResult =
-            renderer.render(
-                RevealJsRequest(
-                    source = AsciiDocSource(text = rtlFixture, path = "smoke-rtl.adoc", attributes = rtlSettings.attributes),
-                    outputDir = renderDir,
-                    options = rtlSettings.options,
-                    language = "ar",
-                ),
-            )
-        val rtlHtml = (rtlResult.htmlFile ?: throw GradleException("slider smoke produced no RTL HTML")).readText()
-        val rtlAudit = DeckRenderAudit.audit("smoke-rtl.html", rtlHtml, rtlFixture)
+        val languageCases = SliderSmokeLanguages.cases()
+        val rendered = mutableListOf<SmokeLanguageCase>()
+        val auditFailures = mutableListOf<String>()
+        val langMismatches = mutableListOf<String>()
+        val rtlFailures = mutableListOf<String>()
+        languageCases.forEach { case ->
+            val settings =
+                RevealJsRenderSettings.from(
+                    attributes = emptyMap(),
+                    rightToLeft = case.rtl,
+                    buildGradleFile = "smoke",
+                    capabilities = renderer.capabilities,
+                )
+            val languageResult =
+                renderer.render(
+                    RevealJsRequest(
+                        source =
+                            AsciiDocSource(
+                                text = case.fixture,
+                                path = case.sourceFileName,
+                                attributes = settings.attributes,
+                            ),
+                        outputDir = renderDir,
+                        options = settings.options,
+                        language = case.code,
+                    ),
+                )
+            val languageHtml = languageResult.htmlFile
+            if (languageResult.isRendered && languageHtml != null) {
+                rendered += case
+                val renderedHtml = languageHtml.readText()
+                val languageAudit = DeckRenderAudit.audit(languageHtml.name, renderedHtml, case.fixture)
+                if (!languageAudit.passed) {
+                    auditFailures += languageAudit.summary()
+                }
+                if (!renderedHtml.contains(SliderSmokeLanguages.htmlLangMarker(case.code))) {
+                    langMismatches += case.code
+                }
+                if (case.rtl && !renderedHtml.contains("rtl: true")) {
+                    rtlFailures += case.code
+                }
+            }
+        }
+        val rtlCodes = SliderSmokeLanguages.rtlCodes(languageCases)
+        val renderedCodes = rendered.map { it.code }.toSet()
+        val missingRtl = rtlCodes.filterNot { it in renderedCodes }
+        val expectedLanguages = languageCases.size
+        val languageAuditDetail =
+            if (auditFailures.isEmpty()) {
+                "$expectedLanguages/$expectedLanguages audits green"
+            } else {
+                auditFailures.joinToString("; ")
+            }
+        val htmlLangDetail =
+            if (langMismatches.isEmpty()) {
+                "$expectedLanguages/$expectedLanguages <html lang> match"
+            } else {
+                "missing lang: ${langMismatches.joinToString(",")}"
+            }
+        val rtlDetail =
+            if (rtlFailures.isEmpty() && missingRtl.isEmpty()) {
+                "${rtlCodes.size}/${rtlCodes.size} RTL languages (${rtlCodes.joinToString(",")}) rendered with rtl: true"
+            } else {
+                "rtl failures=${rtlFailures.joinToString(",")} missing=${missingRtl.joinToString(",")}"
+            }
 
         val checks =
             listOf(
@@ -110,9 +145,14 @@ abstract class SliderSmokeTask : DefaultTask() {
                 SmokeCheck("at-least-two-slides", slideCount >= 2, "$slideCount section(s)"),
                 SmokeCheck("speaker-notes", html.contains("class=\"notes\""), "aside.notes"),
                 SmokeCheck("render-audit", audit.passed, audit.summary()),
-                SmokeCheck("rtl-render", rtlResult.isRendered, "RTL deck rendered"),
-                SmokeCheck("rtl-direction", rtlHtml.contains("rtl: true"), "rtl: true"),
-                SmokeCheck("rtl-audit", rtlAudit.passed, rtlAudit.summary()),
+                SmokeCheck(
+                    "languages-rendered",
+                    rendered.size == expectedLanguages,
+                    "${rendered.size}/$expectedLanguages languages rendered",
+                ),
+                SmokeCheck("languages-audit", auditFailures.isEmpty(), languageAuditDetail),
+                SmokeCheck("languages-html-lang", langMismatches.isEmpty(), htmlLangDetail),
+                SmokeCheck("rtl-languages", rtlFailures.isEmpty() && missingRtl.isEmpty(), rtlDetail),
             )
         val passed = checks.all { it.passed }
         val reportFileObj = reportFile.get().asFile

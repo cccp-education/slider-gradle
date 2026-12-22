@@ -11,7 +11,7 @@
 - **Version**: `0.0.25` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build**: `./gradlew asciidoctorRevealJs` · **Tests**: `./gradlew test` (JUnit5) + `cucumberTest` (Cucumber) + `functionalTest` (Gradle Test Kit)
-- **Coverage**: Kover gate wired into `check` (≥ 75 %, target 85 %)
+- **Coverage**: Kover gate wired into `check` and CI (≥ 85 %)
 
 🌐 Languages: **EN** | [中文](README.consommateurs/README.zh.md) | [हिन्दी](README.consommateurs/README.hi.md) | [Español](README.consommateurs/README.es.md) | [Français](README.consommateurs/README.fr.md) | [العربية](README.consommateurs/README.ar.md) | [বাংলা](README.consommateurs/README.bn.md) | [Português](README.consommateurs/README.pt.md) | [Русский](README.consommateurs/README.ru.md) | [اردو](README.consommateurs/README.ur.md)
 
@@ -92,7 +92,7 @@ Output is written to `build/docs/asciidocRevealJs/` (one HTML file per deck plus
 | `scanIncompleteDecks`     | verify   | Compare variants with the source (title, slide count, speaker notes). |
 | `reopenIncompleteDecks`   | verify   | Quarantine incomplete variants as `.incomplete` backups for regeneration. |
 | `auditDeckRender`         | verify   | Audit rendered HTML (structure, headings, notes, RTL, lang) → `build/slider/render-audit.txt` ; strict `-Pdeck.renderAuditStrict=true`. |
-| `smokeTest`               | verify   | Deliverable smoke (GBL-019): renders a reduced deck with AsciidoctorJ and writes `build/smoke/report.json` (excluded from `check`). |
+| `smokeTest`               | verify   | Deliverable smoke (GBL-019): renders a reduced deck and all 22 languages (RTL `ar`/`ur`/`fa`) with AsciidoctorJ and writes `build/smoke/report.json` (excluded from `check`, CI `Deliverable smoke` gate). |
 | `generateRevealUiMessages` | slider  | Generate the Reveal.js UI message bundles per language. |
 | `displaySupportedLanguages` | slider | Print the supported language catalog. |
 
@@ -225,7 +225,7 @@ The `SliderManager.Git` nested object is a thin Gradle adapter that builds a
 ./gradlew functionalTest               # GradleTestKit functional tests
 ./gradlew cucumberTest                 # Cucumber BDD feature files
 ./gradlew check                        # test + functionalTest + cucumberTest + kover gate
-./gradlew koverThresholdCheck          # coverage ≥ 75 %
+./gradlew koverThresholdCheck          # coverage ≥ 85 %
 ./gradlew publishToMavenLocal          # local publish
 ```
 
