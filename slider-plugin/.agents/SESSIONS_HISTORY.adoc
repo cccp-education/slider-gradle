@@ -9,7 +9,8 @@
   `kotlin-coroutines-deck.adoc` (garbage) supprimé.
 * **EPIC `SLD-LEGACY-DECKS` TERMINÉ (3/3 US)** ; `auditDeckRender` root
   **80 decks, 0 finding** ; étape CI stricte (`-Pdeck.renderAuditStrict=true`)
-  ajoutée à `full-tests.yml`.
+  ajoutée à `full-tests.yml` ; CI `Full Tests` **`51129837893`** verte
+  (13/13 jobs, commit `c3b360b`).
 * Aucune publication (`0.0.25` servie) ; prochaine release `0.0.26` (train).
 * Rapport `.agents/sessions/121-sld-legacy-decks.adoc`.
 

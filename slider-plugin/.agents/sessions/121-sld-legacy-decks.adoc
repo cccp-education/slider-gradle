@@ -34,8 +34,10 @@ une preuve CI (`auditDeckRender` root à 0 finding).
 * Audit local (Après publication mavenLocal du plugin) :
   `./gradlew auditDeckRender` → **80 decks, 0 finding**.
 * `./gradlew compileKotlin compileTestKotlin ktlintCheck` VERT (Local = Build).
-* Preuve CI : `Full Tests` à déclencher (workflow manuel) — rapport de session
-  mis à jour après le run.
+* Preuve CI : `Full Tests` run **`51129837893`** (workflow_dispatch, commit
+  `c3b360b`) **VERTE** — 13/13 jobs, dont `Deliverable smoke` :
+  `auditDeckRender: 80 deck(s), 0 finding(s)`, `BUILD SUCCESSFUL` ;
+  `Coverage gate` verte.
 
 == Fichiers touchés
 

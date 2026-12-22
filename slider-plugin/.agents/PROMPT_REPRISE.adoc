@@ -8,7 +8,8 @@
   (garbage) supprimé.
 * Preuve : `auditDeckRender` root **80 decks, 0 finding** ; étape CI
   `Run deck render audit (root consumer)` avec `-Pdeck.renderAuditStrict=true`
-  ajoutée à `full-tests.yml`.
+  ajoutée à `full-tests.yml` ; CI `Full Tests` **`51129837893`** verte
+  (13/13 jobs, coverage gate incluse).
 * **EPIC `SLD-LEGACY-DECKS` TERMINÉ (3/3 US)** ; rapport
   `.agents/sessions/121-sld-legacy-decks.adoc`.
 * Reste : aucun EPIC ouvert ; prochaine release éventuelle `0.0.26` (train).

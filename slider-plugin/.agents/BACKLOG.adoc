@@ -209,4 +209,5 @@ historiques (contenu réellement trop dense pour le cadre 960×700) :
 
 _Preuve S-121_ : `./gradlew auditDeckRender` → 80 decks, **0 finding** ;
 `Run deck render audit (root consumer)` avec `-Pdeck.renderAuditStrict=true`
-dans le job `Deliverable smoke`.
+dans le job `Deliverable smoke` ; CI `Full Tests` **`51129837893`** verte
+(13/13 jobs, commit `c3b360b`).
