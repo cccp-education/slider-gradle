@@ -1,5 +1,15 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 118 (2026-12-22) — SLD-RENDER-FIT : contraintes générales de cadrage des slides ✅ TERMINÉ
+
+* `talaria.css` sans scrollbar (`pre-wrap`/`overflow: visible`/`max-height: none`)
+  + budget typographique ; `DeckContentBudget` (`CODE_LINE_TOO_LONG`,
+  `CODE_BLOCK_TOO_TALL`, `SLIDE_CONTENT_TOO_DENSE`) intégré à `auditDeckRender` ;
+  `ThemeCssContractTest` + `DeckContentBudgetTest`.
+* Présentations `bakery-gh-pages_{fr,en}-deck` rendues et auditées `OK` ;
+  CI `Full Tests` `51111100048` verte (85,51 %).
+* Rapport `.agents/sessions/118-slide-fit-constraints.adoc`.
+
 == Session 117 (2026-12-22) — SLD-COVERAGE-5 : plancher 85 % + contraste Playwright ✅ TERMINÉ
 
 * Couverture 70,43 % → **85,35 %** ; `SliderSmokeRunner`, `TranslateDeckRunner`,

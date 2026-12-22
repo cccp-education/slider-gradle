@@ -1,0 +1,45 @@
+= Session 118 — Contraintes générales de cadrage des slides (SLD-RENDER-FIT)
+:session: 118
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: contrainte produit / thème / audit / tests
+
+== Mission
+
+Suite du constat sur la présentation `bakery-gh-pages` (barres de défilement
+dans les blocs de code, risque de contenu hors cadre) : ne pas corriger une
+génération, mais introduire des **contraintes générales de rendu** portées par
+le plugin et couvertes par les tests.
+
+== Livré
+
+* **Thème `talaria.css`** (contrainte globale, tous les decks) :
+  * `pre` / `pre code` : `white-space: pre-wrap !important`,
+    `overflow: visible !important`, `max-height: none !important`,
+    `word-break: break-word`, `overflow-wrap: anywhere` → **plus de scrollbar** ;
+  * budget typographique compact : `pre` 0.55em, `h2` 1.9em, `p` 1em,
+    `line-height` 1.5, padding de slide 1.2rem 1.6rem.
+* **Garde de contenu `DeckContentBudget`** (pur, appelée par `DeckRenderAudit` :
+  donc `auditDeckRender`) : nouveaux findings `CODE_LINE_TOO_LONG` (100 chars),
+  `CODE_BLOCK_TOO_TALL` (24 lignes), `SLIDE_CONTENT_TOO_DENSE` (24 lignes
+  visibles), blocs `[NOTE.speaker]` ignorés, contrôle par slide.
+* **Tests** : `ThemeCssContractTest` (2 UT — contrat CSS anti-scrollbar +
+  budget typographique), `DeckContentBudgetTest` (5 UT — budget, notes,
+  indépendance des slides), intégration dans `DeckRenderAudit`. Couverture
+  CI **85,51 %** (gate 85 maintenu).
+* **Présentations Bakery** : `slides/misc/bakery-gh-pages_{fr,en}-deck.adoc`
+  conservées, rendues et auditées `OK` (`html lang` fr/en, 12 slides,
+  notes d'orateur) ; aucune retouche de contournement.
+* **Bug de la garde corrigé** : les blocs `[NOTE.speaker]` étaient comptés
+  comme contenu visible (ouverture `--` interprétée comme fermeture) —
+  state machine `awaitingSpeakerNoteStart`/`inSpeakerNote` + test.
+* **CI** : `Full Tests` `51111100048` verte (coverage 85,51 %).
+* Audit root : nos deux decks `OK bakery-gh-pages_{en,fr}-deck.html` ; les
+  decks existants trop denses sont signalés (advisory, non bloquant).
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/resources/revealjs/theme/talaria.css`
+* `slider-plugin/src/main/kotlin/slider/revealjs/{DeckContentBudget,DeckRenderAudit,AuditDeckRenderTask}.kt`
+* `slider-plugin/src/test/kotlin/slider/revealjs/{DeckContentBudgetTest,ThemeCssContractTest}.kt`
+* `slides/misc/bakery-gh-pages_fr-deck.adoc`, `slides/misc/bakery-gh-pages_en-deck.adoc`
