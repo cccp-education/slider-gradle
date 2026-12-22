@@ -1,5 +1,15 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 113 (2026-12-22) — SLD-COVERAGE-1 : logique pure de `slider/ai` ✅ TERMINÉ
+
+* 11 objets purs extraits (`DeckSlug`, `LlmResponseCleaner`, `DeckContextParser`,
+  `AuthorResolver`, `RagSources`, `RagContextFormatter`, `PgVectorSpec`,
+  `RagJdbcProperties`, `DeckOutputPaths`, `AiProviderName`, `PromptManager`
+  testé) + 21 unit.
+* `slider/ai` 0,91 % → 30,33 % ; global 53,29 % → **58,04 %** ;
+  CI `Full Tests` `51063742460` verte.
+* Rapport `.agents/sessions/113-sld-coverage-1-ai.adoc`.
+
 == Session 112 (2026-12-22) — Smoke CI 22 langues + gate de couverture mesurée ✅ TERMINÉ
 
 * Drifts clôture S-111 corrigés (slider + `CAP/TRN/MEM/RUN-SLD-1` cross-borough).

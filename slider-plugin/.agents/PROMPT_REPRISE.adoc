@@ -1,4 +1,15 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 113 — SLD-COVERAGE-1 : logique pure de `slider/ai` (2026-12-22)
+
+* Extraction domino pure `slider.ai` (10 objets : `PromptManager` testé,
+  `DeckSlug`, `LlmResponseCleaner`, `DeckContextParser`, `AuthorResolver`,
+  `RagSources`, `RagContextFormatter`, `PgVectorSpec`, `RagJdbcProperties`,
+  `DeckOutputPaths`, `AiProviderName`) + +21 unit.
+* CI : `slider/ai` **0,91 % → 30,33 %** ; couverture globale **53,29 % → 58,04 %**
+  (`Full Tests` `51063742460` verte, smoke 9/9, coverage ≥ 50 %).
+* **Prochaine session : 114 — `SLD-COVERAGE-2`** (`translation/variant` +
+  `translation`). Rapport `.agents/sessions/113-sld-coverage-1-ai.adoc`.
+
 == Session 112 — Smoke CI 22 langues + gate de couverture mesurée (2026-12-22)
 
 * Drifts de clôture corrigés (slider + 4 backlogs cross-borough `CAP/TRN/MEM/RUN-SLD-1`).
@@ -166,12 +177,13 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
 
 == Dette restante
 
-0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **53,29 %**
-   (gate plancher `50.0`), cible Bakery `85 %` non atteinte — trous majeurs
-   `slider/ai` 0,91 %, `translate` 30,95 %, `translation/variant` 35,19 %,
-   `revealjs` 48,03 %, `pipeline` 53,74 %. Smoke CI 22 langues + coverage job
-   dans `full-tests.yml`, CI vertes S-112. Contraste Playwright non raccordé
-   au rapport `auditDeckRender` (limite connue).
+0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **58,04 %**
+   (gate plancher `50.0`), cible Bakery `85 %` non atteinte — `slider/ai` 30,33 %
+   (US-1 ✅ S-113), `translate` 30,95 %, `translation/variant` 35,19 %,
+   `playwright` 46,15 %, `revealjs` 48,03 %, `translation` 51,89 %, `pipeline`
+   53,74 %, `repository` 57,16 %. Smoke CI 22 langues + coverage job dans
+   `full-tests.yml`, CI vertes. Contraste Playwright non raccordé au rapport
+   `auditDeckRender` (limite connue).
 
 1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
    `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)

@@ -1,5 +1,13 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 113_ : `SLD-COVERAGE-1` — extraction domaine pur `slider.ai`
+(11 objets testés + 21 unit : `PromptManagerTest`, `AiPureTest`,
+`AiTasksSupportTest`). Mesure CI : `slider/ai` 0,91 % → **30,33 %**,
+couverture globale 53,29 % → **58,04 %** (job `Coverage gate`
+`51063742460`). Glue Gradle/Docker/LLM (`PgVectorService`,
+`ProposeDeckContextTask`, `RagManager`, `GenerateDeckTask`) exercée via TestKit
+(process non instrumenté par Kover).
+
 _Statut session 112_ : smoke CI 22 langues + gate de couverture mesurée.
 Tests ajoutés : `SliderSmokeLanguagesTest` (4 unit — matrice 22 langues N0, RTL
 `ar`/`ur`/`fa`, fixtures, nommage `DeckVariantLayout`). **Couverture CI réelle

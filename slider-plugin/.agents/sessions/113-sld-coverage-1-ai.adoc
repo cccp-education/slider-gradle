@@ -1,0 +1,51 @@
+= Session 113 — SLD-COVERAGE-1 : logique pure de `slider/ai`
+:session: 113
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: tests / extraction domaine
+
+== Mission
+
+`SLD-COVERAGE-1` (EPIC `SLD-COVERAGE`, S-112) : couvrir `slider/ai`
+(0,91 % mesuré) par des tests unitaires purs, sans I/O LLM, en extrayant la
+logique testable des classes Gradle/Docker.
+
+== Livré
+
+* **Extraction domaine pur** (`slider.ai`) :
+  * `AiProviderName` (normalisation `-Pai.provider`, défaut `ollama`) ;
+  * `DeckSlug` (slug kebab-case des sujets, accents) ;
+  * `LlmResponseCleaner` (fences ```` ```json ````/```` ``` ````) ;
+  * `DeckOutputPaths` (chemins contexte/deck) ;
+  * `RagSources` (collecte `adoc` + `*-deck-context.yml`, SHA-256) ;
+  * `RagContextFormatter` (format des matches RAG) ;
+  * `DeckContextParser` (JSON/fences + YAML, erreurs actionnables) ;
+  * `AuthorResolver` (auteur explicite → git → fallbacks) ;
+  * `PgVectorSpec` (env conteneur, résolution port hôte) ;
+  * `RagJdbcProperties` (`ssl=false`/`sslmode=disable` scopés et restaurés).
+* **Délégation** : `AssistantManager`, `RagManager`, `RagTasks`
+  (`ProposeDeckContextTask`, `GenerateDeckTask`), `PgVectorService` délèguent
+  aux objets purs (comportement conservé ; suppression du doublon README de
+  `collectSources`).
+* **Tests unitaires** : `PromptManagerTest` (7 UT — prompts système/user
+  contexte + deck), `AiPureTest` (7 UT), `AiTasksSupportTest` (7 UT, dont
+  `ProjectBuilder` pour `aiProvider`/`createOllamaChatModel`) → +21 unit.
+* **Mesure CI** : `slider/ai` **0,91 % → 30,33 %** ; couverture globale
+  **53,29 % → 58,04 %** (`missed=41 305`, `covered=57 135`).
+* **CI** : `Full Tests` `51062196647` (56,79 %) puis `51063742460` (58,04 %)
+  **vertes** — `Deliverable smoke` 9/9 et `Coverage gate` 58,04 % ≥ 50 %.
+
+== Reste
+
+* `slider/ai` : les classes Gradle/Docker/LLM glue (`PgVectorService`,
+  `ProposeDeckContextTask`, `RagManager`, `GenerateDeckTask`) restent exercées
+  via TestKit (non instrumenté par Kover) — logique pure déjà extraite/testée.
+* `SLD-COVERAGE-2` → `-5` : `translation/variant` (35,19 %), `translation`
+  (51,89 %), `revealjs` (48,03 %), `pipeline` (53,74 %), `translate` (30,95 %),
+  `repository` (57,16 %), `wiring`/`scaffold`, `playwright` (46,15 %).
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/ai/*.kt` (10 nouveaux + 3 modifiés)
+* `slider-plugin/src/test/kotlin/slider/ai/{AiPureTest,AiTasksSupportTest,PromptManagerTest}.kt`
+* `slider-plugin/README.md`, `README.md`
