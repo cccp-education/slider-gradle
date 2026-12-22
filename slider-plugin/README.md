@@ -9,7 +9,7 @@
 [![Coverage](https://img.shields.io/static/v1?label=coverage&message=%E2%89%A575%25&color=green)]()
 [![License](https://img.shields.io/github/license/cccp-education/slider-gradle?label=License)](../LICENCE)
 
-- **Version**: `0.0.24` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
+- **Version**: `0.0.25` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build**: `./gradlew build -x test` · **Tests**: `./gradlew test` + `functionalTest` + `cucumberTest` (wired into `check`)
 - **Coverage gate**: Kover ≥ 75 % (target 85 %), wired into `check`
@@ -179,8 +179,8 @@ The `slider-plugin/build.gradle.kts` plugin block wires:
 
 Authoritative status lives in `slider-plugin/.agents/INDEX.adoc` and
 `BACKLOG.adoc`. Summary: SLD-0→SLD-11, SLD-ASCIIDOCTORJ, SLD-PUB and maintenance
-phases are ✅; current published version is `0.0.24` (Central + Portal, tag
-`v0.0.24`). The active cadrage is `SLD-MATURITY` (GBL-035, S-103).
+phases are ✅; current published version is `0.0.25` (Central + Portal, tag
+`v0.0.25`). The active cadrage is `SLD-MATURITY` (GBL-035, S-103).
 
 ## Contributing
 

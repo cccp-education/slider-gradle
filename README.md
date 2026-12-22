@@ -8,7 +8,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/slider-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/slider-gradle/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/cccp-education/slider-gradle?label=License)](../LICENCE)
 
-- **Version**: `0.0.24` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
+- **Version**: `0.0.25` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build**: `./gradlew asciidoctorRevealJs` · **Tests**: `./gradlew test` (JUnit5) + `cucumberTest` (Cucumber) + `functionalTest` (Gradle Test Kit)
 - **Coverage**: Kover gate wired into `check` (≥ 75 %, target 85 %)
@@ -42,7 +42,7 @@ subject → proposeDeckContext (RAG+LLM) → *-deck-context.yml → review → g
 
 ```gradle
 plugins {
-    id("education.cccp.slider") version "0.0.24"
+    id("education.cccp.slider") version "0.0.25"
 }
 ```
 
