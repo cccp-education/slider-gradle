@@ -1762,3 +1762,10 @@ Rapport `.agents/sessions/098-hygiene-asciidoc.adoc`.
   renderer ; checks `rtl-render`, `rtl-direction`, `rtl-audit` (8 checks).
 * Compiles + ktlint + validatePlugins VERTS ; aucun test local.
 * Rapport `.agents/sessions/110-sld-maturity-5-smoke-rtl.adoc`.
+
+== Session 111 (2026-12-22) — Release 0.0.25 + train 0.0.257 ✅ TERMINÉ (GBL-035 clos)
+
+* CI Test + Full vertes (`51039594641`, `51039601906`) ; tag `v0.0.25`.
+* Central bundle `eb72fa3a`, Portal OK, propagation 200 ; root re-pin `0.0.25`.
+* Train 0.0.257 ; EPIC `SLD-MATURITY` clos.
+* Rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.

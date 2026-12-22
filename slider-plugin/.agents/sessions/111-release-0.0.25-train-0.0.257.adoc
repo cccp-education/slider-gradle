@@ -1,0 +1,13 @@
+= Session 111 — Release 0.0.25 + train 0.0.257 (clôture GBL-035)
+:session: 111
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: release / clôture
+
+== Livré
+
+* CI `Test` `51039594641` + `Full Tests` `51039601906` vertes (commit `a9bef62`).
+* Tag annoté `v0.0.25` poussé (`a9bef62`).
+* Publication `slider-plugin 0.0.25` : Maven Central bundle `eb72fa3a-dc59-468e-b38d-a56f7d1ee013`, Gradle Plugin Portal `publishPlugins` OK, propagation 200.
+* Train `0.0.257` : catalogue/BOM `0.0.257`, lock `release.lock.yml`, `sources.lock.yml`, gardes tags/identité/provenance VERTS ; consommateur racine re-pinné `0.0.25`.
+* EPIC `SLD-MATURITY` / `GBL-035` **TERMINÉ** (US-0→US-6).
