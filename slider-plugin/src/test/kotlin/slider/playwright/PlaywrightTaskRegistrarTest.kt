@@ -8,11 +8,16 @@ import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
 class PlaywrightTaskRegistrarTest {
+    private fun project(dir: File) =
+        ProjectBuilder.builder().withProjectDir(dir).build().also {
+            it.plugins.apply("com.github.node-gradle.node")
+        }
+
     @Test
     fun `registers serve install and visual test tasks`(
         @TempDir dir: File,
     ) {
-        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val project = project(dir)
 
         PlaywrightTaskRegistrar.register(project)
 
@@ -25,7 +30,7 @@ class PlaywrightTaskRegistrarTest {
     fun `serve task runs the serve package on the rendered output directory`(
         @TempDir dir: File,
     ) {
-        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val project = project(dir)
         PlaywrightTaskRegistrar.register(project)
 
         val task = project.tasks.getByName("serveSlides") as NpxTask
@@ -40,7 +45,7 @@ class PlaywrightTaskRegistrarTest {
     fun `install and visual test tasks use playwright with expected arguments`(
         @TempDir dir: File,
     ) {
-        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val project = project(dir)
         PlaywrightTaskRegistrar.register(project)
 
         val install = project.tasks.getByName("installPlaywright") as NpxTask

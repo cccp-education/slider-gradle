@@ -36,7 +36,7 @@ class RevealJsRegistrarTest {
         val sourceDir = task.sourceDir.get().asFile
         val outputDir = task.outputDir.get().asFile
         assertThat(sourceDir).isEqualTo(File(dir, "slides/misc"))
-        assertThat(outputDir.name).isEqualTo("asciidoctorRevealJs")
+        assertThat(outputDir.name).isEqualTo("asciidocRevealJs")
     }
 
     @Test
