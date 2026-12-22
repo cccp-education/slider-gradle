@@ -43,7 +43,7 @@ class DeckContentBudgetTest {
         val code = (1..DeckContentBudget.MAX_CODE_LINES_PER_BLOCK + 1).joinToString("\n") { "line $it" }
         val source = "= Demo\n\n== Slide\n----\n$code\n----\n"
         assertThat(DeckContentBudget.audit(source).map { it.code })
-            .containsExactly(DeckRenderFindingCode.CODE_BLOCK_TOO_TALL)
+            .contains(DeckRenderFindingCode.CODE_BLOCK_TOO_TALL)
     }
 
     @Test

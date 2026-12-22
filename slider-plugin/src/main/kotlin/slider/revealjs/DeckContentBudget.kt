@@ -23,6 +23,7 @@ object DeckContentBudget {
         var codeLines = 0
         var inListing = false
         var inSpeakerNote = false
+        var awaitingSpeakerNoteStart = false
 
         fun finalizeSlide() {
             if (inListing && codeLines > MAX_CODE_LINES_PER_BLOCK) {
@@ -43,6 +44,7 @@ object DeckContentBudget {
             codeLines = 0
             inListing = false
             inSpeakerNote = false
+            awaitingSpeakerNoteStart = false
         }
 
         lines.forEachIndexed { index, raw ->
@@ -54,9 +56,16 @@ object DeckContentBudget {
                 return@forEachIndexed
             }
             if (trimmed.isEmpty()) return@forEachIndexed
-            if (!inSpeakerNote && trimmed == "[NOTE.speaker]") {
-                inSpeakerNote = true
+            if (!inSpeakerNote && !awaitingSpeakerNoteStart && trimmed == "[NOTE.speaker]") {
+                awaitingSpeakerNoteStart = true
                 return@forEachIndexed
+            }
+            if (awaitingSpeakerNoteStart) {
+                awaitingSpeakerNoteStart = false
+                if (trimmed == "--") {
+                    inSpeakerNote = true
+                    return@forEachIndexed
+                }
             }
             if (inSpeakerNote) {
                 if (trimmed == "--") inSpeakerNote = false
