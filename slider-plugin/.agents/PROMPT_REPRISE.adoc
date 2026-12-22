@@ -138,21 +138,21 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
 
 == État du code (sortie de session)
 
-* Version locale **`0.0.24`** = publiée **Central + Portal** ; consommateur
-  racine `0.0.24`.
+* Version locale **`0.0.25`** = publiée **Central + Portal** ; consommateur
+  racine `0.0.25`.
 * **Isolated Projects + Configuration Cache** activés ; zéro grolifant.
-* Noyau **`asciidoc-kernel 0.1.5`** : AsciidoctorJ = moteur défaut ;
+* Noyau **`asciidoc-kernel 0.1.6`** : AsciidoctorJ = moteur défaut ;
   `asciidoc-kmp` = opt-in `-Prevealjs.engine=kmp` (expérimental, limites
   déclarées). Converter `asciidoctor-revealjs` 5.2.0 + runtime Reveal.js 5.2.1
   embarqués (MIT).
-* `codebase 0.0.18`, `koog 1.3.0`, conventions `0.0.31`, Kotlin 2.5.0.
+* `codebase 0.0.18`, `koog 1.3.0`, conventions `0.0.32`, Kotlin 2.5.0.
 * Langues : `LanguageCatalog` N0 (22 langues, RTL `ar`/`ur`/`fa`).
 * Tâche `asciidoctorRevealJs` = `RenderRevealJsTask` ; `deploySlides` en
   dépend (constante `TASK_ASCIIDOCTOR_REVEALJS`) ; `check` racine rend les 79
   decks (dogfooding).
 * `libs.plugins.slider` (toml) porte **le plugin id** utilisé par
   `gradlePlugin { create("slider") { id = … } }` — entrée nécessaire, version
-  désormais alignée sur `0.0.24`.
+  désormais alignée sur `0.0.25`.
 
 == Dette restante
 
@@ -161,7 +161,7 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
    et `verifyCatalogueChannels`/`verifyBomChannel` cache-compatibles (`buildSrc`).
 2. **Moteur `asciidoc-kmp`** : limites déclarées (syntax/TOC/icons/docinfo) ;
    ne pas promouvoir en défaut sans décision pilote.
-3. **Publication** : `0.0.24` déjà servi — tout nouveau delta exige `0.0.25`
+3. **Publication** : `0.0.25` déjà servi — tout nouveau delta exige `0.0.26`
    (jamais republier une version servie).
 
 == Rappels

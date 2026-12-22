@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 (US-3 implémenté via DOC-SLD-1 + RUN-SLD-1 ; AK/DOC/CAP/TRN/RUN implémentés ; reste train/release et câblages post-publication).
+:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ.
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -109,10 +109,10 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 | Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur, `verifyCatalogueChannels` sous CC) | ✅ résorbée (MEMPHIS S-409 : pins dérivés, gardes cache-compatibles)
 |===
 
-_Prochaine release_ : aucune en attente — `slider-plugin 0.0.24` servi
-(Central bundle `e67b0906` + Portal) ; tout nouveau delta exige `0.0.25`.
+_Prochaine release_ : aucune en attente — `slider-plugin 0.0.25` servi
+(Central bundle `eb72fa3a` + Portal) ; tout nouveau delta exige `0.0.26`.
 
-== 🟡 EPIC SLD-MATURITY — mise à niveau produit de slider (GBL-035) — CADRÉ S-103
+== ✅ EPIC SLD-MATURITY — mise à niveau produit de slider (GBL-035) — TERMINÉ (S-111)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_SLD_MATURITY.adoc` (S-103, 2026-12-22).
 _Décision pilote_ : Bakery est gelé fonctionnellement (référence) ; Slider est
