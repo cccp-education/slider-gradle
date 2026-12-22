@@ -7,6 +7,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import slider.content.ContentAssertionResult
 import slider.content.ContentRenderAssertion
+import slider.revealjs.ContrastMeasurement
+import slider.revealjs.ContrastReport
+import java.io.File
 import java.nio.file.Path
 
 /**
@@ -66,6 +69,14 @@ class ContentPlaywrightFunctionalTest {
             assertThat(result)
                 .`as`("Content render assertions should all pass. Failures: ${(result as? ContentAssertionResult.Failed)?.failures ?: "none"}")
                 .isInstanceOf(ContentAssertionResult.Passed::class.java)
+
+            val reportFile = File("build/slider/contrast-report.json")
+            reportFile.parentFile.mkdirs()
+            reportFile.writeText(
+                ContrastReport.toJson(
+                    listOf(ContrastMeasurement(renderData.slideTitle, renderData.computedContrastRatio)),
+                ),
+            )
         }
     }
 

@@ -37,9 +37,16 @@ abstract class AuditDeckRenderTask : DefaultTask() {
     @get:OutputFile
     abstract val reportFile: RegularFileProperty
 
+    @get:org.gradle.api.tasks.Optional
+    @get:org.gradle.api.tasks.InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val contrastReportFile: RegularFileProperty
+
     @TaskAction
     fun audit() {
-        val run = DeckRenderAuditRunner.run(htmlDir.get().asFile, sourceDir.get().asFile)
+        val contrastFile = contrastReportFile.get().asFile
+        val contrast = if (contrastFile.isFile) ContrastReport.parse(contrastFile.readText()) else emptyList()
+        val run = DeckRenderAuditRunner.run(htmlDir.get().asFile, sourceDir.get().asFile, contrast)
         val file = reportFile.get().asFile
         file.parentFile.mkdirs()
         file.writeText(run.lines.joinToString("\n", postfix = "\n"))
@@ -69,6 +76,7 @@ object DeckRenderAuditTaskRegistrar {
                     ?: false,
             )
             reportFile.set(project.layout.buildDirectory.file("slider/render-audit.txt"))
+            contrastReportFile.set(project.layout.buildDirectory.file("slider/contrast-report.json"))
         }
     }
 }

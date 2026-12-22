@@ -14,6 +14,7 @@ object DeckRenderAuditRunner {
     fun run(
         htmlRoot: File,
         sourceRoot: File,
+        contrast: List<ContrastMeasurement> = emptyList(),
     ): DeckRenderAuditRun {
         val lines = mutableListOf<String>()
         var findings = 0
@@ -28,6 +29,15 @@ object DeckRenderAuditRunner {
             val report = DeckRenderAudit.audit(htmlFile.name, htmlFile.readText(), source)
             findings += report.findings.size
             lines += report.summary()
+        }
+        contrast.forEach { entry ->
+            val finding = ContrastReport.finding(entry)
+            if (finding == null) {
+                lines += "CONTRAST OK ${entry.slide} (ratio=${entry.ratio})"
+            } else {
+                findings++
+                lines += finding
+            }
         }
         if (lines.isEmpty()) {
             lines += "NO_HTML $htmlRoot"
