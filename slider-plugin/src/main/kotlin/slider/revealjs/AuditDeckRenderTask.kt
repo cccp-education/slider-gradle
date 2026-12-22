@@ -3,11 +3,13 @@ package slider.revealjs
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.Project
+import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
@@ -37,15 +39,14 @@ abstract class AuditDeckRenderTask : DefaultTask() {
     @get:OutputFile
     abstract val reportFile: RegularFileProperty
 
-    @get:org.gradle.api.tasks.Optional
-    @get:org.gradle.api.tasks.InputFile
+    @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val contrastReportFile: RegularFileProperty
+    abstract val contrastReportFiles: ConfigurableFileCollection
 
     @TaskAction
     fun audit() {
-        val contrastFile = contrastReportFile.get().asFile
-        val contrast = if (contrastFile.isFile) ContrastReport.parse(contrastFile.readText()) else emptyList()
+        val contrastFile = contrastReportFiles.files.firstOrNull()
+        val contrast = if (contrastFile != null && contrastFile.isFile) ContrastReport.parse(contrastFile.readText()) else emptyList()
         val run = DeckRenderAuditRunner.run(htmlDir.get().asFile, sourceDir.get().asFile, contrast)
         val file = reportFile.get().asFile
         file.parentFile.mkdirs()
@@ -76,7 +77,7 @@ object DeckRenderAuditTaskRegistrar {
                     ?: false,
             )
             reportFile.set(project.layout.buildDirectory.file("slider/render-audit.txt"))
-            contrastReportFile.set(project.layout.buildDirectory.file("slider/contrast-report.json"))
+            contrastReportFiles.from(project.layout.buildDirectory.file("slider/contrast-report.json"))
         }
     }
 }

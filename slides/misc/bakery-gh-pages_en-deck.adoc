@@ -1,0 +1,239 @@
+= Bakery and GitHub Pages
+cheroliv <cheroliv@mail.com>
+:lang: en
+:revealjs_theme: sky
+:revealjs_transition: slide
+:revealjs_slideNumber: c/t
+:revealjs_width: 1408
+:revealjs_height: 792
+:source-highlighter: rouge
+
+[.slide,data-transition="zoom"]
+== Overview
+
+[%step]
+* **Bakery**: Gradle static site generator plugin
+* Built on JBake + Thymeleaf
+* 22 languages, data-free structures, multi-target delivery
+* Goal: publish a site to **gh-pages** with a single command
+
+[NOTE.speaker]
+--
+Welcome. This presentation explains how to use the bakery-gradle
+plugin to generate a static site and deploy it to GitHub Pages on
+the gh-pages branch. Every command shown here runs from the consumer
+project root.
+--
+
+[.slide,data-transition="slide"]
+== Prerequisites
+
+[%step]
+* JDK 25 and Gradle 9.9.4
+* A GitHub repository where Pages can be enabled
+* A GitHub token with contents write access
+* A local `site.yml` file, **gitignored**
+
+[NOTE.speaker]
+--
+Bakery applies to a consumer project with its own Gradle build.
+The site.yml file carries site configuration and deployment secrets;
+it is excluded from Git by default. Never commit that file or your
+token.
+--
+
+[.slide,data-transition="slide"]
+== Add the plugin
+
+[source,kotlin]
+----
+// settings.gradle.kts
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+        mavenLocal()
+    }
+}
+
+// build.gradle.kts
+plugins {
+    id("education.cccp.bakery") version "0.0.85"
+}
+
+bakery {
+    configPath = file("site.yml").absolutePath
+    language = "en"
+}
+----
+
+[NOTE.speaker]
+--
+The plugin is published on Maven Central and the Gradle Plugin Portal.
+The bakery block points at site.yml and sets the reference language.
+Without a valid configPath the plugin stays in scaffold-only mode.
+--
+
+[.slide,data-transition="slide"]
+== Configure `site.yml`: baking
+
+[source,yaml]
+----
+bake:
+  srcPath: "site"         # JBake sources (content, templates, assets)
+  destDirPath: "bake"     # output under build/bake
+  cname: ""               # optional custom domain
+
+language: "en"
+supportedLanguages: [en, fr]
+
+i18n:
+  mode: auto              # auto | baked | client | none
+----
+
+[NOTE.speaker]
+--
+The bake section describes the source and output directories.
+The i18n section controls multilingual mode: baked produces one tree
+per language, client uses JavaScript dictionaries. The auto mode
+chooses based on the site tree.
+--
+
+[.slide,data-transition="slide"]
+== Configure `site.yml`: gh-pages
+
+[source,yaml]
+----
+pushPage:
+  from: "bake"            # baked directory to publish
+  to: "cvs"               # temporary working clone
+  repo:
+    name: "site-pages"
+    repository: "https://github.com/<org>/<repo>.git"
+    credentials:
+      username: "<user>"
+      password: "<token>"  # secret — never committed
+  branch: "gh-pages"
+  message: "publish site"
+----
+
+[NOTE.speaker]
+--
+The pushPage section drives GitHub Pages deployment. The plugin
+clones the target repository into a temporary directory, copies the
+baked site there, creates the commit, then pushes to the gh-pages
+branch through JGit. Credentials are masked in logs.
+--
+
+[.slide,data-transition="slide"]
+== Site structure
+
+[%step]
+* `site/`: AsciiDoc/Markdown content, Thymeleaf templates, assets
+* `site.model.yml`: structure contract with no editorial content
+* `maquette/`: optional UI mock and client assets
+* `site.yml`: instance values and secrets (**outside Git**)
+
+[NOTE.speaker]
+--
+Editorial content lives in site. site.model.yml describes the site
+structure with placeholders resolved from site.yml at execution time:
+no prose and no secrets in the versioned model. The maquette is
+optional and can also be pushed separately.
+--
+
+[.slide,data-transition="slide"]
+== Bake and preview
+
+[source,bash]
+----
+./gradlew bake              # render the site into build/bake
+./gradlew serve             # serve locally (port 8820)
+./gradlew bakeVariants      # render all i18n variants
+----
+
+[NOTE.speaker]
+--
+bake is enough to check the rendering locally. serve starts a local
+web server on port 8820. bakeVariants produces the per-language trees
+before a multilingual deployment.
+--
+
+[.slide,data-transition="slide"]
+== Deploy to GitHub Pages
+
+[source,bash]
+----
+./gradlew publishSite       # bake + variants + pagefind + push gh-pages
+./gradlew publishSiteAll    # configured targets (Pages + Netlify)
+----
+
+[%step]
+* `publishSite` chains generation, search index and JGit push
+* The push creates the `gh-pages` branch when missing
+* The optional `netlify:` section adds an extra target
+
+[NOTE.speaker]
+--
+publishSite is the reference command: it bakes the site, renders the
+language variants and the Pagefind search index, then pushes the
+result to the gh-pages branch. publishSiteAll adds the extra targets
+declared in configuration, such as Netlify. No manual file copying is
+required.
+--
+
+[.slide,data-transition="slide"]
+== Enable GitHub Pages
+
+[%step]
+* GitHub repository → **Settings → Pages**
+* Source: `gh-pages` branch, `/` folder (root)
+* Enforce HTTPS, custom domain through `bake.cname`
+* In CI: generate `site.yml` from a secret, then run `publishSite`
+
+[NOTE.speaker]
+--
+On the GitHub side, declare the gh-pages branch as the Pages source
+at the repository root. The custom domain CNAME can be written by
+bakery through bake.cname. In continuous integration, site.yml is
+rebuilt from repository secrets before calling publishSite.
+--
+
+[.slide,data-transition="slide"]
+== Verify and troubleshoot
+
+[%step]
+* `verifySiteStructure`: check the `site.model.yml` contract
+* `verifyDeployedSite`: audit the deployed artifact
+* Push denied: check the token, repository and branch
+* Always run `bake` before `publishSite`
+
+[NOTE.speaker]
+--
+Two guards complete the chain: verifySiteStructure checks the structure
+before baking, verifyDeployedSite audits the published site. If a push
+is denied, first check the credentials, the repository URL and the
+branch name in pushPage.
+--
+
+[.slide,data-transition="slide"]
+== Cheat sheet
+
+[source,bash]
+----
+./gradlew bake              # local generation
+./gradlew serve             # preview http://localhost:8820
+./gradlew publishSite       # gh-pages deployment
+----
+
+[%step]
+* Versioned configuration: `site.model.yml`, `site/` sources
+* Local secrets: `site.yml` (gitignored)
+* Publishing: one command to the `gh-pages` branch
+
+[NOTE.speaker]
+--
+To sum up: bake to generate, serve to preview, publishSite to deploy
+to gh-pages. The site model is versioned, while secrets stay local and
+never leave your machine.
+--

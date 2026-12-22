@@ -26,7 +26,8 @@
 }
 
 .reveal .slides section {
-  padding: 1.5rem 2rem;
+  padding: 1.2rem 1.6rem;
+  box-sizing: border-box;
 }
 
 .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
@@ -36,21 +37,40 @@
 }
 
 .reveal h1 { font-size: 3.2em; color: var(--talaria-accent); }
-.reveal h2 { font-size: 2.2em; color: var(--talaria-accent-alt); }
-.reveal h3 { font-size: 1.5em; color: var(--talaria-text); }
+.reveal h2 { font-size: 1.9em; color: var(--talaria-accent-alt); }
+.reveal h3 { font-size: 1.4em; color: var(--talaria-text); }
 
 .reveal p {
-  font-size: 1.1em;
-  line-height: 1.6;
+  font-size: 1em;
+  line-height: 1.5;
   color: var(--talaria-text);
 }
 
-/* Code blocks */
+/* Code blocks — fit the slide frame: wrapped lines, never a scrollbar */
 .reveal pre {
-  font-size: 0.85em;
+  font-size: 0.55em;
+  line-height: 1.35;
   border-radius: 8px;
   border: 1px solid var(--talaria-border);
   background: var(--talaria-bg-alt);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+  box-shadow: none;
+  margin: 0.4em 0;
+}
+
+.reveal pre code {
+  display: block;
+  font-size: 0.95em;
+  line-height: 1.35;
+  max-height: none !important;
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  padding: 0.5em 0.7em;
 }
 
 .reveal code {
@@ -61,7 +81,11 @@
 /* Lists */
 .reveal ul, .reveal ol {
   display: block;
-  line-height: 1.8;
+  line-height: 1.55;
+}
+
+.reveal li {
+  font-size: 0.98em;
 }
 
 .reveal li {

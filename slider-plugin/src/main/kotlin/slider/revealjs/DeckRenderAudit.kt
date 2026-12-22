@@ -14,6 +14,9 @@ enum class DeckRenderFindingCode {
     RTL_DIRECTION_UNEXPECTED,
     HEADING_HIERARCHY,
     MISSING_HTML_LANG,
+    CODE_LINE_TOO_LONG,
+    CODE_BLOCK_TOO_TALL,
+    SLIDE_CONTENT_TOO_DENSE,
 }
 
 data class DeckRenderFinding(
@@ -78,6 +81,7 @@ object DeckRenderAudit {
         auditHeadings(html, sourceAdoc, findings)
         auditNotes(html, sourceAdoc, findings)
         auditDirection(htmlFileName, html, sourceAdoc, findings)
+        if (sourceAdoc != null) findings += DeckContentBudget.audit(sourceAdoc)
         return DeckRenderAuditReport(htmlFileName, findings)
     }
 
