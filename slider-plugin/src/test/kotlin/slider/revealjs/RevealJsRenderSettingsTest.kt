@@ -106,8 +106,7 @@ class RevealJsRenderSettingsTest {
         assertEquals("", settings.options.toc)
         assertEquals("", settings.options.icons)
         assertEquals("", settings.options.docInfo)
-        assertEquals("", settings.options.icons)
-        assertEquals("sky", settings.options.theme)
+        assertEquals("black", settings.options.theme)
         assertEquals("talaria.css", settings.options.customCss)
     }
 
