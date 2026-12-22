@@ -1,4 +1,6 @@
 = INDEX — Slider Gradle
+_Derniere mise a jour_ : 2026-12-22 — Session **120** — **Audit RTL/notes/dashboard** : RTL par deck (directive ou variante `_ar/_fa/_ur`), notes `====`/paragraphe ignorées par le budget, `index.html` exclu de l'audit, mention historique `MEM-SLD-1` annotée ; CI `Full Tests` `51123069301` verte (85,61 %). Reste **57 findings de densité legacy** tracés `SLD-LEGACY-DECKS` ; decks Bakery `OK`. Rapport `.agents/sessions/120-audit-rtl-notes-legacy.adoc`._
+
 _Derniere mise a jour_ : 2026-12-22 — Session **119** — **Budget de contenu calibré** : `DeckContentBudget` pondéré en pixels (hauteur utile 541,85 px, prose 63 px, code 29,63 px, wrap 42/64 chars, `MAX_CODE_LINES_PER_BLOCK` dérivé = 16) ; `DeckContentBudgetTest` 8 UT ; decks Bakery scindés et audités `OK` ; CI `Full Tests` `51117238781` verte (85,53 %). Rapport `.agents/sessions/119-slide-budget-geometry.adoc`._
 
 _Derniere mise a jour_ : 2026-12-22 — Session **118** — **SLD-RENDER-FIT** : contraintes générales de cadrage des slides — thème `talaria.css` sans scrollbar sur `pre/code` + budget typographique, `DeckContentBudget` dans `auditDeckRender` (`CODE_LINE_TOO_LONG`, `CODE_BLOCK_TOO_TALL`, `SLIDE_CONTENT_TOO_DENSE`), tests `ThemeCssContractTest`/`DeckContentBudgetTest` ; CI `Full Tests` `51111100048` verte (85,51 %). Rapport `.agents/sessions/118-slide-fit-constraints.adoc`._

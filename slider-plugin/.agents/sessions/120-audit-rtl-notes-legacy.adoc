@@ -1,0 +1,49 @@
+= Session 120 — Audit : RTL par deck, notes multi-délimiteurs, dashboard exclu, legacy tracé
+:session: 120
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: correctifs système / dette legacy
+
+== Mission
+
+Traiter les points restants après S-119 : note historique périmée dans
+`PROMPT_REPRISE`, findings `auditDeckRender` (RTL, notes, dashboard, decks
+legacy).
+
+== Livré
+
+* **RTL par deck (correctif système)** : `RevealJsDeckPipeline` détecte le
+  `:revealjs_direction: rtl` du source **ou** la langue RTL du nom de variante
+  (`_ar`/`_fa`/`_ur`) et ajoute `revealjs_rtl=true` à la requête du deck —
+  les 9 findings `RTL_DIRECTION_MISSING` disparaissent ; test
+  `RevealJsDeckPipelineTest`.
+* **`DeckContentBudget`** : reconnaissance des blocs de notes `====`, `--`,
+  `.notes` et des notes d'un paragraphe (sans délimiteur) — élimine les faux
+  positifs de densité (capsule-plugin, understand-gradle, kotlin-intro) ;
+  tests étendus (`equals block note`, `one-paragraph note`).
+* **`DeckRenderAuditRunner`** : seuls les HTML adossés à un `.adoc` sont
+  audités (`index.html` dashboard n'est pas une slide) ; test
+  `skips dashboard shells...`.
+* **`PROMPT_REPRISE.adoc`** : la mention historique « `MEM-SLD-1` à faire »
+  (bloc S-108) est annotée « résolu depuis par le train `0.0.257` ».
+* **CI** : `Full Tests` `51123069301` verte, couverture **85,61 %**.
+
+== Reste : dette de contenu legacy (tracée)
+
+`auditDeckRender` sur le root ne signale plus que **57 findings de densité**
+sur des decks historiques (contenu réellement trop dense pour 960×700) :
+
+* `kotlin-coroutines-zero_fr-deck` (14), `kotlin-coroutines-zero-deck` (10),
+  `understand-gradle_ne-deck` (11), `understand-gradle_en-deck` (11),
+  `kotlin-intro-deck` (5), `kotlin-intro-zero-deck` (2),
+  `understand-gradle_fr-deck` (1), `revealjs-upgrade-demo_en-deck` (1),
+  `example-deck` (1), `kotlin-coroutines-deck` (NO_SLIDES, fichier garbage).
+* Les deux decks `bakery-gh-pages_{fr,en}-deck` restent **OK**.
+* À traiter par découpage de slides sous l'EPIC `SLD-LEGACY-DECKS` (aucun
+  masquage : les findings restent visibles, audit advisory non bloquant).
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/revealjs/{DeckContentBudget,DeckRenderAuditRunner,RevealJsDeckPipeline}.kt`
+* `slider-plugin/src/test/kotlin/slider/revealjs/{DeckContentBudgetTest,DeckRenderAuditRunnerTest,RevealJsDeckPipelineTest}.kt`
+* `slider-plugin/.agents/PROMPT_REPRISE.adoc`, `BACKLOG.adoc`

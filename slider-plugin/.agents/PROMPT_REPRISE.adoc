@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 120 — Audit : RTL par deck, notes multi-délimiteurs, dashboard exclu (2026-12-22)
+
+* RTL par deck (`:revealjs_direction: rtl` ou nom de variante `_ar/_fa/_ur`)
+  appliqué dans `RevealJsDeckPipeline` → 9 findings RTL soldés.
+* `DeckContentBudget` : notes `====`/`--`/`.notes`/paragraphe ignorées
+  (faux positifs éliminés) ; `DeckRenderAuditRunner` ignore `index.html`
+  sans `.adoc` ; mention historique `MEM-SLD-1` annotée.
+* CI `Full Tests` `51123069301` verte (couverture **85,61 %**).
+* Reste : **57 findings de densité legacy** sur 9 decks historiques
+  (`kotlin-coroutines-zero*`, `understand-gradle*`, `kotlin-intro*`,
+  `revealjs-upgrade-demo`, `example-deck`, `kotlin-coroutines-deck`) —
+  tracés `SLD-LEGACY-DECKS` ; les decks Bakery sont `OK`.
+* Rapport `.agents/sessions/120-audit-rtl-notes-legacy.adoc`.
+
 == Session 119 — Budget de contenu calibré sur la géométrie du thème (2026-12-22)
 
 * `DeckContentBudget` remplacé par un budget pondéré en pixels : hauteur utile

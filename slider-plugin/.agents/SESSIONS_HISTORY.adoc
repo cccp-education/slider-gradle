@@ -1,5 +1,13 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 120 (2026-12-22) — Audit RTL/notes/dashboard + legacy tracé ✅ TERMINÉ
+
+* RTL par deck (directive/variante) ; notes `====`/paragraphe ignorées dans
+  le budget ; `index.html` exclu ; mention `MEM-SLD-1` historique annotée.
+* CI `Full Tests` `51123069301` verte (85,61 %) ; reste 57 findings legacy
+  tracés `SLD-LEGACY-DECKS`.
+* Rapport `.agents/sessions/120-audit-rtl-notes-legacy.adoc`.
+
 == Session 119 (2026-12-22) — Budget de contenu calibré sur la géométrie du thème ✅ TERMINÉ
 
 * `DeckContentBudget` pondéré en pixels (541,85 px utiles, prose 63 px, code
