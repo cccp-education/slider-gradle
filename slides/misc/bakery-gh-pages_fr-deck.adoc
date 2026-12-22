@@ -43,7 +43,7 @@ Ne commitez jamais ce fichier ni votre token.
 --
 
 [.slide,data-transition="slide"]
-== Ajouter le plugin
+== Ajouter le plugin : dépôts
 
 [source,kotlin]
 ----
@@ -55,7 +55,19 @@ pluginManagement {
         mavenLocal()
     }
 }
+----
 
+[NOTE.speaker]
+--
+Le plugin est publié sur Maven Central et le Gradle Plugin Portal.
+mavenLocal permet de tester une version construite localement.
+--
+
+[.slide,data-transition="slide"]
+== Ajouter le plugin : configuration
+
+[source,kotlin]
+----
 // build.gradle.kts
 plugins {
     id("education.cccp.bakery") version "0.0.85"
@@ -69,7 +81,6 @@ bakery {
 
 [NOTE.speaker]
 --
-Le plugin est publié sur Maven Central et le Gradle Plugin Portal.
 Le bloc bakery pointe vers site.yml et fixe la langue de référence.
 Sans configPath valide, le plugin reste en mode scaffold uniquement.
 --

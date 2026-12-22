@@ -1,60 +1,83 @@
 package slider.revealjs
 
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+
 /**
  * Deterministic content-budget guard for generated slides (no browser, no I/O
- * beyond the deck source text). Complements the HTML structure/a11y audit and
- * the optional Playwright contrast/overflow measurement: it catches the two
- * presentation defects that break the frame regardless of engine — code lines
- * too long / blocks too tall, and slides with too much visible content.
+ * beyond the deck source text).
  *
- * Budgets are intentionally tolerant (they guard the frame, not style):
- * the bundled theme wraps code lines and keeps readable compact typography.
+ * The budget is calibrated on the rendered slide geometry and the bundled
+ * theme metrics:
+ * - Reveal frame 960×700 (renderer defaults), base font 42px;
+ * - slide padding 1.2rem vertical (2 × 19.2px), h2 1.9em (1.25 line-height + 20px);
+ * - prose line 1em × 1.5 = 63px; code line 0.55 × 0.95 × 1.35 ≈ 29.6px;
+ * - wrapping is estimated from the usable width (42 prose chars / 64 code chars
+ *   per rendered line), and a code block pays its padding/border/margin once.
+ *
+ * `MAX_CODE_LINES_PER_BLOCK` is derived from that geometry (~16 rendered code
+ * lines alone on a slide with its heading), so a block can never exceed the
+ * frame once scrollbars are disabled by the theme.
  */
 object DeckContentBudget {
+    const val SLIDE_HEIGHT_PX: Double = 700.0
+    const val BASE_FONT_PX: Double = 42.0
+    const val SLIDE_PADDING_V_PX: Double = 2 * 1.2 * 16.0
+    const val TITLE_BLOCK_PX: Double = 1.9 * BASE_FONT_PX * 1.25 + 20.0
+    const val AVAILABLE_CONTENT_PX: Double = SLIDE_HEIGHT_PX - SLIDE_PADDING_V_PX - TITLE_BLOCK_PX
+    const val TEXT_LINE_PX: Double = BASE_FONT_PX * 1.5
+    const val CODE_LINE_PX: Double = BASE_FONT_PX * 0.55 * 0.95 * 1.35
+    const val CODE_BLOCK_OVERHEAD_PX: Double =
+        (0.5 * BASE_FONT_PX * 0.55 * 0.95 * 2) + 2.0 + (0.4 * BASE_FONT_PX * 0.55 * 2)
+    const val PROSE_CHARS_PER_LINE: Int = 42
+    const val CODE_CHARS_PER_LINE: Int = 64
     const val MAX_CODE_LINE_LENGTH: Int = 100
-    const val MAX_CODE_LINES_PER_BLOCK: Int = 24
-    const val MAX_VISIBLE_LINES_PER_SLIDE: Int = 24
+    val MAX_CODE_LINES_PER_BLOCK: Int =
+        ((AVAILABLE_CONTENT_PX - CODE_BLOCK_OVERHEAD_PX) / CODE_LINE_PX).toInt().coerceAtLeast(1)
 
     fun audit(sourceAdoc: String): List<DeckRenderFinding> {
         val findings = mutableListOf<DeckRenderFinding>()
-        val lines = sourceAdoc.lines()
-        var currentSlide = "(title)"
-        var visibleLines = 0
-        var codeLines = 0
+        var currentSlide = ""
+        var seenSlide = false
+        var usedHeight = 0.0
+        var renderedCodeLines = 0
         var inListing = false
         var inSpeakerNote = false
         var awaitingSpeakerNoteStart = false
 
         fun finalizeSlide() {
-            if (inListing && codeLines > MAX_CODE_LINES_PER_BLOCK) {
+            if (!seenSlide) return
+            if (inListing && renderedCodeLines > MAX_CODE_LINES_PER_BLOCK) {
                 findings +=
                     DeckRenderFinding(
                         DeckRenderFindingCode.CODE_BLOCK_TOO_TALL,
-                        "slide '$currentSlide' has $codeLines code lines (max $MAX_CODE_LINES_PER_BLOCK)",
+                        "slide '$currentSlide' needs $renderedCodeLines rendered code lines (max $MAX_CODE_LINES_PER_BLOCK)",
                     )
             }
-            if (visibleLines > MAX_VISIBLE_LINES_PER_SLIDE) {
+            if (usedHeight > AVAILABLE_CONTENT_PX) {
                 findings +=
                     DeckRenderFinding(
                         DeckRenderFindingCode.SLIDE_CONTENT_TOO_DENSE,
-                        "slide '$currentSlide' has $visibleLines visible lines (max $MAX_VISIBLE_LINES_PER_SLIDE)",
+                        "slide '$currentSlide' needs ${usedHeight.roundToInt()}px (max ${AVAILABLE_CONTENT_PX.roundToInt()}px)",
                     )
             }
-            visibleLines = 0
-            codeLines = 0
+            usedHeight = 0.0
+            renderedCodeLines = 0
             inListing = false
             inSpeakerNote = false
             awaitingSpeakerNoteStart = false
         }
 
-        lines.forEachIndexed { index, raw ->
+        sourceAdoc.lines().forEachIndexed { index, raw ->
             val line = raw.trimEnd()
             val trimmed = line.trim()
             if (trimmed.startsWith("== ")) {
                 finalizeSlide()
+                seenSlide = true
                 currentSlide = trimmed.removePrefix("== ").trim()
                 return@forEachIndexed
             }
+            if (!seenSlide) return@forEachIndexed
             if (trimmed.isEmpty()) return@forEachIndexed
             if (!inSpeakerNote && !awaitingSpeakerNoteStart && trimmed == "[NOTE.speaker]") {
                 awaitingSpeakerNoteStart = true
@@ -71,26 +94,28 @@ object DeckContentBudget {
                 if (trimmed == "--") inSpeakerNote = false
                 return@forEachIndexed
             }
-            if (!inListing && trimmed.startsWith("----") && trimmed.toSet() == setOf('-')) {
+            if (!inListing && trimmed.length >= 4 && trimmed.all { it == '-' }) {
                 inListing = true
-                codeLines = 0
+                renderedCodeLines = 0
+                usedHeight += CODE_BLOCK_OVERHEAD_PX
                 return@forEachIndexed
             }
             if (inListing) {
-                if (trimmed.startsWith("----") && trimmed.toSet() == setOf('-')) {
-                    if (codeLines > MAX_CODE_LINES_PER_BLOCK) {
+                if (trimmed.length >= 4 && trimmed.all { it == '-' }) {
+                    if (renderedCodeLines > MAX_CODE_LINES_PER_BLOCK) {
                         findings +=
                             DeckRenderFinding(
                                 DeckRenderFindingCode.CODE_BLOCK_TOO_TALL,
-                                "slide '$currentSlide' has $codeLines code lines (max $MAX_CODE_LINES_PER_BLOCK)",
+                                "slide '$currentSlide' needs $renderedCodeLines rendered code lines (max $MAX_CODE_LINES_PER_BLOCK)",
                             )
                     }
-                    codeLines = 0
+                    renderedCodeLines = 0
                     inListing = false
                     return@forEachIndexed
                 }
-                codeLines++
-                visibleLines++
+                val wrapped = ceil(line.length.toDouble() / CODE_CHARS_PER_LINE).toInt().coerceAtLeast(1)
+                renderedCodeLines += wrapped
+                usedHeight += wrapped * CODE_LINE_PX
                 if (line.length > MAX_CODE_LINE_LENGTH) {
                     findings +=
                         DeckRenderFinding(
@@ -100,11 +125,11 @@ object DeckContentBudget {
                 }
                 return@forEachIndexed
             }
-            // Skip attributes, block roles and comments — they render nothing.
             if (trimmed.startsWith(":") || trimmed.startsWith("[") || trimmed.startsWith("//")) {
                 return@forEachIndexed
             }
-            visibleLines++
+            val wrapped = ceil(line.length.toDouble() / PROSE_CHARS_PER_LINE).toInt().coerceAtLeast(1)
+            usedHeight += wrapped * TEXT_LINE_PX
         }
         finalizeSlide()
         return findings
