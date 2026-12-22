@@ -144,20 +144,8 @@ object RagManager {
      * was resolved from the Docker API after container start — no hardcoded
      * value, no env variable lookup needed here.
      */
-    private fun buildStore(pgService: PgVectorService): PgVectorEmbeddingStore {
-        // The pgvector Docker container has no SSL configured.
-        // The PostgreSQL JDBC driver negotiates SSL by default → EOFException.
-        // PgVectorEmbeddingStore.builder() uses PGSimpleDataSource internally
-        // with no way to pass sslmode. We override it via the system properties
-        // recognised by the JDBC driver for new connections.
-        //
-        // The properties are scoped to the builder call and restored afterwards
-        // so the JVM-wide driver defaults are never mutated globally.
-        val previousSsl = System.getProperty("ssl")
-        val previousSslMode = System.getProperty("sslmode")
-        return try {
-            System.setProperty("ssl", "false")
-            System.setProperty("sslmode", "disable")
+    private fun buildStore(pgService: PgVectorService): PgVectorEmbeddingStore =
+        RagJdbcProperties.withSslDisabled {
             PgVectorEmbeddingStore
                 .builder()
                 .host("localhost")
@@ -170,18 +158,7 @@ object RagManager {
                 .createTable(true)
                 .dropTableFirst(false)
                 .build()
-        } finally {
-            restoreSystemProperty("ssl", previousSsl)
-            restoreSystemProperty("sslmode", previousSslMode)
         }
-    }
-
-    private fun restoreSystemProperty(
-        key: String,
-        previous: String?,
-    ) {
-        if (previous == null) System.clearProperty(key) else System.setProperty(key, previous)
-    }
 
     // -------------------------------------------------------------------------
     // Incremental indexation

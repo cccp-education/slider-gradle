@@ -1,6 +1,5 @@
 package slider.ai
 
-import com.fasterxml.jackson.module.kotlin.readValue
 import dev.langchain4j.data.message.SystemMessage
 import dev.langchain4j.data.message.UserMessage
 import org.gradle.api.tasks.TaskAction
@@ -92,26 +91,31 @@ abstract class ProposeDeckContextTask : RagTask() {
 
         // Author: -Pauthor.name / -Pauthor.email
         // Falls back to git config user.name / user.email if not provided
-        val authorName =
-            project.findProperty("author.name") as? String
-                ?: runCatching {
-                    ProcessBuilder("git", "config", "user.name")
-                        .directory(project.projectDir)
-                        .start()
-                        .inputStream
-                        .bufferedReader()
-                        .readLine()
-                }.getOrNull() ?: "Unknown"
-        val authorEmail =
-            project.findProperty("author.email") as? String
-                ?: runCatching {
-                    ProcessBuilder("git", "config", "user.email")
-                        .directory(project.projectDir)
-                        .start()
-                        .inputStream
-                        .bufferedReader()
-                        .readLine()
-                }.getOrNull() ?: "unknown@example.com"
+        val gitName =
+            runCatching {
+                ProcessBuilder("git", "config", "user.name")
+                    .directory(project.projectDir)
+                    .start()
+                    .inputStream
+                    .bufferedReader()
+                    .readLine()
+            }.getOrNull()
+        val gitEmail =
+            runCatching {
+                ProcessBuilder("git", "config", "user.email")
+                    .directory(project.projectDir)
+                    .start()
+                    .inputStream
+                    .bufferedReader()
+                    .readLine()
+            }.getOrNull()
+        val (authorName, authorEmail) =
+            AuthorResolver.resolve(
+                explicitName = project.findProperty("author.name") as? String,
+                explicitEmail = project.findProperty("author.email") as? String,
+                gitName = gitName,
+                gitEmail = gitEmail,
+            )
 
         val outputPath =
             project.findProperty("output") as? String
@@ -135,13 +139,7 @@ abstract class ProposeDeckContextTask : RagTask() {
         println("🤖 [LLM] Proposing DeckContext…")
         val rawJson = model.chat(listOf(systemMsg, userMsg)).aiMessage().text()
 
-        val ctx: DeckContext =
-            runCatching {
-                val clean = LlmResponseCleaner.stripCodeFence(rawJson)
-                yamlMapper.readValue<DeckContext>(clean)
-            }.getOrElse { e ->
-                error("LLM returned invalid JSON for DeckContext: ${e.message}\nRaw response:\n$rawJson")
-            }
+        val ctx: DeckContext = DeckContextParser.parseJson(rawJson)
 
         val outputFile =
             project.layout.projectDirectory.asFile
@@ -188,10 +186,7 @@ abstract class GenerateDeckTask : RagTask() {
                         "Usage: ./gradlew generateDeck -Pdeck.context=slides/misc/my-deck-context.yml",
                 )
 
-        val ctx: DeckContext =
-            File(contextPath)
-                .also { require(it.exists()) { "Deck context file not found: $contextPath" } }
-                .let { yamlMapper.readValue(it, DeckContext::class.java) }
+        val ctx: DeckContext = DeckContextParser.parseYamlFile(File(contextPath))
 
         val provider = project.aiProvider
         println("🎨 [2/2] generateDeck — provider: $provider — context: $contextPath")

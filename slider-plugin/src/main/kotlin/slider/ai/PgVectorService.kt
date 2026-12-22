@@ -139,9 +139,15 @@ abstract class PgVectorService :
         ensureImagePresent(image)
 
         // Create container — bind internal 5432 to a random host port (0)
-        val pgPort = ExposedPort.tcp(INTERNAL_PORT)
+        val pgPort = ExposedPort.tcp(PgVectorSpec.INTERNAL_PORT)
         val portBinding = Ports().also { it.bind(pgPort, Ports.Binding.bindPort(0)) }
 
+        val env =
+            PgVectorSpec.environment(
+                database = parameters.database.get(),
+                user = parameters.user.get(),
+                password = parameters.password.get(),
+            )
         val container: CreateContainerResponse =
             docker
                 .createContainerCmd(image)
@@ -151,11 +157,8 @@ abstract class PgVectorService :
                         .newHostConfig()
                         .withPortBindings(portBinding)
                         .withAutoRemove(true), // container removed as soon as it stops
-                ).withEnv(
-                    "POSTGRES_DB=${parameters.database.get()}",
-                    "POSTGRES_USER=${parameters.user.get()}",
-                    "POSTGRES_PASSWORD=${parameters.password.get()}",
-                ).exec()
+                ).withEnv(env)
+                .exec()
 
         containerId = container.id
         docker.startContainerCmd(containerId).exec()
@@ -166,11 +169,8 @@ abstract class PgVectorService :
                 .inspectContainerCmd(containerId)
                 .exec()
                 .networkSettings.ports.bindings
-        port = bindings[pgPort]
-            ?.firstOrNull()
-            ?.hostPortSpec
-            ?.toIntOrNull()
-            ?: error("[PgVectorService] Could not resolve mapped port for container $containerId")
+        val hostPortSpec = bindings[pgPort]?.firstOrNull()?.hostPortSpec
+        port = PgVectorSpec.resolveHostPort(hostPortSpec, containerId)
 
         println("🐘 [PgVectorService] Container started — pgvector available at localhost:$port")
 
@@ -268,8 +268,6 @@ abstract class PgVectorService :
     // -------------------------------------------------------------------------
 
     companion object {
-        private const val INTERNAL_PORT = 5432
-
         /** Default parameter values — mirrors docker-compose.yml. */
         const val DEFAULT_IMAGE = "pgvector/pgvector:pg17"
         const val DEFAULT_DATABASE = "slider_rag"
