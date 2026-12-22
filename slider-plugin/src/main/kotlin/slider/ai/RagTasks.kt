@@ -1,16 +1,12 @@
 package slider.ai
 
-import dev.langchain4j.data.message.SystemMessage
-import dev.langchain4j.data.message.UserMessage
+import org.gradle.api.Project
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 import slider.DeckContext
-import slider.SliderConfig.yamlMapper
 import slider.SliderPlugin.SliderExtension
 import slider.ai.AssistantManager.aiProvider
 import slider.ai.AssistantManager.resolveModel
-import slider.i18n.I18nConfigResolver
-import java.io.File
 
 // =============================================================================
 // ReindexRagTask
@@ -61,95 +57,28 @@ abstract class ProposeDeckContextTask : RagTask() {
     fun run() {
         val pgService = service()
 
-        val subject =
-            project.findProperty("subject") as? String
-                ?: error(
-                    "Missing required property -Psubject.\n" +
-                        "Usage: ./gradlew proposeDeckContext -Psubject=\"Introduction to Kotlin\"",
-                )
-
-        // Language: cascade 5 couches — CLI -Planguage > gradle.properties > DSL > deck-context.yml > default "fr"
         val ext = project.extensions.findByType(SliderExtension::class.java)
-        val cliProps =
-            mapOf<String, String>(
-                "language" to ((project.findProperty("language") as? String) ?: ""),
-            ).filterValues { it.isNotBlank() }
-        val gradleProps =
-            mapOf<String, String>(
-                "language" to ((project.findProperty("language") as? String) ?: ""),
-            ).filterValues { it.isNotBlank() }
-        val i18nConfig =
-            I18nConfigResolver.resolve(
-                cliProps = cliProps,
-                gradleProperties = gradleProps,
+        val inputs =
+            ProposeDeckInputsResolver.resolve(
+                subjectProperty = project.findProperty("subject") as? String,
+                languageProperty = project.findProperty("language") as? String,
                 dslLanguage = ext?.language?.orNull ?: "",
-                dslSupportedLanguages = emptyList(),
-                yamlLanguageCode = null,
-                defaultLanguage = "fr",
+                authorNameProperty = project.findProperty("author.name") as? String,
+                authorEmailProperty = project.findProperty("author.email") as? String,
+                gitName = project.gitConfig("user.name"),
+                gitEmail = project.gitConfig("user.email"),
+                outputOverride = project.findProperty("output") as? String,
             )
-        val language = i18nConfig.activeLanguage
-
-        // Author: -Pauthor.name / -Pauthor.email
-        // Falls back to git config user.name / user.email if not provided
-        val gitName =
-            runCatching {
-                ProcessBuilder("git", "config", "user.name")
-                    .directory(project.projectDir)
-                    .start()
-                    .inputStream
-                    .bufferedReader()
-                    .readLine()
-            }.getOrNull()
-        val gitEmail =
-            runCatching {
-                ProcessBuilder("git", "config", "user.email")
-                    .directory(project.projectDir)
-                    .start()
-                    .inputStream
-                    .bufferedReader()
-                    .readLine()
-            }.getOrNull()
-        val (authorName, authorEmail) =
-            AuthorResolver.resolve(
-                explicitName = project.findProperty("author.name") as? String,
-                explicitEmail = project.findProperty("author.email") as? String,
-                gitName = gitName,
-                gitEmail = gitEmail,
-            )
-
-        val outputPath =
-            project.findProperty("output") as? String
-                ?: DeckOutputPaths.defaultContextPath(subject)
-
         val provider = project.aiProvider
-        println("🔍 [1/2] proposeDeckContext — provider: $provider — subject: \"$subject\" — lang: $language")
-
-        println("📚 [RAG] Retrieving relevant context chunks…")
-        val ragContext = RagManager.run { project.retrieve(subject, pgService) }
-        if (ragContext.isNotEmpty()) {
-            println("📚 [RAG] ${ragContext.lines().size} lines of context retrieved.")
-        } else {
-            println("⚠️  [RAG] No relevant chunks found — proceeding without RAG context.")
-        }
-
         val model = project.resolveModel(provider, llmService)
-        val systemMsg = SystemMessage.from(AssistantManager.PromptManager.contextSystemPrompt)
-        val userMsg = UserMessage.from(AssistantManager.PromptManager.contextUserMessage(subject, language, authorName, authorEmail, ragContext))
-
-        println("🤖 [LLM] Proposing DeckContext…")
-        val rawJson = model.chat(listOf(systemMsg, userMsg)).aiMessage().text()
-
-        val ctx: DeckContext = DeckContextParser.parseJson(rawJson)
-
-        val outputFile =
-            project.layout.projectDirectory.asFile
-                .resolve(outputPath)
-        outputFile.parentFile.mkdirs()
-        outputFile.writeText(yamlMapper.writeValueAsString(ctx))
-
-        println("✅ [1/2] DeckContext written → ${outputFile.absolutePath}")
-        println("   Review and adjust the file, then run:")
-        println("   ./gradlew generateDeck -Pdeck.context=$outputPath -Pai.provider=$provider")
+        ProposeDeckFlow.run(
+            projectDir = project.layout.projectDirectory.asFile,
+            inputs = inputs,
+            provider = provider,
+            ragLookup = { subject -> RagManager.run { project.retrieve(subject, pgService) } },
+            chat = ChatModelRagChat(model),
+            log = ::println,
+        )
     }
 }
 
@@ -178,41 +107,31 @@ abstract class GenerateDeckTask : RagTask() {
     @TaskAction
     fun run() {
         val pgService = service()
-
         val contextPath =
             project.findProperty("deck.context") as? String
                 ?: error(
                     "Missing required property -Pdeck.context.\n" +
                         "Usage: ./gradlew generateDeck -Pdeck.context=slides/misc/my-deck-context.yml",
                 )
-
-        val ctx: DeckContext = DeckContextParser.parseYamlFile(File(contextPath))
-
         val provider = project.aiProvider
-        println("🎨 [2/2] generateDeck — provider: $provider — context: $contextPath")
-
-        println("📚 [RAG] Retrieving AsciiDoc syntax examples…")
-        val ragContext =
-            RagManager.run {
-                project.retrieve("AsciiDoc Reveal.js slide syntax ${ctx.subject}", pgService)
-            }
-        if (ragContext.isNotEmpty()) {
-            println("📚 [RAG] ${ragContext.lines().size} lines of AsciiDoc examples retrieved.")
-        } else {
-            println("⚠️  [RAG] No relevant chunks found — relying on system prompt only.")
-        }
-
         val model = project.resolveModel(provider, llmService)
-        val systemMsg = SystemMessage.from(AssistantManager.PromptManager.deckSystemPrompt)
-        val userMsg = UserMessage.from(AssistantManager.PromptManager.deckUserMessage(ctx, ragContext))
-
-        println("🤖 [LLM] Generating deck…")
-        val adocContent = model.chat(listOf(systemMsg, userMsg)).aiMessage().text()
-
-        val outputFile = DeckOutputPaths.deckFile(project.layout.projectDirectory.asFile, ctx.outputFile)
-        outputFile.parentFile.mkdirs()
-        outputFile.writeText(adocContent)
-
-        println("✅ [2/2] Deck generated → ${outputFile.absolutePath}")
+        GenerateDeckFlow.run(
+            projectDir = project.layout.projectDirectory.asFile,
+            contextPath = contextPath,
+            provider = provider,
+            ragLookup = { query -> RagManager.run { project.retrieve(query, pgService) } },
+            chat = ChatModelRagChat(model),
+            log = ::println,
+        )
     }
 }
+
+private fun Project.gitConfig(key: String): String? =
+    runCatching {
+        ProcessBuilder("git", "config", key)
+            .directory(projectDir)
+            .start()
+            .inputStream
+            .bufferedReader()
+            .readLine()
+    }.getOrNull()

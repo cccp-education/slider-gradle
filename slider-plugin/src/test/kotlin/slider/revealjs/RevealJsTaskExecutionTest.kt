@@ -29,7 +29,7 @@ class RevealJsTaskExecutionTest {
 
         val output = File(dir, "build/docs/asciidocRevealJs")
         assertThat(File(output, "slides.json")).exists()
-        assertThat(File(output, "slides.json").readText()).contains("demo.adoc")
+        assertThat(File(output, "slides.json").readText()).contains("demo.html")
         assertThat(File(output, "index.html").readText()).isEqualTo("<html>index</html>")
     }
 

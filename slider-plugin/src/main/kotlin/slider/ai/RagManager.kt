@@ -1,16 +1,11 @@
 package slider.ai
 
-import dev.langchain4j.data.document.Document
-import dev.langchain4j.data.document.DocumentSplitter
-import dev.langchain4j.data.document.Metadata
-import dev.langchain4j.data.document.splitter.DocumentSplitters
 import dev.langchain4j.data.embedding.Embedding
 import dev.langchain4j.data.segment.TextSegment
 import dev.langchain4j.model.embedding.EmbeddingModel
 import dev.langchain4j.model.embedding.onnx.allminilml6v2.AllMiniLmL6V2EmbeddingModel
 import dev.langchain4j.store.embedding.EmbeddingSearchRequest
 import dev.langchain4j.store.embedding.EmbeddingSearchResult
-import dev.langchain4j.store.embedding.filter.MetadataFilterBuilder.metadataKey
 import dev.langchain4j.store.embedding.pgvector.PgVectorEmbeddingStore
 import org.gradle.api.Project
 import java.io.File
@@ -59,15 +54,12 @@ object RagManager {
     // Constants
     // -------------------------------------------------------------------------
 
-    private const val CHUNK_SIZE = 512 // characters per chunk
-    private const val CHUNK_OVERLAP = 64 // overlap between consecutive chunks
     private const val MAX_RESULTS = 4 // chunks returned per query
     private const val MIN_SCORE = 0.65 // cosine-similarity threshold
     private const val EMBEDDING_DIM = 384 // AllMiniLmL6V2 output dimension
 
-    // Metadata keys stored alongside each chunk in pgvector
-    private const val META_SOURCE = "source" // relative file path
-    private const val META_FILE_HASH = "file_hash" // SHA-256 of file content
+    // Metadata key stored alongside each chunk in pgvector
+    private const val META_SOURCE = RagIndexing.META_SOURCE
 
     // -------------------------------------------------------------------------
     // Lazily initialised embedding model (shared across all tasks in the build)
@@ -130,7 +122,7 @@ object RagManager {
         // but not on the EmbeddingStore interface — explicit type required.
         store.removeAll()
         println("🔍 [RAG] Full re-index starting…")
-        indexSources(store, forceAll = true)
+        RagIndexing.indexSources(store, embeddingModel, projectDir, collectSources(), forceAll = true)
         println("✅ [RAG] Full re-index complete.")
     }
 
@@ -170,79 +162,8 @@ object RagManager {
             println("⚠️  [RAG] No indexable files found — RAG context will be empty.")
             return
         }
-        indexSources(store, forceAll = false)
+        RagIndexing.indexSources(store, embeddingModel, projectDir, sources, forceAll = false)
     }
-
-    private fun Project.indexSources(
-        store: PgVectorEmbeddingStore,
-        forceAll: Boolean,
-    ) {
-        val sources = collectSources()
-        val splitter: DocumentSplitter =
-            DocumentSplitters.recursive(CHUNK_SIZE, CHUNK_OVERLAP)
-        var indexed = 0
-        var skipped = 0
-
-        sources.forEach { file ->
-            val relativePath = file.relativeTo(projectDir).path
-            val fileHash = RagSources.sha256(file)
-            val text = file.readText()
-            if (text.isBlank()) return@forEach
-
-            if (!forceAll && isAlreadyIndexed(store, relativePath, fileHash)) {
-                skipped++
-                return@forEach
-            }
-
-            // Remove stale chunks for this file before re-inserting
-            runCatching {
-                store.removeAll(metadataKey(META_SOURCE).isEqualTo(relativePath))
-            }
-
-            val document =
-                Document.from(
-                    text,
-                    Metadata
-                        .from(META_SOURCE, relativePath)
-                        .put(META_FILE_HASH, fileHash),
-                )
-            val segments: List<TextSegment> = splitter.split(document)
-            val embeddings: List<Embedding> = embeddingModel.embedAll(segments).content()
-            store.addAll(embeddings, segments)
-            indexed++
-        }
-
-        when {
-            indexed > 0 && skipped > 0 ->
-                println("✅ [RAG] Indexed $indexed file(s), skipped $skipped unchanged.")
-            indexed > 0 ->
-                println("✅ [RAG] Indexed $indexed file(s).")
-            else ->
-                println("✅ [RAG] All ${sources.size} file(s) already up to date.")
-        }
-    }
-
-    private fun isAlreadyIndexed(
-        store: PgVectorEmbeddingStore,
-        filePath: String,
-        fileHash: String,
-    ): Boolean =
-        runCatching {
-            val dummyEmbedding = Embedding.from(FloatArray(EMBEDDING_DIM) { 0f })
-            val filter =
-                metadataKey(META_SOURCE)
-                    .isEqualTo(filePath)
-                    .and(metadataKey(META_FILE_HASH).isEqualTo(fileHash))
-            val request =
-                EmbeddingSearchRequest
-                    .builder()
-                    .queryEmbedding(dummyEmbedding)
-                    .maxResults(1)
-                    .minScore(-1.0)
-                    .filter(filter)
-                    .build()
-            store.search(request).matches().isNotEmpty()
-        }.getOrDefault(false)
 
     // -------------------------------------------------------------------------
     // Source collection
