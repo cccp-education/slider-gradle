@@ -55,13 +55,13 @@ class TranslateDeckSupportTest {
     ) {
         assertThatThrownBy { TranslateDeckInputs.resolve(File(dir, "missing.yml").absolutePath, null, null, "fr") }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessageContaining("translate.deckContextNotFound")
+            .hasMessageContaining("missing.yml")
 
         val context = File(dir, "demo-deck-context.yml")
         yamlMapper.writeValue(context, deck)
         assertThatThrownBy { TranslateDeckInputs.resolve(context.absolutePath, null, null, "fr") }
             .isInstanceOf(IllegalArgumentException::class.java)
-            .hasMessageContaining("translate.adocNotFound")
+            .hasMessageContaining("demo-deck.adoc")
     }
 
     @Test
