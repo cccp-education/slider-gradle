@@ -56,7 +56,20 @@ abstract class ProposeDeckContextTask : RagTask() {
     @TaskAction
     fun run() {
         val pgService = service()
+        val provider = project.aiProvider
+        val model = project.resolveModel(provider, llmService)
+        runWith(
+            ragLookup = { subject -> RagManager.run { project.retrieve(subject, pgService) } },
+            chat = ChatModelRagChat(model),
+            projectDir = project.layout.projectDirectory.asFile,
+        )
+    }
 
+    internal fun runWith(
+        ragLookup: (String) -> String,
+        chat: RagChat,
+        projectDir: java.io.File,
+    ) {
         val ext = project.extensions.findByType(SliderExtension::class.java)
         val inputs =
             ProposeDeckInputsResolver.resolve(
@@ -69,14 +82,12 @@ abstract class ProposeDeckContextTask : RagTask() {
                 gitEmail = project.gitConfig("user.email"),
                 outputOverride = project.findProperty("output") as? String,
             )
-        val provider = project.aiProvider
-        val model = project.resolveModel(provider, llmService)
         ProposeDeckFlow.run(
-            projectDir = project.layout.projectDirectory.asFile,
+            projectDir = projectDir,
             inputs = inputs,
-            provider = provider,
-            ragLookup = { subject -> RagManager.run { project.retrieve(subject, pgService) } },
-            chat = ChatModelRagChat(model),
+            provider = project.aiProvider,
+            ragLookup = ragLookup,
+            chat = chat,
             log = ::println,
         )
     }
@@ -107,20 +118,32 @@ abstract class GenerateDeckTask : RagTask() {
     @TaskAction
     fun run() {
         val pgService = service()
+        val provider = project.aiProvider
+        val model = project.resolveModel(provider, llmService)
+        runWith(
+            ragLookup = { query -> RagManager.run { project.retrieve(query, pgService) } },
+            chat = ChatModelRagChat(model),
+            projectDir = project.layout.projectDirectory.asFile,
+        )
+    }
+
+    internal fun runWith(
+        ragLookup: (String) -> String,
+        chat: RagChat,
+        projectDir: java.io.File,
+    ) {
         val contextPath =
             project.findProperty("deck.context") as? String
                 ?: error(
                     "Missing required property -Pdeck.context.\n" +
                         "Usage: ./gradlew generateDeck -Pdeck.context=slides/misc/my-deck-context.yml",
                 )
-        val provider = project.aiProvider
-        val model = project.resolveModel(provider, llmService)
         GenerateDeckFlow.run(
-            projectDir = project.layout.projectDirectory.asFile,
+            projectDir = projectDir,
             contextPath = contextPath,
-            provider = provider,
-            ragLookup = { query -> RagManager.run { project.retrieve(query, pgService) } },
-            chat = ChatModelRagChat(model),
+            provider = project.aiProvider,
+            ragLookup = ragLookup,
+            chat = chat,
             log = ::println,
         )
     }

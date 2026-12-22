@@ -28,7 +28,10 @@ abstract class SliderSmokeTask : DefaultTask() {
 
     @TaskAction
     fun smoke() {
-        val renderer = AsciidoctorJRevealJsRenderer.withBundledConverter()
+        smokeWith(AsciidoctorJRevealJsRenderer.withBundledConverter())
+    }
+
+    internal fun smokeWith(renderer: asciidoc.kernel.revealjs.RevealJsRenderer) {
         val result = SliderSmokeRunner.run(renderer, outputDir.get().asFile)
         val reportFileObj = reportFile.get().asFile
         reportFileObj.parentFile.mkdirs()

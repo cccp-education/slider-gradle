@@ -76,12 +76,27 @@ abstract class GenerateDeckPipelineTask : DefaultTask() {
         println("🎨 [pipeline] generateDeckPipeline — provider: $provider — subject: \"${inputs.subject}\" — lang: ${inputs.language}")
 
         val model = project.resolveModel(provider, llmService)
+        val outputFile =
+            execute(
+                inputs = inputs,
+                llm = ChatModelDeckLlm(model),
+                projectDir = project.layout.projectDirectory.asFile,
+                outputOverride = project.findProperty("deck.output") as? String,
+            )
+        println("✅ [pipeline] Deck generated → ${outputFile.absolutePath}")
+    }
+
+    internal fun execute(
+        inputs: PipelineDeckInputs,
+        llm: DeckLlm,
+        projectDir: java.io.File,
+        outputOverride: String?,
+    ): java.io.File {
         val graph =
             DeckPipelineGraph(
                 promptBuilder = PromptManagerDeckPromptBuilder(),
-                llm = ChatModelDeckLlm(model),
+                llm = llm,
             )
-
         val initial =
             DeckState(
                 subject = inputs.subject,
@@ -91,23 +106,19 @@ abstract class GenerateDeckPipelineTask : DefaultTask() {
                 ragContext = inputs.ragContext,
                 deckContextJson = "",
             )
-
         val result = graph.execute(initial)
-
         if (result.stage == DeckStage.FAILED) {
             error("generateDeckPipeline failed at stage ${result.stage}: ${result.error}")
         }
-
         val outputFile =
             PipelineDeckPaths.outputFile(
-                projectDir = project.layout.projectDirectory.asFile,
-                overriddenPath = project.findProperty("deck.output") as? String,
+                projectDir = projectDir,
+                overriddenPath = outputOverride,
                 subject = inputs.subject,
                 language = inputs.language,
             )
         outputFile.parentFile.mkdirs()
         outputFile.writeText(result.deckAdoc)
-
-        println("✅ [pipeline] Deck generated → ${outputFile.absolutePath}")
+        return outputFile
     }
 }

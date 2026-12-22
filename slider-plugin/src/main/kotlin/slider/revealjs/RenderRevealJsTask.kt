@@ -52,11 +52,6 @@ abstract class RenderRevealJsTask : DefaultTask() {
 
     @TaskAction
     fun render() {
-        val sourceRoot = sourceDir.get().asFile
-        val output = outputDir.get().asFile
-        output.mkdirs()
-        val requestedLanguage = language.get()
-        val resolvedLanguage = requestedLanguage.ifBlank { "en" }
         val engineId = engine.get().ifBlank { RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ }
         val renderer: RevealJsRenderer =
             if (engineId.equals(RevealJsRenderSettings.ENGINE_ASCIIIDOC_KMP, ignoreCase = true)) {
@@ -64,6 +59,15 @@ abstract class RenderRevealJsTask : DefaultTask() {
             } else {
                 AsciidoctorJRevealJsRenderer.withBundledConverter()
             }
+        renderWith(renderer)
+    }
+
+    internal fun renderWith(renderer: RevealJsRenderer) {
+        val sourceRoot = sourceDir.get().asFile
+        val output = outputDir.get().asFile
+        output.mkdirs()
+        val requestedLanguage = language.get()
+        val resolvedLanguage = requestedLanguage.ifBlank { "en" }
         val settings =
             RevealJsRenderSettings.from(
                 attributes = attributes.get(),

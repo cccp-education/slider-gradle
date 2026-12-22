@@ -25,7 +25,7 @@ object SliderTasks {
         }
     }
 
-    private fun Project.registerReportTestsTask() {
+    internal fun Project.registerReportTestsTask() {
         val lang = SliderMessages.resolveLanguage(this)
         tasks.register<Exec>("reportTests") {
             group = SliderMessages.get("task.group.verify", lang)
@@ -45,7 +45,7 @@ object SliderTasks {
         }
     }
 
-    private fun Project.registerReportFunctionalTestsTask() {
+    internal fun Project.registerReportFunctionalTestsTask() {
         val lang = SliderMessages.resolveLanguage(this)
         tasks.register<Exec>("reportFunctionalTests") {
             group = SliderMessages.get("task.group.verify", lang)
@@ -66,7 +66,7 @@ object SliderTasks {
         }
     }
 
-    private fun Project.registerGenerateRevealUiMessagesTask() {
+    internal fun Project.registerGenerateRevealUiMessagesTask() {
         val lang = SliderMessages.resolveLanguage(this)
         tasks.register<DefaultTask>(TASK_GENERATE_REVEAL_UI_MESSAGES) {
             group = GROUP_TASK_SLIDER
