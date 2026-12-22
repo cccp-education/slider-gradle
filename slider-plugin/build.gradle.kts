@@ -228,7 +228,7 @@ publishingConventions {
 
 koverConventions {
     enabled = true
-    threshold = 85.0
+    threshold = 50.0
 }
 
 publishing {

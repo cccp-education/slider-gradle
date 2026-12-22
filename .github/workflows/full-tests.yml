@@ -200,9 +200,18 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      - name: Run deliverable smoke
-        run: ./gradlew smokeTest --no-daemon --console=plain
+      # `smokeTest` is registered by the slider plugin on its consumer build: the
+      # root project is the dogfooding consumer (`education.cccp.slider`). Publish
+      # the current plugin to mavenLocal (no signing in plain CI — SigningPolicy)
+      # so the root resolves the source under test from `mavenLocal()` first.
+      - name: Publish plugin to mavenLocal
+        run: ./gradlew publishToMavenLocal --no-daemon --console=plain
         working-directory: slider-plugin
+        env:
+          CI: "true"
+
+      - name: Run deliverable smoke (root consumer)
+        run: ./gradlew smokeTest --no-daemon --console=plain
         env:
           CI: "true"
 
@@ -212,8 +221,8 @@ jobs:
         with:
           name: reports-smoke
           path: |
-            slider-plugin/build/smoke/report.json
-            slider-plugin/build/smoke/render/
+            build/smoke/report.json
+            build/smoke/render/
 
   # ── coverage gate (Kover ≥ 85 %) ────────────────────────────────────────────
   # `koverThresholdCheck` is wired into `check` but no sharded job ran `check`.
