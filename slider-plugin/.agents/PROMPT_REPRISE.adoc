@@ -1,4 +1,16 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 115 — SLD-COVERAGE-3 : revealjs, pipeline, translate (2026-12-22)
+
+* `RevealJsDeckPipeline` + `RevealJsStaticAssets` + `DeckRenderAuditRunner` +
+  `GenerateDeckPipelineSupport` (délégation des tâches) ; +18 unit
+  (`RevealJsDeckPipelineTest`, `DeckRenderAuditRunnerTest`,
+  `GenerateDeckPipelineSupportTest`, `PipelineAdaptersTest`,
+  `TranslatorManagerTest`).
+* CI : `revealjs` 48,03 % → **56,22 %**, `pipeline` 53,74 % → **72,04 %**,
+  global 62,71 % → **65,53 %** (`Full Tests` `51069339125` verte, smoke 9/9).
+* **Prochaine session : 116 — `SLD-COVERAGE-4`** (`repository`, `wiring`,
+  `scaffold`, `playwright`). Rapport `.agents/sessions/115-sld-coverage-3-revealjs-pipeline-translate.adoc`.
+
 == Session 114 — SLD-COVERAGE-2 : variantes & traduction (2026-12-22)
 
 * `DeckMaintenanceOperations` + `DeckVariantScopeResolver` + report writer
@@ -188,13 +200,13 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
 
 == Dette restante
 
-0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **62,71 %**
+0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **65,53 %**
    (gate plancher `50.0`), cible Bakery `85 %` non atteinte — `slider/ai` 30,33 %
    (US-1 ✅ S-113), `translation/variant` 71,35 % + `translation` 73,94 %
-   (US-2 ✅ S-114), `translate` 30,95 %, `playwright` 46,15 %, `revealjs`
-   48,03 %, `pipeline` 53,74 %, `repository` 57,16 %. Smoke CI 22 langues +
-   coverage job dans `full-tests.yml`, CI vertes. Contraste Playwright non
-   raccordé au rapport `auditDeckRender` (limite connue).
+   (US-2 ✅ S-114), `revealjs` 56,22 % + `pipeline` 72,04 % + `translate` 33,27 %
+   (US-3 ✅ S-115), `playwright` 46,15 %, `repository` 57,16 %. Smoke CI 22
+   langues + coverage job dans `full-tests.yml`, CI vertes. Contraste Playwright
+   non raccordé au rapport `auditDeckRender` (limite connue).
 
 1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
    `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)

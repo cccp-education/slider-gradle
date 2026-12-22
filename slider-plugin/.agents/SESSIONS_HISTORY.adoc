@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 115 (2026-12-22) — SLD-COVERAGE-3 : revealjs, pipeline, translate ✅ TERMINÉ
+
+* `RevealJsDeckPipeline` + `RevealJsStaticAssets` + `DeckRenderAuditRunner` +
+  `GenerateDeckPipelineSupport` + `PipelineAdaptersTest` + `TranslatorManagerTest`
+  (+18 unit).
+* `revealjs` 48,03 % → 56,22 %, `pipeline` 53,74 % → 72,04 %, `translate`
+  33,27 % ; global 62,71 % → **65,53 %** ; CI `Full Tests` `51069339125` verte.
+* Rapport `.agents/sessions/115-sld-coverage-3-revealjs-pipeline-translate.adoc`.
+
 == Session 114 (2026-12-22) — SLD-COVERAGE-2 : variantes & traduction ✅ TERMINÉ
 
 * `DeckMaintenanceOperations` + resolver + report writer, `TranslateDeckInputs`/

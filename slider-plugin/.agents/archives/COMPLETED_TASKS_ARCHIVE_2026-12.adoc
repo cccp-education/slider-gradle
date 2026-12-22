@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 115 — 2026-12-22 — SLD-COVERAGE-3 : revealjs, pipeline, translate
+
+* `RevealJsDeckPipeline`/`RevealJsStaticAssets`, `DeckRenderAuditRunner`,
+  `GenerateDeckPipelineSupport` (+18 unit) ; revealjs 56,22 %, pipeline 72,04 %,
+  global 65,53 % ; CI `Full Tests` `51069339125` verte.
+
 == Session 114 — 2026-12-22 — SLD-COVERAGE-2 : variantes & traduction
 
 * `DeckMaintenanceOperations` + `TranslateDeckInputs`/`TranslateDeckWriter` +

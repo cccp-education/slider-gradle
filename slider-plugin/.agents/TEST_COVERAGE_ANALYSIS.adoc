@@ -1,5 +1,11 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 115_ : `SLD-COVERAGE-3` — `RevealJsDeckPipelineTest` (4 UT),
+`DeckRenderAuditRunnerTest` (2 UT), `GenerateDeckPipelineSupportTest` (4 UT),
+`PipelineAdaptersTest` (3 UT), `TranslatorManagerTest` (5 UT) ; `revealjs`
+48,03 % → **56,22 %**, `pipeline` 53,74 % → **72,04 %**, `translate` 33,27 %,
+global 62,71 % → **65,53 %** (job `Coverage gate` `51069339125`).
+
 _Statut session 114_ : `SLD-COVERAGE-2` — `DeckMaintenanceOperationsTest` (7 UT),
 `TranslateDeckSupportTest` (4 UT), `OllamaLanguageModelAdapterTest` (3 UT) ;
 `translation/variant` 35,19 % → **71,35 %**, `translation` 51,89 % → **73,94 %**,

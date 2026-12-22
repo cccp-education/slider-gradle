@@ -1,4 +1,6 @@
 = INDEX — Slider Gradle
+_Derniere mise a jour_ : 2026-12-22 — Session **115** — **`SLD-COVERAGE-3` TERMINÉ** : `RevealJsDeckPipeline`/`RevealJsStaticAssets`, `DeckRenderAuditRunner`, `GenerateDeckPipelineSupport`, `PipelineAdaptersTest`, `TranslatorManagerTest` (+18 unit) ; `revealjs` 48,03 % → **56,22 %**, `pipeline` 53,74 % → **72,04 %**, `translate` 33,27 %, global **65,53 %** ; CI `Full Tests` `51069339125` verte. Rapport `.agents/sessions/115-sld-coverage-3-revealjs-pipeline-translate.adoc`._
+
 _Derniere mise a jour_ : 2026-12-22 — Session **114** — **`SLD-COVERAGE-2` TERMINÉ** : extraction `DeckMaintenanceOperations`/`DeckVariantScopeResolver` (6 tâches délèguent), `TranslateDeckInputs`/`TranslateDeckWriter`, `OllamaLanguageModelAdapterTest` (+14 unit) ; `translation/variant` 35,19 % → **71,35 %**, `translation` 51,89 % → **73,94 %**, global **62,71 %** ; CI `Full Tests` `51066504961` verte. Rapport `.agents/sessions/114-sld-coverage-2-variant-translation.adoc`._
 
 _Derniere mise a jour_ : 2026-12-22 — Session **113** — **`SLD-COVERAGE-1` TERMINÉ** : extraction domaine pur `slider.ai` (11 objets, +21 unit `PromptManagerTest`/`AiPureTest`/`AiTasksSupportTest`), `slider/ai` 0,91 % → **30,33 %**, couverture globale **58,04 %** ; CI `Full Tests` `51063742460` verte (smoke 9/9, coverage ≥ 50 %). Rapport `.agents/sessions/113-sld-coverage-1-ai.adoc`._

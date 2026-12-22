@@ -1,0 +1,50 @@
+= Session 115 — SLD-COVERAGE-3 : revealjs, pipeline, translate
+:session: 115
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: tests / extraction domaine
+
+== Mission
+
+`SLD-COVERAGE-3` (EPIC `SLD-COVERAGE`) : couvrir `slider/revealjs` (48,03 %),
+`slider/pipeline` (53,74 %) et `slider/translate` (30,95 %).
+
+== Livré
+
+* **`RevealJsDeckPipeline.kt`** : `render(renderer, sourceRoot, output, settings,
+  language)` (boucle de rendu triée, agrégat rendered/failures) +
+  `RevealJsStaticAssets.writeTalariaCss` ; `RenderRevealJsTask` délègue.
+  Tests `RevealJsDeckPipelineTest` (4 UT, faux `RevealJsRenderer`).
+* **`DeckRenderAuditRunner.kt`** : `run(htmlRoot, sourceRoot)` → lignes/count
+  findings (`NO_HTML` inclus) ; `AuditDeckRenderTask` délègue. Test
+  `DeckRenderAuditRunnerTest` (2 UT).
+* **`GenerateDeckPipelineSupport.kt`** : `PipelineDeckInputsResolver`
+  (subject/langue/auteur/rag, `AuthorResolver` réutilisé) +
+  `PipelineDeckPaths.outputFile` (`DeckSlug` réutilisé) ; `GenerateDeckPipelineTask`
+  délègue (slug dupliqué supprimé). Tests `GenerateDeckPipelineSupportTest` (4 UT).
+* **`PipelineAdaptersTest`** (3 UT) : `PromptManagerDeckPromptBuilder` propose/
+  generate + `ChatModelDeckLlm` (`ChatModel` fake).
+* **`TranslatorManagerTest`** (5 UT) : helpers purs legacy (`uppercaseFirstChar`,
+  `translationTasks`, prompts, catalogue).
+* **Mesure CI** : `revealjs` **48,03 % → 56,22 %**, `pipeline` **53,74 % →
+  72,04 %**, `translate` 30,95 % → 33,27 %, global **62,71 % → 65,53 %**
+  (`missed=34 115`, `covered=64 855`).
+* **CI** : `Full Tests` `51067893464` (65,46 %) puis `51069339125` (65,53 %)
+  **vertes** (`Deliverable smoke` 9/9, `Coverage gate` ≥ 50 %).
+
+== Reste
+
+* `SLD-COVERAGE-4` : `repository` (57,16 %), `wiring` (62,61 %), `scaffold`
+  (62,68 %), `playwright` (46,15 %).
+* `SLD-COVERAGE-5` : plancher `85.0` + contraste Playwright dans
+  `auditDeckRender`.
+* Classes Glue Gradle restantes (registrars/tasks) : couvertes via TestKit non
+  instrumenté, hors périmètre des extractions domaine.
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/revealjs/{RevealJsDeckPipeline,DeckRenderAuditRunner}.kt` (créés)
+* `slider-plugin/src/main/kotlin/slider/revealjs/{RenderRevealJsTask,AuditDeckRenderTask}.kt`
+* `slider-plugin/src/main/kotlin/slider/pipeline/GenerateDeckPipelineSupport.kt` (créé)
+* `slider-plugin/src/main/kotlin/slider/pipeline/GenerateDeckPipelineTask.kt`
+* `slider-plugin/src/test/kotlin/slider/{revealjs,pipeline,translate}/*Test.kt`
