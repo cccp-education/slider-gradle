@@ -1,0 +1,43 @@
+= Session 108 — Réconciliation GBL-035 (SLD-MATURITY)
+:session: 108
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: gouvernance pure (synchronisation backlog)
+
+== Mission
+
+Synchroniser le tableau de bord `SLD-MATURITY` / GBL-035 après la livraison
+cross-borough (`AK-SLD-1`, `DOC-SLD-1`, `CAP-SLD-1`, `TRN-SLD-1`,
+`RUN-SLD-1`) et la session slider S-107.
+
+== Livré
+
+* `SLD-MATURITY-3` marqué `🟡 IMPLÉMENTÉ` via `DOC-SLD-1` (document S-318,
+  `exportDeckHandout` PDF/HTML) + `RUN-SLD-1` (runner S-072,
+  `publishDeckHandout`).
+* Tableau de bord `SLD-MATURITY` (slider + BACKLOG racine) : US-0/1/2/3
+  implémentés, US-4/5 partiels, US-6 bloqué `MEM-SLD-1`.
+* Cross-borough : `AK-SLD-1` (S-016), `DOC-SLD-1` (S-318), `CAP-SLD-1` (S-248),
+  `TRN-SLD-1` (S-081), `RUN-SLD-1` (S-072) implémentés ; `MEM-SLD-1`/releases à
+  faire.
+* BACKLOG racine : ligne de mise à jour + statut `GBL-035` alignés.
+
+== Preuves
+
+* Aucun code, aucun test, aucune publication ; `git diff --check` propre ;
+  zéro secret.
+
+== Reste (hors périmètre gouvernance)
+
+* `MEM-SLD-1` : train `asciidoc-kernel 0.1.6` + catalogue/BOM + `slider 0.0.25+`
+  + `document 0.0.48+`.
+* Preuves CI des US implémentées (commits non poussés).
+* Finalisation US-4 (câblage matrice après `0.1.6`) et US-5 (multi-cible +
+  variante 22 langues) puis US-6 (dogfooding/release train).
+
+== Fichiers touchés
+
+* `.agents/BACKLOG.adoc`, `.agents/INDEX.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/108-reconciliation-gbl-035.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035)

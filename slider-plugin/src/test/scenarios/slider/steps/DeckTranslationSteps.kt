@@ -10,6 +10,11 @@ import slider.translation.DeckTranslator
 import slider.translation.LanguageModelAdapter
 import slider.translation.TranslationOutcome
 import slider.translation.TranslationRequest
+import slider.translation.variant.DeckIncompleteFinding
+import slider.translation.variant.DeckRefusalFinding
+import slider.translation.variant.DeckRepairResult
+import slider.translation.variant.DeckVariantAnalyzer
+import slider.translation.variant.DeckVariantLayout
 
 class DeckTranslationSteps : En {
     private lateinit var sourceDeck: DeckContext
@@ -18,6 +23,15 @@ class DeckTranslationSteps : En {
     private var plan: DeckTranslationPlan? = null
     private var outcome: TranslationOutcome? = null
     private var stubResponses: Map<String, String?> = emptyMap()
+    private var sourceFileName: String = ""
+    private var variantFileName: String? = null
+    private var variantLanguage: String = "en"
+    private var variantContent: String = ""
+    private var sourceContent: String = ""
+    private var defectCodes: List<String> = emptyList()
+    private var repairResult: DeckRepairResult? = null
+    private var refusals: List<DeckRefusalFinding> = emptyList()
+    private var incompleteFindings: List<DeckIncompleteFinding> = emptyList()
 
     private val validAuthor = AuthorContext(name = "Test", email = "test@example.com")
 
@@ -229,6 +243,79 @@ Welcome.
 
         Then("the outcome summary should contain {string}") { fragment: String ->
             assertThat(outcome!!.summary()).contains(fragment)
+        }
+
+        Given("source deck file {string}") { name: String ->
+            sourceFileName = name
+        }
+
+        Given("a variant in language {string} with content {string}") { lang: String, content: String ->
+            variantLanguage = lang
+            variantContent = content.replace("\\n", "\n")
+        }
+
+        Given("a source deck content {string}") { content: String ->
+            sourceContent = content.replace("\\n", "\n")
+        }
+
+        When("the variant file name for {string} is computed") { target: String ->
+            variantFileName = DeckVariantLayout.variantFileName(sourceFileName, target)
+        }
+
+        When("variant defects are analyzed") {
+            defectCodes = DeckVariantAnalyzer.defects(variantLanguage, variantContent).map { it.code.name }
+        }
+
+        When("the variant is repaired") {
+            repairResult = DeckVariantAnalyzer.repair(variantLanguage, variantContent)
+        }
+
+        When("the repaired variant is analyzed again") {
+            defectCodes = DeckVariantAnalyzer.defects(variantLanguage, repairResult!!.content).map { it.code.name }
+        }
+
+        When("variant refusals are scanned") {
+            refusals = DeckVariantAnalyzer.refusals(variantContent)
+        }
+
+        When("variant completeness is analyzed") {
+            incompleteFindings = DeckVariantAnalyzer.incomplete(sourceContent, variantContent)
+        }
+
+        Then("the variant file name should be {string}") { expected: String ->
+            assertThat(variantFileName).isEqualTo(expected)
+        }
+
+        Then("the variant should report defect {string}") { code: String ->
+            assertThat(defectCodes).contains(code)
+        }
+
+        Then("the variant should not report defect {string}") { code: String ->
+            assertThat(defectCodes).doesNotContain(code)
+        }
+
+        Then("the variant repair should report changed") {
+            assertThat(repairResult!!.changed).isTrue()
+        }
+
+        Then("the variant repair should not report changed") {
+            assertThat(repairResult!!.changed).isFalse()
+        }
+
+        Then("the repaired variant should contain {string}") { fragment: String ->
+            assertThat(repairResult!!.content).contains(fragment)
+        }
+
+        Then("the repaired variant should not contain {string}") { fragment: String ->
+            assertThat(repairResult!!.content).doesNotContain(fragment)
+        }
+
+        Then("the variant should report {int} refusal") { count: Int ->
+            assertThat(refusals).hasSize(count)
+        }
+
+        Then("the variant should report {int} incomplete findings") { count: Int ->
+            assertThat(incompleteFindings).hasSize(count)
         }
     }
 

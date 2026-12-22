@@ -1,0 +1,88 @@
+= Session 105 — SLD-MATURITY-2 : i18n 22 langues & variantes déterministes
+:session: 105
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: implémentation (domaine + tâches + tests)
+
+== Mission
+
+`SLD-MATURITY-2` (GBL-035) : parité 22 langues (`LanguageCatalog` N0) et
+maintenance déterministe des variantes de decks — tâches `scan*`/`repair*`/
+`reopen*`, delta-only, aucune écriture sur échec ou refus, labels en data,
+rapports.
+
+== Livré
+
+* `slider.translation.variant.DeckVariantLayout` — nommage unique des variantes
+  (`_<lang>-deck.adoc`) ; `DeckTranslator` délègue à ce contrat (fin de la copie
+  privée `buildOutputFile`).
+* `slider.translation.variant.DeckVariantAnalyzer` — analyseur/répareur pur :
+  * `defects(language, content)` : `EMPTY_DECK`, `MISSING_TITLE`,
+    `RTL_DIRECTION_MISSING`, `RTL_DIRECTION_UNEXPECTED` (RTL via
+    `LanguageCatalog` N0) ;
+  * `repair(language, content)` : réparation idempotente de
+    `:revealjs_direction: rtl` (ajout RTL / retrait LTR), **jamais d'écriture si
+    refus ou contenu vide** ;
+  * `refusals(content)` : marqueurs de refus LLM (EN/FR/ES + sentinelle
+    `[LLM_REFUSAL]`) avec numéro de ligne ;
+  * `incomplete(source, variant)` : titre manquant, sections < source, notes
+    d'orateur perdues.
+* 6 tâches Gradle enregistrées (`DeckMaintenanceTaskRegistrar`, groupe
+  `verification`) :
+  * `scanDeckDefects` → `build/slider/deck-maintenance/scan-deck-defects.txt` ;
+  * `repairDeckDefects` → `repair-deck-defects.txt` (delta-only, skip refusal) ;
+  * `scanDeckRefusals` → `scan-deck-refusals.txt` ;
+  * `reopenDeckRefusals` → quarantaine `.refused` + rapport ;
+  * `scanIncompleteDecks` → `scan-incomplete-decks.txt` ;
+  * `reopenIncompleteDecks` → quarantaine `.incomplete` + rapport.
+  Entrées : `-Pdeck.context=<yml>` ou `-Pdeck.source=<adoc>`, `-Pdeck.languages`
+  (CSV, défaut 22 langues moins la source), `-Pdeck.sourceLanguage`.
+* i18n : 6 clés de description de tâches ajoutées (`Messages*.properties`
+  10 langues + base), `TaskDescriptionsI18nCatalogTest` étendu ; KDoc
+  `translateDeck` aligné sur les 22 langues du `LanguageCatalog`.
+* Documentation : README racine — 6 tâches ajoutées au catalogue.
+* Tests (Local = Build, Tests = CI) :
+  * `DeckVariantAnalyzerTest` (8 UT : layout, défauts, repair RTL/LTR idempotent,
+    refus, repair bloqué sur refus, incomplete/complete) ;
+  * 5 scénarios ajoutés à `13_deck_translation.feature` + steps dans
+    `DeckTranslationSteps` (shard Translation existant, aucun nouveau runner) ;
+  * 6 descriptions ajoutées à `TaskDescriptionsI18nCatalogTest`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Limites / reste
+
+* La preuve de validité reste le **run CI du commit poussé**
+  (`SLD-MATURITY-2` = `🟡 IMPLÉMENTÉ` jusqu'au vert CI).
+* `reopen*` met en quarantaine (`.refused`/`.incomplete`) — la régénération
+  reste la responsabilité de `translateDeck` (LLM), jamais des tâches
+  déterministes.
+
+== Prochaine session
+
+**S-106** — `SLD-MATURITY-4` (rendu & accessibilité mesurés) ou `AK-SLD-1`
+(`asciidoc-kernel`) selon parallélisation pilote ; `SLD-MATURITY-3` dépend de
+`DOC-SLD-1` (document) + `RUN-SLD-1` (runner).
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/translation/variant/DeckVariantLayout.kt` (créé)
+* `slider-plugin/src/main/kotlin/slider/translation/variant/DeckVariantAnalyzer.kt` (créé)
+* `slider-plugin/src/main/kotlin/slider/translation/variant/DeckMaintenanceTasks.kt` (créé)
+* `slider-plugin/src/main/kotlin/slider/translation/DeckTranslator.kt`
+* `slider-plugin/src/main/kotlin/slider/translation/TranslateDeckTask.kt`
+* `slider-plugin/src/main/kotlin/slider/SliderTasks.kt`
+* `slider-plugin/src/main/resources/i18n/Messages*.properties`
+* `slider-plugin/src/test/kotlin/slider/translation/variant/DeckVariantAnalyzerTest.kt` (créé)
+* `slider-plugin/src/test/kotlin/slider/i18n/TaskDescriptionsI18nCatalogTest.kt`
+* `slider-plugin/src/test/features/13_deck_translation.feature`
+* `slider-plugin/src/test/scenarios/slider/steps/DeckTranslationSteps.kt`
+* `README.md` (racine slider)
+* `slider-plugin/.agents/BACKLOG.adoc`, `INDEX.adoc`, `PROMPT_REPRISE.adoc`,
+  `SESSIONS_HISTORY.adoc`, `archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `slider-plugin/.agents/sessions/105-sld-maturity-2-variantes-deterministes.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035, US-2)

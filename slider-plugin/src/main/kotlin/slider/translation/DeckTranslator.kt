@@ -2,6 +2,7 @@ package slider.translation
 
 import contracts.i18n.LanguageCatalog
 import slider.DeckContext
+import slider.translation.variant.DeckVariantLayout
 
 /**
  * Domain service that orchestrates the translation of a deck into
@@ -61,7 +62,7 @@ class DeckTranslator(
                     val translatedDeck =
                         task.sourceDeck.copy(
                             languageCode = task.to,
-                            outputFile = buildOutputFile(task.sourceDeck, task.to),
+                            outputFile = DeckVariantLayout.variantFileName(task.sourceDeck.outputFile, task.to),
                         )
                     TranslationResult.Translated(
                         targetLanguage = task.to,
@@ -72,36 +73,6 @@ class DeckTranslator(
             }
 
         return TranslationOutcome.of(results)
-    }
-
-    /**
-     * Builds the output filename for a translated deck by injecting the
-     * target language code before the `-deck.adoc` suffix.
-     *
-     * Example: `kotlin-coroutines-deck.adoc` → `kotlin-coroutines-en-deck.adoc`
-     *
-     * If the original filename already ends with `_{lang}-deck.adoc`, the
-     * language segment is replaced rather than appended.
-     */
-    private fun buildOutputFile(
-        sourceDeck: DeckContext,
-        targetLanguage: String,
-    ): String {
-        val original = sourceDeck.outputFile
-        val deckSuffix = "-deck.adoc"
-        return if (original.endsWith(deckSuffix)) {
-            val base = original.removeSuffix(deckSuffix)
-            val langPattern = Regex("_[a-zA-Z]{2}$")
-            val cleanBase =
-                if (langPattern.containsMatchIn(base)) {
-                    langPattern.replace(base, "")
-                } else {
-                    base
-                }
-            "${cleanBase}_$targetLanguage$deckSuffix"
-        } else {
-            original.replace(Regex("\\.adoc$"), "_$targetLanguage.adoc")
-        }
     }
 
     /**

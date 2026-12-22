@@ -1,0 +1,81 @@
+= Session 103 — Cadrage EPIC SLD-MATURITY (GBL-035)
+:session: 103
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: cadrage / gouvernance pure
+:commit: aucun (non demandé)
+
+== Mission
+
+Décision pilote : Bakery a atteint la maturité de référence et son cœur est gelé
+fonctionnellement ; Slider, incontournable pour l'animateur de formation, est
+porté au même ordre de maturité produit. « Attaque ce cadrage puis consomme les
+backlogs impactés par ce cadrage qui peut lui aussi concerner plusieurs
+boroughs. »
+
+== Livré
+
+* `.agents/CADRAGE_EPIC_SLD_MATURITY.adoc` — audit 8 constats (C-1→C-8),
+  12 décisions (D1→D12), 7 US `SLD-MATURITY-0→6` ~23 pts, impacts cross-borough,
+  frontières/non-objectifs, KPIs, risques, séquence.
+* `slider-plugin/.agents/BACKLOG.adoc` — section EPIC `SLD-MATURITY` ajoutée
+  (US-0 ✅ S-103, US-1→6 🟡).
+* Backlogs cross-borough consommés (entrées ajoutées, aucun code) :
+  * `asciidoc-kernel` (`AK-SLD-1` — matrice de capacités `RevealJsRenderer`) ;
+  * `document` (`DOC-SLD-1` — `exportDeckHandout`, conversion support PDF/HTML) ;
+  * `capsule` (`CAP-SLD-1` — passation deck → capsule 22 langues + smoke) ;
+  * `training` (`TRN-SLD-1` — decks validés + handout dans la chaîne formation) ;
+  * `runner` (`RUN-SLD-1` — orchestration N3 slider → document + multi-cible) ;
+  * `workspace-bom` (`MEM-SLD-1` — catalogue/BOM/train `slider 0.0.25+` +
+    `asciidoc-kernel`) ;
+  * `bakery` — référence seulement, aucun changement de code.
+* `BACKLOG.adoc` racine — `GBL-035 MATURITÉ SLIDER` ajouté (table EPICs globaux
+  actifs + section détaillée + ligne de mise à jour).
+* `INDEX.adoc`, `PROMPT_REPRISE.adoc`, `SESSIONS_HISTORY.adoc` slider mis à jour ;
+  `INDEX.adoc` des boroughs impactés annotés de l'entrée cross-borough.
+
+== Décisions clés
+
+* D1 : `bakery` est la référence, pas une dépendance (DAG N2→N2 interdit).
+* D2 : slider reste propriétaire du deck ; capsule reste propriétaire de la vidéo.
+* D3 : parité 22 langues via `i18n-contracts` (`LanguageCatalog`), RTL inclus.
+* D4 : maintenance déterministe `scan*`/`repair*`/`reopen*` avant tout LLM ;
+  aucune écriture sur échec/refus.
+* D5 : handout délégué à `document` N2, orchestré par `runner` N3.
+* D6 : contrat de rendu détenu par `asciidoc-kernel` N1 (AsciidoctorJ défaut,
+  `asciidoc-kmp` opt-in capability-gated).
+* D7 : accessibilité mesurée (rapport), rattachée à GBL-011.
+* D8 : smoke de livrable GBL-019 (fixture réelle réduite, propriété d'usage).
+* D9 : docs/version alignées sur la vérité du build (version dérivée du catalogue).
+* D10 : multi-cible Pages/Netlify via N3.
+* D11 : publication par train MEMPHIS (`0.0.25+`), jamais hors boucle.
+* D12 : séquence — US-1 → US-2 ∥ AK-SLD-1 → US-4 → DOC-SLD-1 + RUN-SLD-1 →
+  US-3 + US-5 → CAP-SLD-1 + TRN-SLD-1 → MEM-SLD-1 + US-6.
+
+== Vérifications
+
+* Aucun code production/test modifié ; aucun test lancé (Local = Build,
+  Tests = CI) ; aucune publication ; zéro secret.
+* Working trees : modifications documentaires uniquement (slides + backlogs
+  cross-borough + BACKLOG racine).
+
+== Prochaine session
+
+**S-104 — SLD-MATURITY-1** : socle preuves & documentation (README consommateur
++ plugin réalignés, Kover branché à `check`, baseline tests documentée).
+
+== Fichiers touchés
+
+* `foundry/public/slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc` (créé)
+* `foundry/public/slider-gradle/slider-plugin/.agents/BACKLOG.adoc`
+* `foundry/public/slider-gradle/slider-plugin/.agents/INDEX.adoc`
+* `foundry/public/slider-gradle/slider-plugin/.agents/PROMPT_REPRISE.adoc`
+* `foundry/public/slider-gradle/slider-plugin/.agents/SESSIONS_HISTORY.adoc`
+* `foundry/public/slider-gradle/slider-plugin/.agents/sessions/103-cadrage-sld-maturity.adoc` (créé)
+* `BACKLOG.adoc` (racine)
+* `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/BACKLOG.adoc` + `.agents/INDEX.adoc`
+* `foundry/public/document-gradle/document-plugin/BACKLOG.adoc` + `.agents/INDEX.adoc`
+* `foundry/public/capsule-gradle/capsule-plugin/BACKLOG.adoc` + `.agents/INDEX.adoc`
+* `foundry/private/training-gradle/training-plugin/BACKLOG.adoc` + `.agents/INDEX.adoc`
+* `foundry/public/runner-gradle/.agents/BACKLOG.adoc` + `.agents/INDEX.adoc`
+* `foundry/public/workspace-bom/BACKLOG.adoc` + `.agents/INDEX.adoc`

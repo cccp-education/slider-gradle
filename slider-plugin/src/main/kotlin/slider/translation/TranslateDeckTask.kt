@@ -24,8 +24,8 @@ import java.io.File
  * Gradle task: `translateDeck`
  *
  * Takes a source deck (deck-context.yml + associated .adoc file) and
- * translates it into the 10 supported languages (or a custom subset
- * via `-Ptarget.languages`).
+ * translates it into the 22 supported languages from the N0 `LanguageCatalog`
+ * (or a custom subset via `-Ptarget.languages`).
  *
  * Required properties:
  *   `-Pdeck.context=<path>`     path to the source deck-context.yml
@@ -35,7 +35,7 @@ import java.io.File
  *                               to the deck context's outputFile resolved
  *                               against slides/misc/)
  *   `-Ptarget.languages=en,zh`  comma-separated target ISO 639-1 codes
- *                               (defaults to all 10 LanguageCatalog codes)
+ *                               (defaults to all 22 LanguageCatalog codes)
  *   `-Pai.provider=<provider>`  ollama (default) | gemini | mistral | huggingface
  *
  * Usage:

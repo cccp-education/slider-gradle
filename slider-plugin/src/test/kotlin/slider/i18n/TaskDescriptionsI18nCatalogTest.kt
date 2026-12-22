@@ -41,6 +41,14 @@ class TaskDescriptionsI18nCatalogTest {
             "serveSlides",
             "translateDeck",
             "visualTest",
+            "scanDeckDefects",
+            "repairDeckDefects",
+            "scanDeckRefusals",
+            "reopenDeckRefusals",
+            "scanIncompleteDecks",
+            "reopenIncompleteDecks",
+            "auditDeckRender",
+            "smokeTest",
         ).map { "task.$it.description" }
 
     @ParameterizedTest

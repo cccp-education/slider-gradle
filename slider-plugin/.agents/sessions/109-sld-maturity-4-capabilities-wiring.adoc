@@ -1,0 +1,47 @@
+= Session 109 — SLD-MATURITY-4 suite : capacités du renderer consommées
+:session: 109
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: implémentation partielle (capacités + tests)
+
+== Mission
+
+Poursuivre `SLD-MATURITY-4` : consommer les capacités déclarées par le
+`RevealJsRenderer` sélectionné pour ne jamais transmettre une option non
+prouvée au moteur, sans attendre la publication `asciidoc-kernel 0.1.6`.
+
+== Livré
+
+* `RevealJsRenderSettings` : surcharge
+  `from(attributes, rightToLeft, buildGradleFile, capabilities: RevealJsCapabilities)` ;
+  `syntaxHighlighter`/`toc`/`icons`/`docInfo` sont blanchis quand la capacité
+  est absente (la surcharge `engine` délègue en construisant le snapshot).
+* `RenderRevealJsTask` : sélectionne le `RevealJsRenderer` avant les réglages et
+  passe `renderer.capabilities` à `RevealJsRenderSettings`.
+* Test ajouté : `an explicit capability snapshot blanks unsupported options`.
+* Aucun changement de comportement pour AsciidoctorJ (capabilities `ALL`) ni
+  pour `kmp` (mêmes options blanches qu'avant), désormais piloté par le contrat.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* `./gradlew validatePlugins` → BUILD SUCCESSFUL.
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Reste
+
+* Bascule vers `RevealJsCapabilityMatrix` (`AK-SLD-1`) et `speakerNotes`
+  après publication `asciidoc-kernel 0.1.6` (train `MEM-SLD-1`).
+* Contraste Playwright déjà couvert par `ContentRenderAssertion` ; à agréger
+  dans le rapport de rendu global si requis par GBL-011.
+
+== Fichiers touchés
+
+* `src/main/kotlin/slider/revealjs/RevealJsRenderSettings.kt`
+* `src/main/kotlin/slider/revealjs/RenderRevealJsTask.kt`
+* `src/test/kotlin/slider/revealjs/RevealJsRenderSettingsTest.kt`
+* `.agents/BACKLOG.adoc`, `.agents/INDEX.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/109-sld-maturity-4-capabilities-wiring.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / US-4)

@@ -5,13 +5,13 @@
 
 [![Maven Central](https://img.shields.io/maven-central/v/education.cccp/slider-plugin.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/education.cccp/slider-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.slider.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.slider)
-[![CI](https://img.shields.io/badge/CI-not%20configured-lightgrey?label=CI)](#)
-[![License](https://img.shields.io/github/license/cheroliv/slider-gradle?label=License)](../LICENCE)
+[![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/slider-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/slider-gradle/actions/workflows/test.yml)
+[![License](https://img.shields.io/github/license/cccp-education/slider-gradle?label=License)](../LICENCE)
 
-- **Version**: `0.0.9` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
-- **Toolchain**: Java 24+ · Kotlin 2.3.20 · Gradle 9.5.1
+- **Version**: `0.0.24` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
+- **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build**: `./gradlew asciidoctorRevealJs` · **Tests**: `./gradlew test` (JUnit5) + `cucumberTest` (Cucumber) + `functionalTest` (Gradle Test Kit)
-- **Coverage**: not measured (no Kover)
+- **Coverage**: Kover gate wired into `check` (≥ 75 %, target 85 %)
 
 🌐 Languages: **EN** | [中文](README.consommateurs/README.zh.md) | [हिन्दी](README.consommateurs/README.hi.md) | [Español](README.consommateurs/README.es.md) | [Français](README.consommateurs/README.fr.md) | [العربية](README.consommateurs/README.ar.md) | [বাংলা](README.consommateurs/README.bn.md) | [Português](README.consommateurs/README.pt.md) | [Русский](README.consommateurs/README.ru.md) | [اردو](README.consommateurs/README.ur.md)
 
@@ -26,7 +26,11 @@ a `*-deck-context.yml` for human review, then generates the final AsciiDoc deck
 enriched by project examples.
 
 It is part of the CCCP Education multi-plugin ecosystem (MIAMI borough, N2) and
-consumes `codebase-gradle` (plugin id `education.cccp.codebase` version `0.0.5`).
+consumes `codebase-gradle` (plugin id `education.cccp.codebase` version `0.0.18`)
+and the engine-neutral `asciidoc-kernel` renderer (N1, `0.1.5`).
+
+Internationalisation uses the shared N0 `i18n-contracts` `LanguageCatalog`
+(22 languages, RTL `ar`/`ur`/`fa`).
 
 ```
 subject → proposeDeckContext (RAG+LLM) → *-deck-context.yml → review → generateDeck (RAG+LLM) → <slug>_<lang>-deck.adoc → asciidoctorRevealJs → HTML deck
@@ -38,7 +42,7 @@ subject → proposeDeckContext (RAG+LLM) → *-deck-context.yml → review → g
 
 ```gradle
 plugins {
-    id("education.cccp.slider") version "0.0.9"
+    id("education.cccp.slider") version "0.0.24"
 }
 ```
 
@@ -67,28 +71,30 @@ Output is written to `build/docs/asciidocRevealJs/` (one HTML file per deck plus
 
 | Task | Group | Description |
 |------|-------|-------------|
-| `asciidoctorRevealJs`     | generate | Compile AsciiDoc sources into a Reveal.js HTML presentation (depends on `cleanBuild`). |
-| `asciidoctor`             | generate | Standard Asciidoctor HTML conversion (depends on `asciidoctorRevealJs`). |
+| `asciidoctorRevealJs`     | generate | Compile AsciiDoc sources into a Reveal.js HTML presentation via `asciidoc-kernel` (depends on `cleanBuild`). |
 | `cleanBuild`              | build    | Delete generated presentation artifacts (`slides.json`, `images/`, `.html`). |
 | `generateDashboard`       | generate | Generate `index.html` and `slides.json` listing every deck (finalises `asciidoctorRevealJs`). |
 | `serveSlides`             | info     | Serve the generated deck locally via `npx serve` (depends on `asciidoctorRevealJs`). |
-| `deploySlides`            | deploy   | Deploy generated slides to the remote Git repository configured in `slides-context.yml` (depends on `asciidoctor`). |
-| `generateCapsule`         | generate | Extract speaker notes from AsciiDoc decks into a video script under `build/capsule/`. |
+| `deploySlides`            | deploy   | Deploy generated slides to the remote Git repository configured in `slides-context.yml`. |
 | `installPlaywright`       | setup    | Install Playwright Chromium browser for visual tests. |
 | `visualTest`              | slider   | Run Playwright visual snapshot tests on generated slides. |
 | `reportTests`             | verify   | Run `check` and open the unit test report in Firefox. |
 | `reportFunctionalTests`   | verify   | Run `check` and open the functional test report in Firefox. |
-| `collectRagIndex`         | collect  | Force a full rebuild of the RAG embedding index. |
-| `generateDeckContext`     | generate | Propose a `*-deck-context.yml` for a subject using RAG + LLM (step 1/2). |
+| `reindexRag`              | slider   | Rebuild the RAG embedding index. |
+| `proposeDeckContext`      | generate | Propose a `*-deck-context.yml` for a subject using RAG + LLM (step 1/2). |
 | `generateDeck`            | generate | Generate a complete AsciiDoc/Reveal.js deck from a `*-deck-context.yml` (step 2/2). |
-| `helloOllama*` / `helloOllamaStream*`       | slider-ai | Ollama model smoke tests. |
-| `helloGemini*` / `helloGeminiStream*`       | slider-ai | Gemini model smoke tests. |
-| `helloMistral*` / `helloMistralStream*`     | slider-ai | Mistral model smoke tests. |
-| `helloHuggingFace*` / `helloHuggingFaceStream*` | slider-ai | HuggingFace model smoke tests. |
-
-> The plugin IDs referenced in the project KDoc (`reindexRag`, `proposeDeckContext`)
-> are actually registered as **`collectRagIndex`** and **`generateDeckContext`** respectively.
-> Use the registered names on the command line.
+| `generateDeckPipeline`    | generate | Run the koog `propose → validate → generate` deck pipeline. |
+| `translateDeck`           | translator | Translate a deck to the target languages (`LanguageCatalog` N0). |
+| `scanDeckDefects`         | verify   | Scan translated deck variants for structural defects (title, RTL/LTR direction). |
+| `repairDeckDefects`       | verify   | Repair deterministic deck variant defects (direction), delta-only, never on refusal. |
+| `scanDeckRefusals`        | verify   | Scan translated deck variants for LLM refusal markers. |
+| `reopenDeckRefusals`      | verify   | Quarantine refused variants as `.refused` backups for regeneration. |
+| `scanIncompleteDecks`     | verify   | Compare variants with the source (title, slide count, speaker notes). |
+| `reopenIncompleteDecks`   | verify   | Quarantine incomplete variants as `.incomplete` backups for regeneration. |
+| `auditDeckRender`         | verify   | Audit rendered HTML (structure, headings, notes, RTL, lang) → `build/slider/render-audit.txt` ; strict `-Pdeck.renderAuditStrict=true`. |
+| `smokeTest`               | verify   | Deliverable smoke (GBL-019): renders a reduced deck with AsciidoctorJ and writes `build/smoke/report.json` (excluded from `check`). |
+| `generateRevealUiMessages` | slider  | Generate the Reveal.js UI message bundles per language. |
+| `displaySupportedLanguages` | slider | Print the supported language catalog. |
 
 ## Extension DSL
 
@@ -98,10 +104,12 @@ slider {
 }
 ```
 
-Reveal.js is pinned to version **5.2.0** (gem `asciidoctor-revealjs:5.2.0@gem`)
-against the `hakimel/reveal.js` tag `5.2.1` and configured with the `talaria.css`
-theme. The DSL exposes a single `configPath` property; advanced deck options
-(theme, transitions, notes) live in each deck-context YAML, not in the DSL.
+The renderer is the engine-neutral `asciidoc-kernel` (N1): AsciidoctorJ is the
+default engine with the `asciidoctor-revealjs` 5.2.0 converter and the Reveal.js
+5.2.1 runtime embedded (MIT); `asciidoc-kmp` is an explicit opt-in
+(`-Prevealjs.engine=kmp`, experimental and capability-gated). The DSL exposes a
+single `configPath` property; advanced deck options (theme, transitions, notes)
+live in each deck-context YAML, not in the DSL.
 
 ## deck-context.yml
 
@@ -133,7 +141,7 @@ slides:
 
 ```bash
 # Full AI pipeline — propose → review → generate → compile
-./gradlew generateDeckContext \
+./gradlew proposeDeckContext \
   -Psubject="Kotlin inline functions and reification" \
   -Planguage=en \
   -Pai.provider=gemini \
@@ -200,11 +208,12 @@ The `SliderManager.Git` nested object is a thin Gradle adapter that builds a
 
 ## Prerequisites
 
-- **Java** 24+ (the plugin guards for Java 23+ at runtime; Kotlin 2.3.20 toolchain)
-- **Gradle** 9.5.1+
+- **Java** 25 (Kotlin 2.5.0 toolchain; the plugin guards Java 23+ at runtime)
+- **Gradle** 9.9.4+
 - **Node.js / npx** for the `serveSlides` and `visualTest` tasks
 - **Docker** for the pgvector container used by the RAG pipeline
-- **Internet connection** to download Reveal.js gem dependencies
+- **Internet connection** only on first resolution (runtime, converter and
+  Reveal.js assets are embedded; no Ruby gem install)
 
 ## Build & test
 
@@ -215,7 +224,8 @@ The `SliderManager.Git` nested object is a thin Gradle adapter that builds a
 ./gradlew test                         # JUnit5 unit tests (excludes Cucumber & functional)
 ./gradlew functionalTest               # GradleTestKit functional tests
 ./gradlew cucumberTest                 # Cucumber BDD feature files
-./gradlew check                        # test + functionalTest + cucumberTest
+./gradlew check                        # test + functionalTest + cucumberTest + kover gate
+./gradlew koverThresholdCheck          # coverage ≥ 75 %
 ./gradlew publishToMavenLocal          # local publish
 ```
 
@@ -226,14 +236,15 @@ The `SliderManager.Git` nested object is a thin Gradle adapter that builds a
 | `UnsatisfiedLinkError: libtokenizers.so` on second RAG run | run RAG tasks with `--no-daemon` |
 | `Java heap space` | `export GRADLE_OPTS="-Xmx2g"` |
 | pgvector container stuck | `docker rm -f $(docker ps -q -f name=pgvector)` then retry |
-| `asciidoctorRevealJs` Configuration Cache failure | expected — Configuration Cache is disabled (`configurationCache = false` on the portal) |
+| `asciidoctorRevealJs` Configuration Cache failure | not expected — Configuration Cache and Isolated Projects are enabled and covered by CI; report the regression |
 | `npx: command not found` | install Node.js and ensure `npx` is on `PATH` |
 
-See [README.adoc](../README.adoc) for the full architectural reference.
+See [README.adoc](../README.adoc) if present, or `.agents/INDEX.adoc` and the
+architecture docs for the full reference.
 
 ## License
 
-Apache License 2.0 — see [LICENCE](../LICENCE).
+Apache License 2.0 — see [LICENCE](LICENCE).
 
 ---
 

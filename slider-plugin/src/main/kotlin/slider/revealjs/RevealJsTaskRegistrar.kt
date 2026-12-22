@@ -29,6 +29,14 @@ object RevealJsTaskRegistrar {
         registerCleanBuildTask(project)
         registerAsciidoctorRevealJsTask(project)
         registerDashboardTask(project)
+        DeckRenderAuditTaskRegistrar.register(project)
+        project.tasks.register<SliderSmokeTask>("smokeTest") {
+            val lang = SliderMessages.resolveLanguage(project)
+            group = SliderMessages.get("task.group.verify", lang)
+            description = SliderMessages.get("task.smokeTest.description", lang)
+            outputDir.set(project.layout.buildDirectory.dir("smoke"))
+            reportFile.set(project.layout.buildDirectory.file("smoke/report.json"))
+        }
     }
 
     /**

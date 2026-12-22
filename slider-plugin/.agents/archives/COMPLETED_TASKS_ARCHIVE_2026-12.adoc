@@ -91,3 +91,51 @@
   + Portal (`publishPlugins`, CC+IP OK).
 * N0 MEMPHIS `0.0.211` (bundle `c23446cf`) avant le plugin ; consommateur racine `0.0.23`.
 * Code `f14631d` validé par CI `49209234611` (11/11).
+
+== Session 103 (2026-12-22) — EPIC SLD-MATURITY / GBL-035 (cadrage)
+
+* SLD-MATURITY-0 ✅ — cadrage `.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
+  (8 constats, 12 décisions, 7 US ~23 pts).
+* Backlogs cross-borough consommés : `AK-SLD-1`, `DOC-SLD-1`, `CAP-SLD-1`,
+  `TRN-SLD-1`, `RUN-SLD-1`, `MEM-SLD-1` ; `bakery` = référence sans code.
+* Rapport `.agents/sessions/103-cadrage-sld-maturity.adoc`.
+
+== Session 104 (2026-12-22) — SLD-MATURITY-1 socle preuves & documentation
+
+* Kover (`education.cccp.build.kover` 0.0.32) + gate `koverThresholdCheck`
+  (seuil 75 %) branché à `check`.
+* README consommateur + plugin réalignés sur la version/toolchain/couverture
+  réelles (`0.0.24`, Java 25, Kotlin 2.5.0, Gradle 9.9.4).
+* Rapport `.agents/sessions/104-sld-maturity-1-socle-preuves-doc.adoc`.
+
+== Session 105 (2026-12-22) — SLD-MATURITY-2 i18n 22 langues & variantes déterministes
+
+* `DeckVariantLayout` + `DeckVariantAnalyzer` purs ; 6 tâches `scan*`/`repair*`/
+  `reopen*` ; quarantaine `.refused`/`.incomplete` ; i18n 10 langues.
+* Tests 8 UT + 5 scénarios BDD ; compiles + ktlint VERTS.
+* Rapport `.agents/sessions/105-sld-maturity-2-variantes-deterministes.adoc`.
+
+== Session 106 (2026-12-22) — SLD-MATURITY-4 partiel : audit de rendu a11y
+
+* `DeckRenderAudit` + tâche `auditDeckRender` (rapport, strict opt-in) ; 6 UT.
+* Rapport `.agents/sessions/106-sld-maturity-4-render-audit.adoc`.
+
+== Session 107 (2026-12-22) — SLD-MATURITY-5 partiel : smoke GBL-019
+
+* `smokeTest` (rendu réel AsciidoctorJ, 5 checks, `build/smoke/report.json`).
+* Rapport `.agents/sessions/107-sld-maturity-5-smoke.adoc`.
+
+== Session 108 (2026-12-22) — Réconciliation GBL-035
+
+* `SLD-MATURITY-3` implémenté via DOC-SLD-1 + RUN-SLD-1 ; tableau de bord US à jour.
+* Rapport `.agents/sessions/108-reconciliation-gbl-035.adoc`.
+
+== Session 109 (2026-12-22) — SLD-MATURITY-4 suite : capacités renderer
+
+* `RevealJsRenderSettings.from(..., capabilities)` + `RenderRevealJsTask` câblé.
+* Rapport `.agents/sessions/109-sld-maturity-4-capabilities-wiring.adoc`.
+
+== Session 110 (2026-12-22) — SLD-MATURITY-5 suite : smoke + variante RTL
+
+* Smoke étendu RTL (8 checks, `build/smoke/report.json`).
+* Rapport `.agents/sessions/110-sld-maturity-5-smoke-rtl.adoc`.

@@ -9,6 +9,7 @@ import slider.Slides.RevealJsSlides.REVEAL_I18N_OUTPUT_DIR
 import slider.Slides.RevealJsSlides.TASK_GENERATE_REVEAL_UI_MESSAGES
 import slider.i18n.SliderMessages
 import slider.translation.registerTranslateDeckTask
+import slider.translation.variant.DeckMaintenanceTaskRegistrar
 
 object SliderTasks {
     fun registerTasks(project: Project) {
@@ -20,6 +21,7 @@ object SliderTasks {
             registerReportFunctionalTestsTask()
             registerGenerateRevealUiMessagesTask()
             registerTranslateDeckTask()
+            DeckMaintenanceTaskRegistrar.register(this)
         }
     }
 

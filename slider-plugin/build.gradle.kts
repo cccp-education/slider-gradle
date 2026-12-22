@@ -23,6 +23,7 @@ plugins {
     id("education.cccp.build.cucumber") version "0.0.32"
     id("education.cccp.build.logback-exclusion") version "0.0.32"
     id("education.cccp.build.lint") version "0.0.32"
+    id("education.cccp.build.kover") version "0.0.32"
 }
 
 group = "education.cccp"
@@ -223,6 +224,11 @@ publishingConventions {
     publicationType = "PLUGIN"
     pomName = "Slider Gradle Plugin"
     pomDescription = "Gradle plugin for slider generation."
+}
+
+koverConventions {
+    enabled = true
+    threshold = 75.0
 }
 
 publishing {

@@ -1,5 +1,120 @@
 = PROMPT_REPRISE — Slider Gradle
 
+== Session 110 — SLD-MATURITY-5 (suite) : smoke + variante RTL (2026-12-22)
+
+* `SliderSmokeTask` étendu : seconde fixture RTL (`ar`, `:revealjs_direction: rtl`),
+  rendue avec `RevealJsRenderSettings` (capabilities du renderer), checks
+  `rtl-render`, `rtl-direction` (`rtl: true`), `rtl-audit` → 8 checks au total
+  dans `build/smoke/report.json`.
+* Compiles + `ktlintCheck` + `validatePlugins` VERTS ; aucun test local, zéro
+  publication.
+* Reste : multi-cible N3 Pages/Netlify + variante 22 langues pilotée, puis train
+  (`MEM-SLD-1`).
+
+== Session 109 — SLD-MATURITY-4 (suite) : capacités du renderer consommées (2026-12-22)
+
+* `RevealJsRenderSettings.from(..., capabilities: RevealJsCapabilities)` :
+  les options non prouvées (`syntaxHighlighter`, `toc`, `icons`, `docInfo`)
+  sont blanchies à partir des capacités déclarées par le renderer.
+* `RenderRevealJsTask` sélectionne le `RevealJsRenderer` avant les réglages et
+  passe `renderer.capabilities` ; plus de logique `if (kmp)` dupliquée dans
+  `RenderRevealJsSettings`.
+* Test `an explicit capability snapshot blanks unsupported options` ajouté ;
+  compiles + `ktlintCheck` + `validatePlugins` VERTS.
+* Reste : basculer sur `RevealJsCapabilityMatrix` (AK-SLD-1) après release
+  `asciidoc-kernel 0.1.6` (train `MEM-SLD-1`) et brancher le contraste Playwright
+  dans le rapport global.
+
+== Session 108 — Réconciliation GBL-035 (2026-12-22)
+
+* `SLD-MATURITY-3` marqué implémenté via `DOC-SLD-1` (document S-318) +
+  `RUN-SLD-1` (runner S-072).
+* Tableau de bord `SLD-MATURITY` : US-0/1/2/3 implémentés ; US-4/5 partiels ;
+  US-6 bloqué sur `MEM-SLD-1` (train).
+* Cross-borough implémentés : `AK-SLD-1`, `DOC-SLD-1`, `CAP-SLD-1`,
+  `TRN-SLD-1`, `RUN-SLD-1` ; `MEM-SLD-1` à faire.
+* Aucun code, aucun test, aucune publication.
+* **Prochaine session : 109 — `MEM-SLD-1`** (train : publier `asciidoc-kernel
+  0.1.6`, déclarer `slider 0.0.25+` et `document 0.0.48+`, propager) puis
+  finaliser US-4 (matrice) et US-6 (dogfooding).
+
+== Session 107 — SLD-MATURITY-5 partiel : smoke de livrable GBL-019 (2026-12-22)
+
+* `SliderSmokeTask` (`smokeTest`, groupe `verification`, hors `check`) : rend un
+  deck réduit avec `AsciidoctorJRevealJsRenderer.withBundledConverter()`, vérifie
+  HTML non vide, conteneur `reveal`, ≥ 2 `<section>`, `aside.notes`,
+  `DeckRenderAudit` vert ; écrit `build/smoke/report.json`.
+* Message i18n 10 langues + README + `TaskDescriptionsI18nCatalogTest` étendu.
+* Preuves locales : compiles + `ktlintCheck` + `validatePlugins` VERTS ; aucun
+  test local, aucune publication.
+* **Prochaine session : 108** — `RUN-SLD-1` (orchestration N3) puis finalisation
+  US-5 (multi-cible + variante 22 langues) et releases/train.
+
+== Session 106 — SLD-MATURITY-4 partiel : audit de rendu a11y (2026-12-22)
+
+* `slider.revealjs.DeckRenderAudit` pur : structure (`reveal`/`slides`/<section>),
+  `<html lang>`, titre/hiérarchie des titres, notes d'orateur vs source,
+  direction RTL/LTR vs source/fichier ; rapport lisible.
+* Tâche `auditDeckRender` (groupe `verification`) : `dependsOn(asciidoctorRevealJs)`,
+  rapport `build/slider/render-audit.txt`, strict opt-in
+  `-Pdeck.renderAuditStrict=true` ; message i18n 10 langues ; README mis à jour.
+* 6 UT `DeckRenderAuditTest` ; compiles + `ktlintCheck` + `validatePlugins` VERTS.
+* **Blocage assumé** : la consommation de `RevealJsCapabilityMatrix` (AK-SLD-1)
+  attend la publication `asciidoc-kernel 0.1.6` via train `MEM-SLD-1` — slider
+  reste épinglé sur `0.1.5` (artefact servi). Le contraste Playwright reste
+  couvert par `ContentRenderAssertion`.
+* **Prochaine session : 107** — publier `asciidoc-kernel 0.1.6` (train) puis
+  câbler la matrice dans `RevealJsRenderSettings` et finaliser US-4.
+
+== Session 105 — SLD-MATURITY-2 : i18n 22 langues & variantes déterministes (2026-12-22)
+
+* `slider.translation.variant.DeckVariantLayout` : nommage des variantes
+  partagé avec `DeckTranslator` (`_<lang>-deck.adoc`).
+* `DeckVariantAnalyzer` pur : défauts (titre manquant, direction RTL/LTR),
+  réparation déterministe idempotente (jamais sur refus), détection des
+  marqueurs de refus LLM, complétude vs source (titre, sections, notes).
+* 6 tâches Gradle : `scanDeckDefects`, `repairDeckDefects`, `scanDeckRefusals`,
+  `reopenDeckRefusals`, `scanIncompleteDecks`, `reopenIncompleteDecks`
+  (`-Pdeck.context` ou `-Pdeck.source`, `-Pdeck.languages`, `-Pdeck.sourceLanguage` ;
+  rapports `build/slider/deck-maintenance/*.txt` ; quarantaine `.refused`/`.incomplete`).
+* i18n : 6 descriptions de tâches ajoutées (10 langues, fallback EN), test
+  catalogue étendu ; KDoc `translateDeck` 22 langues.
+* Tests : `DeckVariantAnalyzerTest` (8 UT) + scénarios BDD ajoutés à
+  `13_deck_translation.feature` (shard Translation existant).
+* Preuves locales : `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS ;
+  aucun test local, aucune publication ; preuve CI à pousser.
+* **Prochaine session : 106 — `SLD-MATURITY-4` ou `AK-SLD-1`** (voir cadrage) ;
+  `SLD-MATURITY-3` dépend de `DOC-SLD-1` (document) + `RUN-SLD-1` (runner).
+
+== Session 104 — SLD-MATURITY-1 : socle preuves & documentation (2026-12-22)
+
+* `build.gradle.kts` : convention `education.cccp.build.kover` 0.0.32 +
+  `koverConventions { enabled = true; threshold = 75.0 }` → `koverThresholdCheck`
+  branché à `check` (plancher 75 %, cible 85 %).
+* README consommateur + README plugin réalignés : version `0.0.24`, Java 25,
+  Kotlin 2.5.0, Gradle 9.9.4, Kover ≥ 75 %, badge CI réel, consommation
+  `codebase 0.0.18` + `asciidoc-kernel 0.1.5`, i18n 22 langues, catalogue de
+  tâches courant, arborescence aplatie, CC + IP activés, publication Central +
+  Portal, statut EPIC pointant vers l'INDEX.
+* Preuves locales (Local = Build) : `compileKotlin` + `compileTestKotlin` VERTS,
+  `ktlintCheck` VERT, `koverThresholdCheck --dry-run` planifie
+  `koverXmlReport → koverThresholdCheck`. Aucun test local, aucune publication.
+* **Prochaine session : 105 — SLD-MATURITY-2** (i18n 22 langues & variantes
+  déterministes) ou `AK-SLD-1` en parallèle.
+
+== Session 103 — cadrage EPIC SLD-MATURITY / GBL-035 (2026-12-22)
+
+* Cadrage `.agents/CADRAGE_EPIC_SLD_MATURITY.adoc` : 7 US ~23 pts, 12 décisions.
+* Backlog slider + backlogs cross-borough consommés : `AK-SLD-1`
+  (`asciidoc-kernel`), `DOC-SLD-1` (`document`), `CAP-SLD-1` (`capsule`),
+  `TRN-SLD-1` (`training`), `RUN-SLD-1` (`runner`), `MEM-SLD-1`
+  (`workspace-bom`) ; `bakery` = référence sans changement.
+* Aucun code, aucun test, aucune publication.
+* **Prochaine session : 104 — SLD-MATURITY-1** (socle preuves & documentation :
+  README réaligné, Kover branché à `check`, baseline documentée).
+* Rappel : Local = Build, Tests = CI ; English only code/tests ; zéro Python ;
+  DAG N2 (aucun import `bakery-plugin`).
+
 == Session 102 — re-pin catalogue/BOM 0.0.251 (2026-12-19)
 
 * Catalogue/BOM `0.0.250 → 0.0.251` (train bakery `0.0.85`) ; `help` VERT ; aucune publication.

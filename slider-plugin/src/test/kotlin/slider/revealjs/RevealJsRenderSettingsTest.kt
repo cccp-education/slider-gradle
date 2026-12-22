@@ -86,6 +86,32 @@ class RevealJsRenderSettingsTest {
     }
 
     @Test
+    fun `an explicit capability snapshot blanks unsupported options`() {
+        val capabilities =
+            asciidoc.kernel.revealjs.RevealJsCapabilities(
+                syntaxHighlighting = false,
+                toc = false,
+                icons = false,
+                docInfo = false,
+            )
+        val settings =
+            RevealJsRenderSettings.from(
+                defaults,
+                rightToLeft = false,
+                buildGradleFile = "/tmp/build.gradle.kts",
+                capabilities = capabilities,
+            )
+
+        assertEquals("", settings.options.syntaxHighlighter)
+        assertEquals("", settings.options.toc)
+        assertEquals("", settings.options.icons)
+        assertEquals("", settings.options.docInfo)
+        assertEquals("", settings.options.icons)
+        assertEquals("sky", settings.options.theme)
+        assertEquals("talaria.css", settings.options.customCss)
+    }
+
+    @Test
     fun `missing optional attributes fall back to the gem defaults`() {
         val settings = RevealJsRenderSettings.from(emptyMap(), rightToLeft = false, buildGradleFile = "/tmp/build.gradle.kts")
 

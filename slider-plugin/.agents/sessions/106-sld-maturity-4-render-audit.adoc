@@ -1,0 +1,66 @@
+= Session 106 — SLD-MATURITY-4 partiel : audit de rendu a11y
+:session: 106
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: implémentation partielle (domaine + tâche + tests)
+
+== Mission
+
+`SLD-MATURITY-4` (GBL-035) : rendu & accessibilité mesurés — consommer la
+matrice `RevealJsCapabilityMatrix` (`AK-SLD-1`), garde de validation de rendu,
+assertions a11y (hiérarchie, notes, RTL) + rapport.
+
+== Livré
+
+* `slider.revealjs.DeckRenderAudit` (pur, sans I/O) :
+  * codes `EMPTY_HTML`, `MISSING_REVEAL_CONTAINER`, `MISSING_SLIDES_CONTAINER`,
+    `NO_SLIDES`, `MISSING_TITLE`, `MISSING_SPEAKER_NOTES`,
+    `RTL_DIRECTION_MISSING`, `RTL_DIRECTION_UNEXPECTED`, `HEADING_HIERARCHY`,
+    `MISSING_HTML_LANG` ;
+  * `DeckRenderAuditReport` (`passed`, `summary()`) ;
+  * RTL/LTR déduit de la source (`:revealjs_direction: rtl`) ou du nom de fichier
+    (`_<lang>-deck.html`, `LanguageCatalog` N0).
+* Tâche `auditDeckRender` (`AuditDeckRenderTask`) :
+  * `dependsOn(asciidoctorRevealJs)` ; lit `build/docs/asciidocRevealJs` et
+    `slides/misc` ; écrit `build/slider/render-audit.txt` ;
+  * advisory par défaut, strict avec `-Pdeck.renderAuditStrict=true` ;
+  * message i18n ajouté dans les 10 bundles ; README racine mis à jour.
+* `DeckVariantLayout.languageOf` accepte aussi `.html`.
+* Tests : `DeckRenderAuditTest` (6 UT) ; `TaskDescriptionsI18nCatalogTest`
+  étendu (`auditDeckRender`).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* `./gradlew validatePlugins` → BUILD SUCCESSFUL.
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Blocage assumé
+
+* La consommation de `RevealJsCapabilityMatrix` est différée : `asciidoc-kernel
+  0.1.6` (contrat étendu `speakerNotes` + matrice) n'est pas encore publié ;
+  slider reste épinglé sur `0.1.5` servi. Le branchement se fera après le train
+  `MEM-SLD-1` (publication `0.1.6` + catalogue/BOM).
+* Le contraste WCAG reste mesuré par `ContentRenderAssertion` (Playwright),
+  inchangé.
+
+== Prochaine session
+
+**S-107** — train `asciidoc-kernel 0.1.6` (`MEM-SLD-1`) puis câblage de la
+matrice dans `RevealJsRenderSettings` pour finaliser `SLD-MATURITY-4`.
+
+== Fichiers touchés
+
+* `src/main/kotlin/slider/revealjs/DeckRenderAudit.kt` (créé)
+* `src/main/kotlin/slider/revealjs/AuditDeckRenderTask.kt` (créé)
+* `src/main/kotlin/slider/revealjs/RevealJsTaskRegistrar.kt`
+* `src/main/kotlin/slider/translation/variant/DeckVariantLayout.kt`
+* `src/main/resources/i18n/Messages*.properties`
+* `src/test/kotlin/slider/revealjs/DeckRenderAuditTest.kt` (créé)
+* `src/test/kotlin/slider/i18n/TaskDescriptionsI18nCatalogTest.kt`
+* `README.md` (racine slider)
+* `.agents/BACKLOG.adoc`, `INDEX.adoc`, `PROMPT_REPRISE.adoc`,
+  `SESSIONS_HISTORY.adoc`, `archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/106-sld-maturity-4-render-audit.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / US-4)

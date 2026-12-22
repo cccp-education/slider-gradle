@@ -98,3 +98,38 @@ Feature: Deck translation pipeline produces localized variants from a source dec
     When the deck is translated into "en", "ar", and "zh"
     Then the outcome summary should contain "2 translated"
     And the outcome summary should contain "1 failed"
+  Scenario: Deck variant layout builds deterministic names
+    Given source deck file "capsule-feed-demo-fr-deck.adoc"
+    When the variant file name for "ar" is computed
+    Then the variant file name should be "capsule-feed-demo-fr_ar-deck.adoc"
+
+  Scenario: RTL missing direction attribute is detected and repaired idempotently
+    Given a variant in language "ar" with content "= Titre\n:revealjs_theme: sky\n\n== Slide\nBonjour\n"
+    When variant defects are analyzed
+    Then the variant should report defect "RTL_DIRECTION_MISSING"
+    When the variant is repaired
+    Then the variant repair should report changed
+    And the repaired variant should contain ":revealjs_direction: rtl"
+    When the repaired variant is analyzed again
+    Then the variant should not report defect "RTL_DIRECTION_MISSING"
+
+  Scenario: LTR variant carrying rtl direction attribute is repaired by removal
+    Given a variant in language "en" with content "= Title\n:revealjs_direction: rtl\n\n== Slide\nHello\n"
+    When variant defects are analyzed
+    Then the variant should report defect "RTL_DIRECTION_UNEXPECTED"
+    When the variant is repaired
+    Then the variant repair should report changed
+    And the repaired variant should not contain ":revealjs_direction: rtl"
+
+  Scenario: Refusal marker is detected and prevents repair write
+    Given a variant in language "ar" with content "= Title\nI'm sorry, but I can't help with that.\n"
+    When variant refusals are scanned
+    Then the variant should report 1 refusal
+    When the variant is repaired
+    Then the variant repair should not report changed
+
+  Scenario: Incomplete variant is detected against the source deck
+    Given a source deck content "= Source\n\n== One\n[NOTE.speaker]\n--\nnote\n--\n\n== Two\nbody\n"
+    And a variant in language "en" with content "== One\nbody\n"
+    When variant completeness is analyzed
+    Then the variant should report 3 incomplete findings

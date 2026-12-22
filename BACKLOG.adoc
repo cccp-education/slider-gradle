@@ -1262,3 +1262,17 @@ nouveau : la suite est de la **maintenance**. Rapport
   (Node 26.13.1, `5f20b3a`).
 * CI vertes `43683419555`, `43688243655`, `43690101435`.
 * Rapport `slider-plugin/.agents/sessions/084-gbl-014-4-and-node-lts.adoc`.
+
+== 🟡 EPIC SLD-MATURITY — mise à niveau produit de slider (GBL-035) — CADRÉ S-103 (2026-12-22)
+
+Décision pilote : Bakery est gelé fonctionnellement (référence) ; Slider est
+porté au même ordre de maturité produit car incontournable pour l'animateur de
+formation. 7 US ~23 pts (SLD-MATURITY-0→6), 12 décisions, audit 8 constats.
+Aucun import N2→N2 (`bakery-plugin` interdit depuis slider) ; contrats N0/N1
+(`asciidoc-kernel`, `i18n-contracts`) ; orchestration runner N3 ; publication
+par train MEMPHIS.
+Source de vérité : `slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc` et
+`slider-plugin/.agents/BACKLOG.adoc`. Backlogs cross-borough consommés :
+`AK-SLD-1` (asciidoc-kernel), `DOC-SLD-1` (document), `CAP-SLD-1` (capsule),
+`TRN-SLD-1` (training), `RUN-SLD-1` (runner), `MEM-SLD-1` (workspace-bom).
+Rapport : `.agents/sessions/103-cadrage-sld-maturity.adoc`.

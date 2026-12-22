@@ -5,14 +5,14 @@
 
 [![Maven Central](https://img.shields.io/maven-central/v/education.cccp/slider-plugin.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/education.cccp/slider-plugin)
 [![Gradle Plugin Portal](https://img.shields.io/gradle-plugin-portal/v/education.cccp.slider.svg?label=Plugin%20Portal)](https://plugins.gradle.org/plugin/education.cccp.slider)
-[![CI](https://img.shields.io/badge/CI-not%20configured-lightgrey?label=CI)](#)
-[![Coverage](https://img.shields.io/static/v1?label=coverage&message=n%2Fa&color=lightgrey)]()
-[![License](https://img.shields.io/github/license/cheroliv/slider-gradle?label=License)](../LICENCE)
+[![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/slider-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/slider-gradle/actions/workflows/test.yml)
+[![Coverage](https://img.shields.io/static/v1?label=coverage&message=%E2%89%A575%25&color=green)]()
+[![License](https://img.shields.io/github/license/cccp-education/slider-gradle?label=License)](../LICENCE)
 
-- **Version**: `0.0.9` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
-- **Toolchain**: Java 24 · Kotlin 2.3.20 · Gradle 9.5.1
+- **Version**: `0.0.24` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
+- **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build**: `./gradlew build -x test` · **Tests**: `./gradlew test` + `functionalTest` + `cucumberTest` (wired into `check`)
-- **Coverage gate**: none (no Kover)
+- **Coverage gate**: Kover ≥ 75 % (target 85 %), wired into `check`
 
 🌐 Languages: **EN** | [中文](README.plugin/README.zh.md) | [हिन्दी](README.plugin/README.hi.md) | [Español](README.plugin/README.es.md) | [Français](README.plugin/README.fr.md) | [العربية](README.plugin/README.ar.md) | [বাংলা](README.plugin/README.bn.md) | [Português](README.plugin/README.pt.md) | [Русский](README.plugin/README.ru.md) | [اردو](README.plugin/README.ur.md)
 
@@ -21,65 +21,46 @@
 ## Module layout
 
 ```
-slider-plugin/
-├── settings.gradle.kts          # nmcp settings (centralPortal), includeBuild("slider")
-└── slider/
-    ├── build.gradle.kts          # plugin definition, publication, signing, test setup
-    └── src/
-        ├── main/kotlin/
-        │   ├── slider/
-        │   │   ├── SliderPlugin.kt        # Plugin entry point — thin orchestrator
-        │   │   ├── SliderManager.kt       # Prerequisites, Repositories, Plugins, Dependencies,
-        │   │   │                            Extensions, Tasks, Git (thin Gradle adapter delegating
-        │   │   │                            to slider.repository domain, ≈55 lines)
-        │   │   ├── Slides.kt                # RevealJsSlides constants (task names, layout)
-        │   │   ├── models.kt                # SlidesConfiguration, DeckContext, AuthorContext…
-        │   │   ├── repository/              # DDD domain — slide deployment pipeline
-        │   │   │   ├── SlideDeploymentRequest.kt   # Value objects (SlideDeploymentRequest + GitCredentials)
-        │   │   │   ├── SlideDeployer.kt             # File-system adapter (RepoDirResult, CopyResult)
-        │   │   │   └── JGitSlidePusher.kt            # Git wire adapter (CommitResult, SlidePushResult)
-        │   │   ├── capsule/                  # DDD domain — capsule feed (capsule-gradle contract)
-        │   │   │   ├── CapsuleScript.kt              # Aggregate root + SlideSegment VO + CapsuleScriptWriter
-        │   │   │   └── AsciidocSpeakerNoteParser.kt  # Parser .adoc → CapsuleScript
-        │   │   ├── rtl/                      # DDD domain — RTL visual validation
-        │   │   │   ├── RtlAssertionCode.kt          # Enum (3 P0 + 1 P1)
-        │   │   │   ├── RtlAssertionResult.kt        # Result + failure detail
-        │   │   │   ├── SlideRenderData.kt           # Rendered slide snapshot
-        │   │   │   └── RtlSlideAssertion.kt          # Assertion engine (assertAll)
-        │   │   └── translation/             # DDD domain — deck translation pipeline (one-to-many)
-        │   │       ├── TranslationRequest.kt         # Value object (source DeckContext + targetLanguages)
-        │   │       ├── DeckTranslationPlan.kt        # Value object (permutation source→target tasks)
-        │   │       ├── TranslationResult.kt          # Sealed (Translated / Skipped / Failed)
-        │   │       ├── TranslationOutcome.kt         # Aggregation (ok/skipped/failed stats)
-        │   │       ├── LanguageModelAdapter.kt       # Port (LLM interface, mockable)
-        │   │       ├── DeckTranslator.kt            # Domain service (orchestrates LLM per target)
-        │   │       ├── OllamaLanguageModelAdapter.kt # langchain4j adapter (bridge to ChatModel)
-        │   │       └── TranslateDeckTask.kt          # Gradle task `translateDeck` (group "translator")
-        │   ├── slider/ai/
-        │   │   ├── AssistantManager.kt     # LLM provider resolution, model catalogs, chat tasks
-        │   │   ├── PgVectorService.kt       # BuildService — docker-java pgvector lifecycle
-        │   │   ├── RagManager.kt             # RAG retrieval / reindex against pgvector
-        │   │   ├── RagTask.kt                # Base class for RAG tasks (service injection)
-        │   │   └── RagTasks.kt               # collectRagIndex, generateDeckContext, generateDeck
-        │   └── slider/translate/
-        │       ├── TranslatorManager.kt      # Translation orchestration (10 languages)
-        │       └── TranslatorPlugin.kt       # Translation plugin
-        ├── test/                              # JUnit5 unit tests + Cucumber features/steps
-        │   ├── features/                      # .feature files (BDD)
-        │   └── scenarios/slider/steps/        # Cucumber step definitions (package slider.steps)
-        └── functionalTest/                    # GradleTestKit functional tests
+slider-plugin/                     # autonomous build (wrapper, settings, catalog)
+├── build.gradle.kts               # plugin definition, publication, tests, Kover
+├── settings.gradle.kts            # nmcp settings, channel-aware ws catalog
+├── gradle/libs.versions.toml      # local version catalog
+└── src/
+    ├── main/kotlin/slider/
+    │   ├── SliderPlugin.kt        # Plugin entry point — thin orchestrator
+    │   ├── Slides.kt              # task-name constants
+    │   ├── ai/                    # LLM providers, RAG (reindexRag, proposeDeckContext, generateDeck)
+    │   ├── config/                # YAML configuration loader (slides-context.yml)
+    │   ├── content/               # slide content model + rendering assertions
+    │   ├── extension/             # DSL extension + Reveal.js pin
+    │   ├── i18n/                  # UI messages catalog (LanguageCatalog N0)
+    │   ├── pipeline/              # koog DeckPipelineGraph (generateDeckPipeline)
+    │   ├── playwright/            # Playwright visual test tasks
+    │   ├── prerequisite/          # Java runtime guard
+    │   ├── repository/            # slide deployment pipeline (JGit adapter)
+    │   ├── revealjs/              # RevealJsTaskRegistrar + asciidoc-kernel render
+    │   ├── rtl/                   # RTL visual validation
+    │   ├── scaffold/              # slides/ + slides-context.yml scaffold
+    │   ├── translate/             # translator plugin (legacy, deprecated surface)
+    │   ├── translation/           # deck translation pipeline (one-to-many)
+    │   └── wiring/                # repositories/plugins/dependencies wiring
+    ├── test/                      # JUnit5 unit tests + Cucumber features/steps
+    │   ├── features/              # .feature files (BDD)
+    │   └── scenarios/slider/steps/# Cucumber step definitions (package slider.steps)
+    └── functionalTest/            # GradleTestKit functional tests
 ```
 
 ## Consumed plugin (N2 → N2 dependency)
 
 - `education.cccp.codebase` version `0.0.18` (catalog alias
   `libs.plugins.codebase` in `slider-plugin/gradle/libs.versions.toml`) — applied
-  as a sibling plugin in `slider/build.gradle.kts`. It provides the EAGER/RAG
-  ingestion primitives reused by `RagManager`.
+  as a sibling plugin in `slider-plugin/build.gradle.kts`. It provides the
+  EAGER/RAG ingestion primitives reused by `RagManager`.
+- `asciidoc-kernel` `0.1.5` (N1) provides the engine-neutral Reveal.js renderer.
 
 ## Key dependencies
 
-`slider/build.gradle.kts` resolves versions from `slider-plugin/gradle/libs.versions.toml`:
+`slider-plugin/build.gradle.kts` resolves versions from `slider-plugin/gradle/libs.versions.toml`:
 
 - **asciidoc-kernel** `0.1.5` — engine-neutral Reveal.js renderer
   (`AsciidoctorJRevealJsRenderer`), with the **`asciidoctor-revealjs` 5.2.0**
@@ -121,26 +102,29 @@ Locally available models catalogued in `AssistantManager.localModels`:
 |------|-------|-------|
 | `test` | JUnit5 unit tests | excludes `slider.steps.**` (Cucumber) and `SliderPluginFunctionalTests` |
 | `functionalTest` | GradleTestKit functional tests | own source set, depends on `test` impl via `extendsFrom` trick |
-| `cucumberTest` | Cucumber BDD feature files | uses JUnit Platform suite engine, excludes `junit-jupiter`, `dependsOn functionalTest.classesTaskName` |
-| `check` | aggregates | `test + functionalTest + cucumberTest` |
+| `cucumberTest` | Cucumber BDD feature files | uses JUnit Platform suite engine, excludes `junit-jupiter` |
+| `koverThresholdCheck` | coverage gate | ≥ 75 % (target 85 %), wired into `check` |
+| `check` | aggregates | `test + functionalTest + cucumberTest + koverThresholdCheck` |
 
 `tasks.withType<Test>` enables `useJUnitPlatform()`, full exception logging and
 `-XX:+EnableDynamicAgentLoading` to silence dynamic agent warnings. The test
 classpath excludes `logback-classic` to avoid binding conflicts.
 
-There is **no Kover** coverage gate and **no dedicated CVE audit task**.
+There is **no dedicated CVE audit task** (covered by the workspace release
+integrity gates).
 
 ## JVM tuning
 
-- Plugin imposes `jvmToolchain(JavaVersion.VERSION_24.ordinal)` in
-  `slider/build.gradle.kts` and asserts Java 23+ at runtime via
-  `SliderManager.Prerequisites.checkJavaVersion()`.
-- `gradle.properties` disables the daemon and Configuration Cache:
-  `org.gradle.daemon=false`, `org.gradle.configuration-cache=false`.
+- Conventions set `jvmToolchain(25)` (Java 25); the plugin asserts Java 23+ at
+  runtime via `SliderPrerequisiteRegistrar.checkJavaVersion()`.
+- `gradle.properties` enables the build cache, Configuration Cache and Isolated
+  Projects: `org.gradle.caching=true`, `org.gradle.configuration-cache=true`,
+  `org.gradle.unsafe.isolated-projects=true`.
 - A `buildscript.resolutionStrategy` forces
   `org.jetbrains:annotations:26.0.2-1` to work around a koog-utils transitive
   conflict that bypasses Gradle's strict pin of `annotations:13.0`.
-- RAG tasks must run with `--no-daemon` to reload the native ONNX library.
+- RAG tasks on a cold native library: prefer `--no-daemon` if the ONNX library
+  cannot be reloaded in a reused JVM.
 
 ## Build commands
 
@@ -150,67 +134,65 @@ There is **no Kover** coverage gate and **no dedicated CVE audit task**.
 ./gradlew test                         # JUnit5 unit tests
 ./gradlew functionalTest               # GradleTestKit functional tests
 ./gradlew cucumberTest                 # Cucumber BDD scenarios
-./gradlew check                         # test + functionalTest + cucumberTest
+./gradlew koverThresholdCheck          # coverage ≥ 75 %
+./gradlew check                         # test + functionalTest + cucumberTest + kover gate
 ./gradlew asciidoctorRevealJs           # build slides from bundled sources
 ./gradlew publishToMavenLocal          # local publish
 ./gradlew publishAggregationToCentralPortal --no-daemon   # Maven Central
+./gradlew publishPlugins               # Gradle Plugin Portal
 ```
 
 ## CI pipeline
 
-The repository ships `.github/workflows/` but the test workflow is **not
-configured** — only documentation helpers (`readme_plantuml.yml`,
-`readme_truth.yml`) and commented-out templates (`generate_deck.yml`,
-`website.yml`). There is currently no PR test job, no coverage badge, and no
-publish job.
+- `.github/workflows/test.yml` — fast PR gate (`./gradlew test ktlintCheck
+  validatePlugins`).
+- `.github/workflows/full-tests.yml` — parallel matrix: unit + 7 exhaustive BDD
+  shards + 3 functional shards (11 jobs), with the
+  `SliderCucumberShardCoverageTest` anti-ghost-test guard.
+- The green run of the pushed commit is the proof of validity (Local = Build,
+  Tests = CI).
 
-## Publication (NMCP)
+## Publication (Central + Plugin Portal)
 
 Configured via `com.gradleup.nmcp.settings` (1.5.0) in
-`slider-plugin/settings.gradle.kts`. Credentials are read from
-`~/.gradle/gradle.properties` (`ossrhUsername`, `ossrhPassword`), with
-`publishingType = "AUTOMATIC"`.
+`slider-plugin/settings.gradle.kts` and the `education.cccp.build.publishing`
+conventions. Credentials are read from `~/.gradle/gradle.properties`
+(`ossrhUsername`, `ossrhPassword`), with `publishingType = "AUTOMATIC"`.
 
-The `slider/build.gradle.kts` plugin block wires:
+The `slider-plugin/build.gradle.kts` plugin block wires:
 - `gradlePlugin { create("slider") { id = "education.cccp.slider";
   implementationClass = "slider.SliderPlugin" } }` with tags `revealjs`,
   `slide-generator`, `slide`, `jgit`, `asciidoc`, `langchain4j`, `ollama`,
-  `mistal-ai`, `huggingface`, `gemini`, `kotlin-DSL`.
-- `vcsUrl = "https://github.com/cheroliv/slider-gradle.git"`,
+  `mistral-ai`, `huggingface`, `gemini`, `kotlin-DSL`; plus the translator
+  plugin `education.cccp.slider.translator`.
+- `vcsUrl = "https://github.com/cccp-education/slider-gradle.git"`,
   `website = "https://cccp.education"`.
-- `compatibility { features { configurationCache = true; isolatedProjects = true } }`
-  (rendering runs in-process through `asciidoc-kernel`; no JRuby).
+- Configuration Cache and Isolated Projects are declared compatible via the
+  conventions (`gradlePluginConventions`), rendering through `asciidoc-kernel`.
 - POM declares Apache 2.0, developer `cccp-education`, SCM pointing to
-  `github.com/cheroliv/slider-gradle`.
-- Signing uses `useGpgCmd()` and signs publications on non-CI, non-SNAPSHOT builds.
+  `github.com/cccp-education/slider-gradle`.
+- Publication channel: `-Pchannel=central` (default) — Maven Central (nmcp) and
+  Plugin Portal (`publishPlugins`) from the same commit/tag; `jitpack` is the
+  legacy opt-in projection.
 
 ## EPIC status
 
-From `slider-plugin/.agents/INDEX.adoc` (last session 030):
-
-| EPIC | Description | Status |
-|------|-------------|--------|
-| SLD-0 | Bootstrap governance agent | ✅ DONE |
-| SLD-1 | Upgrade Reveal.js 3.9.1 → 5.2.1 + Auto-Animate + transitions | ✅ DONE (5/5 US) |
-| SLD-2 | Playwright E2E + Pro theme + Capsule feed | ✅ DONE (5/5 US) |
-| SLD-3 | i18n 10 languages via `i18n-contracts:0.0.2` | ✅ DONE (7/7 US) |
-| SLD-4 | Refactor DDD `slider.repository` — domain extraction from `SliderManager.Git` | ✅ DONE (8/8 US, S-025 + S-027) |
-| SLD-5 | Deck Translation Pipeline — one-to-many `translateDeck` (DDD `slider.translation`, 8 files) | ✅ DONE (7/7 US, S-029 + S-030) |
-| CNV-6/7/8 | Conventions plugins migration (`education.cccp.build.*` v0.0.2) | ✅ DONE (build.gradle.kts 301 → 145 lines, −52%) |
-| Publication Maven Central 0.0.8 | NMCP, bundle 4684447b AUTOMATIC | ✅ 2026-07-09 |
-| Publication Maven Central 0.0.9 | NMCP, bump 0.0.8 → 0.0.9 | ✅ 2026-07-11 |
+Authoritative status lives in `slider-plugin/.agents/INDEX.adoc` and
+`BACKLOG.adoc`. Summary: SLD-0→SLD-11, SLD-ASCIIDOCTORJ, SLD-PUB and maintenance
+phases are ✅; current published version is `0.0.24` (Central + Portal, tag
+`v0.0.24`). The active cadrage is `SLD-MATURITY` (GBL-035, S-103).
 
 ## Contributing
 
 1. Build compiles: `./gradlew build -x test`
-2. Tests green: `./gradlew check`
-3. Respect the **single responsibility** pattern in `SliderManager` — each nested
-   object owns one concern (Prerequisites, Repositories, Plugins, Dependencies,
-   Extensions, Tasks, Git, FileOps).
+2. Tests green in CI: `./gradlew check` (Local = Build, Tests = CI)
+3. Respect the thin-orchestrator pattern: `SliderPlugin` delegates to
+   domain registrars; pure domain packages hold business rules.
 4. Use explicit imports (no wildcards), 4-space indentation, opening brace on
-   same line; constants are `SCREAMING_SNAKE_CASE`.
-5. Do not enable the Configuration Cache — `asciidoctorRevealJs` is explicitly
-   declared incompatible.
+   same line; constants are `SCREAMING_SNAKE_CASE`; English only in code,
+   tests and Gherkin.
+5. Configuration Cache and Isolated Projects stay enabled — keep new tasks
+   compatible and guard regressions.
 
 ## Architecture docs
 

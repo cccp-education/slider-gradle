@@ -1,0 +1,39 @@
+= Session 110 — SLD-MATURITY-5 suite : smoke + variante RTL
+:session: 110
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: implémentation partielle (smoke RTL)
+
+== Mission
+
+Compléter `SLD-MATURITY-5` / GBL-019 côté slider avec une variante RTL
+(`ar`) dans le smoke de livrable, sans dépendre de la publication kernel.
+
+== Livré
+
+* `SliderSmokeTask` : seconde fixture RTL (`ar`, `:revealjs_direction: rtl`)
+  rendue via `RevealJsRenderSettings.from(..., capabilities)` (attribut
+  `revealjs_rtl`), checks supplémentaires `rtl-render`, `rtl-direction`
+  (`rtl: true`), `rtl-audit` — **8 checks** au total dans
+  `build/smoke/report.json`.
+* Aucun nouveau message (même tâche `smokeTest`).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* `./gradlew validatePlugins` → BUILD SUCCESSFUL.
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Reste
+
+* Multi-cible N3 Pages/Netlify et variante 22 langues pilotée (avec `RUN-SLD-1`).
+* Train/release (`MEM-SLD-1`) et preuves CI.
+
+== Fichiers touchés
+
+* `src/main/kotlin/slider/revealjs/SliderSmokeTask.kt`
+* `.agents/BACKLOG.adoc`, `.agents/INDEX.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/110-sld-maturity-5-smoke-rtl.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / US-5)

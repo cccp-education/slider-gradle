@@ -1,5 +1,7 @@
 package slider.revealjs
 
+import asciidoc.kernel.revealjs.RevealJsCapabilities
+import asciidoc.kernel.revealjs.RevealJsOption
 import asciidoc.kernel.revealjs.RevealJsOptions
 
 /**
@@ -22,6 +24,31 @@ data class RevealJsRenderSettings(
             engine: String = ENGINE_ASCIIDOCTORJ,
         ): RevealJsRenderSettings {
             val kmp = engine.equals(ENGINE_ASCIIIDOC_KMP, ignoreCase = true)
+            val capabilities =
+                if (kmp) {
+                    RevealJsCapabilities(
+                        syntaxHighlighting = false,
+                        toc = false,
+                        icons = false,
+                        docInfo = false,
+                    )
+                } else {
+                    RevealJsCapabilities.ALL
+                }
+            return from(attributes, rightToLeft, buildGradleFile, capabilities)
+        }
+
+        /**
+         * Builds the render settings from the capabilities declared by the
+         * selected renderer (`RevealJsRenderer.capabilities`): an option the
+         * engine cannot prove is blanked instead of passed silently.
+         */
+        fun from(
+            attributes: Map<String, String>,
+            rightToLeft: Boolean,
+            buildGradleFile: String,
+            capabilities: RevealJsCapabilities,
+        ): RevealJsRenderSettings {
             val options =
                 RevealJsOptions(
                     theme = attributes[RevealJsAttributeKeys.REVEALJS_THEME] ?: "black",
@@ -35,10 +62,30 @@ data class RevealJsRenderSettings(
                     fragmentInURL = false,
                     customCss = attributes[RevealJsAttributeKeys.REVEALJS_CUSTOMCSS],
                     imagesDir = attributes[RevealJsAttributeKeys.IMAGEDIR] ?: "./images",
-                    syntaxHighlighter = if (kmp) "" else attributes[RevealJsAttributeKeys.SOURCE_HIGHLIGHTER] ?: "coderay",
-                    toc = if (kmp) "" else attributes[RevealJsAttributeKeys.TOC] ?: "",
-                    icons = if (kmp) "" else attributes[RevealJsAttributeKeys.ICONS] ?: "",
-                    docInfo = if (kmp) "" else attributes[RevealJsAttributeKeys.DOCINFO] ?: "",
+                    syntaxHighlighter =
+                        if (capabilities.supports(RevealJsOption.SYNTAX_HIGHLIGHTING)) {
+                            attributes[RevealJsAttributeKeys.SOURCE_HIGHLIGHTER] ?: "coderay"
+                        } else {
+                            ""
+                        },
+                    toc =
+                        if (capabilities.supports(RevealJsOption.TOC)) {
+                            attributes[RevealJsAttributeKeys.TOC] ?: ""
+                        } else {
+                            ""
+                        },
+                    icons =
+                        if (capabilities.supports(RevealJsOption.ICONS)) {
+                            attributes[RevealJsAttributeKeys.ICONS] ?: ""
+                        } else {
+                            ""
+                        },
+                    docInfo =
+                        if (capabilities.supports(RevealJsOption.DOC_INFO)) {
+                            attributes[RevealJsAttributeKeys.DOCINFO] ?: ""
+                        } else {
+                            ""
+                        },
                 )
             val residual = attributes.toMutableMap()
             residual.remove(RevealJsAttributeKeys.REVEALJS_CUSTOMCSS)

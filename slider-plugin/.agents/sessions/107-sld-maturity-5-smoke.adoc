@@ -1,0 +1,48 @@
+= Session 107 — SLD-MATURITY-5 partiel : smoke de livrable GBL-019
+:session: 107
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: implémentation partielle (smoke)
+
+== Mission
+
+`SLD-MATURITY-5` / GBL-019 US-6 (slider) : fournir le smoke de livrable
+(propriété d'usage réelle sur un deck réduit, rapport JSON, hors `check`).
+
+== Livré
+
+* `slider.revealjs.SliderSmokeTask` (`smokeTest`, groupe `verification`,
+  `@DisableCachingByDefault`, hors `check`) :
+  * fixture embarquée réduite (2 slides + notes d'orateur) ;
+  * rendu réel via `AsciidoctorJRevealJsRenderer.withBundledConverter()` ;
+  * checks : HTML non vide, conteneur `reveal`, ≥ 2 `<section>`,
+    `aside.notes`, `DeckRenderAudit` vert ;
+  * rapport `build/smoke/report.json` (`deliverable`, `passed`, `checks`) ;
+  * échec actionnable si un check tombe.
+* Message i18n 10 langues ; README racine (tableau des tâches) ;
+  `TaskDescriptionsI18nCatalogTest` étendu.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* `./gradlew validatePlugins` → BUILD SUCCESSFUL.
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Limites / suite
+
+* `SLD-MATURITY-5` reste `🟡 PARTIEL` : multi-cible N3 (Pages + Netlify) et
+  variante 22 langues restent à câbler ; preuve CI du smoke à pousser.
+* Prochaine étape : `RUN-SLD-1` (orchestration N3) puis finalisation US-5.
+
+== Fichiers touchés
+
+* `src/main/kotlin/slider/revealjs/SliderSmokeTask.kt` (créé)
+* `src/main/kotlin/slider/revealjs/RevealJsTaskRegistrar.kt`
+* `src/main/resources/i18n/Messages*.properties`
+* `src/test/kotlin/slider/i18n/TaskDescriptionsI18nCatalogTest.kt`
+* `README.md` (racine slider)
+* `.agents/BACKLOG.adoc`, `INDEX.adoc`, `PROMPT_REPRISE.adoc`,
+  `SESSIONS_HISTORY.adoc`, `archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/107-sld-maturity-5-smoke.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / US-5)

@@ -1,0 +1,65 @@
+= Session 104 — SLD-MATURITY-1 : socle preuves & documentation
+:session: 104
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: implémentation (build + documentation)
+
+== Mission
+
+`SLD-MATURITY-1` (GBL-035) : socle de preuves et documentation de slider —
+README consommateur + plugin réalignés, Kover branché à `check`, baseline
+documentée.
+
+== Livré
+
+* `slider-plugin/build.gradle.kts` :
+  * plugin `id("education.cccp.build.kover") version "0.0.32"` ajouté ;
+  * `koverConventions { enabled = true; threshold = 75.0 }` → tâche
+    `koverThresholdCheck` branchée à `check` (plancher 75 %, cible 85 %).
+* `README.md` (racine, consommateur) :
+  * badge CI réel (`test.yml`), licence `cccp-education` ;
+  * version `0.0.24`, Java 25, Kotlin 2.5.0, Gradle 9.9.4, Kover ≥ 75 % ;
+  * `codebase 0.0.18` + `asciidoc-kernel 0.1.5` + i18n 22 langues (N0) ;
+  * quick start `0.0.24` ; catalogue de tâches courant (`asciidoctorRevealJs`,
+    `cleanBuild`, `generateDashboard`, `serveSlides`, `deploySlides`,
+    `reindexRag`, `proposeDeckContext`, `generateDeck`, `generateDeckPipeline`,
+    `translateDeck`, `generateRevealUiMessages`, …) ; commandes de build avec
+    `koverThresholdCheck` ; prérequis et dépannage alignés (CC + IP actifs).
+* `slider-plugin/README.md` (interne) :
+  * en-tête version/toolchain/couverture/CI à jour ;
+  * arborescence aplatie (`slider-plugin/` autonome) et domaines actuels ;
+  * test matrix + Kover ; JVM tuning Java 25 / CC + IP ;
+  * CI (`test.yml` + `full-tests.yml` 11 jobs) et publication Central + Portal ;
+  * statut EPIC renvoyé vers `INDEX.adoc`/`BACKLOG.adoc` + `SLD-MATURITY`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* `./gradlew koverThresholdCheck --dry-run` → planifie `koverXmlReport` puis
+  `koverThresholdCheck` (BUILD SUCCESSFUL).
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Limites / reste
+
+* La preuve de validité est le **run CI du commit poussé** (non poussé dans
+  cette session) : `SLD-MATURITY-1` reste `🟡 IMPLÉMENTÉ` jusqu'au vert CI.
+* Le seuil Kover est fixé au plancher 75 % ; la cible 85 % sera atteinte après
+  mesure CI et ajout de tests si nécessaire (sans jamais masquer un manque).
+
+== Prochaine session
+
+**S-105 — `SLD-MATURITY-2`** (i18n 22 langues & variantes déterministes), en
+parallèle possible de `AK-SLD-1` côté `asciidoc-kernel`.
+
+== Fichiers touchés
+
+* `slider-plugin/build.gradle.kts`
+* `README.md` (racine slider)
+* `slider-plugin/README.md`
+* `slider-plugin/.agents/BACKLOG.adoc`
+* `slider-plugin/.agents/INDEX.adoc`
+* `slider-plugin/.agents/PROMPT_REPRISE.adoc`
+* `slider-plugin/.agents/SESSIONS_HISTORY.adoc`
+* `slider-plugin/.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `slider-plugin/.agents/sessions/104-sld-maturity-1-socle-preuves-doc.adoc` (créé)

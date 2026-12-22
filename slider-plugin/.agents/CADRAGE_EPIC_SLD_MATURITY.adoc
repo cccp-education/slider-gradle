@@ -1,0 +1,304 @@
+= CADRAGE — EPIC SLD-MATURITY (GBL-035)
+:session: 103
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:dag: N2
+:statut: 🟡 CADRÉ
+:owner: slider-gradle (MIAMI), transverse multi-borough
+
+== 1. Contexte et décision
+
+Décision pilote (2026-12-22) : Bakery a atteint un niveau de maturité de
+référence sur son périmètre (structurel, data-free, i18n 22 langues,
+vérification déterministe, publication multi-cible, preuves). Son cœur est
+considéré comme **gelé fonctionnellement** (maintenance seule).
+
+Slider est un élément incontournable de la chaîne de formation (l'animateur
+consomme ses decks pour chaque session). Sa base est saine — `slider-plugin
+0.0.24` publié Central + Portal, `asciidoc-kernel` adopté, Isolated Projects et
+Configuration Cache actifs, CI shardée — mais il n'est pas encore au niveau
+produit de Bakery. La décision est de **porter Slider à maturité** maintenant,
+avant d'avancer sur la génération de contenu qui en dépend (SPG/SPD → slides →
+capsule → supports PDF).
+
+=== 1.1 Audit factuel (sortie de session)
+
+[cols="1,3,3", options="header"]
+|===
+| # | Constat | Impact
+
+| C-1
+| `slider-plugin` est bien à `0.0.24` (Central + Portal), mais le README
+  consommateur annonce encore `0.0.9`, Java 24, Kotlin 2.3.20 et « coverage:
+  none ». Le README plugin est également partiellement périmé.
+| Documentation non fiable pour un nouvel adoptant, risque de configuration
+  obsolète.
+
+| C-2
+| Aucun gate de couverture Kover n'est configuré ni branché à `check`, alors
+  que Bakery tient ≥ 85 % et le standard workspace ≥ 75 %.
+| La qualité progresse sans plancher mesuré ; régression possible sans
+  signal.
+
+| C-3
+| Le socle i18n consomme `i18n-contracts` (`LanguageCatalog` 22 langues, RTL),
+  mais le pipeline historique de traduction `translateDeck` a été validé sur
+  la top 10 ; la maintenance déterministe des variantes (scan/repair/reopen,
+  bloc corrompu, refus LLM) n'existe pas.
+| Portée formation multi-marchés non garantie ; reprise manuelle en cas de
+  variante incomplète.
+
+| C-4
+| Le rendu Reveal.js passe par `asciidoc-kernel` (N1), défaut AsciidoctorJ,
+  opt-in `asciidoc-kmp` ; mais la matrice de capacités du renderer n'est pas
+  vérifiée par une suite de parité exploitable côté slider.
+| Risque de dérive silencieuse entre moteurs et options de deck.
+
+| C-5
+| Aucun export « support de formation » (handout PDF/HTML, notes d'orateur)
+  n'existe dans la chaîne slider ; `document-gradle` couvre déjà la conversion
+  AsciiDoc multi-format mais n'est pas raccordé.
+| L'animateur n'a pas de support imprimable dérivé du deck.
+
+| C-6
+| La livraison se limite à un push Git (`deploySlides`) ; pas de preuve de
+  livrable (`smoke` GBL-019), pas de multi-cible (Netlify), pas de garde
+  d'accessibilité de rendu.
+| Un CI vert peut cacher un deck cassé ou inaccessible (leçon GBL-019).
+
+| C-7
+| La maintenance des variantes et les audits (défauts, traductions
+  corrompues, refus, diagrammes) sont portés par Bakery, pas par Slider.
+| Slider ne capte pas les leçons apprises ; duplication future inévitable.
+
+| C-8
+| Les tests existent (JUnit5 + TestKit + Cucumber + Playwright) et la CI est
+  shardée, mais le contrat de livrable final (HTML rendu, notes d'orateur,
+  variante 22 langues) n'est pas asserté comme propriété d'usage.
+| Faux verts possibles sur le livrable formation.
+|===
+
+== 2. Décisions structurantes
+
+. **D1 — Bakery est la référence, pas une dépendance.** Aucun import
+  `bakery-plugin` depuis slider (DAG N2→N2 interdit). On réutilise les patrons
+  (data-free, scan/repair, vérification déterministe) et les contrats N0/N1.
+. **D2 — Slider reste propriétaire du deck.** Autorité sur l'auteur, le rendu
+  HTML, la traduction/variantes de decks et la livraison des slides. Le
+  traitement vidéo reste chez capsule.
+. **D3 — Parité 22 langues par le contrat N0.** Toute langue et tout RTL
+  viennent de `i18n-contracts` (`LanguageCatalog`), jamais d'une liste locale.
+  Les variantes de decks vivent dans un arbre stable `i18n/{lang}/`.
+. **D4 — Maintenance déterministe avant LLM.** Les tâches `scan*`/`repair*`/
+  `reopen*` sont déterministes, sans appel LLM, delta-only et idempotentes.
+  Une traduction en échec ou un refus LLM n'écrit jamais un fichier corrompu.
+. **D5 — Handout délégué à document (N2), orchestré par runner (N3).** Slider
+  produit le `.adoc`/HTML du deck ; document réalise PDF/HTML de support.
+  Aucun couplage N2→N2 : le runner N3 orchestre la chaîne.
+. **D6 — Contrat de rendu détenu par asciidoc-kernel (N1).** AsciidoctorJ reste
+  le moteur par défaut ; `asciidoc-kmp` reste opt-in et capability-gated. La
+  matrice de capacités (TOC, syntaxe, icônes, docinfo, CSS, notes) est déclarée
+  et testée par le noyau.
+. **D7 — L'accessibilité se mesure.** Les assertions de contenu et/ou audits
+  HTML de rendu produisent un rapport ; aucune promesse sans mesure. Rattaché
+  à GBL-011.
+. **D8 — Un smoke de livrable par deck de référence (GBL-019).** Fixture réelle
+  réduite, LLM factice, binaire AsciidoctorJ réel ; assertion sur un HTML
+  rendu (nombre de slides, notes d'orateur, RTL, absence de bloc blanc) et sur
+  les artefacts de variante.
+. **D9 — Documentation et version issues de la vérité du build.** README
+  maître + traductions réalignés sur la version publiée ; toute valeur de
+  version est dérivée du catalogue (patron GBL-017/D5-RACE).
+. **D10 — Multi-cible via N3.** Pages et Netlify sont orchestrés par runner ;
+  slider expose une surface de livraison stable sans dépendre de bakery.
+. **D11 — Publication par train.** Les releases slider (`0.0.25`+) passent par
+  le train MEMPHIS (catalogue/BOM, propagation, lock), jamais par une
+  publication hors boucle. Une version servie n'est jamais republiée.
+. **D12 — Séquence et parallélisme.** US-1 (preuves/doc) d'abord ; US-2 (i18n
+  variantes) et US-4 (rendu/a11y) ensuite ; US-3 et US-5 dès que le contrat
+  cross-borough est disponible ; US-6 en clôture (release + dogfooding).
+
+== 3. Découpage US — EPIC SLD-MATURITY
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Dépend de | Pts
+
+| SLD-MATURITY-0
+| Cadrage (ce document), propagation backlog cross-borough
+| —
+| 1 ✅ S-103
+
+| SLD-MATURITY-1
+| **Socle de preuves & documentation** : README consommateur + plugin réalignés
+  sur `0.0.24+` (Java 25, Kotlin 2.5.0, Gradle 9.9.4, plugin id
+  `education.cccp.slider`, Central + Portal) ; Kover mesuré puis gate branché à
+  `check` (plancher 75 %, cible 85 % alignée Bakery) ; baseline tests documentée.
+| —
+| 3
+
+| SLD-MATURITY-2
+| **i18n 22 langues & variantes déterministes** : `translateDeck` couvre
+  `LanguageCatalog` (22 langues, RTL `ar`/`ur`/`fa`) ; arbre de variantes stable ;
+  tâches `scanDeckDefects`/`repairDeckDefects`, `scanDeckRefusals`/
+  `reopenDeckRefusals`, `scanIncompleteDecks`/`reopenIncompleteDecks` (delta-only,
+  zéro écriture sur échec/refus, labels en data, rapport JSON/texte).
+| D3, D4
+| 5
+
+| SLD-MATURITY-3
+| **Support de formation (handout)** : contrat de sortie deck → handout PDF/HTML
+  porté par `document-gradle` (`exportDeckHandout`) et orchestré par runner ;
+  notes d'orateur incluses, options par langue ; aucun couplage N2→N2.
+| US-2, DOC-SLD-1
+| 3
+
+| SLD-MATURITY-4
+| **Rendu & accessibilité mesurés** : matrice de capacités `RevealJsRenderer`
+  (AK-SLD-1) consommée par slider ; task/garde de validation de rendu ;
+  assertions a11y (contraste, hiérarchie, notes, RTL) + rapport, sans promesse
+  non mesurée ; rattaché à GBL-011.
+| US-2, AK-SLD-1
+| 4
+
+| SLD-MATURITY-5
+| **Livraison & smoke de livrable** : livraison multi-cible orchestrée N3
+  (Pages + Netlify) avec digest/économie d'encre ; `smokeTest` GBL-019 sur deck
+  réel réduit (HTML non blanc, N slides, notes, variante 22 langues) ; preuve
+  CI dédiée.
+| US-4, RUN-SLD-1, GBL-019
+| 4
+
+| SLD-MATURITY-6
+| **Release train + dogfooding formation** : `slider-plugin 0.0.25+` via train
+  MEMPHIS (catalogue/BOM, tag, propagation, lock) ; adoption consommateur
+  racine + training ; dogfooding deck réel (22 langues + handout + passation
+  capsule) ; clôture EPIC.
+| US-1→US-5, MEM-SLD-1
+| 3
+
+| *Total*
+| | | *23*
+|===
+
+== 4. Impacts cross-borough — backlogs à consommer
+
+Le cadrage est **transverse** : chaque borough reçoit une US ou une dette
+référencée dans son backlog, sans modifier son périmètre de propriété.
+
+[cols="2,4,2,1", options="header"]
+|===
+| Borough / artefact | US ou item à consommer | Rôle | Pts
+
+| `slider-gradle` (MIAMI, N2)
+| EPIC `SLD-MATURITY` US-0→US-6 (ce document)
+| Owner du deck et de sa livraison
+| 23
+
+| `asciidoc-kernel-gradle` (N1)
+| `AK-SLD-1` — matrice de capacités `RevealJsRenderer` + suite de parité
+  exploitable par slider (TOC, syntaxe, icônes, docinfo, `customcss`, notes
+  d'orateur) ; publication `0.1.6+` si contrat étendu
+| Contrat de rendu engine-neutre
+| 3
+
+| `document-gradle` (New Orleans, N2)
+| `DOC-SLD-1` — `exportDeckHandout` : conversion deck AsciiDoc → support PDF/HTML
+  (notes d'orateur, langue), entrée/sortie explicites, zéro dépendance N2→N2
+| Conversion multi-format
+| 4
+
+| `capsule-gradle` (Détroit, N2)
+| `CAP-SLD-1` — contrat de passation deck → capsule sur variantes 22 langues
+  (notes d'orateur, RTL, zéro mutation du deck source) + smoke associé
+| Consommateur aval du deck
+| 2
+
+| `training-gradle` (Newark, privé)
+| `TRN-SLD-1` — consommation des decks validés 22 langues + handout dans la
+  chaîne formation ; smoke de livraison de formation (lien deck → support)
+| Consommateur métier formation
+| 2
+
+| `runner-gradle` (New Jersey, N3)
+| `RUN-SLD-1` — orchestration N3 slider → document (handout) + livraison
+  multi-cible Pages/Netlify ; aucune logique métier dans le runner
+| Orchestrateur terminal
+| 2
+
+| `workspace-bom` (MEMPHIS, N0)
+| `MEM-SLD-1` — catalogue/BOM/train : déclarer `slider-plugin 0.0.25+` et la
+  version `asciidoc-kernel` associée, gardes alignées, propagation prouvée
+| Socle publication / catalogue
+| 1
+
+| `bakery-gradle` (Bushwick, N2)
+| Aucun changement de code — **référence seulement** (patrons réutilisables :
+  data-free, scan/repair, vérification déterministe, smoke)
+| Référence (gel fonctionnel)
+| 0
+|===
+
+== 5. Frontières et non-objectifs
+
+* **Pas de dépendance slider → bakery** ni l'inverse (DAG N2).
+* **Pas de vidéo dans slider** : capture, TTS, montage, sous-titres et
+  publication vidéo restent capsule (hors scope, déjà expulsé en SLD-11).
+* **Pas de nouveau moteur de rendu** : le renderer est le noyau N1 ; slider ne
+  réimplémente pas AsciidoctorJ ni un second moteur.
+* **Pas de SaaS / backend** : rester plugin Gradle, fichiers, CLI et Git.
+* **Pas de promesse d'accessibilité PDF** : la limite PDF est déclarée ; le
+  livrable accessible ciblé est HTML (EPUB via document le cas échéant).
+* **Pas de bump hors train** : aucune release par session hors boucle GBL-017.
+
+== 6. KPIs et critères de sortie
+
+[cols="2,3", options="header"]
+|===
+| KPI | Cible
+
+| Couverture | Gate Kover actif dans `check`, plancher ≥ 75 %, cible ≥ 85 %
+| Langues | Parité 22 langues vérifiée sur fixture réelle ; RTL `ar`/`ur`/`fa`
+| Variantes | Scan/repair déterministe : 0 défaut non documenté ; idempotence prouvée
+| Handout | PDF/HTML de support généré depuis un deck, notes incluses
+| Accessibilité | Rapport de rendu émis, 0 défaut bloquant sur la fixture de référence
+| Smoke | `report.json` avec propriété d'usage (slides, notes, langue, non-blanc)
+| Publication | `slider-plugin 0.0.25+` Central + Portal via train, propagation 200, lock
+| Documentation | README consommateur + plugin alignés sur la version publiée
+|===
+
+Critère de sortie : un·e formateur reçoit un deck 22 langues validé, son support
+handout et la passation capsule, le tout prouvé par un smoke de livrable et une
+release servie par le train.
+
+== 7. Risques et parades
+
+[cols="2,3", options="header"]
+|===
+| Risque | Parade
+
+| Duplication bakery → slider | Patrons et contrats, pas de copie de code ;
+  toute mécanique commune à un 2ᵉ consommateur est extraite en N0/N1 (seuil 2)
+| Moteur KMP incomplet promu par erreur | AsciidoctorJ reste défaut ; KMP
+  opt-in capability-gated ; matrice de capacités testée par le noyau
+| Traduction LLM corruptrice | Écriture delta-only, refus/bloc vide = jamais
+  écrit, scan/repair déterministes après coup
+| Couplage N2 document ↔ slider | Orchestration runner N3, contrats en entrée
+  et sortie ; jamais d'import de plugin N2 à N2
+| Faux vert CI | Smoke de livrable réel + gates de rendu/a11y ; la CI du commit
+  poussé est la seule preuve
+| Dérive de version/catalogue | Version dérivée du catalogue, bump par train,
+  gardes de pin, propagation vérifiée
+|===
+
+== 8. Ordre d'exécution proposé
+
+1. `SLD-MATURITY-1` — socle preuves + documentation (immédiat, aucune dépendance).
+2. `SLD-MATURITY-2` — i18n/variantes en parallèle de `AK-SLD-1`.
+3. `AK-SLD-1` puis `SLD-MATURITY-4` — rendu + a11y.
+4. `DOC-SLD-1` + `RUN-SLD-1` puis `SLD-MATURITY-3` et `SLD-MATURITY-5`.
+5. `CAP-SLD-1` + `TRN-SLD-1` en parallèle de la clôture.
+6. `MEM-SLD-1` + `SLD-MATURITY-6` — release train, adoption et dogfooding.
+
+Pattern de référence : `SLD-ASCIIDOCTORJ` (S-088→S-094), `BKY-SITE-STRUCTURES`
+(Bakery S-311→S-345), `GBL-019` (smoke de livrable).

@@ -4,6 +4,7 @@ import asciidoc.kernel.AsciiDocSource
 import asciidoc.kernel.revealjs.AsciidocKmpRevealJsRenderer
 import asciidoc.kernel.revealjs.AsciidoctorJRevealJsRenderer
 import asciidoc.kernel.revealjs.RevealJsOutcome
+import asciidoc.kernel.revealjs.RevealJsRenderer
 import asciidoc.kernel.revealjs.RevealJsRequest
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
@@ -61,22 +62,21 @@ abstract class RenderRevealJsTask : DefaultTask() {
         val requestedLanguage = language.get()
         val resolvedLanguage = requestedLanguage.ifBlank { "en" }
         val engineId = engine.get().ifBlank { RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ }
-        val settings =
-            RevealJsRenderSettings.from(
-                attributes = attributes.get(),
-                rightToLeft = RevealRtlResolver.resolveRtl(requestedLanguage),
-                buildGradleFile = buildGradleFile.get(),
-                engine = engineId,
-            )
-        writeTalariaCss(output)
-        RevealJsAssets.copy(sourceRoot, output)
-
-        val renderer =
+        val renderer: RevealJsRenderer =
             if (engineId.equals(RevealJsRenderSettings.ENGINE_ASCIIIDOC_KMP, ignoreCase = true)) {
                 AsciidocKmpRevealJsRenderer.withBundledRenderer()
             } else {
                 AsciidoctorJRevealJsRenderer.withBundledConverter()
             }
+        val settings =
+            RevealJsRenderSettings.from(
+                attributes = attributes.get(),
+                rightToLeft = RevealRtlResolver.resolveRtl(requestedLanguage),
+                buildGradleFile = buildGradleFile.get(),
+                capabilities = renderer.capabilities,
+            )
+        writeTalariaCss(output)
+        RevealJsAssets.copy(sourceRoot, output)
         val failures = mutableListOf<String>()
         val decks = sourceRoot.listFiles { file -> file.isFile && file.extension == "adoc" }.orEmpty().sortedBy { it.name }
         decks.forEach { deck ->
