@@ -1,0 +1,76 @@
+package slider.revealjs
+
+import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.gradle.api.Task
+import org.gradle.api.internal.TaskInternal
+import org.gradle.testfixtures.ProjectBuilder
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
+import java.io.File
+
+class RevealJsTaskExecutionTest {
+    private fun executeActions(task: Task) {
+        val actions = (task as TaskInternal).actions
+        actions.forEach { it.execute(task) }
+    }
+
+    @Test
+    fun `generateDashboard writes slides json and copies index html`(
+        @TempDir dir: File,
+    ) {
+        val misc = File(dir, "slides/misc").apply { mkdirs() }
+        File(misc, "demo.adoc").writeText("= Demo\n")
+        File(misc, "index.html").writeText("<html>index</html>")
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        RevealJsTaskRegistrar.register(project)
+
+        executeActions(project.tasks.getByName("generateDashboard"))
+
+        val output = File(dir, "build/docs/asciidocRevealJs")
+        assertThat(File(output, "slides.json")).exists()
+        assertThat(File(output, "slides.json").readText()).contains("demo.adoc")
+        assertThat(File(output, "index.html").readText()).isEqualTo("<html>index</html>")
+    }
+
+    @Test
+    fun `cleanBuild removes generated html slides json and images`(
+        @TempDir dir: File,
+    ) {
+        val output = File(dir, "build/docs/asciidocRevealJs").apply { mkdirs() }
+        File(output, "slides.json").writeText("{}")
+        File(output, "demo.html").writeText("<html/>")
+        File(output, "images/logo.svg").also { it.parentFile.mkdirs() }.writeText("<svg/>")
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        RevealJsTaskRegistrar.register(project)
+
+        executeActions(project.tasks.getByName("cleanBuild"))
+
+        assertThat(File(output, "slides.json")).doesNotExist()
+        assertThat(File(output, "demo.html")).doesNotExist()
+        assertThat(File(output, "images")).doesNotExist()
+    }
+
+    @Test
+    fun `auditDeckRender writes a report and fails only in strict mode`(
+        @TempDir dir: File,
+    ) {
+        val htmlDir = File(dir, "build/docs/asciidocRevealJs").apply { mkdirs() }
+        val sourceDir = File(dir, "slides/misc").apply { mkdirs() }
+        File(htmlDir, "deck_en-deck.html").writeText("<html></html>")
+        File(sourceDir, "deck_en-deck.adoc").writeText("= Deck\n")
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        RevealJsTaskRegistrar.register(project)
+        val task = project.tasks.getByName("auditDeckRender") as AuditDeckRenderTask
+
+        task.audit()
+        val report = task.reportFile.get().asFile
+        assertThat(report).exists()
+        assertThat(report.readText()).contains("MISSING_REVEAL_CONTAINER")
+
+        task.strict.set(true)
+        assertThatThrownBy { task.audit() }
+            .isInstanceOf(org.gradle.api.GradleException::class.java)
+            .hasMessageContaining("Deck render audit failed")
+    }
+}

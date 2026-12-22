@@ -66,40 +66,18 @@ abstract class TranslateDeckTask : DefaultTask() {
         val lang = SliderMessages.resolveLanguage(project)
 
         val source = TranslateDeckInputs.resolve(deckContextPath, deckAdocPath, targetLanguagesRaw, lang)
-        val sourceDeck = source.sourceDeck
-
-        val request =
-            TranslationRequest(
-                sourceDeck = sourceDeck,
-                targetLanguages = source.targetLanguages,
-            )
-        val plan = DeckTranslationPlan.from(request)
-
-        if (plan.tasks.isEmpty()) {
-            logger.lifecycle(SliderMessages.format("task.translateDeck.noTargets", lang, sourceDeck.languageCode))
-            return
-        }
-
         val provider = project.aiProvider
         val model = project.resolveModel(provider, llmService)
         val adapter = OllamaLanguageModelAdapter(model)
-        val translator = DeckTranslator(adapter, source.adocContent)
-
-        logger.lifecycle(SliderMessages.format("task.translateDeck.translating", lang, sourceDeck.subject, plan.sourceLanguage, plan.tasks.size))
         logger.lifecycle(SliderMessages.format("task.translateDeck.provider", lang, provider))
-        logger.lifecycle(SliderMessages.format("task.translateDeck.targets", lang, plan.tasks.map { it.to }))
 
-        val outcome = translator.translate(plan)
-
-        TranslateDeckWriter.write(outcome, source.contextFile.parentFile).forEach { (target, adocOut) ->
-            logger.lifecycle(SliderMessages.format("task.translateDeck.translated", lang, target, adocOut.name))
-        }
-
-        outcome.failures().forEach { failure ->
-            logger.error(SliderMessages.format("task.translateDeck.failed", lang, failure.targetLanguage, failure.errorMessage))
-        }
-
-        logger.lifecycle(SliderMessages.format("task.translateDeck.summary", lang, outcome.summary()))
+        TranslateDeckRunner.run(
+            source = source,
+            adapter = adapter,
+            lang = lang,
+            log = logger::lifecycle,
+            logError = logger::error,
+        )
     }
 }
 
