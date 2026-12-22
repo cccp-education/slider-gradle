@@ -1,6 +1,8 @@
 package slider.revealjs
 
 import asciidoc.kernel.revealjs.RevealJsCapabilities
+import asciidoc.kernel.revealjs.RevealJsCapabilityMatrix
+import asciidoc.kernel.revealjs.RevealJsEngineIds
 import asciidoc.kernel.revealjs.RevealJsOption
 import asciidoc.kernel.revealjs.RevealJsOptions
 
@@ -24,17 +26,8 @@ data class RevealJsRenderSettings(
             engine: String = ENGINE_ASCIIDOCTORJ,
         ): RevealJsRenderSettings {
             val kmp = engine.equals(ENGINE_ASCIIIDOC_KMP, ignoreCase = true)
-            val capabilities =
-                if (kmp) {
-                    RevealJsCapabilities(
-                        syntaxHighlighting = false,
-                        toc = false,
-                        icons = false,
-                        docInfo = false,
-                    )
-                } else {
-                    RevealJsCapabilities.ALL
-                }
+            val engineId = if (kmp) RevealJsEngineIds.ASCIIDOC_KMP else RevealJsEngineIds.ASCIIDOCTORJ
+            val capabilities = RevealJsCapabilityMatrix.row(engineId).capabilities
             return from(attributes, rightToLeft, buildGradleFile, capabilities)
         }
 

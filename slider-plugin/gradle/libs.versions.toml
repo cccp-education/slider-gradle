@@ -26,7 +26,7 @@ docker-java = "3.7.0"
 testcontainers-pg = "1.21.4"
 logback = "1.5.32"
 codebase = "0.0.18"
-asciidoc-kernel = "0.1.5"
+asciidoc-kernel = "0.1.6"
 playwright = "1.52.0"
 i18n-contracts = "0.0.136"
 # Aligned on the codebase 0.0.18 compile-time koog (N1 skeleton PipelineGraph).
