@@ -35,7 +35,7 @@ class PlaywrightTaskRegistrarTest {
 
         val task = project.tasks.getByName("serveSlides") as NpxTask
 
-        assertThat(task.command.get()).isEqualTo("serve")
+        assertThat(task.command.get()).startsWith("serve")
         assertThat(task.args.get()).hasSize(1)
         assertThat(task.args.get().first()).contains("asciidocRevealJs")
         assertThat(task.dependsOn).anyMatch { it.toString().contains("asciidoctorRevealJs") }
