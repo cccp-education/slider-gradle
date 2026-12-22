@@ -43,43 +43,37 @@ abstract class GenerateDeckPipelineTask : DefaultTask() {
 
     @TaskAction
     fun run() {
-        val subject =
-            project.findProperty("subject") as? String
-                ?: error(
-                    "Missing required property -Psubject.\n" +
-                        "Usage: ./gradlew generateDeckPipeline -Psubject=\"Introduction to Kotlin\"",
-                )
-
-        val language =
-            (project.findProperty("language") as? String)
-                ?.takeIf { it.isNotBlank() }
-                ?: "fr"
-
-        val authorName =
-            project.findProperty("author.name") as? String
-                ?: runCatching {
-                    ProcessBuilder("git", "config", "user.name")
-                        .directory(project.projectDir)
-                        .start()
-                        .inputStream
-                        .bufferedReader()
-                        .readLine()
-                }.getOrNull() ?: "Unknown"
-        val authorEmail =
-            project.findProperty("author.email") as? String
-                ?: runCatching {
-                    ProcessBuilder("git", "config", "user.email")
-                        .directory(project.projectDir)
-                        .start()
-                        .inputStream
-                        .bufferedReader()
-                        .readLine()
-                }.getOrNull() ?: "unknown@example.com"
-
-        val ragContext = (project.findProperty("deck.ragContext") as? String) ?: ""
+        val gitName =
+            runCatching {
+                ProcessBuilder("git", "config", "user.name")
+                    .directory(project.projectDir)
+                    .start()
+                    .inputStream
+                    .bufferedReader()
+                    .readLine()
+            }.getOrNull()
+        val gitEmail =
+            runCatching {
+                ProcessBuilder("git", "config", "user.email")
+                    .directory(project.projectDir)
+                    .start()
+                    .inputStream
+                    .bufferedReader()
+                    .readLine()
+            }.getOrNull()
+        val inputs =
+            PipelineDeckInputsResolver.resolve(
+                subjectProperty = project.findProperty("subject") as? String,
+                languageProperty = project.findProperty("language") as? String,
+                ragContext = project.findProperty("deck.ragContext") as? String,
+                explicitName = project.findProperty("author.name") as? String,
+                explicitEmail = project.findProperty("author.email") as? String,
+                gitName = gitName,
+                gitEmail = gitEmail,
+            )
         val provider = project.aiProvider
 
-        println("🎨 [pipeline] generateDeckPipeline — provider: $provider — subject: \"$subject\" — lang: $language")
+        println("🎨 [pipeline] generateDeckPipeline — provider: $provider — subject: \"${inputs.subject}\" — lang: ${inputs.language}")
 
         val model = project.resolveModel(provider, llmService)
         val graph =
@@ -90,11 +84,11 @@ abstract class GenerateDeckPipelineTask : DefaultTask() {
 
         val initial =
             DeckState(
-                subject = subject,
-                language = language,
-                authorName = authorName,
-                authorEmail = authorEmail,
-                ragContext = ragContext,
+                subject = inputs.subject,
+                language = inputs.language,
+                authorName = inputs.authorName,
+                authorEmail = inputs.authorEmail,
+                ragContext = inputs.ragContext,
                 deckContextJson = "",
             )
 
@@ -105,28 +99,15 @@ abstract class GenerateDeckPipelineTask : DefaultTask() {
         }
 
         val outputFile =
-            (project.findProperty("deck.output") as? String)
-                ?.let {
-                    project.layout.projectDirectory.asFile
-                        .resolve(it)
-                }
-                ?: project.layout.projectDirectory.asFile
-                    .resolve("slides/misc")
-                    .resolve(subject.toSlug() + "-deck_$language.adoc")
+            PipelineDeckPaths.outputFile(
+                projectDir = project.layout.projectDirectory.asFile,
+                overriddenPath = project.findProperty("deck.output") as? String,
+                subject = inputs.subject,
+                language = inputs.language,
+            )
         outputFile.parentFile.mkdirs()
         outputFile.writeText(result.deckAdoc)
 
         println("✅ [pipeline] Deck generated → ${outputFile.absolutePath}")
     }
-
-    private fun String.toSlug(): String =
-        lowercase()
-            .replace(Regex("[àáâãäå]"), "a")
-            .replace(Regex("[èéêë]"), "e")
-            .replace(Regex("[ìíîï]"), "i")
-            .replace(Regex("[òóôõö]"), "o")
-            .replace(Regex("[ùúûü]"), "u")
-            .replace(Regex("ç"), "c")
-            .replace(Regex("[^a-z0-9]+"), "-")
-            .trim('-')
 }

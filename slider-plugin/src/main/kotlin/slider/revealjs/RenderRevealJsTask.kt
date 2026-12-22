@@ -1,11 +1,8 @@
 package slider.revealjs
 
-import asciidoc.kernel.AsciiDocSource
 import asciidoc.kernel.revealjs.AsciidocKmpRevealJsRenderer
 import asciidoc.kernel.revealjs.AsciidoctorJRevealJsRenderer
-import asciidoc.kernel.revealjs.RevealJsOutcome
 import asciidoc.kernel.revealjs.RevealJsRenderer
-import asciidoc.kernel.revealjs.RevealJsRequest
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.DirectoryProperty
@@ -19,7 +16,6 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 import slider.i18n.RevealRtlResolver
-import java.io.File
 
 /**
  * Renders every `.adoc` deck of [sourceDir] into a Reveal.js HTML presentation
@@ -75,48 +71,12 @@ abstract class RenderRevealJsTask : DefaultTask() {
                 buildGradleFile = buildGradleFile.get(),
                 capabilities = renderer.capabilities,
             )
-        writeTalariaCss(output)
+        RevealJsStaticAssets.writeTalariaCss(output)
         RevealJsAssets.copy(sourceRoot, output)
-        val failures = mutableListOf<String>()
-        val decks = sourceRoot.listFiles { file -> file.isFile && file.extension == "adoc" }.orEmpty().sortedBy { it.name }
-        decks.forEach { deck ->
-            val result =
-                renderer.render(
-                    RevealJsRequest(
-                        source =
-                            AsciiDocSource(
-                                text = deck.readText(),
-                                path = deck.path,
-                                baseDir = sourceRoot,
-                                attributes = settings.attributes,
-                            ),
-                        outputDir = output,
-                        options = settings.options,
-                        language = resolvedLanguage,
-                    ),
-                )
-            when (val outcome = result.outcome) {
-                is RevealJsOutcome.Rendered -> logger.info("Rendered {}", outcome.htmlFile)
-                is RevealJsOutcome.Degraded -> failures += "${deck.name}: ${outcome.reason}"
-            }
+        val run = RevealJsDeckPipeline.render(renderer, sourceRoot, output, settings, resolvedLanguage)
+        run.rendered.forEach { logger.info("Rendered {}", it) }
+        if (!run.passed) {
+            throw GradleException("Reveal.js rendering failed:\n${run.failures.joinToString("\n")}")
         }
-        if (failures.isNotEmpty()) {
-            throw GradleException("Reveal.js rendering failed:\n${failures.joinToString("\n")}")
-        }
-    }
-
-    private fun writeTalariaCss(output: File) {
-        val resource =
-            javaClass.getResourceAsStream("/revealjs/theme/talaria.css")
-                ?: throw GradleException(
-                    "Bundled stylesheet /revealjs/theme/talaria.css is missing from the plugin classpath",
-                )
-        resource.use { input ->
-            output.resolve(TALARIA_CSS).outputStream().use { stream -> input.copyTo(stream) }
-        }
-    }
-
-    private companion object {
-        const val TALARIA_CSS = "talaria.css"
     }
 }

@@ -15,7 +15,6 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.kotlin.dsl.register
 import org.gradle.work.DisableCachingByDefault
 import slider.i18n.SliderMessages
-import java.io.File
 
 /**
  * Audits the rendered Reveal.js HTML decks against deterministic a11y and
@@ -40,31 +39,13 @@ abstract class AuditDeckRenderTask : DefaultTask() {
 
     @TaskAction
     fun audit() {
-        val htmlRoot = htmlDir.get().asFile
-        val sourceRoot = sourceDir.get().asFile
-        val lines = mutableListOf<String>()
-        var findings = 0
-        val htmlFiles =
-            htmlRoot
-                .listFiles { file -> file.isFile && file.extension == "html" }
-                .orEmpty()
-                .sortedBy { it.name }
-        htmlFiles.forEach { htmlFile ->
-            val sourceFile = File(sourceRoot, htmlFile.name.removeSuffix(".html") + ".adoc")
-            val source = if (sourceFile.isFile) sourceFile.readText() else null
-            val report = DeckRenderAudit.audit(htmlFile.name, htmlFile.readText(), source)
-            findings += report.findings.size
-            lines += report.summary()
-        }
-        if (lines.isEmpty()) {
-            lines += "NO_HTML $htmlRoot"
-        }
+        val run = DeckRenderAuditRunner.run(htmlDir.get().asFile, sourceDir.get().asFile)
         val file = reportFile.get().asFile
         file.parentFile.mkdirs()
-        file.writeText(lines.joinToString("\n", postfix = "\n"))
-        logger.lifecycle("auditDeckRender: ${htmlFiles.size} deck(s), $findings finding(s) -> ${file.absolutePath}")
-        if (findings > 0 && strict.get()) {
-            throw GradleException("Deck render audit failed with $findings finding(s):\n${lines.joinToString("\n")}")
+        file.writeText(run.lines.joinToString("\n", postfix = "\n"))
+        logger.lifecycle("auditDeckRender: ${run.htmlCount} deck(s), ${run.findingCount} finding(s) -> ${file.absolutePath}")
+        if (run.findingCount > 0 && strict.get()) {
+            throw GradleException("Deck render audit failed with ${run.findingCount} finding(s):\n${run.lines.joinToString("\n")}")
         }
     }
 }
