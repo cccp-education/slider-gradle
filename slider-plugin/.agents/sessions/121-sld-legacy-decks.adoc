@@ -1,0 +1,56 @@
+= Session 121 — SLD-LEGACY-DECKS : decks historiques conformes au budget
+:session: 121
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: correctif contenu + preuve CI
+
+== Mission
+
+Poursuivre la clôture de l'audit de rendu : les 57 findings de densité legacy
+tracés en S-120 (`SLD-LEGACY-DECKS`) devaient être résolus sans masquage, avec
+une preuve CI (`auditDeckRender` root à 0 finding).
+
+== Livré
+
+* **`DeckContentBudget` — titres de sous-slides verticaux** : `^={2,}\s+.*`
+  reconnu comme nouvelle frame (les `===` des decks verticaux ne sont plus
+  fondus dans la slide parente) ; test
+  `nested vertical slide headings start a new frame`.
+* **`SLD-LEGACY-DECKS-1`** — `kotlin-coroutines-zero-deck` et
+  `kotlin-coroutines-zero_fr-deck` (EN/FR) : slides denses scindées ou
+  condensées (coroutines : exemples, dispatchers, concurrence, erreurs,
+  tests, résumé) ; decks `understand-gradle_en`/`ne` : slides condensées et
+  exemples de code scindés (`build.gradle.kts`, tasks, dépendances, projet,
+  bénéfices, résumé).
+* **`SLD-LEGACY-DECKS-2`** — `kotlin-intro-deck`, `kotlin-intro-zero-deck`,
+  `understand-gradle_fr-deck` condensés ; `kotlin-coroutines-deck.adoc`
+  (fichier parasite sans titre ni slide) supprimé.
+* **`SLD-LEGACY-DECKS-3`** — preuve CI : étape `Run deck render audit (root
+  consumer)` dans `full-tests.yml` (job `Deliverable smoke`, après
+  `publishToMavenLocal`), avec `-Pdeck.renderAuditStrict=true`.
+
+== Preuves
+
+* Audit local (Après publication mavenLocal du plugin) :
+  `./gradlew auditDeckRender` → **80 decks, 0 finding**.
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck` VERT (Local = Build).
+* Preuve CI : `Full Tests` à déclencher (workflow manuel) — rapport de session
+  mis à jour après le run.
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/revealjs/DeckContentBudget.kt`
+* `slider-plugin/src/test/kotlin/slider/revealjs/DeckContentBudgetTest.kt`
+* `slides/misc/{kotlin-coroutines-zero,kotlin-coroutines-zero_fr,kotlin-intro,kotlin-intro-zero,understand-gradle_en,understand-gradle_fr,understand-gradle_ne}-deck.adoc`
+* `slides/misc/kotlin-coroutines-deck.adoc` (supprimé)
+* `.github/workflows/full-tests.yml`
+* `.agents/{PROMPT_REPRISE,BACKLOG,INDEX,SESSIONS_HISTORY,TEST_COVERAGE_ANALYSIS}.adoc`
+
+== Bilan
+
+* **EPIC `SLD-LEGACY-DECKS` TERMINÉ (3/3 US)** — l'ensemble des decks du root
+  passe l'audit de rendu (0 finding, 80 decks).
+* Aucune nouvelle publication : `slider-plugin 0.0.25` reste servie ; tout
+  nouveau delta exigera `0.0.26`.
+* Surface consommateur modifiée ? oui (comportement `DeckContentBudget` sur
+  `===`, fixtures de decks, step CI) → candidat release `0.0.26` (train).

@@ -215,6 +215,13 @@ jobs:
         env:
           CI: "true"
 
+      # SLD-LEGACY-DECKS-3 — the root render audit must stay at 0 finding:
+      # every deck in slides/misc conforms to the calibrated slide budget.
+      - name: Run deck render audit (root consumer)
+        run: ./gradlew auditDeckRender -Pdeck.renderAuditStrict=true --no-daemon --console=plain
+        env:
+          CI: "true"
+
       - name: Upload smoke report
         if: always()
         uses: actions/upload-artifact@v7

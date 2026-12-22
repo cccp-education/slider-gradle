@@ -209,10 +209,10 @@ fun main() {
 == Lambdas et Fonctions d'Ordre Supérieur
 
 [%step]
-* Les fonctions peuvent être traitées comme des valeurs (passées en argument, retournées).
-* **Lambdas** : fonctions anonymes concises.
-* **Fonctions d'ordre supérieur** : prennent des fonctions en argument ou en retournent.
-* Simplifient le code fonctionnel (filtrage, mapping).
+* Fonctions = valeurs (arguments, retours)
+* **Lambdas** : fonctions anonymes concises
+* **Ordre supérieur** : prennent/retournent des fonctions
+* Simplifient le code fonctionnel (filter, map)
 
 [NOTE.speaker]
 --

@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 121 — SLD-LEGACY-DECKS : decks historiques conformes (2026-12-22)
+
+* `DeckContentBudget` : les titres de sous-slides verticaux (`===`) ouvrent une
+  nouvelle frame (`SLIDE_HEADING = ^={2,}\s+.*`) ; test ajouté.
+* Decks legacy scindés/condensés : `kotlin-coroutines-zero{,_fr}`, `kotlin-intro`,
+  `kotlin-intro-zero`, `understand-gradle_{en,fr,ne}` ; `kotlin-coroutines-deck`
+  (garbage) supprimé.
+* Preuve : `auditDeckRender` root **80 decks, 0 finding** ; étape CI
+  `Run deck render audit (root consumer)` avec `-Pdeck.renderAuditStrict=true`
+  ajoutée à `full-tests.yml`.
+* **EPIC `SLD-LEGACY-DECKS` TERMINÉ (3/3 US)** ; rapport
+  `.agents/sessions/121-sld-legacy-decks.adoc`.
+* Reste : aucun EPIC ouvert ; prochaine release éventuelle `0.0.26` (train).
+
 == Session 120 — Audit : RTL par deck, notes multi-délimiteurs, dashboard exclu (2026-12-22)
 
 * RTL par deck (`:revealjs_direction: rtl` ou nom de variante `_ar/_fa/_ur`)
@@ -270,6 +284,9 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
    (`RagIndexing.isAlreadyIndexed` `minScore` invalide). Smoke CI 22 langues +
    coverage job dans `full-tests.yml`, CI vertes. Reste assumé : glue
    Gradle/Docker/LLM (TestKit non instrumenté).
+   **Decks legacy : ✅ EPIC `SLD-LEGACY-DECKS` TERMINÉ (S-121)** — audit root
+   **80 decks, 0 finding** ; étape CI `auditDeckRender` stricte dans
+   `full-tests.yml` ; `kotlin-coroutines-deck` (garbage) supprimé.
 
 1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
    `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)

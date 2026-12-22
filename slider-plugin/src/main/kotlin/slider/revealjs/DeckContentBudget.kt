@@ -73,10 +73,10 @@ object DeckContentBudget {
         sourceAdoc.lines().forEachIndexed { index, raw ->
             val line = raw.trimEnd()
             val trimmed = line.trim()
-            if (trimmed.startsWith("== ")) {
+            if (SLIDE_HEADING.matches(trimmed)) {
                 finalizeSlide()
                 seenSlide = true
-                currentSlide = trimmed.removePrefix("== ").trim()
+                currentSlide = trimmed.replace(Regex("^={2,}\\s+"), "").trim()
                 return@forEachIndexed
             }
             if (!seenSlide) return@forEachIndexed
@@ -149,4 +149,6 @@ object DeckContentBudget {
 
     private fun isBlockDelimiter(trimmed: String): Boolean =
         trimmed.length >= 2 && trimmed.all { it == trimmed[0] } && trimmed[0] in charArrayOf('-', '=', '.', '*', '_')
+
+    private val SLIDE_HEADING = Regex("^={2,}\\s+.*")
 }

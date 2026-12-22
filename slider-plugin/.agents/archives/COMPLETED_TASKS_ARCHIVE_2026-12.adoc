@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 121 — 2026-12-22 — SLD-LEGACY-DECKS : decks historiques conformes
+
+* `DeckContentBudget` gère les titres verticaux `===` ; decks legacy scindés /
+  condensés ; `kotlin-coroutines-deck.adoc` supprimé ; **EPIC TERMINÉ (3/3 US)**.
+* Preuve : `auditDeckRender` root **80 decks, 0 finding**, étape CI stricte.
+
 == Session 119 — 2026-12-22 — Budget de contenu calibré sur la géométrie du thème
 
 * `DeckContentBudget` pondéré en pixels (max code dérivé 16), tests 8 UT, decks

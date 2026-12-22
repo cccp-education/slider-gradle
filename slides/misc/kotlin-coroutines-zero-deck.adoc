@@ -40,10 +40,12 @@ Coroutines are a *lightweight, non-blocking* solution for asynchronous
 programming in Kotlin.
 
 [%step]
-* Not threads — they are *suspending computations*
-* 100,000 coroutines vs 100,000 threads: orders of magnitude lighter
-* Write async code that *looks synchronous*
-* Built into the language, not a library
+* Not threads — *suspending computations*
+* Far lighter than threads
+* Async code that *looks synchronous*
+* Built into Kotlin, not a library
+
+== What are Kotlin Coroutines? — Example
 
 [source,kotlin]
 ----
@@ -80,8 +82,7 @@ suspend fun fetchAndProcess(id: String): Data {
 // Looks synchronous, executes asynchronously!
 ----
 
-*Behind the scenes:* the compiler transforms it into a *state machine*
-with continuation-passing style.
+*Behind the scenes:* compiler builds a *state machine*.
 
 [NOTE.speaker]
 --
@@ -127,6 +128,10 @@ with two suspension points.
 [.slide,data-transition="convex"]
 == Coroutine Builders: `launch` vs `async`
 
+[%step]
+* `launch` → `Job` (no result, can be cancelled)
+* `async` → `Deferred<T>` (has result, accessed via `await()`)
+
 [source,kotlin]
 ----
 // launch — fire and forget, returns Job
@@ -135,7 +140,12 @@ val job: Job = scope.launch {
     delay(1000)
     println("Done!")
 }
+----
 
+== Coroutine Builders: `launch` vs `async` — Result
+
+[source,kotlin]
+----
 // async — computes a result, returns Deferred<T>
 val deferred: Deferred<Int> = scope.async {
     delay(1000)
@@ -143,10 +153,6 @@ val deferred: Deferred<Int> = scope.async {
 }
 val result = deferred.await()  // 42
 ----
-
-[%step]
-* `launch` → `Job` (no result, can be cancelled)
-* `async` → `Deferred<T>` (has result, accessed via `await()`)
 
 [NOTE.speaker]
 --
@@ -191,8 +197,7 @@ In Android: viewModelScope, lifecycleScope.
 [%auto-animate,auto-animate-easing="ease-in-out",auto-animate-duration=0.8]
 == Scope & Context — Structured Concurrency
 
-Structured concurrency means: *when a scope is cancelled, everything
-inside is cancelled.*
+Cancel a scope → cancel all its children.
 
 [source,kotlin]
 ----
@@ -225,9 +230,13 @@ Illustrate Job parental hierarchy with cancellation propagation diagram.
 
 [%step]
 * `Dispatchers.Main` — UI thread (Android, JavaFX)
-* `Dispatchers.IO` — disk/network operations (64 thread pool)
-* `Dispatchers.Default` — CPU-bound work (CPU core count pool)
-* `Dispatchers.Unconfined` — runs in caller thread until first suspension
+* `Dispatchers.IO` — disk/network (64 thread pool)
+
+== Dispatchers — Switching Context
+
+[%step]
+* `Dispatchers.Default` — CPU-bound work (CPU cores)
+* `Dispatchers.Unconfined` — caller thread until suspend
 
 [source,kotlin]
 ----
@@ -292,7 +301,12 @@ scope.launch {
         handle(e)
     }
 }
+----
 
+== Error Handling — CoroutineExceptionHandler
+
+[source,kotlin]
+----
 // 2. CoroutineExceptionHandler (root coroutines only)
 val handler = CoroutineExceptionHandler { _, exception ->
     log.error("Uncaught: $exception")
@@ -316,10 +330,10 @@ thrown immediately) and async (exceptions deferred until await()).
 == Error Handling — Best Practices
 
 [%step]
-* Use *`supervisorScope`* for UI — one failure shouldn't break everything
-* Use *`coroutineScope`* for transactions — all-or-nothing semantics
-* `launch` + `CoroutineExceptionHandler` for top-level error catching
-* `async` exposes exceptions via `await()` — handle with `try-catch`
+* `supervisorScope` for UI boundaries
+* `coroutineScope` for transactions
+* `launch` + handler for top-level errors
+* `async` throws at `await()` — catch it
 
 [source,kotlin]
 ----
@@ -355,7 +369,14 @@ class UserServiceTest {
         val user = service.fetchUser("123")  // suspend call
         assertEquals("John", user.name)
     }
+}
+----
 
+== Testing Coroutines — Virtual Time
+
+[source,kotlin]
+----
+class UserServiceTest {
     @Test
     fun `timeout triggers after delay`() = runTest {
         val job = launch { delay(5000) }
@@ -383,6 +404,10 @@ What we covered:
 * Coroutines = lightweight, non-blocking async computations
 * `suspend` functions — pause & resume without blocking threads
 * `launch` / `async` — two builders for different needs
+
+== Summary & Next Steps — Part 2
+
+[%step]
 * `CoroutineScope` + structured concurrency = no leaks
 * `Dispatchers` — control where coroutines execute
 * Error handling — try-catch, ExceptionHandler, Result

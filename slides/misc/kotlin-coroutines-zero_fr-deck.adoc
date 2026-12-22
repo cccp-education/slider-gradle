@@ -42,15 +42,20 @@ Bonjour à toutes et à tous ! Aujourd'hui, nous allons plonger dans le monde fa
     *   Expérimenter différents `Dispatchers`.
 --
 
-* [%step] Que sont les Coroutines Kotlin ?
-* [%step] Concepts Clés : Fonctions de Suspension
-* [%step] Constructeurs : `launch` vs `async`
-* [%step] Portée et Contexte des Coroutines
-* [%step] Dispatchers : Où s'exécutent les Coroutines
-* [%step] Concurrence Structurée : La Sécurité Avant Tout
-* [%step] Gestion des Erreurs dans les Coroutines
-* [%step] Tester les Coroutines avec `runTest`
-* [%step] Résumé et Prochaines Étapes
+[%step]
+* Que sont les Coroutines Kotlin ?
+* Concepts Clés : Fonctions de Suspension
+* Constructeurs : `launch` vs `async`
+* Portée et Contexte des Coroutines
+* Dispatchers : Où s'exécutent les Coroutines
+
+== Agenda — Suite
+
+[%step]
+* Concurrence Structurée : La Sécurité Avant Tout
+* Gestion des Erreurs dans les Coroutines
+* Tester les Coroutines avec `runTest`
+* Résumé et Prochaines Étapes
 
 == Que sont les Coroutines Kotlin ?
 
@@ -79,10 +84,11 @@ Pour commencer, définissons ce que sont les Coroutines Kotlin. Elles sont une s
 
 Les Coroutines Kotlin sont des instances de concurrence légères, permettant une programmation asynchrone non-bloquante.
 
-* [%step] Une approche plus simple pour la concurrence.
-* [%step] Non-bloquantes : peuvent suspendre et reprendre leur exécution.
-* [%step] Très légères : des milliers peuvent s'exécuter sur un seul thread.
-* [%step] Simplifient le code asynchrone complexe et les callbacks.
+[%step]
+* Approche plus simple pour la concurrence
+* Non-bloquantes : pause et reprise
+* Très légères : milliers sur un thread
+* Simplifient l'asynchrone et les callbacks
 
 == Concepts Clés : Fonctions de Suspension
 
@@ -117,7 +123,12 @@ suspend fun fetchData(): String {
     delay(1000) // Simule une opération réseau
     return "Données récupérées !"
 }
+----
 
+== Concepts Clés — Exemple
+
+[source,kotlin]
+----
 fun main() = runBlocking {
     println("Début de l'opération")
     val result = fetchData() // Appel d'une fonction suspendue
@@ -163,7 +174,13 @@ fun main() = runBlocking {
         delay(1000)
         println("Tâche 'launch' terminée.")
     }
+----
 
+== Constructeurs de Coroutines — `async`
+
+[source,kotlin]
+----
+fun main() = runBlocking {
     val deferredResult = async { // Démarre une coroutine avec un résultat
         delay(1500)
         "Résultat de 'async'"
@@ -171,7 +188,7 @@ fun main() = runBlocking {
 
     println("En attente des tâches...")
     job.join() // Attend la fin de la tâche 'launch'
-    val result = deferredResult.await() // Attend et obtient le résultat de 'async'
+    val result = deferredResult.await() // Attend et obtient le résultat
     println("Obtenu : $result")
 }
 ----
@@ -204,10 +221,12 @@ Le `CoroutineScope` est un concept crucial pour la concurrence structurée et la
     *   Créez une `CoroutineScope` personnalisée, lancez-y plusieurs coroutines, puis annulez la portée et vérifiez que toutes les coroutines enfants sont annulées.
 --
 
-*   `CoroutineScope` gère le cycle de vie des coroutines.
-*   `CoroutineContext` est un ensemble d'éléments (Job, Dispatcher, Handler) qui définissent la coroutine.
-*   `GlobalScope` est à éviter pour la plupart des cas.
-*   L'annulation d'une portée annule toutes ses coroutines enfants.
+*   `CoroutineScope` gère le cycle de vie
+*   `CoroutineContext` = Job, Dispatcher, Handler
+*   `GlobalScope` est à éviter
+*   Annuler une portée annule ses enfants
+
+== Portée et Contexte — Exemple
 
 [source,kotlin]
 ----
@@ -251,12 +270,15 @@ Les `CoroutineDispatcher`s sont essentiels car ils déterminent le fil d'exécut
     *   Créez une coroutine qui effectue une opération IO, puis bascule sur le dispatcher `Default` pour un calcul, et enfin revient sur le dispatcher `Main` pour afficher le résultat (si vous avez un environnement UI).
 --
 
-Les `Dispatchers` déterminent le thread sur lequel une coroutine s'exécute.
+Les `Dispatchers` choisissent le thread.
 
-* [%step] `Dispatchers.Main`: Pour les mises à jour d'UI.
-* [%step] `Dispatchers.IO`: Pour les opérations réseau ou disque.
-* [%step] `Dispatchers.Default`: Pour les tâches gourmandes en CPU.
-* [%step] `Dispatchers.Unconfined`: Ne contraint pas la coroutine à un thread spécifique.
+[%step]
+* `Dispatchers.Main` : mises à jour UI
+* `Dispatchers.IO` : réseau ou disque
+* `Dispatchers.Default` : tâches CPU
+* `Unconfined` : aucun thread fixe
+
+== Dispatchers — withContext IO
 
 [source,kotlin]
 ----
@@ -269,7 +291,12 @@ fun main() = runBlocking {
         println("Fait une opération IO sur ${Thread.currentThread().name}")
         delay(500)
     }
+----
 
+== Dispatchers — withContext Default
+
+[source,kotlin]
+----
     withContext(Dispatchers.Default) {
         println("Fait un calcul sur ${Thread.currentThread().name}")
         delay(500)
@@ -307,10 +334,12 @@ La concurrence structurée est l'un des principes les plus importants des Corout
     *   Implémentez un scénario où vous utilisez `coroutineScope` et un autre où vous utilisez `supervisorScope` pour voir la différence de propagation des erreurs/annulations.
 --
 
-*   Concurrence structurée : gère automatiquement les coroutines enfant.
-*   Prévient les fuites et simplifie l'annulation/gestion d'erreurs.
-*   `coroutineScope`: Échec d'un enfant annule tous les enfants et le parent.
-*   `supervisorScope`: Échec d'un enfant n'affecte pas les autres enfants.
+*   Concurrence structurée : enfants gérés
+*   Prévient fuites et simplifie erreurs
+*   `coroutineScope` : tout ou rien
+*   `supervisorScope` : échecs isolés
+
+== Concurrence Structurée — `coroutineScope`
 
 [source,kotlin]
 ----
@@ -325,7 +354,12 @@ fun main() = runBlocking {
     } catch (e: Exception) {
         println("coroutineScope : Exception capturée : ${e.message}")
     }
+----
 
+== Concurrence Structurée — `supervisorScope`
+
+[source,kotlin]
+----
     println("---")
 
     supervisorScope { // échecs isolés
@@ -364,10 +398,12 @@ La gestion des erreurs est un aspect crucial de toute application robuste. Dans 
     *   Créez une coroutine qui simule un appel réseau échoué, utilisez `try-catch` pour le gérer. Ensuite, lancez une coroutine sans `try-catch` pour voir comment `CoroutineExceptionHandler` gère l'exception.
 --
 
-*   Utilisez `try-catch` pour les appels `suspend` et `async {}.await()`.
-*   Les exceptions dans `launch` sont propagées au parent.
-*   Les exceptions dans `async` sont propagées lors de l'appel à `await()`.
-*   `CoroutineExceptionHandler` gère les exceptions non interceptées dans les coroutines racine.
+*   `try-catch` autour des appels `suspend`
+*   `launch` propage au parent
+*   `async` propage à `await()`
+*   `CoroutineExceptionHandler` : racine
+
+== Gestion des Erreurs — `launch`
 
 [source,kotlin]
 ----
@@ -381,7 +417,12 @@ fun main() = runBlocking {
     val job = GlobalScope.launch(handler) { // Handler sur une coroutine racine
         throw IndexOutOfBoundsException("Erreur dans launch!")
     }
+----
 
+== Gestion des Erreurs — `async`
+
+[source,kotlin]
+----
     val deferred = async {
         throw ArithmeticException("Erreur dans async!")
     }
@@ -424,9 +465,11 @@ Tester du code asynchrone peut être délicat, mais la bibliothèque `kotlinx-co
     *   Écrivez un test pour une fonction qui effectue plusieurs opérations `delay` et vérifiez son comportement en utilisant `runTest` et `advanceUntilIdle()`.
 --
 
-*   `runTest` est la fonction standard pour tester les coroutines.
-*   Elle fournit un contrôle du temps virtuel.
-*   Accélère les tests asynchrones et les rend déterministes.
+*   `runTest` : standard pour les coroutines
+*   Contrôle du temps virtuel
+*   Tests rapides et déterministes
+
+== Tester — Helper et imports
 
 [source,kotlin]
 ----
@@ -440,7 +483,14 @@ class MyCoroutinesTest {
         delay(1000)
         return "Action terminée"
     }
+}
+----
 
+== Tester — `runTest` simple
+
+[source,kotlin]
+----
+class MyCoroutinesTest {
     @Test
     fun `test performDelayedAction`() = runTest {
         val result = performDelayedAction()
@@ -448,7 +498,14 @@ class MyCoroutinesTest {
         // Le temps virtuel est automatiquement avancé par runTest
         // pour que `delay(1000)` ne bloque pas le test.
     }
+}
+----
 
+== Tester — temps virtuel multi-delays
+
+[source,kotlin]
+----
+class MyCoroutinesTest {
     @Test
     fun `test multiple delays`() = runTest {
         var count = 0
@@ -489,11 +546,14 @@ Nous sommes arrivés à la fin de notre tour d'horizon des Coroutines Kotlin. No
     *   Mettez en pratique ce que vous avez appris en convertissant une partie de votre code asynchrone existant (callbacks, futures) en coroutines.
 --
 
-*   Les Coroutines simplifient l'asynchrone avec un code non-bloquant et léger.
-*   `suspend`, `launch`, `async` sont les fondations.
-*   La Concurrence Structurée et les `Dispatchers` garantissent robustesse et performance.
-*   Une bonne gestion des erreurs et des tests fiables sont essentiels.
+* Coroutines : asynchrone léger et non-bloquant
+* `suspend`, `launch`, `async` : fondations
+* Concurrence structurée + `Dispatchers`
+* Bonne gestion d'erreurs et tests fiables
+
+== Résumé — Prochaines Étapes
 
 *Prochaines Étapes :*
-*   Explorez les Kotlin Flows, Channels, StateFlow/SharedFlow.
-*   Pratiquez avec vos propres projets !
+
+* Explorez les Kotlin Flows, Channels, StateFlow/SharedFlow.
+* Pratiquez avec vos propres projets !

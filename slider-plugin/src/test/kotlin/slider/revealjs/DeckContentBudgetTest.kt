@@ -117,4 +117,13 @@ class DeckContentBudgetTest {
         assertThat(findings).hasSize(1)
         assertThat(findings.first().message).contains("Dense")
     }
+
+    @Test
+    fun `nested vertical slide headings start a new frame`() {
+        val dense = (1..9).joinToString("\n") { "* item $it" }
+        val source = "= Demo\n\n== Section\n$dense\n\n=== Vertical A\n* one\n\n=== Vertical B\n* two\n"
+        val findings = DeckContentBudget.audit(source)
+        assertThat(findings).hasSize(1)
+        assertThat(findings.first().message).contains("Section")
+    }
 }

@@ -38,10 +38,10 @@ Gradle est un *outil d'automatisation de build* open-source reconnu
 pour sa flexibilité et ses performances.
 
 [%step]
-* Automatise compilation, test, publication, déploiement
-* Principalement utilisé pour les langages JVM
-* Supporte un large éventail de plateformes via son écosystème de plugins
-* Aide à gérer le cycle de vie complet d'un projet logiciel
+* Compile, teste, publie, déploie
+* Principalement pour les langages JVM
+* Écosystème de plugins étendu
+* Gère tout le cycle de vie projet
 
 [NOTE.speaker]
 --
@@ -119,9 +119,9 @@ le code si vous suivez cette structure.
 Le *Gradle Wrapper* est un script essentiel.
 
 [%step]
-* Permet d'exécuter un build avec la version spécifiée de Gradle
-* *Sans avoir à installer Gradle manuellement*
-* Garantit la cohérence des builds entre environnements
+* Exécute le build avec la bonne version
+* *Sans installer Gradle manuellement*
+* Cohérence entre environnements
 * Indispensable en CI/CD
 
 [source,shell]
@@ -143,6 +143,13 @@ Facilite l'intégration pour les nouveaux contributeurs.
 
 Gradle excelle dans la gestion des dépendances.
 
+[%step]
+* `implementation` : compile + runtime
+* `testImplementation` : tests only
+* Résolution depuis *Maven Central*
+
+=== Gérer les Dépendances — Exemple
+
 [source,kotlin]
 .Déclaration dans build.gradle.kts
 ----
@@ -151,11 +158,6 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
 }
 ----
-
-[%step]
-* `implementation` : dépendance de compilation + runtime
-* `testImplementation` : dépendance pour les tests uniquement
-* Résolution automatique depuis *Maven Central*
 
 [NOTE.speaker]
 --
@@ -230,11 +232,9 @@ Détailler chaque bénéfice avec des exemples concrets.
 Nous avons parcouru les *fondamentaux de Gradle* :
 
 [%step]
-* Concepts clés (projets, tâches, plugins, DSL)
-* Structure conventionnelle et Wrapper
-* Gestion des dépendances
-* Commandes essentielles
-* Avantages décisifs
+* Concepts clés (projets, tâches, DSL)
+* Structure, Wrapper, dépendances
+* Commandes essentielles, avantages
 
 *Je vous encourage à l'expérimenter sur vos propres projets !*
 

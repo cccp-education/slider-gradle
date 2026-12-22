@@ -65,9 +65,9 @@ println(maybeNull.length) // ERREUR DE COMPILATION — pas d'exception !
 ----
 
 [%step]
-* `String` = jamais null (garanti par le compilateur)
-* `String?` = peut être null (on doit le traiter explicitement)
-* `?` et `?:` pour accéder/protéger en sécurité
+* `String` jamais null (compilateur)
+* `String?` peut être null
+* `?` et `?:` protègent l'accès
 
 [NOTE.speaker]
 --
@@ -159,9 +159,9 @@ fun String.capitalize(): String {
 ----
 
 [%step]
-* Ajoute des méthodes à des classes existantes *sans héritage*
-* Résolution *statique* — pas de monkey patching
-* Pas d'accès aux membres privés de la classe cible
+* Étend une classe *sans héritage*
+* Résolution *statique* (compile-time)
+* Pas d'accès aux membres `private`
 
 [NOTE.speaker]
 --
@@ -175,9 +175,9 @@ Exercice : réécrire une classe *Utils Java du projet en extension functions.
 == Extension Functions — Scope et Limites
 
 [%step]
-* Pas d'accès aux membres `private` de la classe étendue
-* Résolution statique (compile-time), pas dynamique (runtime)
-* Ne remplace pas les membres existants de la classe
+* Pas d'accès aux membres `private`
+* Résolution statique (compile-time)
+* Ne remplace pas un membre existant
 * Ce n'est pas du monkey patching !
 
 [source,kotlin]
@@ -237,9 +237,9 @@ Exercice : remplacer une boucle for Java par une chaîne filter/map Kotlin.
 *Planter la graine uniquement — le sujet mérite une formation dédiée.*
 
 [%step]
-* Les coroutines sont des *threads légers* pour l'asynchrone
-* `suspend fun` = fonction qui peut se mettre en pause sans bloquer le thread
-* Remplacent les callback hell et CompletableFuture complexes
+* Coroutines = *threads légers* async
+* `suspend fun` : pause sans bloquer
+* Remplacent callback hell et futures
 
 [source,kotlin]
 ----

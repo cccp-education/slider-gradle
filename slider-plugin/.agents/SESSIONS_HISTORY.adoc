@@ -1,5 +1,18 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 121 (2026-12-22) — SLD-LEGACY-DECKS : decks historiques conformes ✅ TERMINÉ
+
+* `DeckContentBudget` : `===` ouvre une frame (`SLIDE_HEADING = ^={2,}\s+.*`) ;
+  test `nested vertical slide headings start a new frame`.
+* Decks historiques scindés/condensés (`kotlin-coroutines-zero{,_fr}`,
+  `kotlin-intro{,-zero}`, `understand-gradle_{en,fr,ne}`) ;
+  `kotlin-coroutines-deck.adoc` (garbage) supprimé.
+* **EPIC `SLD-LEGACY-DECKS` TERMINÉ (3/3 US)** ; `auditDeckRender` root
+  **80 decks, 0 finding** ; étape CI stricte (`-Pdeck.renderAuditStrict=true`)
+  ajoutée à `full-tests.yml`.
+* Aucune publication (`0.0.25` servie) ; prochaine release `0.0.26` (train).
+* Rapport `.agents/sessions/121-sld-legacy-decks.adoc`.
+
 == Session 120 (2026-12-22) — Audit RTL/notes/dashboard + legacy tracé ✅ TERMINÉ
 
 * RTL par deck (directive/variante) ; notes `====`/paragraphe ignorées dans

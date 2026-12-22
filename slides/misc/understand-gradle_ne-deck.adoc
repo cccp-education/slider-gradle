@@ -17,6 +17,9 @@ cheroliv <<cheroliv@mail.net>>
 * `build.gradle.kts` को संरचना
 * ग्रेडल र्यापर
 * कार्यहरू चलाउने
+
+== एजेन्डा (Agenda) — बाँकी
+
 * निर्भरता व्यवस्थापन
 * एक साधारण ग्रेडल परियोजना
 * ग्रेडलका फाइदाहरू
@@ -44,15 +47,14 @@ cheroliv <<cheroliv@mail.net>>
 
 == ग्रेडल के हो? (What is Gradle?)
 
-Gradle एक शक्तिशाली र लचिलो निर्माण स्वचालन उपकरण हो।
-यो मुख्यतया Java भर्चुअल मेसिन (JVM) मा आधारित परियोजनाहरूका लागि प्रयोग गरिन्छ, तर यसले अन्य भाषाहरूलाई पनि समर्थन गर्दछ।
-Gradle ले डोमेन-विशिष्ट भाषा (DSL) प्रयोग गरी बिल्ड स्क्रिप्टहरू लेख्न अनुमति दिन्छ, जसले जटिल बिल्ड प्रक्रियाहरूलाई सजिलो बनाउँछ।
+Gradle बिल्ड उपकरण हो।
+JVM परियोजनाका लागि प्रयोग हुन्छ।
+DSL मा स्क्रिप्ट लेखिन्छ।
 
-*   **प्रमुख विशेषताहरू:**
-    *   **लचकता:** अनुकूलन बिल्ड तर्क र प्लगइनहरू मार्फत अत्यधिक अनुकूलन योग्य।
-    *   **उच्च कार्यसम्पादन:** इन्क्रिमेन्टल बिल्ड्स र बिल्ड क्यासिङ मार्फत छिटो निर्माण।
-    *   **एक्सटेन्सिबल:** प्लगइन इकोसिस्टमले विभिन्न कार्यक्षमताहरू थप्न अनुमति दिन्छ।
-    *   **JVM-केन्द्रित:** Java, Kotlin, Groovy परियोजनाहरूका लागि उत्कृष्ट।
+*   **लचकता:** अनुकूलन बिल्ड तर्क
+*   **प्रदर्शन:** इन्क्रिमेन्टल क्यास
+*   **इकोसिस्टम:** प्लगइनहरू
+*   **JVM:** Java, Kotlin, Groovy
 
 [NOTE.speaker]
 --
@@ -79,24 +81,12 @@ Gradle एक आधुनिक बिल्ड स्वचालन उपक
 
 == मुख्य अवधारणाहरू (Core Concepts)
 
-Gradle लाई प्रभावकारी रूपमा प्रयोग गर्न यसका मुख्य अवधारणाहरू बुझ्न आवश्यक छ।
+Gradle का चार मुख्य अवधारणाहरू:
 
-*   **Project (परियोजना):**
-    *   प्रत्येक Gradle बिल्डमा कम्तीमा एउटा परियोजना हुन्छ।
-    *   यसले कम्पाइल, प्याकेज, टेस्ट, डिप्लोय जस्ता कार्यहरू प्रतिनिधित्व गर्दछ।
-    *   एक परियोजनामा धेरै कार्यहरू (Tasks) हुन्छन्।
-*   **Task (कार्य):**
-    *   एक परमाणु कार्य जुन बिल्ड प्रक्रियाको क्रममा गरिन्छ।
-    *   उदाहरणका लागि: `compileJava`, `test`, `jar`, `clean`।
-    *   कार्यहरू बीच निर्भरताहरू हुन सक्छन् (जस्तै, `jar` कार्य `compileJava` मा निर्भर गर्दछ)।
-*   **Plugin (प्लगइन):**
-    *   सामान्यतया प्रयोग हुने कार्यहरू र कन्फिगरेसनहरू समावेश गर्ने कोडको बन्डल।
-    *   यसले परियोजनामा कार्यक्षमता थप्छ।
-    *   उदाहरण: Java प्लगइनले `compileJava`, `jar` जस्ता कार्यहरू थप्छ।
-*   **Domain-Specific Language (DSL):**
-    *   Gradle बिल्ड स्क्रिप्टहरू लेख्नका लागि प्रयोग गरिने भाषा।
-    *   Groovy वा Kotlin मा लेख्न सकिन्छ (हाल Kotlin DSL बढी लोकप्रिय छ)।
-    *   यो भाषाले परियोजना र कार्यहरू कन्फिगर गर्नका लागि विशिष्ट कीवर्ड र ब्लकहरू प्रदान गर्दछ।
+* **Project:** निर्माण हुने वस्तु
+* **Task:** कामको एकाइ
+* **Plugin:** कार्य थप्ने मोड्युल
+* **DSL:** Kotlin वा Groovy
 
 [NOTE.speaker]
 --
@@ -124,41 +114,48 @@ Gradle को शक्ति यसको मुख्य अवधारणा
 
 == `build.gradle.kts` को संरचना (Structure of `build.gradle.kts`)
 
-`build.gradle.kts` फाइलले Gradle परियोजनाको बिल्ड तर्क परिभाषित गर्छ।
-यो Kotlin DSL मा लेखिएको हुन्छ।
+`build.gradle.kts` ले बिल्ड तर्क परिभाषित गर्छ।
 
-.यहाँ एउटा साधारण संरचना छ:
+== `build.gradle.kts` — plugins
+
 [source, kotlin]
 ----
-plugins { // 1. प्लगइनहरू लागू गर्छ
+plugins { // plugins
     kotlin("jvm") version "1.9.0"
     application
 }
 
-group = "com.example" // 2. परियोजनाको समूह/आईडी
-version = "1.0-SNAPSHOT" // 3. परियोजनाको संस्करण
+group = "com.example"
+version = "1.0-SNAPSHOT"
 
-repositories { // 4. निर्भरताहरू फेला पार्नका लागि रिपोजिटरीहरू
+repositories {
     mavenCentral()
 }
+----
 
-dependencies { // 5. परियोजनाका निर्भरताहरू
+== `build.gradle.kts` — blocs
+
+* **plugins:** प्रयोग हुने प्लगइनहरू
+* **group / version:** परियोजना मेटाडाटा
+* **repositories:** निर्भरता खोज्ने ठाउँ
+* **dependencies:** आवश्यक लाइब्रेरीहरू
+* **application:** मुख्य क्लास कन्फिगरेसन
+
+== `build.gradle.kts` — dependencies
+
+[source, kotlin]
+----
+dependencies {
     implementation(kotlin("stdlib-jdk8"))
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
 }
 
-application { // 6. 'application' प्लगइन कन्फिगर गर्छ
+application {
     mainClass.set("com.example.MyApplicationKt")
 }
 ----
-
-*   **plugins:** परियोजनाले प्रयोग गर्ने प्लगइनहरू घोषणा गर्छ।
-*   **group / version:** परियोजनाको मेटाडेटा परिभाषित गर्छ।
-*   **repositories:** Gradle लाई निर्भरताहरू कहाँ खोज्ने भनेर बताउँछ।
-*   **dependencies:** परियोजनाका लागि आवश्यक लाइब्रेरीहरू र मोड्युलहरू सूचीबद्ध गर्छ।
-*   **application:** (प्लगिनको कन्फिगरेसन) `application` प्लगइनका लागि विशिष्ट कन्फिगरेसन प्रदान गर्छ।
 
 [NOTE.speaker]
 --
@@ -185,28 +182,26 @@ application { // 6. 'application' प्लगइन कन्फिगर ग�
 
 == ग्रेडल र्यापर (The Gradle Wrapper)
 
-Gradle Wrapper (`gradlew` वा `gradlew.bat`) एक स्क्रिप्ट हो जसले परियोजनाको लागि आवश्यक Gradle संस्करण सुनिश्चित गर्दछ।
+Gradle Wrapper (`gradlew`) ले संस्करण सुनिश्चित गर्छ।
 
-*   **यो किन महत्त्वपूर्ण छ?**
-    *   **समान बिल्ड वातावरण:** टिमका सबै सदस्यहरूले एउटै Gradle संस्करण प्रयोग गर्छन्।
-    *   **कुनै स्थानीय Gradle स्थापना आवश्यक छैन:** प्रयोगकर्ताको मेसिनमा Gradle स्थापित नभए पनि काम गर्छ।
-    *   **CI/CD मैत्री:** निरन्तर एकीकरण/डिप्लोयमेन्ट पाइपलाइनहरूमा आदर्श।
-    *   **संस्करण नियन्त्रण:** `.gradle` फोल्डर र `gradlew` स्क्रिप्टहरू संस्करण नियन्त्रणमा प्रतिबद्ध हुन्छन्।
+* **समान संस्करण:** सबै वातावरणमा एउटै
+* **स्थापना छैन:** स्वचालित डाउनलोड
+* **CI/CD:** इन्टिग्रेसनका लागि आदर्श
+* **नियन्त्रण:** स्क्रिप्ट कमिट गरिन्छ
 
-*   **यसलाई कसरी प्रयोग गर्ने:**
-    *   लिनक्स/म्याक: `./gradlew <कार्य>`
-    *   विन्डोज: `gradlew.bat <कार्य>`
+== Gradle Wrapper — प्रयोग
 
-.Gradle Wrapper को संरचना:
+* लिनक्स/म्याक: `./gradlew <task>`
+* विन्डोज: `gradlew.bat <task>`
+
 [source, bash]
 ----
 my-project/
-├── gradlew           # लिनक्स/म्याक स्क्रिप्ट
-├── gradlew.bat       # विन्डोज स्क्रिप्ट
-└── gradle/
-    └── wrapper/
-        ├── gradle-wrapper.jar  # Gradle कोर
-        └── gradle-wrapper.properties # कन्फिगरेसन
+├── gradlew
+├── gradlew.bat
+└── gradle/wrapper/
+    ├── gradle-wrapper.jar
+    └── gradle-wrapper.properties
 ----
 
 [NOTE.speaker]
@@ -239,35 +234,27 @@ Gradle Wrapper, प्रायः `gradlew` वा `gradlew.bat` को रू�
 
 == कार्यहरू चलाउने (Running Tasks)
 
-Gradle मा कार्यहरू चलाउन, तपाईंले `gradlew` (वा `gradlew.bat`) कमाण्ड प्रयोग गर्नुहुन्छ र त्यसपछि कार्यको नाम दिनुहुन्छ।
+`./gradlew` ले कार्यहरू चलाउँछ।
 
-*   **सामान्य कार्यहरू:**
-    *   `./gradlew build`: परियोजना कम्पाइल गर्छ, परीक्षण गर्छ, र आर्टिफ्याक्टहरू प्याकेज गर्छ।
-    *   `./gradlew clean`: बिल्ड डाइरेक्टरीमा उत्पन्न भएका फाइलहरू मेटाउँछ।
-    *   `./gradlew test`: परियोजनाका परीक्षणहरू चलाउँछ।
-    *   `./gradlew run`: यदि `application` प्लगइन लागू गरिएको छ भने अनुप्रयोग चलाउँछ।
-    *   `./gradlew tasks`: परियोजनामा उपलब्ध सबै कार्यहरूको सूची देखाउँछ।
+* `build`: कम्पाइल, टेस्ट, प्याकेज
+* `clean`: बिल्ड डाइरेक्टरी मेट्छ
+* `test`: परीक्षणहरू चलाउँछ
+* `run`: अनुप्रयोग चलाउँछ
+* `tasks`: उपलब्ध कार्यहरू देखाउँछ
 
-*   **कार्य आउटपुट व्याख्या:**
-    *   कमाण्ड चलाएपछि, Gradle ले कुन कार्यहरू चलाइयो र ती कार्यहरूको स्थिति (जस्तै `UP-TO-DATE`, `FROM-CACHE`, `EXECUTED`) देखाउँछ।
-    *   `UP-TO-DATE`: कार्यमा कुनै परिवर्तन नभएकोले यो फेरि चलाइएन।
-    *   `FROM-CACHE`: कार्यको परिणाम बिल्ड क्यासबाट पुन: प्रयोग गरियो।
-    *   `EXECUTED`: कार्य सफलतापूर्वक चलाइयो।
+== कार्य आउटपुट
 
-.उदाहरण:
+* `UP-TO-DATE`: परिवर्तन छैन
+* `FROM-CACHE`: क्यासबाट नतिजा
+* `EXECUTED`: कार्य सफल भयो
+
+== कार्य आउटपुट — उदाहरण
+
 [source, bash]
 ----
 $ ./gradlew build
 
-# कन्सोल आउटपुट:
 > Task :compileKotlin UP-TO-DATE
-> Task :processResources UP-TO-DATE
-> Task :classes UP-TO-DATE
-> Task :jar UP-TO-DATE
-> Task :assemble UP-TO-DATE
-> Task :compileTestKotlin UP-TO-DATE
-> Task :processTestResources UP-TO-DATE
-> Task :testClasses UP-TO-DATE
 > Task :test FROM-CACHE
 > Task :check UP-TO-DATE
 > Task :build UP-TO-DATE
@@ -323,32 +310,28 @@ BUILD SUCCESSFUL in 1s
 
 == निर्भरता व्यवस्थापन (Dependency Management)
 
-Gradle ले परियोजनाहरूका लागि बाह्य लाइब्रेरीहरू र मोड्युलहरू प्रभावकारी रूपमा व्यवस्थापन गर्न मद्दत गर्छ।
+Gradle बाह्य निर्भरताहरू व्यवस्थापन गर्छ।
 
-*   **निर्भरताहरू घोषणा गर्दै:**
-    *   `dependencies` ब्लकमा निर्भरताहरू घोषणा गरिन्छ।
-    *   प्रत्येक निर्भरताको एक कन्फिगरेसन (जस्तै `implementation`, `testImplementation`) र एक पहिचानकर्ता (`group:artifact:version`) हुन्छ।
+* `dependencies` ब्लकमा घोषणा
+* कन्फिगरेसन र पहिचानकर्ता
 
-.उदाहरण:
+== निर्भरता — उदाहरण
+
 [source, kotlin]
 ----
 dependencies {
-    // मुख्य स्रोत सेटका लागि निर्भरताहरू
     implementation("org.springframework.boot:spring-boot-starter-web:3.2.0")
-
-    // परीक्षण स्रोत सेटका लागि निर्भरताहरू
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
-
-    // कम्पाइल-मात्र निर्भरता (run-time मा उपलब्ध छैन)
     compileOnly("javax.servlet:javax.servlet-api:4.0.1")
 }
 ----
 
-*   **रिपोजिटरीहरू:**
-    *   Gradle ले निर्भरताहरू फेला पार्न रिपोजिटरीहरू (जस्तै Maven Central) प्रयोग गर्छ।
-    *   `repositories` ब्लकमा रिपोजिटरीहरू परिभाषित गरिन्छ।
-    *   `mavenCentral()` सामान्यतया प्रयोग गरिने एक सार्वजनिक रिपोजिटरी हो।
+== रिपोजिटरीहरू
+
+* Gradle निर्भरता खोज्न repository प्रयोग गर्छ
+* `repositories` ब्लकमा परिभाषा
+* `mavenCentral()` सार्वजनिक भण्डार
 
 [NOTE.speaker]
 --
@@ -380,36 +363,35 @@ dependencies {
 
 == एक साधारण ग्रेडल परियोजना (A Simple Gradle Project)
 
-हामी एक साधारण "Hello World" Java (वा Kotlin) अनुप्रयोग सिर्जना गरेर Gradle को आधारभूत कार्यप्रवाह प्रदर्शन गर्नेछौं।
+Gradle परियोजना सुरु गर्न सजिलो छ।
 
-*   **परियोजना आरम्भ गर्दै (Initializing a Project):**
-    *   एक खाली डाइरेक्टरी सिर्जना गर्नुहोस्।
-    *   टर्मिनलमा `gradle init` कमाण्ड चलाउनुहोस्।
-    *   Gradle ले तपाईंलाई परियोजना प्रकार (जस्तै `application`), भाषा (जस्तै `java` वा `kotlin`), र परीक्षण फ्रेमवर्क जस्ता प्रश्नहरू सोध्नेछ।
+* खाली डाइरेक्टरी बनाउनुहोस्
+* `gradle init` चलाउनुहोस्
+* प्रश्नहरूको जवाफ दिनुहोस्
 
-.उदाहरण:
+== परियोजना — आदेश
+
 [source, bash]
 ----
 $ mkdir my-gradle-app
 $ cd my-gradle-app
 $ gradle init
-# Select type of project: application (1)
-# Select implementation language: Kotlin (4)
-# Select build script DSL: Kotlin (2)
-# Select test framework: JUnit Jupiter (1)
-# Project name: my-gradle-app
+# project: application
+# language: Kotlin
 ----
 
-*   **उत्पन्न फाइलहरू:**
-    *   `build.gradle.kts`: बिल्ड स्क्रिप्ट।
-    *   `settings.gradle.kts`: परियोजनाको सेटिङ्स।
-    *   `gradlew`, `gradlew.bat`: Gradle Wrapper स्क्रिप्टहरू।
-    *   `src/main/kotlin/com/example/App.kt`: मुख्य स्रोत कोड।
-    *   `src/test/kotlin/com/example/AppTest.kt`: परीक्षण कोड।
+== उत्पन्न फाइलहरू
 
-*   **परियोजना निर्माण र चलाउने:**
-    *   `./gradlew build`: परियोजना कम्पाइल गर्छ, परीक्षण गर्छ, र JAR फाइल सिर्जना गर्छ।
-    *   `./gradlew run`: यदि `application` प्लगइन कन्फिगर गरिएको छ भने अनुप्रयोग चलाउँछ।
+* `build.gradle.kts`: बिल्ड स्क्रिप्ट
+* `settings.gradle.kts`: सेटिङ्स
+* `gradlew`, `gradlew.bat`: Wrapper
+* `src/main/kotlin/.../App.kt`: कोड
+* `src/test/kotlin/.../AppTest.kt`: टेस्ट
+
+== निर्माण र चलाउने
+
+* `./gradlew build`: कम्पाइल, टेस्ट, JAR
+* `./gradlew run`: अनुप्रयोग चलाउँछ
 
 [NOTE.speaker]
 --
@@ -487,22 +469,13 @@ Gradle प्रयोग गरेर परियोजना सुरु ग
 
 == ग्रेडलका फाइदाहरू (Benefits of Gradle)
 
-Gradle ले आधुनिक सफ्टवेयर विकासमा धेरै महत्त्वपूर्ण फाइदाहरू प्रदान गर्दछ।
+Gradle का मुख्य फाइदाहरू:
 
-*   **लचकता र अनुकूलन क्षमता:**
-    *   Kotlin वा Groovy DSL प्रयोग गरेर बिल्ड तर्क लेख्न सकिन्छ।
-    *   कुनै पनि जटिल बिल्ड आवश्यकताहरू पूरा गर्न सकिन्छ।
-*   **उच्च कार्यसम्पादन:**
-    *   इन्क्रिमेन्टल बिल्ड्स: परिवर्तन भएका कोड मात्र पुन: कम्पाइल गर्छ।
-    *   बिल्ड क्यासिङ: अघिल्लो बिल्डका परिणामहरू पुन: प्रयोग गर्छ।
-    *   बिल्ड डेमन: JVM स्टार्टअप ओभरहेड घटाउँछ।
-*   **विशाल इकोसिस्टम:**
-    *   लाखौं प्लगइनहरू उपलब्ध छन् (Java, Android, Spring Boot, आदि)।
-    *   कस्टम प्लगइनहरू सिर्जना गर्ने क्षमता।
-*   **समान र विश्वसनीय बिल्ड्स:**
-    *   Gradle Wrapper ले सबै विकास वातावरणमा एउटै Gradle संस्करण सुनिश्चित गर्छ।
-*   **बहु-परियोजना समर्थन:**
-    *   ठूला, मोड्युलर परियोजनाहरूका लागि उत्कृष्ट।
+* **लचकता:** DSL मा अनुकूलन बिल्ड
+* **प्रदर्शन:** इन्क्रिमेन्टल, क्यास
+* **इकोसिस्टम:** प्लगइन पोर्टल
+* **स्थिरता:** Wrapper र समान संस्करण
+* **बहु-परियोजना:** मोड्युलर बिल्ड
 
 [NOTE.speaker]
 --
@@ -529,18 +502,19 @@ Gradle ले आधुनिक सफ्टवेयर विकासमा 
 
 == सारांश र निष्कर्ष (Summary and Conclusion)
 
-आजको प्रस्तुतीकरणमा, हामीले Gradle का आधारभूत कुराहरू पत्ता लगायौं।
+Gradle आधारभूत कुरा सिक्यौं।
 
-*   **मुख्य बुँदाहरू:**
-    *   **परिचय:** Gradle एक लचिलो र शक्तिशाली बिल्ड स्वचालन उपकरण हो।
-    *   **अवधारणाहरू:** परियोजनाहरू, कार्यहरू, प्लगइनहरू, र Kotlin/Groovy DSL यसका मुख्य अंश हुन्।
-    *   **संरचना:** `build.gradle.kts` ले परियोजनाको बिल्ड तर्क परिभाषित गर्छ।
-    *   **Gradle Wrapper:** सबैको लागि समान बिल्ड सुनिश्चित गर्छ।
-    *   **कार्यहरू:** `./gradlew build`, `./gradlew test` जस्ता कमाण्डहरू चलाएर बिल्ड प्रक्रिया नियन्त्रण गरिन्छ।
-    *   **निर्भरता:** `dependencies` ब्लकमा लाइब्रेरीहरू प्रबन्ध गरिन्छ।
-    *   **फाइदाहरू:** लचकता, कार्यसम्पादन, विशाल इकोसिस्टम, र विश्वसनीयता।
+* **परिचय:** लचिलो बिल्ड उपकरण
+* **अवधारणा:** Project, Task, Plugin
+* **संरचना:** `build.gradle.kts`
 
-Gradle ले तपाईंको विकास कार्यप्रवाहलाई सुव्यवस्थित र स्वचालित गर्न मद्दत गर्छ।
+== सारांश — बाँकी
+
+* **Wrapper:** समान संस्करण
+* **निर्भरता:** `dependencies` ब्लक
+* **फाइदा:** लचकता र प्रदर्शन
+
+Gradle विकास कार्यप्रवाह सजिलो बनाउँछ।
 
 **प्रश्नहरू?**
 

@@ -17,6 +17,9 @@ cheroliv <<cheroliv@mail.net>>
 *   `build.gradle.kts` को संरचना (Structure of `build.gradle.kts`)
 *   ग्रेडल र्यापर (The Gradle Wrapper)
 *   कार्यहरू चलाउने (Running Tasks)
+
+== एजेन्डा (Agenda) — Suite
+
 *   निर्भरता व्यवस्थापन (Dependency Management)
 *   एक साधारण ग्रेडल परियोजना (A Simple Gradle Project)
 *   ग्रेडलका फाइदाहरू (Benefits of Gradle)
@@ -46,11 +49,10 @@ By the end of this presentation, participants will be able to:
 
 == ग्रेडल के हो? (What is Gradle?)
 
-Gradle is an open-source build automation tool known for its flexibility and performance.
-It automates the process of building, testing, publishing, and deploying software.
-Primarily used for JVM languages, it supports a wide range of platforms and languages through its plugin ecosystem.
-
-Gradle helps manage the entire lifecycle of a software project.
+Gradle is an open-source build automation tool.
+It builds, tests, publishes and deploys software.
+It targets JVM languages and supports many platforms.
+Gradle manages the entire project lifecycle.
 
 [NOTE.speaker]
 --
@@ -79,12 +81,12 @@ Gradle is much more than just a build tool; it's a comprehensive automation syst
 
 == मुख्य अवधारणाहरू (Core Concepts)
 
-Gradle builds are structured around several core concepts:
+Gradle builds rest on four core concepts:
 
-*   *Domain-Specific Language (DSL)*: Build scripts are written in Kotlin (Kotlin DSL) or Groovy, providing powerful, expressive capabilities.
-*   *Projects*: Each build consists of one or more projects. A project represents what's being built (e.g., a library, an application).
-*   *Tasks*: A task is a single piece of work a build performs, like compiling code, running tests, or creating a JAR file.
-*   *Plugins*: Plugins extend Gradle's capabilities by adding new tasks, configuring projects, or applying specific conventions.
+*   *DSL*: build scripts in Kotlin or Groovy.
+*   *Projects*: what is built (library, app).
+*   *Tasks*: one unit of work (compile, test).
+*   *Plugins*: add tasks and conventions.
 
 [NOTE.speaker]
 --
@@ -114,9 +116,10 @@ Understanding these four core concepts is crucial for grasping how Gradle works.
 
 == `build.gradle.kts` को संरचना (Structure of `build.gradle.kts`)
 
-The `build.gradle.kts` file is the heart of a Gradle project, defining its configuration.
+The `build.gradle.kts` file configures a Gradle project.
 
-.Basic structure of `build.gradle.kts`
+== `build.gradle.kts` — plugins & repositories
+
 [source,kotlin]
 ----
 plugins { // Apply plugins like Java, Kotlin, Application
@@ -130,7 +133,12 @@ version = "1.0-SNAPSHOT" // Project version
 repositories { // Define where to find dependencies
     mavenCentral()
 }
+----
 
+== `build.gradle.kts` — dependencies & app
+
+[source,kotlin]
+----
 dependencies { // Declare project dependencies
     implementation(kotlin("stdlib-jdk8"))
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
@@ -182,9 +190,10 @@ The `build.gradle.kts` file uses the Kotlin DSL to declaratively configure your 
 
 == ग्रेडल र्यापर (The Gradle Wrapper)
 
-The Gradle Wrapper (`gradlew` on Unix/macOS, `gradlew.bat` on Windows) is a script that invokes a declared version of Gradle.
-It ensures that anyone can build your Gradle project without installing Gradle beforehand.
-It provides consistency across different development environments and CI/CD pipelines.
+The Gradle Wrapper (`gradlew` / `gradlew.bat`) invokes a
+declared Gradle version.
+It builds without installing Gradle.
+It keeps environments and CI consistent.
 
 [NOTE.speaker]
 --
@@ -215,15 +224,15 @@ The Gradle Wrapper is an incredibly important feature for project consistency. I
 
 == कार्यहरू चलाउने (Running Tasks)
 
-Gradle tasks perform specific actions during the build process.
+Gradle tasks act during the build.
 
-Common tasks include:
+Common `./gradlew` tasks:
 
-*   `./gradlew build`: Compiles source code, runs tests, and packages the output (e.g., JAR/WAR).
-*   `./gradlew clean`: Deletes the build directory and its contents.
-*   `./gradlew test`: Executes all unit and integration tests.
-*   `./gradlew run`: Executes the main class of an application.
-*   `./gradlew tasks`: Lists all available tasks in the project.
+* `build` : compile, test, package
+* `clean` : delete the build directory
+* `test` : run unit and integration tests
+* `run` : execute the application
+* `tasks` : list available tasks
 
 [NOTE.speaker]
 --
@@ -272,22 +281,17 @@ To run this task: `./gradlew hello`
 
 == निर्भरता व्यवस्थापन (Dependency Management)
 
-Gradle's dependency management system allows you to easily declare and resolve project dependencies.
+Gradle declares and resolves dependencies in the
+`dependencies` block of `build.gradle.kts`.
 
-Dependencies are defined in the `dependencies` block of `build.gradle.kts`:
+== Dependency Management — Example
 
-.Adding a JUnit 5 dependency
 [source,kotlin]
 ----
 dependencies {
-    // Compile-time and runtime dependency
     implementation("org.springframework.boot:spring-boot-starter-web:3.2.0")
-
-    // Test-only dependency
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
-
-    // Another compile-time and runtime dependency
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 }
 ----
@@ -343,16 +347,14 @@ repositories {
 
 == एक साधारण ग्रेडल परियोजना (A Simple Gradle Project)
 
-Let's create a minimal Kotlin application using Gradle:
+Let's create a minimal Kotlin application with Gradle:
 
-.Steps to create a new project
-*   Create a new directory: `mkdir MyKotlinApp && cd MyKotlinApp`
-*   Initialize Gradle: `gradle init --type kotlin-application`
-*   Open `build.gradle.kts` and add a simple `mainClass` for the `application` plugin.
-*   Edit `src/main/kotlin/App.kt` with basic "Hello World".
-*   Build and run: `./gradlew run`
+* Create and enter a new directory
+* Initialize with `gradle init`
+* Set `mainClass` and a `main` function
+* Build and run with `./gradlew run`
 
-This process quickly sets up a basic, runnable project structure.
+This sets up a runnable project structure.
 
 [NOTE.speaker]
 --
@@ -428,13 +430,13 @@ This example demonstrates the core workflow: initialization, configuration, buil
 
 == ग्रेडलका फाइदाहरू (Benefits of Gradle)
 
-Gradle offers significant advantages for developers and teams:
+Gradle offers key advantages for teams:
 
-*   *Flexibility*: Highly customizable build scripts using Groovy or Kotlin DSL.
-*   *Performance*: Fast builds through incremental compilation, build caching, and the Gradle Daemon.
-*   *Scalability*: Excellent support for multi-project builds and complex architectures.
-*   *Ecosystem*: Rich plugin community and support for diverse languages and platforms.
-*   *IDE Integration*: Seamless integration with popular IDEs like IntelliJ IDEA, Eclipse, and Android Studio.
+* *Flexibility* : Groovy or Kotlin DSL
+* *Performance* : cache, daemon, incremental
+* *Scalability* : multi-project builds
+* *Ecosystem* : rich plugin community
+* *IDE Support* : IntelliJ, Eclipse, Android Studio
 
 [NOTE.speaker]
 --
@@ -467,11 +469,11 @@ Let's summarize why Gradle is such a powerful tool. Its benefits truly shine in 
 
 == सारांश र निष्कर्ष (Summary and Conclusion)
 
-Today, we explored Gradle, a powerful and flexible build automation tool.
-We covered its core concepts, practical usage in `build.gradle.kts`, the importance of the Gradle Wrapper, and its many benefits.
-Gradle empowers developers to build, test, and deploy applications efficiently across diverse environments.
-
-Start your next project with Gradle to leverage its flexibility and performance!
+Gradle is a flexible build automation tool.
+We covered concepts, `build.gradle.kts`, Wrapper,
+tasks, dependencies and benefits.
+Gradle builds, tests and deploys efficiently.
+Start your next project with Gradle!
 
 [NOTE.speaker]
 --
