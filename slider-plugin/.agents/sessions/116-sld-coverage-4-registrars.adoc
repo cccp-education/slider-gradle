@@ -1,0 +1,52 @@
+= Session 116 — SLD-COVERAGE-4 : repository, wiring, scaffold, playwright
+:session: 116
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: tests / ProjectBuilder
+
+== Mission
+
+`SLD-COVERAGE-4` (EPIC `SLD-COVERAGE`) : couvrir `slider/repository` (57,16 %),
+`slider/wiring` (62,61 %), `slider/scaffold` (62,68 %) et
+`slider/playwright` (46,15 %) via `ProjectBuilder` (registrars/tâches
+réellement enregistrées et configurées, sans exécution de suite).
+
+== Livré
+
+* `GradleWiringTest` (3 UT) : `configure` custom (Maven + MavenCentral +
+  plugin `base`), `SliderWiringRegistrar.configureRepositories`, listes vides.
+* `SliderScaffoldRegistrarTest` (3 UT) : `slides-context.yml` créé une fois
+  sans écrasement, `example-deck-context.yml` dans `slides/misc`, extraction
+  du `slides.zip` embarqué.
+* `PlaywrightTaskRegistrarTest` (3 UT) : enregistrement des 3 tâches `NpxTask`
+  (plugin node appliqué), commande `serve@…`, args `install chromium`,
+  `test --config <configPath>` + dépendance `asciidoctorRevealJs`.
+* `PublishTaskRegistrarTest` : `deploySlides` enregistrée (groupe, description,
+  dépendance render).
+* `RevealJsRegistrarTest` (3 UT) : `RevealJsTaskRegistrar` enregistre
+  `asciidoctorRevealJs`/`generateDashboard`/`cleanBuild`/`smokeTest`/
+  `auditDeckRender`, défauts moteur AsciidoctorJ, chemins, rapports.
+* **Mesure CI** : `repository` 57,16 % → **64,94 %**, `scaffold` 62,68 % →
+  **91,40 %**, `wiring` 62,61 % → **95,65 %**, `playwright` 46,15 % →
+  **98,24 %**, `revealjs` 56,22 % → **67,72 %**, global **65,53 % → 70,43 %**
+  (`missed=29 265`, `covered=69 715`).
+* **CI** : `Full Tests` `51073302420` **verte** (smoke 9/9, coverage ≥ 50 %).
+  Runs rouges transitoires : `PlaywrightTaskRegistrarTest` sans plugin node
+  (`51070743642`), attente `serve` au lieu de `serve@14.2.4`
+  (`51072170722`) — corrigés (`76a2a18`, `6409efc`).
+
+== Reste
+
+* `SLD-COVERAGE-5` : plancher `85.0` une fois ≥ 85 % (actuel 70,43 %) +
+  raccorder le contraste Playwright au rapport `auditDeckRender`.
+* Gisements restants : `slider/ai` 30,33 % (glue Gradle/Docker/LLM),
+  `slider/translate` 33,27 % (legacy `TranslatorManager`/`TranslatorPlugin`),
+  `slider/revealjs` 67,72 % (`SliderSmokeTask` 679 + `RenderRevealJsTask`).
+
+== Fichiers touchés
+
+* `slider-plugin/src/test/kotlin/slider/wiring/GradleWiringTest.kt`
+* `slider-plugin/src/test/kotlin/slider/scaffold/SliderScaffoldRegistrarTest.kt`
+* `slider-plugin/src/test/kotlin/slider/playwright/PlaywrightTaskRegistrarTest.kt`
+* `slider-plugin/src/test/kotlin/slider/repository/PublishTaskRegistrarTest.kt`
+* `slider-plugin/src/test/kotlin/slider/revealjs/RevealJsRegistrarTest.kt`

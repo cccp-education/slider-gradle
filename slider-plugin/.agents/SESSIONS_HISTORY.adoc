@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 116 (2026-12-22) — SLD-COVERAGE-4 : repository, wiring, scaffold, playwright ✅ TERMINÉ
+
+* Tests `ProjectBuilder` des registrars (`GradleWiring`, scaffold, playwright,
+  publish, revealjs) — +12 unit.
+* `repository` 64,94 %, `scaffold` 91,40 %, `wiring` 95,65 %, `playwright`
+  98,24 %, `revealjs` 67,72 % ; global 65,53 % → **70,43 %** ; CI `Full Tests`
+  `51073302420` verte.
+* Rapport `.agents/sessions/116-sld-coverage-4-registrars.adoc`.
+
 == Session 115 (2026-12-22) — SLD-COVERAGE-3 : revealjs, pipeline, translate ✅ TERMINÉ
 
 * `RevealJsDeckPipeline` + `RevealJsStaticAssets` + `DeckRenderAuditRunner` +

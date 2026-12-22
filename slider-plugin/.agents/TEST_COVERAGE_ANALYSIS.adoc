@@ -1,5 +1,12 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 116_ : `SLD-COVERAGE-4` — `GradleWiringTest` (3 UT),
+`SliderScaffoldRegistrarTest` (3 UT), `PlaywrightTaskRegistrarTest` (3 UT),
+`PublishTaskRegistrarTest` (1 UT), `RevealJsRegistrarTest` (3 UT) ; `repository`
+57,16 % → **64,94 %**, `scaffold` 62,68 % → **91,40 %**, `wiring` 62,61 % →
+**95,65 %**, `playwright` 46,15 % → **98,24 %**, `revealjs` 56,22 % → **67,72 %**,
+global 65,53 % → **70,43 %** (job `Coverage gate` `51073302420`).
+
 _Statut session 115_ : `SLD-COVERAGE-3` — `RevealJsDeckPipelineTest` (4 UT),
 `DeckRenderAuditRunnerTest` (2 UT), `GenerateDeckPipelineSupportTest` (4 UT),
 `PipelineAdaptersTest` (3 UT), `TranslatorManagerTest` (5 UT) ; `revealjs`
