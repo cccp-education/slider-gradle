@@ -67,6 +67,35 @@ class RevealJsDeckPipelineTest {
     }
 
     @Test
+    fun `per-deck rtl directive and variant language set revealjs_rtl`(
+        @TempDir dir: File,
+    ) {
+        val source = File(dir, "source").apply { mkdirs() }
+        File(source, "directive.adoc").writeText("= Deck\n:revealjs_direction: rtl\n\n== Slide\n")
+        File(source, "deck_ar-deck.adoc").writeText("= Deck\n\n== Slide\n")
+        File(source, "plain.adoc").writeText("= Deck\n\n== Slide\n")
+        val seen = mutableMapOf<String, Map<String, String>>()
+        val renderer =
+            object : RevealJsRenderer {
+                override val id: String = "capture"
+                override val capabilities: RevealJsCapabilities = RevealJsCapabilities.ALL
+
+                override fun render(request: RevealJsRequest): RevealJsResult {
+                    seen[File(request.source.path).name] = request.source.attributes
+                    val html = File(request.outputDir, File(request.source.path).name.removeSuffix(".adoc") + ".html")
+                    html.writeText("<html></html>")
+                    return RevealJsResult.rendered(html)
+                }
+            }
+
+        RevealJsDeckPipeline.render(renderer, source, File(dir, "out").apply { mkdirs() }, settings(), "en")
+
+        assertThat(seen.getValue("directive.adoc")["revealjs_rtl"]).isEqualTo("true")
+        assertThat(seen.getValue("deck_ar-deck.adoc")["revealjs_rtl"]).isEqualTo("true")
+        assertThat(seen.getValue("plain.adoc")).doesNotContainKey("revealjs_rtl")
+    }
+
+    @Test
     fun `empty source directory renders nothing`(
         @TempDir dir: File,
     ) {

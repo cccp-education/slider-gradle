@@ -4,7 +4,9 @@ import asciidoc.kernel.AsciiDocSource
 import asciidoc.kernel.revealjs.RevealJsOutcome
 import asciidoc.kernel.revealjs.RevealJsRenderer
 import asciidoc.kernel.revealjs.RevealJsRequest
+import contracts.i18n.LanguageCatalog
 import org.gradle.api.GradleException
+import slider.translation.variant.DeckVariantLayout
 import java.io.File
 
 data class RevealJsDeckRun(
@@ -30,15 +32,25 @@ object RevealJsDeckPipeline {
                 .orEmpty()
                 .sortedBy { it.name }
         decks.forEach { deck ->
+            val text = deck.readText()
+            val variantLanguage = DeckVariantLayout.languageOf(deck.name)
+            val rtlFromSource = text.contains(":revealjs_direction: rtl")
+            val rtlFromVariant = variantLanguage != null && LanguageCatalog.findByCode(variantLanguage)?.rtl == true
+            val attributes =
+                if ((rtlFromSource || rtlFromVariant) && !settings.attributes.containsKey(RevealJsAttributeKeys.REVEALJS_RTL)) {
+                    settings.attributes + (RevealJsAttributeKeys.REVEALJS_RTL to "true")
+                } else {
+                    settings.attributes
+                }
             val result =
                 renderer.render(
                     RevealJsRequest(
                         source =
                             AsciiDocSource(
-                                text = deck.readText(),
+                                text = text,
                                 path = deck.path,
                                 baseDir = sourceRoot,
-                                attributes = settings.attributes,
+                                attributes = attributes,
                             ),
                         outputDir = output,
                         options = settings.options,

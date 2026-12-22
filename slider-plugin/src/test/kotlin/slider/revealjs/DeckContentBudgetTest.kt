@@ -73,6 +73,23 @@ class DeckContentBudgetTest {
                 (1..40).joinToString("\n") { "note line $it" } +
                 "\n--\n"
         assertThat(DeckContentBudget.audit(notesOnly)).isEmpty()
+
+        val pageNotes =
+            "= Demo\n\n== Page notes\n[.notes]\n--\n" +
+                (1..40).joinToString("\n") { "page note line $it" } +
+                "\n--\n"
+        assertThat(DeckContentBudget.audit(pageNotes)).isEmpty()
+
+        val equalsBlockNote =
+            "= Demo\n\n== Eq notes\n[NOTE.speaker]\n====\n" +
+                (1..40).joinToString("\n") { "note line $it" } +
+                "\n====\n"
+        assertThat(DeckContentBudget.audit(equalsBlockNote)).isEmpty()
+
+        val oneParagraphNote =
+            "= Demo\n\n== Para note\n[NOTE.speaker]\n" +
+                "A single paragraph note that spans\nseveral source lines without delimiter.\n\n* visible item\n"
+        assertThat(DeckContentBudget.audit(oneParagraphNote)).isEmpty()
     }
 
     @Test

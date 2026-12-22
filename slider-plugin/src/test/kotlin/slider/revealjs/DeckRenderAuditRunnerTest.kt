@@ -27,6 +27,7 @@ class DeckRenderAuditRunnerTest {
         File(htmlDir, "deck_en-deck.html").writeText(validHtml)
         File(sourceDir, "deck_en-deck.adoc").writeText("= Deck\n\n== Slide\n[NOTE.speaker]\n--\nnote\n--\n")
         File(htmlDir, "broken_en-deck.html").writeText("")
+        File(sourceDir, "broken_en-deck.adoc").writeText("= Broken\n")
 
         val run = DeckRenderAuditRunner.run(htmlDir, sourceDir)
 
@@ -49,6 +50,21 @@ class DeckRenderAuditRunnerTest {
         assertThat(run.htmlCount).isEqualTo(0)
         assertThat(run.findingCount).isEqualTo(0)
         assertThat(run.passed).isTrue()
+        assertThat(run.lines).containsExactly("NO_HTML ${htmlDir.path}")
+    }
+
+    @Test
+    fun `skips dashboard shells without an AsciiDoc source`(
+        @TempDir dir: File,
+    ) {
+        val htmlDir = File(dir, "html").apply { mkdirs() }
+        val sourceDir = File(dir, "source").apply { mkdirs() }
+        File(htmlDir, "index.html").writeText("<html><body><h1>Dashboard</h1></body></html>")
+
+        val run = DeckRenderAuditRunner.run(htmlDir, sourceDir)
+
+        assertThat(run.htmlCount).isEqualTo(0)
+        assertThat(run.findingCount).isEqualTo(0)
         assertThat(run.lines).containsExactly("NO_HTML ${htmlDir.path}")
     }
 }

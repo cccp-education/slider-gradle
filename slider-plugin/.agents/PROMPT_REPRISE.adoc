@@ -129,7 +129,8 @@
 * Tableau de bord `SLD-MATURITY` : US-0/1/2/3 implémentés ; US-4/5 partiels ;
   US-6 bloqué sur `MEM-SLD-1` (train).
 * Cross-borough implémentés : `AK-SLD-1`, `DOC-SLD-1`, `CAP-SLD-1`,
-  `TRN-SLD-1`, `RUN-SLD-1` ; `MEM-SLD-1` à faire.
+  `TRN-SLD-1`, `RUN-SLD-1` ; `MEM-SLD-1` à faire (historique — résolu depuis
+  par le train `0.0.257`, S-111/S-447).
 * Aucun code, aucun test, aucune publication.
 * **Prochaine session : 109 — `MEM-SLD-1`** (train : publier `asciidoc-kernel
   0.1.6`, déclarer `slider 0.0.25+` et `document 0.0.48+`, propager) puis

@@ -23,9 +23,14 @@ object DeckRenderAuditRunner {
                 .listFiles { file -> file.isFile && file.extension == "html" }
                 .orEmpty()
                 .sortedBy { it.name }
+        var auditedDecks = 0
         htmlFiles.forEach { htmlFile ->
             val sourceFile = File(sourceRoot, htmlFile.name.removeSuffix(".html") + ".adoc")
-            val source = if (sourceFile.isFile) sourceFile.readText() else null
+            // Only rendered decks backed by an AsciiDoc source are audited;
+            // dashboard shells such as index.html are not slides.
+            if (!sourceFile.isFile) return@forEach
+            auditedDecks++
+            val source = sourceFile.readText()
             val report = DeckRenderAudit.audit(htmlFile.name, htmlFile.readText(), source)
             findings += report.findings.size
             lines += report.summary()
@@ -42,6 +47,6 @@ object DeckRenderAuditRunner {
         if (lines.isEmpty()) {
             lines += "NO_HTML $htmlRoot"
         }
-        return DeckRenderAuditRun(lines = lines, htmlCount = htmlFiles.size, findingCount = findings)
+        return DeckRenderAuditRun(lines = lines, htmlCount = auditedDecks, findingCount = findings)
     }
 }

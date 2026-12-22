@@ -42,8 +42,9 @@ object DeckContentBudget {
         var usedHeight = 0.0
         var renderedCodeLines = 0
         var inListing = false
-        var inSpeakerNote = false
-        var awaitingSpeakerNoteStart = false
+        var inNote = false
+        var awaitingNoteStart = false
+        var noteDelimiter: String? = null
 
         fun finalizeSlide() {
             if (!seenSlide) return
@@ -64,8 +65,9 @@ object DeckContentBudget {
             usedHeight = 0.0
             renderedCodeLines = 0
             inListing = false
-            inSpeakerNote = false
-            awaitingSpeakerNoteStart = false
+            inNote = false
+            awaitingNoteStart = false
+            noteDelimiter = null
         }
 
         sourceAdoc.lines().forEachIndexed { index, raw ->
@@ -78,22 +80,32 @@ object DeckContentBudget {
                 return@forEachIndexed
             }
             if (!seenSlide) return@forEachIndexed
-            if (trimmed.isEmpty()) return@forEachIndexed
-            if (!inSpeakerNote && !awaitingSpeakerNoteStart && trimmed == "[NOTE.speaker]") {
-                awaitingSpeakerNoteStart = true
+            if (!inNote && !awaitingNoteStart && (trimmed == "[NOTE.speaker]" || trimmed.startsWith("[.notes"))) {
+                awaitingNoteStart = true
                 return@forEachIndexed
             }
-            if (awaitingSpeakerNoteStart) {
-                awaitingSpeakerNoteStart = false
-                if (trimmed == "--") {
-                    inSpeakerNote = true
+            if (awaitingNoteStart) {
+                if (trimmed.isEmpty()) return@forEachIndexed
+                awaitingNoteStart = false
+                if (isBlockDelimiter(trimmed)) {
+                    inNote = true
+                    noteDelimiter = trimmed
                     return@forEachIndexed
                 }
-            }
-            if (inSpeakerNote) {
-                if (trimmed == "--") inSpeakerNote = false
+                // Single-paragraph note: the rest of the paragraph until a blank line is note content.
+                inNote = true
+                noteDelimiter = null
                 return@forEachIndexed
             }
+            if (inNote) {
+                if (noteDelimiter != null) {
+                    if (trimmed == noteDelimiter) inNote = false
+                } else if (trimmed.isEmpty()) {
+                    inNote = false
+                }
+                return@forEachIndexed
+            }
+            if (trimmed.isEmpty()) return@forEachIndexed
             if (!inListing && trimmed.length >= 4 && trimmed.all { it == '-' }) {
                 inListing = true
                 renderedCodeLines = 0
@@ -134,4 +146,7 @@ object DeckContentBudget {
         finalizeSlide()
         return findings
     }
+
+    private fun isBlockDelimiter(trimmed: String): Boolean =
+        trimmed.length >= 2 && trimmed.all { it == trimmed[0] } && trimmed[0] in charArrayOf('-', '=', '.', '*', '_')
 }
