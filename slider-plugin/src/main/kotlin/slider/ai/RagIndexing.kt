@@ -86,7 +86,7 @@ object RagIndexing {
                     .builder()
                     .queryEmbedding(dummyEmbedding)
                     .maxResults(1)
-                    .minScore(-1.0)
+                    .minScore(0.0)
                     .filter(filter)
                     .build()
             store.search(request).matches().isNotEmpty()
