@@ -1,5 +1,9 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 119_ : `DeckContentBudgetTest` 8 UT (budget géométrique,
+plafond code dérivé = 16, mix pondéré, wrap) ; CI `Full Tests` `51117238781`
+verte, couverture **85,53 %**.
+
 _Statut session 117_ : `SLD-COVERAGE-5` — couverture **85,35 %** (`missed=14 750`,
 `covered=85 900`), gate Kover **85.0** ; tests `SliderSmokeRunnerTest`,
 `TranslateDeckRunnerTest`, `RagFlowsTest`, `RagIndexingTest`,

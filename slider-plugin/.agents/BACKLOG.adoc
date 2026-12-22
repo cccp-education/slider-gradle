@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %).
+:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %).
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -166,3 +166,23 @@ Test tasks) ; plancher `50.0` = verrou anti-régression.
 
 _Preuves_ : `Deliverable smoke` `51058758884` (9/9, 22 langues), `Coverage gate`
 `51058758884` (53,29 % ≥ 50 %).
+
+== ✅ SLD-RENDER-FIT — contraintes générales de cadrage des slides — TERMINÉ (S-119)
+
+_Constat_ : présentation `bakery-gh-pages` — barres de défilement dans les
+blocs de code, risque de contenu hors cadre. Traité comme contrainte produit
+portée par le thème et l'audit, pas comme retouche de deck.
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-RENDER-FIT-1 | Thème `talaria.css` : `pre`/`pre code` sans scrollbar (`pre-wrap`, `overflow: visible`, `max-height: none`) + budget typographique compact | 2 | ✅ S-118
+| SLD-RENDER-FIT-2 | `DeckContentBudget` dans `DeckRenderAudit`/`auditDeckRender` : `CODE_LINE_TOO_LONG`, `CODE_BLOCK_TOO_TALL`, `SLIDE_CONTENT_TOO_DENSE`, notes d'orateur ignorées | 2 | ✅ S-118
+| SLD-RENDER-FIT-3 | Tests de contrat `ThemeCssContractTest` + `DeckContentBudgetTest` (couverture CI 85,51 %, gate ≥ 85 %) | 1 | ✅ S-118
+| SLD-RENDER-FIT-4 | Budget pondéré calibré sur la géométrie : 541,85 px utiles, prose 63 px, code 29,63 px, wrap 42/64 chars, `MAX_CODE_LINES_PER_BLOCK` dérivé = 16 ; test mix pondéré + wrap | 2 | ✅ S-119
+|===
+
+_Preuves_ : CI `Full Tests` `51117238781` verte (85,53 %) ; decks
+`bakery-gh-pages_{fr,en}-deck.html` audités `OK`. Détail session 119 :
+`DeckContentBudgetTest` 8 UT, slide « Ajouter le plugin » scindée en deux.

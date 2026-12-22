@@ -1,4 +1,15 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 119 — Budget de contenu calibré sur la géométrie du thème (2026-12-22)
+
+* `DeckContentBudget` remplacé par un budget pondéré en pixels : hauteur utile
+  **541,85 px**, prose 63 px/ligne, code 29,63 px/ligne (+42,43 px/bloc),
+  wrap estimé 42/64 chars ; `MAX_CODE_LINES_PER_BLOCK` **dérivé = 16**.
+* `DeckContentBudgetTest` 8 UT (dont bloc = max accepté, mix pondéré, wrap) ;
+  CI `Full Tests` `51117238781` verte (couverture **85,53 %**).
+* Slide « Ajouter le plugin » scindée en deux dans les decks Bakery ; audit
+  `OK` pour les deux présentations.
+* Rapport `.agents/sessions/119-slide-budget-geometry.adoc`.
+
 == Session 118 — Contraintes générales de cadrage des slides (SLD-RENDER-FIT) (2026-12-22)
 
 * `talaria.css` : blocs de code **sans scrollbar** (`pre-wrap`, `overflow:

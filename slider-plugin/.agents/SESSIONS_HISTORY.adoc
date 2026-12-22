@@ -1,5 +1,13 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 119 (2026-12-22) — Budget de contenu calibré sur la géométrie du thème ✅ TERMINÉ
+
+* `DeckContentBudget` pondéré en pixels (541,85 px utiles, prose 63 px, code
+  29,63 px, wrap 42/64, max code dérivé 16) ; `DeckContentBudgetTest` 8 UT ;
+  decks Bakery scindés et audités `OK` ; CI `Full Tests` `51117238781` verte
+  (85,53 %).
+* Rapport `.agents/sessions/119-slide-budget-geometry.adoc`.
+
 == Session 118 (2026-12-22) — SLD-RENDER-FIT : contraintes générales de cadrage des slides ✅ TERMINÉ
 
 * `talaria.css` sans scrollbar (`pre-wrap`/`overflow: visible`/`max-height: none`)

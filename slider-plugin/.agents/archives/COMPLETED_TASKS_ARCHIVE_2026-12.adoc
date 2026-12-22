@@ -1,5 +1,15 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 119 — 2026-12-22 — Budget de contenu calibré sur la géométrie du thème
+
+* `DeckContentBudget` pondéré en pixels (max code dérivé 16), tests 8 UT, decks
+  Bakery scindés et audités `OK`, CI `Full Tests` `51117238781` verte (85,53 %).
+
+== Session 118 — 2026-12-22 — SLD-RENDER-FIT : contraintes générales
+
+* Thème sans scrollbar, `DeckContentBudget`, tests contrat CSS + budget ;
+  CI `Full Tests` `51111100048` verte.
+
 == Session 117 — 2026-12-22 — SLD-COVERAGE-5 : plancher 85 % + contraste Playwright
 
 * Couverture 85,35 %, gate 85,0, `ContrastReport` raccordé, bug `RagIndexing`
