@@ -1,5 +1,13 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 114 (2026-12-22) — SLD-COVERAGE-2 : variantes & traduction ✅ TERMINÉ
+
+* `DeckMaintenanceOperations` + resolver + report writer, `TranslateDeckInputs`/
+  `TranslateDeckWriter`, `OllamaLanguageModelAdapterTest` (+14 unit).
+* `translation/variant` 35,19 % → 71,35 %, `translation` 51,89 % → 73,94 % ;
+  global 58,04 % → **62,71 %** ; CI `Full Tests` `51066504961` verte.
+* Rapport `.agents/sessions/114-sld-coverage-2-variant-translation.adoc`.
+
 == Session 113 (2026-12-22) — SLD-COVERAGE-1 : logique pure de `slider/ai` ✅ TERMINÉ
 
 * 11 objets purs extraits (`DeckSlug`, `LlmResponseCleaner`, `DeckContextParser`,

@@ -1,0 +1,59 @@
+= Session 114 — SLD-COVERAGE-2 : variantes & traduction
+:session: 114
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:type: tests / extraction domaine
+
+== Mission
+
+`SLD-COVERAGE-2` (EPIC `SLD-COVERAGE`) : couvrir `slider/translation/variant`
+(35,19 %) et `slider/translation` (51,89 %) par des tests unitaires purs, en
+extrayant la logique des tâches Gradle (seul code restant couvert par TestKit,
+non instrumenté Kover).
+
+== Livré
+
+* **`DeckMaintenanceOperations.kt`** (domaine pur, `internal`) :
+  * `DeckVariantScopeResolver.resolve(...)` (contexte YAML ou source, langue
+    source, override, langues cibles par défaut = catalogue N0 moins la source) ;
+  * `DeckMaintenanceOperations` : `scanDefects`, `repairDefects`, `scanRefusals`,
+    `reopenRefusals` (quarantaine `.refused`), `scanIncomplete`,
+    `reopenIncomplete` (quarantaine `.incomplete`) ;
+  * `DeckMaintenanceReportWriter.write` (création parents + rapport).
+* **`DeckMaintenanceTasks.kt`** : les 6 tâches et la tâche abstraite délèguent
+  au domaine (le `resolveScope()` et les actions deviennent des appels directs).
+* **`TranslateDeckSupport.kt`** :
+  * `TranslateDeckInputs.parseTargetLanguages` (CSV normalisé / catalogue 22) et
+    `resolve` (context + adoc + validation i18n) ;
+  * `TranslateDeckWriter.write` (contexte YAML + adoc par langue traduite).
+* **`TranslateDeckTask.kt`** : délègue à `TranslateDeckInputs`/`TranslateDeckWriter`.
+* **`OllamaLanguageModelAdapterTest`** : 3 UT avec faux `ChatModel` (traduction,
+  réponse blanche → null, exception → dégradation null).
+* **Tests** : `DeckMaintenanceOperationsTest` (7 UT) +
+  `TranslateDeckSupportTest` (4 UT) + 3 UT adaptateur = **+14 unit**.
+* **Mesure CI** : `translation/variant` **35,19 % → 71,35 %**, `translation`
+  **51,89 % → 73,94 %**, couverture globale **58,04 % → 62,71 %**
+  (`missed=36 890`, `covered=62 025`).
+* **CI** : `Full Tests` `51066504961` verte (`Deliverable smoke` 9/9,
+  `Coverage gate` 62,71 % ≥ 50 %). Run `51065513011` rouge : assertion de
+  message i18n (`translate.deckContextNotFound` résolu en français) corrigée
+  au commit `ec9612b`.
+
+== Reste
+
+* `SLD-COVERAGE-3` : `revealjs` (48,03 %), `pipeline` (53,74 %), `translate`
+  (30,95 %).
+* `SLD-COVERAGE-4` : `repository` (57,16 %), `wiring` (62,61 %), `scaffold`
+  (62,68 %), `playwright` (46,15 %).
+* `SLD-COVERAGE-5` : plancher 85 % + contraste Playwright dans
+  `auditDeckRender`.
+
+== Fichiers touchés
+
+* `slider-plugin/src/main/kotlin/slider/translation/variant/DeckMaintenanceOperations.kt` (créé)
+* `slider-plugin/src/main/kotlin/slider/translation/variant/DeckMaintenanceTasks.kt`
+* `slider-plugin/src/main/kotlin/slider/translation/TranslateDeckSupport.kt` (créé)
+* `slider-plugin/src/main/kotlin/slider/translation/TranslateDeckTask.kt`
+* `slider-plugin/src/test/kotlin/slider/translation/{OllamaLanguageModelAdapterTest,TranslateDeckSupportTest}.kt` (créés)
+* `slider-plugin/src/test/kotlin/slider/translation/variant/DeckMaintenanceOperationsTest.kt` (créé)
+* `slider-plugin/README.md`, `README.md`

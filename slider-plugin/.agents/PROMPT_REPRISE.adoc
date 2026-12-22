@@ -1,4 +1,15 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 114 — SLD-COVERAGE-2 : variantes & traduction (2026-12-22)
+
+* `DeckMaintenanceOperations` + `DeckVariantScopeResolver` + report writer
+  (6 tâches délèguent) ; `TranslateDeckInputs`/`TranslateDeckWriter`
+  (`TranslateDeckTask` délègue) ; `OllamaLanguageModelAdapterTest` (faux
+  `ChatModel`) ; +14 unit.
+* CI : `translation/variant` 35,19 % → **71,35 %**, `translation` 51,89 % →
+  **73,94 %**, global 58,04 % → **62,71 %** (`Full Tests` `51066504961` verte).
+* **Prochaine session : 115 — `SLD-COVERAGE-3`** (`revealjs`, `pipeline`,
+  `translate`). Rapport `.agents/sessions/114-sld-coverage-2-variant-translation.adoc`.
+
 == Session 113 — SLD-COVERAGE-1 : logique pure de `slider/ai` (2026-12-22)
 
 * Extraction domino pure `slider.ai` (10 objets : `PromptManager` testé,
@@ -177,13 +188,13 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
 
 == Dette restante
 
-0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **58,04 %**
+0. **Couverture (EPIC `SLD-COVERAGE`, ouvert S-112)** : mesure CI **62,71 %**
    (gate plancher `50.0`), cible Bakery `85 %` non atteinte — `slider/ai` 30,33 %
-   (US-1 ✅ S-113), `translate` 30,95 %, `translation/variant` 35,19 %,
-   `playwright` 46,15 %, `revealjs` 48,03 %, `translation` 51,89 %, `pipeline`
-   53,74 %, `repository` 57,16 %. Smoke CI 22 langues + coverage job dans
-   `full-tests.yml`, CI vertes. Contraste Playwright non raccordé au rapport
-   `auditDeckRender` (limite connue).
+   (US-1 ✅ S-113), `translation/variant` 71,35 % + `translation` 73,94 %
+   (US-2 ✅ S-114), `translate` 30,95 %, `playwright` 46,15 %, `revealjs`
+   48,03 %, `pipeline` 53,74 %, `repository` 57,16 %. Smoke CI 22 langues +
+   coverage job dans `full-tests.yml`, CI vertes. Contraste Playwright non
+   raccordé au rapport `auditDeckRender` (limite connue).
 
 1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
    `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)

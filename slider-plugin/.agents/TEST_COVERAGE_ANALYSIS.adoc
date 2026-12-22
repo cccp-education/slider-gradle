@@ -1,5 +1,10 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 114_ : `SLD-COVERAGE-2` — `DeckMaintenanceOperationsTest` (7 UT),
+`TranslateDeckSupportTest` (4 UT), `OllamaLanguageModelAdapterTest` (3 UT) ;
+`translation/variant` 35,19 % → **71,35 %**, `translation` 51,89 % → **73,94 %**,
+global 58,04 % → **62,71 %** (job `Coverage gate` `51066504961`).
+
 _Statut session 113_ : `SLD-COVERAGE-1` — extraction domaine pur `slider.ai`
 (11 objets testés + 21 unit : `PromptManagerTest`, `AiPureTest`,
 `AiTasksSupportTest`). Mesure CI : `slider/ai` 0,91 % → **30,33 %**,
