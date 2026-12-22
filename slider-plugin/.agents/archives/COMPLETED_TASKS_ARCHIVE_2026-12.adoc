@@ -139,3 +139,8 @@
 
 * Smoke étendu RTL (8 checks, `build/smoke/report.json`).
 * Rapport `.agents/sessions/110-sld-maturity-5-smoke-rtl.adoc`.
+
+== Session 111 (2026-12-22) — Release 0.0.25 + clôture GBL-035
+
+* Release Central + Portal, tag v0.0.25, train 0.257, EPIC clos.
+* Rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.

@@ -1,4 +1,9 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 111 — Release 0.0.25 + clôture GBL-035 (2026-12-22)
+
+* Release `0.0.25` Central + Portal, tag `v0.0.25`, CI verte, train `0.0.257`.
+* EPIC `SLD-MATURITY` TERMINÉ (US-0→US-6) ; rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.
+
 
 == Session 110 — SLD-MATURITY-5 (suite) : smoke + variante RTL (2026-12-22)
 
