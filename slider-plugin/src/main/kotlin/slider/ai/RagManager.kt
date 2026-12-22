@@ -14,7 +14,6 @@ import dev.langchain4j.store.embedding.filter.MetadataFilterBuilder.metadataKey
 import dev.langchain4j.store.embedding.pgvector.PgVectorEmbeddingStore
 import org.gradle.api.Project
 import java.io.File
-import java.security.MessageDigest
 
 /**
  * Manages the RAG (Retrieval-Augmented Generation) store for the Slider plugin.
@@ -109,10 +108,11 @@ object RagManager {
 
         if (result.matches().isEmpty()) return ""
 
-        return result.matches().joinToString(separator = "\n\n---\n\n") { match ->
-            val source = match.embedded().metadata().getString(META_SOURCE) ?: "unknown"
-            "### source: $source\n${match.embedded().text()}"
-        }
+        return RagContextFormatter.format(
+            result.matches().map { match ->
+                match.embedded().metadata().getString(META_SOURCE) to match.embedded().text()
+            },
+        )
     }
 
     /**
@@ -208,7 +208,7 @@ object RagManager {
 
         sources.forEach { file ->
             val relativePath = file.relativeTo(projectDir).path
-            val fileHash = file.sha256()
+            val fileHash = RagSources.sha256(file)
             val text = file.readText()
             if (text.isBlank()) return@forEach
 
@@ -271,31 +271,5 @@ object RagManager {
     // Source collection
     // -------------------------------------------------------------------------
 
-    private fun Project.collectSources(): List<File> =
-        buildList {
-            projectDir
-                .walkTopDown()
-                .filter { it.isFile && it.extension == "adoc" }
-                .forEach { add(it) }
-
-            projectDir
-                .walkTopDown()
-                .filter { it.isFile && it.name.endsWith("-deck-context.yml") }
-                .forEach { add(it) }
-
-            projectDir
-                .listFiles { f ->
-                    f.isFile && f.name.startsWith("README") && f.name.endsWith(".adoc")
-                }?.forEach { add(it) }
-        }
-
-    // -------------------------------------------------------------------------
-    // File hash helper
-    // -------------------------------------------------------------------------
-
-    private fun File.sha256(): String {
-        val digest = MessageDigest.getInstance("SHA-256")
-        digest.update(readBytes())
-        return digest.digest().joinToString("") { "%02x".format(it) }
-    }
+    private fun Project.collectSources(): List<File> = RagSources.collect(projectDir)
 }

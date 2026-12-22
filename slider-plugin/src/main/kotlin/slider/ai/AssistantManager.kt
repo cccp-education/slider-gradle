@@ -45,11 +45,7 @@ object AssistantManager {
 
     /** Reads `-Pai.provider`, defaulting to `"ollama"` when absent or blank. */
     val Project.aiProvider: String
-        get() =
-            (
-                findProperty(PROP_AI_PROVIDER) as? String
-                    ?: PROVIDER_OLLAMA
-            ).lowercase().trim()
+        get() = AiProviderName.normalize(findProperty(PROP_AI_PROVIDER) as? String)
 
     // =========================================================================
     // Local model catalog (legacy — used by deprecated TranslatorManager)

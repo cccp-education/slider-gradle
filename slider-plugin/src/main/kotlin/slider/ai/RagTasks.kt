@@ -115,7 +115,7 @@ abstract class ProposeDeckContextTask : RagTask() {
 
         val outputPath =
             project.findProperty("output") as? String
-                ?: "slides/misc/${subject.toSlug()}-deck-context.yml"
+                ?: DeckOutputPaths.defaultContextPath(subject)
 
         val provider = project.aiProvider
         println("🔍 [1/2] proposeDeckContext — provider: $provider — subject: \"$subject\" — lang: $language")
@@ -137,12 +137,7 @@ abstract class ProposeDeckContextTask : RagTask() {
 
         val ctx: DeckContext =
             runCatching {
-                val clean =
-                    rawJson
-                        .removePrefix("```json")
-                        .removePrefix("```")
-                        .removeSuffix("```")
-                        .trim()
+                val clean = LlmResponseCleaner.stripCodeFence(rawJson)
                 yamlMapper.readValue<DeckContext>(clean)
             }.getOrElse { e ->
                 error("LLM returned invalid JSON for DeckContext: ${e.message}\nRaw response:\n$rawJson")
@@ -158,17 +153,6 @@ abstract class ProposeDeckContextTask : RagTask() {
         println("   Review and adjust the file, then run:")
         println("   ./gradlew generateDeck -Pdeck.context=$outputPath -Pai.provider=$provider")
     }
-
-    private fun String.toSlug(): String =
-        lowercase()
-            .replace(Regex("[àáâãäå]"), "a")
-            .replace(Regex("[èéêë]"), "e")
-            .replace(Regex("[ìíîï]"), "i")
-            .replace(Regex("[òóôõö]"), "o")
-            .replace(Regex("[ùúûü]"), "u")
-            .replace(Regex("ç"), "c")
-            .replace(Regex("[^a-z0-9]+"), "-")
-            .trim('-')
 }
 
 // =============================================================================
@@ -230,10 +214,7 @@ abstract class GenerateDeckTask : RagTask() {
         println("🤖 [LLM] Generating deck…")
         val adocContent = model.chat(listOf(systemMsg, userMsg)).aiMessage().text()
 
-        val outputFile =
-            project.layout.projectDirectory.asFile
-                .resolve("slides/misc")
-                .resolve(ctx.outputFile)
+        val outputFile = DeckOutputPaths.deckFile(project.layout.projectDirectory.asFile, ctx.outputFile)
         outputFile.parentFile.mkdirs()
         outputFile.writeText(adocContent)
 
