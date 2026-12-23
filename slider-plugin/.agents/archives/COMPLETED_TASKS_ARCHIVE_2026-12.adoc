@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 142 — 2026-12-23 — SLD-DOCS-1 : README + README plugin réalignés
+
+* Guide consommateur et guide internals réécrits sur `0.0.27+` (DSL réel,
+  dashboard opt-in, secrets env-only, Node opt-in, tâches exactes).
+
 == Session 141 — 2026-12-23 — SLD-BUILD-6 : hygiène dépôt
 
 * Suppression des backups / workflows désactivés / `prompt.adoc` ; purge des

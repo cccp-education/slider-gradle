@@ -1,4 +1,19 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 142 — SLD-DOCS-1 : README + README plugin réalignés `0.0.27+` (2026-12-23)
+
+* `README.md` racine réécrit (guide consommateur) : `0.0.27`, kernel `0.1.7`,
+  codebase `0.0.19`, DSL réel + cascade CLI > DSL > YAML > défaut, `initSlides`
+  explicite, dashboard opt-in (`false`), secrets env-only, `deploySlides`
+  fail-loud, config fail-fast, Node/Playwright opt-in, tableau de tâches exact,
+  rendu incrémental par deck, 22 langues.
+* `slider-plugin/README.md` réécrit (internals) : modules, conventions `0.0.55`,
+  version dérivée `ws.versions.slider.plugin` + garde, contrats runtime, CI,
+  publication, état EPIC.
+* Session documentaire : aucun code, aucun test, aucune CI, aucune publication.
+* Rapport `.agents/sessions/142-sld-docs-1-readme-truth.adoc`.
+* **Prochaine session : S-143 — SLD-DOCS-2** (docs-site synchronisé : quickstart,
+  tâches, `index.html` régénéré + 10 traductions README alignées).
+
 == Session 141 — SLD-BUILD-6 : hygiène dépôt — EPIC `SLD-BUILD-CONTRACT` TERMINÉ (2026-12-23)
 
 * Suppression des fichiers obsolètes trackés (`build.gradle.kts.backup*`, `.bak3`,

@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 142 (2026-12-23) — SLD-DOCS-1 : README + README plugin réalignés ✅ TERMINÉ (US 1/4 P1 DOCS)
+
+* Les deux README réécrits sur `0.0.27+` (kernel 0.1.7, codebase 0.0.19, DSL
+  réel, dashboard opt-in, secrets env-only, Node opt-in, tâches exactes).
+* Session documentaire ; zéro code/test/publication.
+* Rapport `.agents/sessions/142-sld-docs-1-readme-truth.adoc`.
+
 == Session 141 (2026-12-23) — SLD-BUILD-6 : hygiène dépôt ✅ TERMINÉ — EPIC `SLD-BUILD-CONTRACT` CLOS (6/6)
 
 * Suppression backups/workflows `.disabled`/`prompt.adoc` ; `gradle.properties`

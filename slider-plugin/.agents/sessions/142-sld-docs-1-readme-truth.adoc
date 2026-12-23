@@ -1,0 +1,51 @@
+= Session 142 — SLD-DOCS-1 : README + README plugin réalignés sur `0.0.27+`
+:session: 142
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: docs / continuity (P1)
+:us: SLD-DOCS-1
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-12 du cadrage S-130)
+
+Les deux README (consommateur racine + plugin) étaient faux pour un nouvel
+adoptant : version `0.0.25`, kernel `0.1.5`, codebase `0.0.18`, dashboard
+annoncé par défaut, scaffolding automatique à `apply`, DSL réduit à
+`configPath`, tâches obsolètes (`reportTests` non opt-in, mention
+`cleanBuild` en dépendance), sections de domaine disparues (`slider.capsule`,
+`slider.rtl`).
+
+== Livré
+
+* `README.md` (racine, guide consommateur) réécrit :
+  * `0.0.27`, Java 25, Kotlin 2.5.0, Gradle 9.9.4, kernel `0.1.7`, codebase `0.0.19` ;
+  * DSL réel (`configPath`, `language`, `supportedLanguages`, `dashboard`,
+    `deployRepo/Branch/Username`, `endpointUrl`) + tableau cascade
+    CLI/`gradle.properties` > DSL > YAML > défaut ;
+  * `initSlides` explicite (plus de scaffold à `apply`), dashboard opt-in
+    (défaut `false`), `endpointUrl` neutre ;
+  * secrets env-only (`GITHUB_TOKEN`/`GH_TOKEN`, plus de `password` YAML),
+    `deploySlides` fail-loud, config fail-fast ;
+  * Node/Playwright opt-in (appliquer `com.github.node-gradle.node`) ;
+  * tableau des tâches exact (ajout `initSlides`, `previewDeck`, `exportDeck`,
+    `listThemes`, `scaffoldVscode`, maintenance variantes ; `reportTests`
+    opt-in ; `asciidoctorRevealJs` sans `cleanBuild`) ;
+  * rendu incrémental par deck, 22 langues, troubleshooting actualisé.
+* `slider-plugin/README.md` (internals) réécrit : layout de modules courant
+  (`export`, `theme`, `DeployToken`, `GenerateDashboardTask`,
+  `RevealJsDeckStamp`, `extension`), conventions `0.0.55`, version dérivée de
+  `ws.versions.slider.plugin` + garde, dépendances et contrats runtime,
+  opt-ins, CI, publication, état EPIC (`SLD-HARDENING` + `SLD-BUILD-CONTRACT`
+  terminés, backlog courant).
+
+== Preuves (documentation seule)
+
+* Aucun code Kotlin modifié ; zéro test local, zéro publication, zéro secret.
+* Diff relu : liens et versions alignés sur `0.0.27` / kernel `0.1.7` /
+  codebase `0.0.19` / conventions `0.0.55`.
+* CI non déclenchée (session documentaire — règle CI : la doc ne déclenche rien).
+
+== Suite
+
+* **SLD-DOCS-2** : docs-site synchronisé (quickstart, tâches, `index.html`
+  régénéré) + 10 traductions README alignées.
