@@ -27,7 +27,7 @@ plugins {
 }
 
 group = "education.cccp"
-version = "0.0.25"
+version = "0.0.26"
 
 repositories {
     mavenCentral()
