@@ -42,7 +42,7 @@ jobs:
       - name: Cache Playwright Chromium
         uses: actions/cache@v6
         with:
-          path: /ms-playwright
+          path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('slider-plugin/gradle/libs.versions.toml') }}
 
       - name: Prepare Playwright fixtures
@@ -280,7 +280,7 @@ jobs:
       - name: Cache Playwright Chromium
         uses: actions/cache@v6
         with:
-          path: /ms-playwright
+          path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('slider-plugin/gradle/libs.versions.toml') }}
 
       - name: Prepare Playwright fixtures
