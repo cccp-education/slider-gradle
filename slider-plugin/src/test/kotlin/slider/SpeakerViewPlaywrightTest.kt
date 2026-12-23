@@ -51,9 +51,13 @@ class SpeakerViewPlaywrightTest {
 
             val popup = popupFuture.get(15, TimeUnit.SECONDS)
             popup.waitForLoadState()
-            popup.waitForSelector(
-                ".speaker-controls-notes:not(.hidden) .value",
-                Page.WaitForSelectorOptions().setTimeout(10_000.0),
+            popup.waitForFunction(
+                """() => {
+                    const el = document.querySelector('.speaker-controls-notes .value');
+                    return !!el && (el.textContent || '').includes('Welcome to this capsule feed pipeline demonstration.');
+                }""",
+                null,
+                Page.WaitForFunctionOptions().setTimeout(10_000.0),
             )
 
             assertThat(popup.title()).contains("Speaker View")
