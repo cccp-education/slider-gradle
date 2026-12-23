@@ -47,6 +47,14 @@ class SpeakerViewPlaywrightTest {
                 if (opened != page) popupFuture.complete(opened)
             }
 
+            page.evaluate(
+                """() => {
+                    window.__sliderMessages = [];
+                    window.addEventListener('message', (event) => {
+                        window.__sliderMessages.push(String(event.data).slice(0, 200));
+                    });
+                }""",
+            )
             page.keyboard().press("S")
 
             val popup = popupFuture.get(15, TimeUnit.SECONDS)
@@ -54,12 +62,24 @@ class SpeakerViewPlaywrightTest {
             var state = ""
             val deadline = System.currentTimeMillis() + 10_000
             while (System.currentTimeMillis() < deadline) {
+                val mainMessages = page.evaluate("() => JSON.stringify(window.__sliderMessages || [])") as String
                 state =
                     popup.evaluate(
                         """() => {
                             const notes = document.querySelector('.speaker-controls-notes');
                             const value = document.querySelector('.speaker-controls-notes .value');
                             const status = document.querySelector('#connection-status');
+                            const iframe = document.querySelector('#current-slide iframe');
+                            let iframeReady = null;
+                            let iframeUrl = null;
+                            try {
+                                iframeUrl = iframe ? iframe.src : null;
+                                iframeReady = iframe && iframe.contentWindow && iframe.contentWindow.Reveal
+                                    ? iframe.contentWindow.Reveal.isReady()
+                                    : null;
+                            } catch (e) {
+                                iframeReady = 'error:' + e;
+                            }
                             return JSON.stringify({
                                 title: document.title,
                                 notes: value ? value.textContent : null,
@@ -67,10 +87,13 @@ class SpeakerViewPlaywrightTest {
                                 status: status ? status.textContent : null,
                                 statusDisplay: status ? status.style.display : null,
                                 origin: window.location.origin,
-                                openerOrigin: window.opener ? window.opener.location.origin : null
+                                openerOrigin: window.opener ? window.opener.location.origin : null,
+                                iframeUrl: iframeUrl,
+                                iframeReady: iframeReady
                             });
                         }""",
                     ) as String
+                state = "$state|mainMessages=$mainMessages"
                 if (state.contains("Welcome to this capsule feed pipeline demonstration.")) break
                 Thread.sleep(250)
             }
