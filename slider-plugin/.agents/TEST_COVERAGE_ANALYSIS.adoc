@@ -1,5 +1,12 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 129_ : garde de couverture du speaker view — `SliderSmokeRunner`
+vérifie désormais `runtime-assets` (toute référence `reveal.js/...` du HTML rendu
+doit exister dans le répertoire de sortie) ; `SliderSmokeRunnerTest` +1 test
+`fails when the generated html references a reveal js asset that was not copied`
+(10 checks au total). Le smoke CI (`Deliverable smoke`) aurait échoué sur le 404
+`plugin/notes/notes.js`. CI `Full Tests` **`51351742536`** verte (13/13).
+
 _Statut session 127_ : `DashboardHtmlRendererTest` +1 UT (sélecteur de thème,
 storage et media query) ; `SlidePublisherTest` standalone corrigé (parent
 `build/`, clone `main` créé) ; CI `Full Tests` **`51328215215`** verte

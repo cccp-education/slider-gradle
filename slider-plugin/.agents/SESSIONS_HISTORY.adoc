@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 129 (2026-12-23) — Fix speaker view Reveal.js + release 0.0.27 ✅ TERMINÉ
+
+* Adoption `asciidoc-kernel 0.1.7` (plugins notes/zoom/search embarqués).
+* Garde smoke `runtime-assets` + test `dangling` (couverture du 404 plugin).
+* Release `0.0.27` Central + Portal, tag `v0.0.27`, train `0.0.259` ; live
+  `pages-content/slides` redéployé (notes.js 200).
+* CI `Full Tests` `51351742536` verte (13/13) puis re-pin `51357045508`.
+* Rapport `.agents/sessions/129-fix-revealjs-plugins-speaker-view.adoc`.
+
 == Session 128 (2026-12-23) — Release 0.0.26 + train 0.0.258 ✅ TERMINÉ
 
 * Bump `0.0.25 → 0.0.26` (`cb1789d`), tag `v0.0.26` poussé.

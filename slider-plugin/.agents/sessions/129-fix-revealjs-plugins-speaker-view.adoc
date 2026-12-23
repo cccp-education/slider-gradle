@@ -1,0 +1,43 @@
+= Session 129 — Fix speaker view Reveal.js (kernel 0.1.7) + garde runtime-assets
+:session: 129
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: fix / release / garde
+
+== Problème
+
+Le speaker view (`touche S`) ne s'ouvrait pas sur le deck déployé : le runtime
+Reveal.js 5.2.1 embarqué de `asciidoc-kernel 0.1.6` ne fournissait pas
+`reveal.js/plugin/notes/notes.js` ni `zoom.js` (404). La couverture existante
+vérifiait `aside.notes` dans le HTML (`speaker-notes`), pas la présence des
+assets référencés — angle mort comblé.
+
+== Livré
+
+* Adoption `asciidoc-kernel 0.1.7` (plugins notes/zoom/search embarqués).
+* Smokes : nouvelle vérification `runtime-assets` dans `SliderSmokeRunner` —
+  toute référence `reveal.js/...` du HTML rendu doit exister dans le répertoire
+  de sortie ; le smoke échoue sinon. Test associé
+  `fails when the generated html references a reveal js asset that was not copied`.
+* Bump `slider-plugin 0.0.26 → 0.0.27` + CHANGELOG ; commit `5db72ff`, tag
+  annoté `v0.0.27` poussé.
+* Publication Central bundle `9960f991-41e7-481e-a680-d523820a9081` + Portal
+  `publishPlugins` ; propagation 200.
+* Train MEMPHIS `0.0.259` (catalogue/BOM `0.0.259`, bundle `79fd382b`) ;
+  racine re-pinnée `0.0.27` + `workspace-catalog 0.0.259` (`6018a3d`).
+* Redéploiement live `pages-content/slides` : `deploySlides` OK, site
+  `status=built`, `reveal.js/plugin/notes/notes.js` HTTP 200.
+
+== Preuves
+
+* Local = Build : `compileKotlin`/`compileTestKotlin`/`validatePlugins`/
+  `ktlintCheck` VERTS ; `publishToMavenLocal` VERT.
+* CI `Full Tests` **`51351742536`** VERTE (13/13 après re-run du job smoke sur
+  429 transitoire) ; puis CI re-pin **`51357045508`** VERTE (13/13, dont
+  `Deliverable smoke` avec la garde `runtime-assets` sur la version servie).
+* CI kernel `Test` **`51345272262`** (correctif noyau) et workspace-bom guards
+  `51357053417`.
+
+== Suite
+
+* Aucun EPIC ouvert ; `slider-plugin 0.0.27` servi, prochain delta `0.0.28`.

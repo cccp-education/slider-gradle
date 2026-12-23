@@ -232,3 +232,9 @@
 
 * Release Central + Portal, tag v0.0.26, train 0.258, racine re-pinnée.
 * Rapport `.agents/sessions/128-release-0.0.26-train-0.0.258.adoc`.
+
+== Session 129 (2026-12-23) — Fix speaker view Reveal.js + release 0.0.27
+
+* Adoption kernel 0.1.7 (plugins notes/zoom/search), garde smoke
+  `runtime-assets`, release 0.0.27 Central + Portal, train 0.259, live déployé.
+* Rapport `.agents/sessions/129-fix-revealjs-plugins-speaker-view.adoc`.

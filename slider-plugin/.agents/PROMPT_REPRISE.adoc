@@ -1,4 +1,17 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 129 — fix speaker view Reveal.js (kernel 0.1.7) + garde runtime-assets (2026-12-23)
+
+* `asciidoc-kernel 0.1.7` : `plugin/notes/notes.js`, `zoom.js`, `search.js`
+  embarqués → la touche `S` ouvre à nouveau le speaker view.
+* Garde smoke `runtime-assets` (`SliderSmokeRunner`) + test `dangling` —
+  échoue si une référence `reveal.js/...` du HTML n'existe pas en sortie.
+* `slider-plugin 0.0.27` : commit `5db72ff`, tag `v0.0.27`, Central bundle
+  `9960f991-41e7-481e-a680-d523820a9081` + Portal ; propagation 200.
+* Train MEMPHIS `0.0.259` ; racine re-pinnée `0.0.27` + `workspace-catalog
+  0.0.259` (`6018a3d`) ; `pages-content/slides` redéployé (notes.js 200).
+* CI `Full Tests` `51351742536` verte (13/13) ; CI re-pin `51357045508`.
+* Rapport `.agents/sessions/129-fix-revealjs-plugins-speaker-view.adoc`.
+
 == Session 128 — release 0.0.26 + train 0.0.258 (2026-12-23)
 
 * `slider-plugin 0.0.26` : bump + `CHANGELOG` daté, commit `cb1789d`, tag
