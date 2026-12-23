@@ -13,11 +13,17 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
+import slider.SliderConfig
+import slider.config.PluginConfigurationResolver
 
 /**
  * Typed, cacheable task that writes the presentations hub (`slides.json` and
  * `index.html`) into the rendered output directory, or removes stale hub files
  * when the hub is disabled.
+ *
+ * The dashboard cascade (CLI/properties > DSL > YAML > default) is resolved at
+ * execution time, keeping configuration free of YAML reads while the config
+ * file and cascade inputs remain declared for caching/up-to-date checks.
  */
 @CacheableTask
 abstract class GenerateDashboardTask : DefaultTask() {
@@ -29,7 +35,19 @@ abstract class GenerateDashboardTask : DefaultTask() {
     abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val dashboardEnabled: Property<Boolean>
+    abstract val dashboardProperty: Property<String>
+
+    @get:Optional
+    @get:Input
+    abstract val dashboardDsl: Property<Boolean>
+
+    @get:Input
+    abstract val configPath: Property<String>
+
+    @get:Optional
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val configFile: RegularFileProperty
 
     @get:Optional
     @get:InputFile
@@ -42,7 +60,21 @@ abstract class GenerateDashboardTask : DefaultTask() {
         output.mkdirs()
         val indexFile = output.resolve("index.html")
         val slidesJsonFile = output.resolve("slides.json")
-        if (!dashboardEnabled.get()) {
+        val path = configPath.get()
+        val yamlDashboard =
+            if (path.isBlank()) {
+                null
+            } else {
+                SliderConfig.readSlidesConfigurationFile { path }.dashboard
+            }
+        val enabled =
+            PluginConfigurationResolver.resolveBoolean(
+                property = dashboardProperty.get().takeIf { it.isNotBlank() },
+                dsl = dashboardDsl.orNull,
+                yaml = yamlDashboard,
+                default = false,
+            )
+        if (!enabled) {
             indexFile.delete()
             slidesJsonFile.delete()
             logger.lifecycle(

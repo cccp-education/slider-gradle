@@ -139,31 +139,28 @@ object RevealJsTaskRegistrar {
             dependsOn(TASK_ASCIIDOCTOR_REVEALJS)
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             outputDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
-            val dashboardProperty =
+            val dashboardPropertyValue =
                 slider.config.PluginConfigurationResolver.resolveString(
                     project.findProperty(slider.config.PluginConfigurationResolver.DASHBOARD_PROPERTY)?.toString(),
                     project.findProperty(slider.config.PluginConfigurationResolver.DASHBOARD_LEGACY_PROPERTY)?.toString(),
                 )
-            val dashboardDsl =
+            val dashboardDslValue =
                 project.extensions
                     .findByType(slider.extension.SliderExtension::class.java)
                     ?.dashboard
                     ?.orNull
+            dashboardProperty.set(dashboardPropertyValue ?: "")
+            if (dashboardDslValue != null) {
+                dashboardDsl.set(dashboardDslValue)
+            }
             val configPath = slider.SliderConfig.resolveConfigPath(project)
-            val yamlDashboard =
-                if (configPath.isBlank()) {
-                    null
-                } else {
-                    slider.SliderConfig.readSlidesConfigurationFile { configPath }.dashboard
+            this.configPath.set(configPath)
+            if (configPath.isNotBlank()) {
+                val file = project.file(configPath)
+                if (file.isFile) {
+                    configFile.set(file)
                 }
-            dashboardEnabled.set(
-                slider.config.PluginConfigurationResolver.resolveBoolean(
-                    property = dashboardProperty,
-                    dsl = dashboardDsl,
-                    yaml = yamlDashboard,
-                    default = false,
-                ),
-            )
+            }
             val customDashboardTemplate =
                 (project.findProperty("deck.dashboardTemplate") as? String)
                     ?.takeIf { it.isNotBlank() }

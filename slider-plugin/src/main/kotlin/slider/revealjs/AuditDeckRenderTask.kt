@@ -67,6 +67,7 @@ object DeckRenderAuditTaskRegistrar {
             group = SliderMessages.get("task.group.verify", lang)
             description = SliderMessages.get("task.auditDeckRender.description", lang)
             dependsOn(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)
+            mustRunAfter(RevealJsTaskRegistrar.TASK_DASHBOARD_SLIDES_BUILD)
             htmlDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             strict.set(
