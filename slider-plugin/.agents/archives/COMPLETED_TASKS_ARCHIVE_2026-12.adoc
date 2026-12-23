@@ -227,3 +227,8 @@
 
 * Release Central + Portal, tag v0.0.25, train 0.257, EPIC clos.
 * Rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.
+
+== Session 128 (2026-12-23) — Release 0.0.26 + train 0.0.258
+
+* Release Central + Portal, tag v0.0.26, train 0.258, racine re-pinnée.
+* Rapport `.agents/sessions/128-release-0.0.26-train-0.0.258.adoc`.

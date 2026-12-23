@@ -1,4 +1,17 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 128 — release 0.0.26 + train 0.0.258 (2026-12-23)
+
+* `slider-plugin 0.0.26` : bump + `CHANGELOG` daté, commit `cb1789d`, tag
+  annoté `v0.0.26` poussé.
+* Central bundle **`31028f00-df07-41e9-8099-12f8458ab595`** + Portal
+  `publishPlugins` OK ; propagation 200 (POM/JAR/module/marker).
+* Train MEMPHIS `0.0.258` : catalogue/BOM `0.0.258` (bundle
+  `79fd382b-b5fa-4ddb-b57e-289fd5543fd8`), locks + gardes vertes ;
+  `slider-plugin 0.0.26` déclaré.
+* Racine re-pinnée `0.0.26` + `workspace-catalog 0.0.258` (`0952fbb`) ;
+  CI `Full Tests` `51337430797` verte (13/13, `cb1789d`).
+* Rapport `.agents/sessions/128-release-0.0.26-train-0.0.258.adoc`.
+
 == Session 127 — sélecteur de thème du hub (patron Bakery) (2026-12-23)
 
 * `DashboardHtmlRenderer` : sélecteur `light` / `dark` / `high-contrast`

@@ -1,0 +1,36 @@
+= Session 128 — Release slider-plugin 0.0.26 + train 0.0.258
+:session: 128
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: release / train / clôture
+
+== Livré
+
+* `slider-plugin 0.0.26` : delta `SLD-PRODUCT-MATURITY` + hub dashboard
+  (S-112→S-127).
+* Bump `build.gradle.kts` + `gradle/libs.versions.toml` `0.0.25 → 0.0.26`,
+  `CHANGELOG.md` daté, commit `cb1789d`, tag annoté **`v0.0.26`** poussé.
+* **Maven Central** bundle **`31028f00-df07-41e9-8099-12f8458ab595`**
+  (AUTOMATIC, nmcp) ; **Gradle Plugin Portal** `publishPlugins` VERT
+  (`PLUGIN COMPATIBILITY OK : 2 plugin declaration(s)`).
+* Propagation repo1 200 : POM/JAR/module + marker `education.cccp.slider`
+  (`awaitPropagation` 28/28 × 9 fichiers 200, slider en dernier).
+* **Train MEMPHIS `0.0.258`** : `workspaceBump` (`slider-plugin 0.0.26`,
+  `workspace-bom 0.0.258`), catalogue/BOM `0.0.258` publiés Central
+  (bundle `79fd382b-b5fa-4ddb-b57e-289fd5543fd8`), locks committés, gardes
+  train vertes ; `workspace-catalog 0.0.258` déclare `slider-plugin = "0.0.26"`.
+* Consommateur racine re-pinné `0.0.26` + `workspace-catalog 0.0.258`
+  (commit `0952fbb`).
+
+== Preuves
+
+* Local = Build : `compileKotlin`, `compileTestKotlin`, `validatePlugins`,
+  `ktlintCheck` VERTS ; `publishToMavenLocal` VERT (signé clé CCCP).
+* CI `Full Tests` **`51337430797`** VERTE (13/13 jobs, commit `cb1789d`) ;
+  workspace-bom `runAllTests` guards **`51337437300`** VERTE.
+* HTTP 200 : `slider-plugin-0.0.26.pom` ; `workspace-bom-0.0.258.pom` ;
+  `workspace-catalog-0.0.258.toml`.
+
+== Reste
+
+* Aucun EPIC ouvert ; tout nouveau delta exige `0.0.27`.

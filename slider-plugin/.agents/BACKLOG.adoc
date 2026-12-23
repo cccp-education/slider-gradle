@@ -109,8 +109,8 @@ _Progrès S-089 (cross-borough, noyau `asciidoc-kernel`)_ :
 | Pins N0 MEMPHIS (`PlatformCatalogAlignmentTest` en dur, `verifyCatalogueChannels` sous CC) | ✅ résorbée (MEMPHIS S-409 : pins dérivés, gardes cache-compatibles)
 |===
 
-_Prochaine release_ : aucune en attente — `slider-plugin 0.0.25` servi
-(Central bundle `eb72fa3a` + Portal) ; tout nouveau delta exige `0.0.26`.
+_Prochaine release_ : aucune en attente — `slider-plugin 0.0.26` servi
+(Central bundle `31028f00` + Portal, train `0.0.258`) ; tout nouveau delta exige `0.0.27`.
 
 == ✅ EPIC SLD-MATURITY — mise à niveau produit de slider (GBL-035) — TERMINÉ (S-111)
 
