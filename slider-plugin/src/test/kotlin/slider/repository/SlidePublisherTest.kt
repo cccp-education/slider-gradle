@@ -148,6 +148,8 @@ class SlidePublisherTest {
             .cloneRepository()
             .setURI(remote.toURI().toString())
             .setDirectory(checkout)
+            .setBranchesToClone(listOf("refs/heads/main"))
+            .setBranch("main")
             .call()
             .close()
         assertThat(File(checkout, "deck.html")).exists()
