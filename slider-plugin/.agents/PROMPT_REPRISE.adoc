@@ -1,4 +1,16 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 144 — SLD-DOCS-3 : publication docs-site (artefact CI) + lien démo (2026-12-23)
+
+* `docs.yml` : dispatch + push filtré docs, build Asciidoctor, artefact CI
+  `slider-docs-site`, Pages conditionnel `vars.DOCS_PAGES_ENABLED=='true'`
+  (Pages non activé : `has_pages=false`, token sans admin, `POST /pages` 404).
+* Liens démo publique `https://pages-content.github.io/slides/` dans `README.md`,
+  `docs-site/index.adoc`, `quickstart.adoc` ; `index.html` régénéré.
+* Run docs `51406574789` : build/artifact **success**, deploy **skipped**.
+* Rapport `.agents/sessions/144-sld-docs-3-docs-publication-demo-link.adoc`.
+* **Prochaine session : S-145 — SLD-DOCS-4** (métadonnées plugin 22 langues +
+  tags `mistral-ai` + description + CHANGELOG/release notes).
+
 == Session 143 — SLD-DOCS-2 : docs-site synchronisé + traductions README alignées (2026-12-23)
 
 * `docs-site` : quickstart (`0.0.27`, `initSlides`, DSL/cascade, fail-fast, Node

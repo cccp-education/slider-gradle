@@ -1,0 +1,42 @@
+= Session 144 — SLD-DOCS-3 : publication du docs-site (artefact CI) + lien démo publique
+:session: 144
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: docs / continuity (P1)
+:us: SLD-DOCS-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-12 du cadrage S-130)
+
+Le docs-site n'était publié nulle part ; `docs.yml` échouait sur
+`actions/deploy-pages` car GitHub Pages n'est pas activé sur le dépôt
+(`has_pages=false`, le compte `cheroliv` n'a que `push`/`pull`, pas `admin` —
+`POST /pages` renvoie 404). Aucun lien vers la démo publique
+`pages-content/slides` dans la documentation.
+
+== Livré
+
+* `.github/workflows/docs.yml` :
+  * déclencheurs `workflow_dispatch` + `push` filtrés par chemins
+    (`slider-plugin/docs-site/**`, `README.md`, workflow) ;
+  * build Asciidoctor de `index.adoc` → `index.html` ;
+  * **publication CI** : artefact `slider-docs-site` (rétention 30 j) ;
+  * déploiement Pages conditionnel `vars.DOCS_PAGES_ENABLED == 'true'`
+    (upload Pages + deploy), sinon job `skipped` proprement.
+* Liens vers la démo publique `https://pages-content.github.io/slides/` :
+  `README.md` (section Documentation) et `docs-site/index.adoc` +
+  `docs-site/quickstart.adoc`.
+* `docs-site/index.html` régénéré (68 Ko, 0 ERROR/WARNING Asciidoctor).
+
+== Preuves
+
+* Run CI `docs.yml` **`51406574789`** (push) : `Build & publish AsciiDoc docs
+  artifact` **success** (artefact `slider-docs-site`), `Deploy GitHub Pages
+  (when enabled)` **skipped** (Pages non activé — action admin requise).
+* Blocage documenté : activation Pages = `POST /pages` + `DOCS_PAGES_ENABLED=true`
+  par un admin du dépôt (token actuel sans `admin`).
+
+== Suite
+
+* **SLD-DOCS-4** : métadonnées plugin à jour (22 langues, tags `mistral-ai`,
+  description) + CHANGELOG/release notes.

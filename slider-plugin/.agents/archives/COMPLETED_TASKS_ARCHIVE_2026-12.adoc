@@ -1,5 +1,9 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 144 — 2026-12-23 — SLD-DOCS-3 : publication docs-site + lien démo
+
+* Artefact CI `slider-docs-site` + Pages conditionnel ; lien démo publique.
+
 == Session 143 — 2026-12-23 — SLD-DOCS-2 : docs-site + traductions README
 
 * docs-site synchronisé (quickstart/tasks/dashboard, `index.html` régénéré) ;

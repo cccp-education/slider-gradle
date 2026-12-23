@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 144 (2026-12-23) — SLD-DOCS-3 : publication docs-site + lien démo ✅ TERMINÉ (US 3/4 P1 DOCS)
+
+* `docs.yml` publie l'artefact CI `slider-docs-site` (Pages conditionnel
+  `DOCS_PAGES_ENABLED`) ; lien démo `pages-content/slides` ; run `51406574789` vert.
+* Rapport `.agents/sessions/144-sld-docs-3-docs-publication-demo-link.adoc`.
+
 == Session 143 (2026-12-23) — SLD-DOCS-2 : docs-site + traductions README ✅ TERMINÉ (US 2/4 P1 DOCS)
 
 * docs-site synchronisé (quickstart/tasks/dashboard) + `index.html` régénéré ;
