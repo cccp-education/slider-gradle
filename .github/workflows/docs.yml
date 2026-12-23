@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       note:
-        description: "Why this docs publication (visible in the run)"
+        description: "Why this docs build (visible in the run)"
         required: false
-        default: "manual docs publication"
+        default: "manual docs build"
+  push:
+    paths:
+      - "slider-plugin/docs-site/**"
+      - "README.md"
+      - ".github/workflows/docs.yml"
 
 permissions:
   contents: read
@@ -19,7 +24,7 @@ concurrency:
 
 jobs:
   build:
-    name: "Build AsciiDoc docs"
+    name: "Build & publish AsciiDoc docs artifact"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -31,14 +36,22 @@ jobs:
         run: gem install asciidoctor --no-document
       - name: Build single-page docs HTML
         run: asciidoctor -o slider-plugin/docs-site/index.html slider-plugin/docs-site/index.adoc
+      - name: Upload docs artifact (CI publication)
+        uses: actions/upload-artifact@v7
+        with:
+          name: slider-docs-site
+          path: slider-plugin/docs-site
+          retention-days: 30
       - name: Upload Pages artifact
+        if: vars.DOCS_PAGES_ENABLED == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: slider-plugin/docs-site
 
   deploy:
-    name: "Deploy to GitHub Pages"
+    name: "Deploy GitHub Pages (when enabled)"
     needs: build
+    if: vars.DOCS_PAGES_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

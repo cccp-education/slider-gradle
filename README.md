@@ -39,7 +39,12 @@ subject → proposeDeckContext (RAG+LLM) → *-deck-context.yml → review → g
 
 ## Documentation
 
-User documentation lives in `slider-plugin/docs-site/`:
+Public demo (deployed hub): <https://pages-content.github.io/slides/>.
+
+User documentation lives in `slider-plugin/docs-site/` (built and published as
+the `slider-docs-site` CI artifact by `.github/workflows/docs.yml`; GitHub
+Pages deployment activates when `DOCS_PAGES_ENABLED=true` is set on the repo
+after an admin enables Pages):
 
 - [Quickstart](slider-plugin/docs-site/quickstart.adoc)
 - [Presentations home page](slider-plugin/docs-site/dashboard.adoc)

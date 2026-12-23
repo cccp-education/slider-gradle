@@ -106,3 +106,7 @@ typographique. `smokeTest` produit un livrable réduit et écrit
 
 Sorties : `build/slider/export/html/`, `pdf/`, `png/` et
 `export-report.txt`. Voir <<export.adoc#, Export>>.
+
+== Démo publique
+
+Une démo publique du hub est disponible : https://pages-content.github.io/slides/
