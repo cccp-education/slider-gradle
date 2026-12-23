@@ -49,6 +49,7 @@ jobs:
         run: ci/playwright-fixtures.sh
         env:
           CI: "true"
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
       # GBL-013 US-5 — the runtime image provides JDK 25; `ci/run.sh test`
       # runs unit tests and the ktlint gate in the same daemon.
@@ -56,6 +57,7 @@ jobs:
         run: ci/run.sh test
         env:
           CI: "true"
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
       - name: Upload test reports
         if: always()
@@ -285,12 +287,14 @@ jobs:
         run: ci/playwright-fixtures.sh
         env:
           CI: "true"
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
       - name: Run coverage gate
         run: ./gradlew koverThresholdCheck --no-daemon --console=plain
         working-directory: slider-plugin
         env:
           CI: "true"
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
       - name: Upload coverage report
         if: always()

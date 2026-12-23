@@ -6,6 +6,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# Playwright 1.52 has no ubuntu26.04 build; the CI container is ubuntu26.04.
+# Use the ubuntu24.04 Chromium build (system deps are baked in cccp-ci-base).
+export PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="${PLAYWRIGHT_HOST_PLATFORM_OVERRIDE:-ubuntu24.04-x64}"
 PLAYWRIGHT_VERSION="$(sed -n 's/^playwright = "\(.*\)"/\1/p' "$ROOT/slider-plugin/gradle/libs.versions.toml")"
 if [ -z "$PLAYWRIGHT_VERSION" ]; then
   printf 'playwright version not found in slider-plugin/gradle/libs.versions.toml\n' >&2
