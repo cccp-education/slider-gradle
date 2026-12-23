@@ -1,4 +1,16 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 147 — SLD-E2E-2 : test comportemental speaker view (2026-12-23)
+
+* `SpeakerViewPlaywrightTest` (Chromium réel) : navigation vers `Introduction`,
+  `S` ouvre le popup `reveal.js - Speaker View` avec la note d'orateur
+  (`Welcome to this capsule feed pipeline demonstration.`) ; garde
+  `runtime-assets` conservée ; `withPageAndContext` exposé.
+* Local = Build : compiles + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  **`51452153858`** verte (13/13) ; commit `e9c1bd4`.
+* Rapport `.agents/sessions/147-sld-e2e-2-speaker-view-behaviour.adoc`.
+* **Prochaine session : S-148 — SLD-E2E-3** (export réel PDF/PNG en CI +
+  contraste WCAG raccordé au gate).
+
 == Session 146 — SLD-E2E-1 : Playwright/Chromium réel en CI (2026-12-23)
 
 * `ci/playwright-fixtures.sh` : Chromium Playwright épinglé (retry ×3, timeout),

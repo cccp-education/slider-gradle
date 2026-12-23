@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 147 (2026-12-23) — SLD-E2E-2 : speaker view comportemental ✅ TERMINÉ (US 2/4 P1 E2E)
+
+* Test Chromium réel : `S` ouvre le popup speaker view avec la note d'orateur ;
+  garde `runtime-assets` conservée.
+* Rapport `.agents/sessions/147-sld-e2e-2-speaker-view-behaviour.adoc`.
+
 == Session 146 (2026-12-23) — SLD-E2E-1 : Playwright/Chromium réel en CI ✅ TERMINÉ (US 1/4 P1 E2E)
 
 * Fixtures LTR/RTL générées en CI + Chromium épinglé ; plus d'`assumeTrue` ;

@@ -1,0 +1,40 @@
+= Session 147 — SLD-E2E-2 : test comportemental speaker view (`S` → popup avec notes)
+:session: 147
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: test / E2E (P1)
+:us: SLD-E2E-2
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-13 du cadrage S-130)
+
+Aucun test ne prouvait le comportement réel du speaker view : la garde
+`runtime-assets` (S-129) vérifiait seulement que les fichiers `notes.js`/`zoom.js`/
+`search.js` existent, pas que la touche `S` ouvre le popup avec les notes.
+
+== Livré
+
+* `PlaywrightFixtureSupport.withPageAndContext(serveRoot, relativePath, port, block)`
+  (surcharge exposant le `BrowserContext` pour capter les popups).
+* Nouveau `SpeakerViewPlaywrightTest` (Chromium réel sur la fixture LTR
+  `capsule-feed-demo-en-deck.html`) :
+  * avance sur la slide `Introduction` (la slide de titre n'a pas de notes) ;
+  * appuie sur `S` ;
+  * attend l'ouverture du popup `reveal.js - Speaker View` ;
+  * vérifie que `.speaker-controls-notes .value` contient la note d'orateur
+    « Welcome to this capsule feed pipeline demonstration. » et que le DOM du
+    popup contient bien `speaker-controls-notes`.
+* Garde `runtime-assets` conservée intacte (`SliderSmokeRunner` + test).
+
+== Preuves CI (Chromium réel, fixtures générées)
+
+* Commit `e9c1bd4` ; CI `Full Tests` run **`51452153858`** **VERTE 13/13**
+  (`SpeakerViewPlaywrightTest` PASSED dans `Unit tests` et `Coverage gate`).
+* Runs intermédiaires de diagnostic : `51446181098` / `51447682714` /
+  `51449002302` / `51450608877` (popup ouvert bon titre/origine, notes vides car
+  la slide 0 est la slide de titre sans notes → navigation `ArrowRight` ajoutée).
+
+== Suite
+
+* **SLD-E2E-3** : export réel PDF/PNG en CI (pages/tailles) + contraste WCAG
+  raccordé au gate.
