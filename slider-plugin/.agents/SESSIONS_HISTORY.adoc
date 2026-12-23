@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 140 (2026-12-23) — SLD-BUILD-5 : version dérivée + garde split-brain ✅ TERMINÉ (US 5/6 P1)
+
+* `version` depuis `ws.versions.slider.plugin`, conventions `0.0.55`,
+  `SliderVersionAlignmentTest` (build == catalogue publié == local).
+* Rapport `.agents/sessions/140-sld-build-5-version-derived-guard.adoc`.
+
 == Session 139 (2026-12-23) — SLD-BUILD-4 : tâches Firefox opt-in ✅ TERMINÉ (US 4/6 P1)
 
 * `reportTests`/`reportFunctionalTests` derrière `-Pslider.reportTasks=true` ;

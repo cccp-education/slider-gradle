@@ -1,0 +1,39 @@
+= Session 140 — SLD-BUILD-5 : version dérivée du catalogue + garde anti split-brain + conventions 0.0.55
+:session: 140
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: build contract (P1)
+:us: SLD-BUILD-5
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-11 partiel du cadrage S-130)
+
+La version du plugin était écrite en dur (`version = "0.0.27"`) en parallèle du
+catalogue local et du catalogue workspace publié, et les conventions de build
+étaient figées à `0.0.32` alors que le catalogue workspace en est à `0.0.55`.
+
+== Livré
+
+* `build.gradle.kts` : `version` dérivée de `ws.versions.slider.plugin` (catalogue
+  workspace résolu), plus aucune version de release en dur dans le build.
+* Alignement des 7 conventions `education.cccp.build.*` :
+  `0.0.32 → 0.0.55`.
+* Garde anti split-brain : injection des trois versions (`slider.build.version`,
+  `slider.publishedCatalog.version`, `slider.localCatalog.version`) dans les
+  tests + `SliderVersionAlignmentTest` qui exige leur égalité (build ==
+  catalogue publié == catalogue local).
+
+== Tests
+
+* `SliderVersionAlignmentTest` (1) : version build == `ws.versions.slider.plugin`
+  == `libs.versions.slider`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== Suite
+
+* **SLD-BUILD-6** : hygiène dépôt (`.bak`/`.backup`, `.disabled`, `prompt.adoc`,
+  `gradle.properties`) — dernière US de `SLD-BUILD-CONTRACT`.

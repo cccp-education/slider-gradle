@@ -17,17 +17,21 @@ plugins {
     `java-library`
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.functional-test") version "0.0.32"
-    id("education.cccp.build.cucumber") version "0.0.32"
-    id("education.cccp.build.logback-exclusion") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
-    id("education.cccp.build.kover") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.55"
+    id("education.cccp.build.publishing") version "0.0.55"
+    id("education.cccp.build.functional-test") version "0.0.55"
+    id("education.cccp.build.cucumber") version "0.0.55"
+    id("education.cccp.build.logback-exclusion") version "0.0.55"
+    id("education.cccp.build.lint") version "0.0.55"
+    id("education.cccp.build.kover") version "0.0.55"
 }
 
 group = "education.cccp"
-version = "0.0.27"
+val publishedSliderVersion =
+    ws.versions.slider
+        .plugin
+        .get()
+version = publishedSliderVersion
 
 repositories {
     mavenCentral()
@@ -166,6 +170,11 @@ tasks.withType<Test>().configureEach {
     // Permet de masquer l'avertissement relatif au chargement dynamique d'agents
     jvmArgs("-XX:+EnableDynamicAgentLoading")
     failOnNoDiscoveredTests = false
+    // SLD-BUILD-5 — anti split-brain guard inputs (build version vs published
+    // workspace catalog vs local version catalog).
+    systemProperty("slider.build.version", version.toString())
+    systemProperty("slider.publishedCatalog.version", publishedSliderVersion)
+    systemProperty("slider.localCatalog.version", libs.versions.slider.get())
     // Playwright visual tests load pre-generated HTML fixtures from the root
     // project's asciidoctorRevealJs output (real Gradle home, JRuby gem present).
     // This decouples visual validation from GradleRunner's isolated JRuby (S-023).
