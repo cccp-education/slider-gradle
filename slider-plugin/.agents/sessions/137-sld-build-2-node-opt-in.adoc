@@ -46,6 +46,15 @@ qui ne rendent que des slides. Les tâches `serveSlides`/`previewDeck`/
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commits `b3fb4fa` (livrable), `95687ae` (expression Cucumber `0 plugin` —
+  l'étape acceptait `plugin(s)` en syntaxe optionnelle, pas les parenthèses
+  littérales).
+* Run intermédiaire `51384334020` rouge sur `BDD · decomposition` (étape
+  indéfinie) + coverage cascade.
+* CI `Full Tests` run **`51385795496`** (workflow_dispatch) **VERTE 13/13**.
+
 == Suite
 
 * **SLD-BUILD-3** : tâches typées cacheables + rendu incrémental par deck
