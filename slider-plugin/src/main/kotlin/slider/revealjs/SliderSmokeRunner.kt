@@ -135,12 +135,26 @@ object SliderSmokeRunner {
             } else {
                 "rtl failures=${rtlFailures.joinToString(",")} missing=${missingRtl.joinToString(",")}"
             }
+        val referencedAssets =
+            Regex("""reveal\.js/[A-Za-z0-9._/-]+\.[A-Za-z0-9]+""")
+                .findAll(html)
+                .map { match -> match.value }
+                .distinct()
+                .toList()
+        val missingAssets = referencedAssets.filterNot { reference -> renderDir.resolve(reference).isFile }
+        val runtimeAssetsDetail =
+            if (missingAssets.isEmpty()) {
+                "${referencedAssets.size} referenced reveal.js asset(s) copied"
+            } else {
+                "missing: ${missingAssets.joinToString(",")}"
+            }
         val checks =
             listOf(
                 SmokeCheck("html-non-blank", html.isNotBlank(), "${html.length} chars"),
                 SmokeCheck("reveal-container", html.contains("class=\"reveal\""), "reveal container"),
                 SmokeCheck("at-least-two-slides", slideCount >= 2, "$slideCount section(s)"),
                 SmokeCheck("speaker-notes", html.contains("class=\"notes\""), "aside.notes"),
+                SmokeCheck("runtime-assets", missingAssets.isEmpty(), runtimeAssetsDetail),
                 SmokeCheck("render-audit", audit.passed, audit.summary()),
                 SmokeCheck(
                     "languages-rendered",

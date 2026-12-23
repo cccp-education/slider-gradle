@@ -3,6 +3,16 @@
 All notable changes to `slider-gradle` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.0.27] — 2026-12-23
+
+### Fixed
+
+- **Reveal.js speaker view**: `asciidoc-kernel 0.1.7` now bundles
+  `reveal.js/plugin/notes/notes.js`, `zoom.js` and `search.js`, so pressing `S`
+  opens the speaker view with the speaker notes instead of a 404 plugin.
+- Deliverable smoke guards that every `reveal.js/...` asset referenced by the
+  rendered HTML exists in the output directory (`runtime-assets` check).
+
 ## [0.0.26] — 2026-12-23
 
 ### Added

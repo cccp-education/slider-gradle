@@ -28,6 +28,12 @@ class SliderSmokeRunnerTest {
             val html = File(request.outputDir, name.removeSuffix(".adoc") + ".html")
             val lang = if (name == "smoke-deck.adoc") "en" else request.language
             val rtl = if (request.source.text.contains(":revealjs_direction: rtl")) "rtl: true" else ""
+            val dependency =
+                if (mode == "dangling-asset") {
+                    """<script src="reveal.js/plugin/notes/notes.js"></script>"""
+                } else {
+                    ""
+                }
             val body =
                 if (mode == "broken") {
                     "<html><body>broken</body></html>"
@@ -38,7 +44,7 @@ class SliderSmokeRunnerTest {
                     <body>$rtl
                     <div class="reveal"><div class="slides">
                     <section><h1>Deck</h1><h2>Slide</h2><aside class="notes">note</aside><section></section></section>
-                    </div></div>
+                    </div></div>$dependency
                     </body>
                     </html>
                     """.trimIndent()
@@ -54,9 +60,20 @@ class SliderSmokeRunnerTest {
     ) {
         val result = SliderSmokeRunner.run(FakeRenderer(), dir)
         assertThat(result.passed).isTrue()
-        assertThat(result.checks).hasSize(9)
-        assertThat(result.checks.map { it.name }).contains("languages-rendered", "rtl-languages")
+        assertThat(result.checks).hasSize(10)
+        assertThat(result.checks.map { it.name }).contains("languages-rendered", "rtl-languages", "runtime-assets")
         assertThat(result.reportJson).contains("\"passed\": true")
+    }
+
+    @Test
+    fun `fails when the generated html references a reveal js asset that was not copied`(
+        @TempDir dir: File,
+    ) {
+        val result = SliderSmokeRunner.run(FakeRenderer("dangling-asset"), dir)
+        assertThat(result.passed).isFalse()
+        val runtimeAssets = result.checks.first { it.name == "runtime-assets" }
+        assertThat(runtimeAssets.passed).isFalse()
+        assertThat(runtimeAssets.detail).contains("reveal.js/plugin/notes/notes.js")
     }
 
     @Test
