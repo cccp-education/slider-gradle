@@ -268,7 +268,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 |===
 | US | Livrable | Pts | Statut
 
-| SLD-HARDENING-1 | `deploySlides` fail-loud : `SlidePublishResult.Failure` → `GradleException` + tests (`PublishTaskRegistrar.kt:109`, `SlidePublisher.kt:102`) | 2 | 🟡 À FAIRE
+| SLD-HARDENING-1 | `deploySlides` fail-loud : `SlidePublishResult.Failure` → `GradleException` + tests (`PublishTaskRegistrar.kt:109`, `SlidePublisher.kt:102`) | 2 | ✅ TERMINÉ (S-131)
 | SLD-HARDENING-2 | Secrets env-only : retrait `RepositoryCredentials.password`, scaffold sans token, échec si token absent, zéro log de secret | 2 | 🟡 À FAIRE
 | SLD-HARDENING-3 | DSL `SliderExtension` câblé (`configPath`, `language`, `supportedLanguages`) ou supprimé + cascade CLI > DSL > YAML testée | 2 | 🟡 À FAIRE
 | SLD-HARDENING-4 | Suppression de `endpoint-url` codé en dur (`RevealJsTaskRegistrar.kt:93`) | 1 | 🟡 À FAIRE

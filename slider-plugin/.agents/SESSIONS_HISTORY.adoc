@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 131 (2026-12-23) — SLD-HARDENING-1 : `deploySlides` fail-loud ✅ TERMINÉ (US 1/5 P0)
+
+* `SlidePublishResult.Failure` lève `GradleException("deploySlides: …")` dans
+  `PublishTaskRegistrar` et la surcharge Gradle de `SlidePublisher` (fin du
+  `logger.error` silencieux, constat C-1 du cadrage S-130).
+* 2 tests ajoutés (`PublishTaskRegistrarTest`, `SlidePublisherTest`) ; Local =
+  Build : compiles + ktlint + validatePlugins VERTS ; zéro publication.
+* Rapport `.agents/sessions/131-sld-hardening-1-deploy-fail-loud.adoc`.
+
 == Session 130 (2026-12-23) — Code review + cadrage EPICs de maturité professionnelle ✅ TERMINÉ
 
 * Revue complète de `slider-plugin 0.0.27` : 15 constats, 12 décisions.

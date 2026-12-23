@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 131 — SLD-HARDENING-1 : `deploySlides` fail-loud (2026-12-23)
+
+* `PublishTaskRegistrar` : `SlidePublishResult.Failure` → `throw GradleException("deploySlides: …")`
+  (fin du `logger.error` silencieux) ; surcharge Gradle de `SlidePublisher`
+  alignée (même `GradleException`).
+* Tests : `PublishTaskRegistrarTest` (actions de la tâche, slides vides →
+  `Cannot copy slides`) + `SlidePublisherTest` (surcharge Gradle).
+* Local = Build : `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins`
+  VERTS ; aucun test local, zéro publication.
+* Rapport `.agents/sessions/131-sld-hardening-1-deploy-fail-loud.adoc`.
+* **Prochaine session : S-132 — SLD-HARDENING-2** (secrets env-only :
+  retrait `RepositoryCredentials.password`, scaffold sans token, échec si
+  token absent, zéro log de secret).
+
 == Session 130 — code review + cadrage EPICs de maturité professionnelle (2026-12-23)
 
 * Revue complète de `0.0.27` : socle solide (~7/10), produit pas encore prêt

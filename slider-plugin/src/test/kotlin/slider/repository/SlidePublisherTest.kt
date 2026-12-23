@@ -1,7 +1,9 @@
 package slider.repository
 
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
 import org.eclipse.jgit.api.Git
+import org.gradle.api.GradleException
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
@@ -111,6 +113,47 @@ class SlidePublisherTest {
 
         assertThat(File(remote, "refs/heads/main")).exists()
         assertThat(repoDir).doesNotExist()
+    }
+
+    @Test
+    fun `publish overload fails loudly when slides cannot be copied`(
+        @TempDir dir: File,
+    ) {
+        val slidesDir = File(dir, "docs/asciidocRevealJs").apply { mkdirs() }
+        File(dir, "build").mkdirs()
+        val repoDir = File(dir, "build/slides-repo")
+        val config =
+            SlidesConfiguration(
+                srcPath = "docs/asciidocRevealJs",
+                pushSlides =
+                    GitPushConfiguration(
+                        from = "docs/asciidocRevealJs",
+                        to = "build/slides-repo",
+                        repo =
+                            RepositoryConfiguration(
+                                name = "slides",
+                                repository = "https://example.invalid/slides.git",
+                                credentials = RepositoryCredentials("user", "token"),
+                            ),
+                        branch = "main",
+                        message = "deploy slides",
+                    ),
+                ai = AiConfiguration(),
+            )
+        val configFile = File(dir, "slides-context.yml")
+        yamlMapper.writeValue(configFile, config)
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        project.extensions.extraProperties.set("managed_config_path", configFile.absolutePath)
+
+        assertThatThrownBy {
+            SlidePublisher.publish(
+                project = project,
+                slidesDirPath = { slidesDir.absolutePath },
+                pathTo = { repoDir.absolutePath },
+            )
+        }.isInstanceOf(GradleException::class.java)
+            .hasMessageContaining("deploySlides")
+            .hasMessageContaining("Cannot copy slides")
     }
 
     @Test

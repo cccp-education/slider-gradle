@@ -1,5 +1,6 @@
 package slider.repository
 
+import org.gradle.api.GradleException
 import org.gradle.api.Project
 import slider.SliderConfig.localConf
 import java.io.File
@@ -99,7 +100,7 @@ object SlidePublisher {
 
         when (val result = publish(request, includeDashboard = conf.dashboard ?: true)) {
             is SlidePublishResult.Success -> Unit
-            is SlidePublishResult.Failure -> project.logger.error(result.error)
+            is SlidePublishResult.Failure -> throw GradleException("deploySlides: ${result.error}")
         }
     }
 }

@@ -1,6 +1,7 @@
 package slider.repository
 
 import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.register
 import slider.SliderConfig
@@ -106,7 +107,7 @@ object PublishTaskRegistrar {
                         logger.lifecycle(
                             "deploySlides: published to ${request.remoteUrl} (${request.branch}, dashboard=$includeDashboard)",
                         )
-                    is SlidePublishResult.Failure -> logger.error(result.error)
+                    is SlidePublishResult.Failure -> throw GradleException("deploySlides: ${result.error}")
                 }
             }
         }

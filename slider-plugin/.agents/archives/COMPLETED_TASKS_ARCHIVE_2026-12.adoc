@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 131 — 2026-12-23 — SLD-HARDENING-1 : `deploySlides` fail-loud
+
+* `SlidePublishResult.Failure` → `GradleException` (task + surcharge Gradle de
+  `SlidePublisher`) + 2 tests.
+
 == Session 127 — 2026-12-23 — Sélecteur de thème du hub (patron Bakery)
 
 * Thèmes light/dark/high-contrast persistés localStorage + préférence système.
