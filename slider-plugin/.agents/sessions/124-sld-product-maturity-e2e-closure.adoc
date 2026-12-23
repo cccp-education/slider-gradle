@@ -56,4 +56,6 @@ site documentaire HTML généré.
 * Root : `auditDeckRender` 81 decks / 0 finding ; thèmes copiés ; `listThemes` 3.
 * Export réel Chromium : HTML + PDF + PNG vérifiés (`file` → PDF 1.4, PNG 1280×720).
 * Docs : `DOC OK` (Asciidoctor, 0 erreur).
-* CI `Full Tests` à confirmer après push.
+* CI `Full Tests` **`51247625437`** (commit `268008b`) **VERTE** : 13/13 jobs,
+  `Unit tests`, `Deliverable smoke` (audit 81 decks / 0 finding), `Coverage gate`
+  (> 85 %) et shards BDD/functional verts.

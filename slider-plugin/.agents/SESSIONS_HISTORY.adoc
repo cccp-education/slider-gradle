@@ -6,6 +6,7 @@
   export réel Chromium HTML/PDF/PNG (dogfooding `/tmp`) ;
   `installPlaywright` épinglé 1.52.0 ; `previewDeck` ; docs HTML + workflow.
 * Blocage externe : Pages non activé (404 API) — activation owner requise.
+* CI `Full Tests` **`51247625437`** verte (13/13 jobs, commit `268008b`).
 * Rapport `.agents/sessions/124-sld-product-maturity-e2e-closure.adoc`.
 
 == Session 123 (2026-12-23) — SLD-PRODUCT-MATURITY PM-5 adoption/communauté ✅ TERMINÉ

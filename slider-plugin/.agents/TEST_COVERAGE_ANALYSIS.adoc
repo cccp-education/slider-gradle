@@ -4,7 +4,7 @@ _Statut session 124_ : `RevealTaskSeamTest` +1 UT (copie des thèmes,
 `talaria.css` préservé), `PlaywrightTaskRegistrarTest` aligné
 (`previewDeck`, `installPlaywright` épinglé), catalogue i18n
 `previewDeck` ; dogfooding réel `exportDeck` (hors tests unitaires) ;
-CI `Full Tests` à confirmer après push.
+CI `Full Tests` **`51247625437`** verte (13/13 jobs, `Coverage gate` verte).
 
 _Statut session 122_ : nouveaux tests `DeckExportPlannerTest` (3 UT),
 `DeckExportRunnerTest` (2 UT), `PlaywrightDeckExportBackendTest` (2 UT avec

@@ -10,7 +10,8 @@
 * **DX** : tâche `previewDeck` ; `scaffoldVscode` l'expose.
 * **Docs HTML** : `docs-site/index.html` (58 Ko) + workflow `docs.yml`
   (workflow_dispatch) ; Pages non activé (blocage owner/token, 404 API).
-* Preuves : compiles + ktlint VERTS ; CI `Full Tests` à confirmer après push.
+* Preuves : compiles + ktlint VERTS ; CI `Full Tests` **`51247625437`** verte
+  (13/13 jobs, commit `268008b`, audit 81 decks / 0 finding).
 * Rapport `.agents/sessions/124-sld-product-maturity-e2e-closure.adoc`.
 
 == Session 123 — SLD-PRODUCT-MATURITY PM-5 : adoption/communauté (2026-12-23)
