@@ -117,7 +117,6 @@ abstract class ReopenIncompleteDecksTask : AbstractDeckMaintenanceTask() {
 
 object DeckMaintenanceTaskRegistrar {
     fun register(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         val context =
             project.providers
                 .gradleProperty("deck.context")
@@ -149,6 +148,7 @@ object DeckMaintenanceTaskRegistrar {
             reportName: String,
         ) {
             project.tasks.register(name, type) { task ->
+                val lang = SliderMessages.resolveLanguage(project)
                 task.group = SliderMessages.get("task.group.verify", lang)
                 task.description = SliderMessages.get(descriptionKey, lang)
                 task.projectDirectory.set(project.layout.projectDirectory)

@@ -7,6 +7,7 @@ import org.gradle.api.tasks.Exec
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import slider.extension.SliderExtension
 import java.io.File
 
 class SliderTasksRegistrationTest {
@@ -34,5 +35,50 @@ class SliderTasksRegistrationTest {
         executeActions(project.tasks.getByName("generateRevealUiMessages"))
         assertThat(File(dir, "build/reveal-i18n")).exists()
         assertThat(File(dir, "build/reveal-i18n").listFiles().orEmpty()).isNotEmpty()
+    }
+
+    @Test
+    fun `generateRevealUiMessages honours the DSL supportedLanguages subset`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.supportedLanguages.set("fr,en")
+        with(SliderTasks) {
+            project.registerGenerateRevealUiMessagesTask()
+        }
+
+        executeActions(project.tasks.getByName("generateRevealUiMessages"))
+
+        val files =
+            File(dir, "build/reveal-i18n")
+                .listFiles()
+                .orEmpty()
+                .map { it.name }
+                .toSet()
+        assertThat(files).containsExactlyInAnyOrder("messages_fr.js", "messages_en.js")
+    }
+
+    @Test
+    fun `generateRevealUiMessages CLI property wins over the DSL supportedLanguages`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.supportedLanguages.set("fr")
+        project.extensions.extraProperties.set("supportedLanguages", "en,es")
+        with(SliderTasks) {
+            project.registerGenerateRevealUiMessagesTask()
+        }
+
+        executeActions(project.tasks.getByName("generateRevealUiMessages"))
+
+        val files =
+            File(dir, "build/reveal-i18n")
+                .listFiles()
+                .orEmpty()
+                .map { it.name }
+                .toSet()
+        assertThat(files).containsExactlyInAnyOrder("messages_en.js", "messages_es.js")
     }
 }

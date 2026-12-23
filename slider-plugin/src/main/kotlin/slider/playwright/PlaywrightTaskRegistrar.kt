@@ -46,8 +46,8 @@ object PlaywrightTaskRegistrar {
      * `./gradlew asciidoctorRevealJs --continuous`.
      */
     fun registerPreviewDeckTask(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<DefaultTask>(PlaywrightTaskNames.PREVIEW_DECK) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.info", lang)
             description = SliderMessages.get("task.previewDeck.description", lang)
             dependsOn(PlaywrightTaskNames.SERVE_SLIDES)
@@ -70,8 +70,8 @@ object PlaywrightTaskRegistrar {
                 packageName = SERVE_DEP,
                 servedDir = outputDir,
             )
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<NpxTask>(PlaywrightTaskNames.SERVE_SLIDES) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.info", lang)
             description = SliderMessages.get("task.serveSlides.description", lang)
             dependsOn(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)
@@ -90,8 +90,8 @@ object PlaywrightTaskRegistrar {
     fun registerInstallPlaywrightTask(project: Project) {
         val playwrightVersion = Playwright::class.java.`package`.implementationVersion ?: DEFAULT_PLAYWRIGHT_VERSION
         val installCommand = InstallCommand.DEFAULT.copy(binary = "playwright@$playwrightVersion")
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<NpxTask>(PlaywrightTaskNames.INSTALL_PLAYWRIGHT) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.setup", lang)
             description = SliderMessages.get("task.installPlaywright.description", lang)
             command.set(installCommand.binary)
@@ -112,8 +112,8 @@ object PlaywrightTaskRegistrar {
                 binary = "playwright",
                 configPath = playwrightDir.configPath(),
             )
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<NpxTask>(PlaywrightTaskNames.VISUAL_TEST) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = GROUP_TASK_SLIDER
             description = SliderMessages.get("task.visualTest.description", lang)
             dependsOn(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)

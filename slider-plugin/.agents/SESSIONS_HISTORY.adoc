@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 133 (2026-12-23) — SLD-HARDENING-3 : DSL `SliderExtension` câblé ✅ TERMINÉ (US 3/5 P0)
+
+* `configPath`, `language`, `supportedLanguages` réellement consommés avec
+  cascade CLI/properties > DSL > défaut (ou YAML pour l'i18n) ; résolution
+  déplacée dans les actions de configuration des tâches ; +13 tests ; zéro publication.
+* Rapport `.agents/sessions/133-sld-hardening-3-dsl-wired.adoc`.
+
 == Session 132 (2026-12-23) — SLD-HARDENING-2 : secrets env-only ✅ TERMINÉ (US 2/5 P0)
 
 * `RepositoryCredentials.password` supprimé (modèle YAML), scaffold sans token,

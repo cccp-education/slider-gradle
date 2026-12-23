@@ -4,6 +4,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import slider.extension.SliderExtension
 import java.io.File
 
 class RevealJsRegistrarTest {
@@ -32,11 +33,25 @@ class RevealJsRegistrarTest {
         val task = project.tasks.getByName("asciidoctorRevealJs") as RenderRevealJsTask
 
         assertThat(task.engine.get()).isEqualTo("asciidoctorj")
-        assertThat(task.language.get()).isEmpty()
+        assertThat(task.language.get()).isEqualTo("en")
         val sourceDir = task.sourceDir.get().asFile
         val outputDir = task.outputDir.get().asFile
         assertThat(sourceDir).isEqualTo(File(dir, "slides/misc"))
         assertThat(outputDir.name).isEqualTo("asciidocRevealJs")
+    }
+
+    @Test
+    fun `render task uses the DSL language when no CLI property is set`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.language.set("fr")
+        RevealJsTaskRegistrar.register(project)
+
+        val task = project.tasks.getByName("asciidoctorRevealJs") as RenderRevealJsTask
+
+        assertThat(task.language.get()).isEqualTo("fr")
     }
 
     @Test

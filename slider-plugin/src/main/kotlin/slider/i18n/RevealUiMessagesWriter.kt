@@ -16,8 +16,24 @@ import java.io.File
  * the `lang` and `i18n` Reveal.js config options.
  */
 object RevealUiMessagesWriter {
-    /** Writes one `messages_{code}.js` file per [RevealUiMessageCatalog] entry into [outputDir]. */
-    fun writeAll(outputDir: File): List<File> = RevealUiMessageCatalog.all().map { messages -> write(messages, outputDir) }
+    /**
+     * Writes one `messages_{code}.js` file per selected [RevealUiMessageCatalog]
+     * entry into [outputDir]. When [languages] is null, every catalog language
+     * is written; otherwise only the requested supported codes are written.
+     */
+    fun writeAll(
+        outputDir: File,
+        languages: List<String>? = null,
+    ): List<File> {
+        val all = RevealUiMessageCatalog.all()
+        val selected =
+            if (languages == null) {
+                all
+            } else {
+                languages.distinct().mapNotNull { code -> all.find { it.languageCode == code } }
+            }
+        return selected.map { messages -> write(messages, outputDir) }
+    }
 
     /** Writes a single `messages_{code}.js` file for [messages] into [outputDir]. */
     fun write(

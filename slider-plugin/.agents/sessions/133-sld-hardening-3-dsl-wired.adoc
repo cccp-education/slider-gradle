@@ -1,0 +1,56 @@
+= Session 133 — SLD-HARDENING-3 : DSL `SliderExtension` câblé
+:session: 133
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: fix / hardening (P0)
+:us: SLD-HARDENING-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-3 du cadrage S-130)
+
+Le DSL `SliderExtension.configPath`, `language`, `supportedLanguages` était
+**mort** : `configPath` ignoré (`managed_config_path` seul lu), `language`
+résolu par réflexion sur un `Property<String>` (cast raté → toujours « en »),
+`supportedLanguages` sans aucun consommateur.
+
+== Livré
+
+* `SliderMessages.resolveLanguage(project)` : lecture directe du `Property`
+  `SliderExtension.language` via `PluginConfigurationResolver.resolveString`
+  (fin de la réflexion) — cascade CLI / `gradle.properties` > DSL > défaut `en`.
+* `SliderConfig.resolveConfigPath(project)` : nouveau résolveur central
+  `managed_config_path` (CLI / properties) > DSL `slider { configPath }` >
+  défaut vide ; utilisé par `Project.localConf`, `PublishTaskRegistrar` et
+  `RevealJsTaskRegistrar` (`generateDashboard`).
+* `RenderRevealJsTask.language` : alimenté par la cascade (`SliderMessages.resolveLanguage`)
+  au lieu de `-Planguage` brut — le DSL `language` pilote le rendu par défaut/RTL.
+* `generateRevealUiMessages` : consomme `supportedLanguages` (CLI >
+  `slider { supportedLanguages }` CSV, codes inconnus ignorés) ;
+  `RevealUiMessagesWriter.writeAll(outputDir, languages)` accepte un sous-ensemble
+  (défaut = tout le catalogue, backward compatible).
+* Résolution DSL déplacée **dans les actions de configuration des tâches**
+  (avant : avant `tasks.register`, donc avant l'évaluation du bloc `slider {}`) :
+  `PublishTaskRegistrar`, `RevealJsTaskRegistrar` (cleanBuild, render, dashboard),
+  `PlaywrightTaskRegistrar` (×4), `ExportDeckTask`, `ListThemesTask`,
+  `ScaffoldVscodeTask`, `AuditDeckRenderTask`, `TranslateDeckTask`,
+  `DeckMaintenanceTaskRegistrar`, `SliderTasks` (×3) — `language` et
+  `supportedLanguages` sont réellement pris en compte.
+
+== Tests
+
+* `SliderMessagesTest` (+4) : DSL `language`, priorité CLI, blanc ignoré, défaut `en`.
+* `SliderConfigResolveTest` (4) : DSL `configPath`, priorité CLI, blanc ignoré, défaut vide.
+* `RevealUiMessagesWriterTest` (+2) : sous-ensemble explicite, codes inconnus ignorés.
+* `SliderTasksRegistrationTest` (+2) : sous-ensemble DSL `supportedLanguages`
+  (2 fichiers écrits), priorité CLI `supportedLanguages`.
+* `RevealJsRegistrarTest` : défaut `en` + nouveau test DSL `language` → `fr`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== Suite
+
+* **SLD-HARDENING-4** : suppression de `endpoint-url` codé en dur
+  (`RevealJsTaskRegistrar.kt:93`).

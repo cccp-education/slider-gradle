@@ -85,12 +85,12 @@ abstract class TranslateDeckTask : DefaultTask() {
  * Registers the `translateDeck` task on the project.
  */
 fun Project.registerTranslateDeckTask() {
-    val lang = SliderMessages.resolveLanguage(this)
     val llmServiceProvider =
         slider.ai.AssistantManager.run {
             this@registerTranslateDeckTask.registerLlmBuildService()
         }
     tasks.register<TranslateDeckTask>(TASK_TRANSLATE_DECK) {
+        val lang = SliderMessages.resolveLanguage(this@registerTranslateDeckTask)
         group = SliderMessages.get("task.group.translator", lang)
         description = SliderMessages.get("task.translateDeck.description", lang)
 

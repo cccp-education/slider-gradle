@@ -29,8 +29,8 @@ object ScaffoldVscodeTaskRegistrar {
     const val TASK_SCAFFOLD_VSCODE = "scaffoldVscode"
 
     fun register(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<ScaffoldVscodeTask>(TASK_SCAFFOLD_VSCODE) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.setup", lang)
             description = SliderMessages.get("task.scaffoldVscode.description", lang)
             projectDir.set(project.layout.projectDirectory)

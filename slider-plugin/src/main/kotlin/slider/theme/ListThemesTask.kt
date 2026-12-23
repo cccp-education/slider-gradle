@@ -63,8 +63,8 @@ object ListThemesTaskRegistrar {
     const val TASK_LIST_THEMES = "listThemes"
 
     fun register(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<ListThemesTask>(TASK_LIST_THEMES) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.info", lang)
             description = SliderMessages.get("task.listThemes.description", lang)
             themesDir.set(project.layout.projectDirectory.dir("slides/themes"))

@@ -94,6 +94,23 @@ class RevealUiMessagesWriterTest {
     }
 
     @Test
+    fun `writeAll with an explicit language subset writes only those files`() {
+        val written = RevealUiMessagesWriter.writeAll(outputDir, listOf("fr", "en"))
+
+        assertThat(written.map { it.name }).containsExactly("messages_fr.js", "messages_en.js")
+        assertThat(outputDir.resolve("messages_en.js")).exists()
+        assertThat(outputDir.resolve("messages_fr.js")).exists()
+        assertThat(outputDir.resolve("messages_ar.js")).doesNotExist()
+    }
+
+    @Test
+    fun `writeAll ignores unknown language codes`() {
+        val written = RevealUiMessagesWriter.writeAll(outputDir, listOf("fr", "xx"))
+
+        assertThat(written.map { it.name }).containsExactly("messages_fr.js")
+    }
+
+    @Test
     fun `written files should be valid JavaScript opening with a statement`() {
         RevealUiMessagesWriter.writeAll(outputDir)
 

@@ -1,8 +1,12 @@
 package slider.i18n
 
+import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import slider.extension.SliderExtension
+import java.io.File
 import java.util.MissingResourceException
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -125,5 +129,49 @@ class SliderMessagesTest {
     fun `group keys resolve to non-blank values in English`(key: String) {
         val value = SliderMessages.get(key, "en")
         assertTrue(value.isNotBlank(), "Group key '$key' should not be blank")
+    }
+
+    @Test
+    fun `resolveLanguage reads the DSL language when no CLI property is set`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.language.set("fr")
+
+        assertEquals("fr", SliderMessages.resolveLanguage(project))
+    }
+
+    @Test
+    fun `resolveLanguage CLI property wins over the DSL language`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.language.set("fr")
+        project.extensions.extraProperties.set("language", "es")
+
+        assertEquals("es", SliderMessages.resolveLanguage(project))
+    }
+
+    @Test
+    fun `resolveLanguage ignores a blank CLI property and uses the DSL language`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.language.set("fr")
+        project.extensions.extraProperties.set("language", "  ")
+
+        assertEquals("fr", SliderMessages.resolveLanguage(project))
+    }
+
+    @Test
+    fun `resolveLanguage defaults to en when nothing is configured`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+
+        assertEquals("en", SliderMessages.resolveLanguage(project))
     }
 }

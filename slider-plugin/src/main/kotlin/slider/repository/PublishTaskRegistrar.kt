@@ -29,37 +29,37 @@ import java.io.File
  */
 object PublishTaskRegistrar {
     fun register(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         val buildDir =
             project.layout.buildDirectory
                 .get()
                 .asFile
-        val configPath = project.findProperty(SliderConfig.CONFIG_PATH_KEY)?.toString().orEmpty()
-        val dashboardProperty =
-            PluginConfigurationResolver.resolveString(
-                project.findProperty(PluginConfigurationResolver.DASHBOARD_PROPERTY)?.toString(),
-                project.findProperty(PluginConfigurationResolver.DASHBOARD_LEGACY_PROPERTY)?.toString(),
-            )
-        val deployRepoProperty =
-            PluginConfigurationResolver.resolveString(
-                project.findProperty(PluginConfigurationResolver.DEPLOY_REPO_PROPERTY)?.toString(),
-                project.findProperty(PluginConfigurationResolver.DEPLOY_REPO_LEGACY_PROPERTY)?.toString(),
-            )
-        val deployBranchProperty =
-            PluginConfigurationResolver.resolveString(
-                project.findProperty(PluginConfigurationResolver.DEPLOY_BRANCH_PROPERTY)?.toString(),
-                project.findProperty(PluginConfigurationResolver.DEPLOY_BRANCH_LEGACY_PROPERTY)?.toString(),
-            )
-        val deployUsernameProperty =
-            PluginConfigurationResolver.resolveString(
-                project.findProperty(PluginConfigurationResolver.DEPLOY_USERNAME_PROPERTY)?.toString(),
-                project.findProperty(PluginConfigurationResolver.DEPLOY_USERNAME_LEGACY_PROPERTY)?.toString(),
-            )
         project.tasks.register<DefaultTask>(TASK_PUBLISH_SLIDES) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.deploy", lang)
             description = SliderMessages.get("task.deploySlides.description", lang)
             dependsOn(TASK_ASCIIDOCTOR_REVEALJS, RevealJsTaskRegistrar.TASK_DASHBOARD_SLIDES_BUILD)
             val sliderExt = project.extensions.findByType(SliderExtension::class.java)
+            val configPath = SliderConfig.resolveConfigPath(project)
+            val dashboardProperty =
+                PluginConfigurationResolver.resolveString(
+                    project.findProperty(PluginConfigurationResolver.DASHBOARD_PROPERTY)?.toString(),
+                    project.findProperty(PluginConfigurationResolver.DASHBOARD_LEGACY_PROPERTY)?.toString(),
+                )
+            val deployRepoProperty =
+                PluginConfigurationResolver.resolveString(
+                    project.findProperty(PluginConfigurationResolver.DEPLOY_REPO_PROPERTY)?.toString(),
+                    project.findProperty(PluginConfigurationResolver.DEPLOY_REPO_LEGACY_PROPERTY)?.toString(),
+                )
+            val deployBranchProperty =
+                PluginConfigurationResolver.resolveString(
+                    project.findProperty(PluginConfigurationResolver.DEPLOY_BRANCH_PROPERTY)?.toString(),
+                    project.findProperty(PluginConfigurationResolver.DEPLOY_BRANCH_LEGACY_PROPERTY)?.toString(),
+                )
+            val deployUsernameProperty =
+                PluginConfigurationResolver.resolveString(
+                    project.findProperty(PluginConfigurationResolver.DEPLOY_USERNAME_PROPERTY)?.toString(),
+                    project.findProperty(PluginConfigurationResolver.DEPLOY_USERNAME_LEGACY_PROPERTY)?.toString(),
+                )
             val dashboardDsl = sliderExt?.dashboard?.orNull
             val deployRepoDsl = sliderExt?.deployRepo?.orNull
             val deployBranchDsl = sliderExt?.deployBranch?.orNull

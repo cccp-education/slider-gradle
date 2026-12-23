@@ -45,7 +45,6 @@ object RevealJsTaskRegistrar {
      * presentation artifacts via [CleanBuildTarget].
      */
     fun registerCleanBuildTask(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         val outputDir =
             RevealJsOutputDir(
                 project.layout.buildDirectory
@@ -53,6 +52,7 @@ object RevealJsTaskRegistrar {
                     .asFile,
             ).asFile()
         project.tasks.register<DefaultTask>(TASK_CLEAN_SLIDES_BUILD) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.build", lang)
             description = SliderMessages.get("task.cleanBuild.description", lang)
             doFirst {
@@ -93,9 +93,8 @@ object RevealJsTaskRegistrar {
                         RevealJsAttributeKeys.ENDPOINT_URL to "https://github.com/pages-content/slides/",
                     ),
                 ).attributes
-        val lang = SliderMessages.resolveLanguage(project)
-
         project.tasks.register<RenderRevealJsTask>(TASK_ASCIIDOCTOR_REVEALJS) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.asciidoctorRevealJs.description", lang)
             dependsOn(TASK_CLEAN_SLIDES_BUILD)
@@ -103,7 +102,7 @@ object RevealJsTaskRegistrar {
             this.sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             this.outputDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             this.attributes.set(attributes)
-            language.set(project.findProperty("language") as? String ?: "")
+            language.set(SliderMessages.resolveLanguage(project))
             engine.set(project.findProperty("prevealjs.engine") as? String ?: RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ)
             buildGradleFile.set(
                 project.layout.projectDirectory
@@ -134,13 +133,13 @@ object RevealJsTaskRegistrar {
                     .get()
                     .asFile,
             )
-        val lang = SliderMessages.resolveLanguage(project)
         val customDashboardTemplate: File? =
             (project.findProperty("deck.dashboardTemplate") as? String)
                 ?.takeIf { it.isNotBlank() }
                 ?.let { project.file(it) }
 
         project.tasks.register<DefaultTask>(TASK_DASHBOARD_SLIDES_BUILD) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.generateDashboard.description", lang)
             dependsOn(TASK_ASCIIDOCTOR_REVEALJS)
@@ -154,7 +153,7 @@ object RevealJsTaskRegistrar {
                     .findByType(slider.extension.SliderExtension::class.java)
                     ?.dashboard
                     ?.orNull
-            val configPath = project.findProperty(slider.SliderConfig.CONFIG_PATH_KEY)?.toString().orEmpty()
+            val configPath = slider.SliderConfig.resolveConfigPath(project)
             doLast {
                 val yamlDashboard =
                     if (configPath.isBlank()) {

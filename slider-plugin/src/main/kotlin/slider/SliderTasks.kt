@@ -29,8 +29,8 @@ object SliderTasks {
     }
 
     internal fun Project.registerReportTestsTask() {
-        val lang = SliderMessages.resolveLanguage(this)
         tasks.register<Exec>("reportTests") {
+            val lang = SliderMessages.resolveLanguage(this@registerReportTestsTask)
             group = SliderMessages.get("task.group.verify", lang)
             description = SliderMessages.get("task.reportTests.description", lang)
             dependsOn("check")
@@ -49,8 +49,8 @@ object SliderTasks {
     }
 
     internal fun Project.registerReportFunctionalTestsTask() {
-        val lang = SliderMessages.resolveLanguage(this)
         tasks.register<Exec>("reportFunctionalTests") {
+            val lang = SliderMessages.resolveLanguage(this@registerReportFunctionalTestsTask)
             group = SliderMessages.get("task.group.verify", lang)
             description = SliderMessages.get("task.reportFunctionalTests.description", lang)
             dependsOn("check")
@@ -70,18 +70,32 @@ object SliderTasks {
     }
 
     internal fun Project.registerGenerateRevealUiMessagesTask() {
-        val lang = SliderMessages.resolveLanguage(this)
+        val project = this
         tasks.register<DefaultTask>(TASK_GENERATE_REVEAL_UI_MESSAGES) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = GROUP_TASK_SLIDER
             description = SliderMessages.get("task.generateRevealUiMessages.description", lang)
+            val requestedLanguages =
+                slider.config.PluginConfigurationResolver.resolveString(
+                    project.findProperty("supportedLanguages")?.toString(),
+                    project.extensions
+                        .findByType(slider.extension.SliderExtension::class.java)
+                        ?.supportedLanguages
+                        ?.orNull,
+                )
+            val languages =
+                requestedLanguages
+                    ?.split(",")
+                    ?.map { it.trim().lowercase() }
+                    ?.filter { it.isNotEmpty() }
+            val outputDir =
+                project.layout.buildDirectory
+                    .get()
+                    .asFile
+                    .resolve(REVEAL_I18N_OUTPUT_DIR)
             doLast {
-                val outputDir =
-                    layout.buildDirectory
-                        .get()
-                        .asFile
-                        .resolve(REVEAL_I18N_OUTPUT_DIR)
                 outputDir.mkdirs()
-                val written = slider.i18n.RevealUiMessagesWriter.writeAll(outputDir)
+                val written = slider.i18n.RevealUiMessagesWriter.writeAll(outputDir, languages)
                 logger.lifecycle(
                     SliderMessages.format("task.generateRevealUiMessages.written", lang, written.size, outputDir.absolutePath),
                 )

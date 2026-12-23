@@ -66,8 +66,8 @@ object ExportDeckTaskRegistrar {
     const val TASK_EXPORT_DECK = "exportDeck"
 
     fun register(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<ExportDeckTask>(TASK_EXPORT_DECK) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.exportDeck.description", lang)
             dependsOn(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)

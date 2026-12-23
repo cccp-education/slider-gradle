@@ -94,25 +94,15 @@ object SliderMessages {
     /**
      * Resolves the active language from the project configuration cascade:
      * CLI `-Planguage` > `gradle.properties` > DSL `slider { language }` >
-     * YAML `deck-context.yml` > default `"en"`.
+     * default `"en"`.
      */
     fun resolveLanguage(project: Project): String {
         val cli = project.findProperty("language") as? String
-        if (!cli.isNullOrBlank()) return cli
-
-        val props = project.findProperty("language") as? String
-        if (!props.isNullOrBlank()) return props
-
-        try {
-            val ext = project.extensions.findByName("slider")
-            if (ext != null) {
-                val langField = ext::class.java.getMethod("getLanguage").invoke(ext) as? String
-                if (!langField.isNullOrBlank()) return langField
-            }
-        } catch (_: Exception) {
-            // DSL extension not configured — fall through
-        }
-
-        return "en"
+        val dsl =
+            project.extensions
+                .findByType(slider.extension.SliderExtension::class.java)
+                ?.language
+                ?.orNull
+        return slider.config.PluginConfigurationResolver.resolveString(cli, dsl) ?: "en"
     }
 }

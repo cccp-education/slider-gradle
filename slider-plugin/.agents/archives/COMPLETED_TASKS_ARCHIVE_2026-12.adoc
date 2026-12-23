@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 133 — 2026-12-23 — SLD-HARDENING-3 : DSL `SliderExtension` câblé
+
+* `configPath`/`language`/`supportedLanguages` consommés en cascade ; résolution
+  DSL dans les actions de configuration des tâches ; +13 tests.
+
 == Session 132 — 2026-12-23 — SLD-HARDENING-2 : secrets env-only
 
 * `RepositoryCredentials.password` retiré, scaffold sans token, `DeployToken`

@@ -62,8 +62,8 @@ object DeckRenderAuditTaskRegistrar {
     const val TASK_AUDIT_DECK_RENDER = "auditDeckRender"
 
     fun register(project: Project) {
-        val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<AuditDeckRenderTask>(TASK_AUDIT_DECK_RENDER) {
+            val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.verify", lang)
             description = SliderMessages.get("task.auditDeckRender.description", lang)
             dependsOn(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)

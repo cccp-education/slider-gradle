@@ -12,10 +12,27 @@ object SliderConfig {
     val Project.localConf: SlidesConfiguration
         get() =
             SlidesConfigLoader.load(
-                configPath = findProperty(CONFIG_PATH_KEY)?.toString().orEmpty(),
+                configPath = resolveConfigPath(this),
                 baseDir = rootDir.absolutePath,
                 mapper = yamlMapper,
             )
+
+    /**
+     * Resolves the slides YAML configuration path from the cascade:
+     * CLI / gradle.properties `managed_config_path` > DSL `slider { configPath }`
+     * > empty (no configuration file).
+     */
+    fun resolveConfigPath(project: Project): String {
+        val dsl =
+            project.extensions
+                .findByType(slider.extension.SliderExtension::class.java)
+                ?.configPath
+                ?.orNull
+        return slider.config.PluginConfigurationResolver.resolveString(
+            project.findProperty(CONFIG_PATH_KEY)?.toString(),
+            dsl,
+        ) ?: ""
+    }
 
     val yamlMapper: ObjectMapper
         get() = YamlMapperFactory.create()

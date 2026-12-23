@@ -1,4 +1,22 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 133 — SLD-HARDENING-3 : DSL `SliderExtension` câblé (2026-12-23)
+
+* `SliderMessages.resolveLanguage` lit le `Property` DSL (`SliderExtension.language`)
+  via `PluginConfigurationResolver.resolveString` — cascade CLI/properties > DSL > `en`.
+* `SliderConfig.resolveConfigPath` (`managed_config_path` > DSL `configPath` >
+  vide) utilisé par `localConf`, `deploySlides`, `generateDashboard`.
+* `RenderRevealJsTask.language` en cascade ; `generateRevealUiMessages` consomme
+  `supportedLanguages` (CLI > DSL CSV) via `RevealUiMessagesWriter.writeAll(outputDir, languages)`.
+* Résolution DSL déplacée dans les actions de configuration des tâches (plus
+  évaluée avant le bloc `slider {}`) : Publish, RevealJs (×3), Playwright (×4),
+  Export, Themes, ScaffoldVscode, Audit, Translate, DeckMaintenance, SliderTasks (×3).
+* Tests +13 (`SliderMessagesTest` ×4, `SliderConfigResolveTest` ×4,
+  `RevealUiMessagesWriterTest` ×2, `SliderTasksRegistrationTest` ×2,
+  `RevealJsRegistrarTest` ×1) ; compiles + ktlint + validatePlugins VERTS.
+* Rapport `.agents/sessions/133-sld-hardening-3-dsl-wired.adoc`.
+* **Prochaine session : S-134 — SLD-HARDENING-4** (suppression de `endpoint-url`
+  codé en dur `RevealJsTaskRegistrar.kt:93`).
+
 == Session 132 — SLD-HARDENING-2 : secrets env-only (2026-12-23)
 
 * `RepositoryCredentials.password` retiré du modèle YAML ; scaffold sans token ;
