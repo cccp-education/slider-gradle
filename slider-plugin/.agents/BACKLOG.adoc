@@ -246,7 +246,7 @@ aucune publication dans le cadrage.
 | EPIC | Vague | Pts | Objet | Statut
 
 | `SLD-HARDENING` | P0 | 9 | Bugs bloquants : deploy fail-loud, secrets env-only, DSL réel, endpoint-url, config fail-fast | ✅ TERMINÉ (S-131..S-135)
-| `SLD-BUILD-CONTRACT` | P1 | 13 | Architecture Gradle : lazy/typed/cacheable, incrémental, Node opt-in, version dérivée, hygiène | 🟡 EN COURS (5/6 — S-136..S-140)
+| `SLD-BUILD-CONTRACT` | P1 | 13 | Architecture Gradle : lazy/typed/cacheable, incrémental, Node opt-in, version dérivée, hygiène | ✅ TERMINÉ (S-136..S-141)
 | `SLD-DOCS-CONTINUITY` | P1 | 8 | Vérité documentaire : README/docs-site/traductions/métadonnées/CHANGELOG | 🟡 À FAIRE
 | `SLD-E2E-CI` | P1 | 10 | Preuves réelles en CI : Playwright, speaker view, export, matrice compat | 🟡 À FAIRE
 | `SLD-LINT-AUTHOR` | P1 | 6 | Lint d'auteur : `lintDeck`, a11y/contraste, rapport JSON | 🟡 À FAIRE
@@ -275,7 +275,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 | SLD-HARDENING-5 | `SlidesConfigLoader` fail-fast (YAML invalide/absent explicite) + tests | 2 | ✅ TERMINÉ (S-135)
 |===
 
-== 🟡 EPIC SLD-BUILD-CONTRACT — architecture Gradle & hygiène (P1) — issu de S-130 — 5/6 US (S-136..S-140)
+== ✅ EPIC SLD-BUILD-CONTRACT — architecture Gradle & hygiène (P1) — TERMINÉ (S-136..S-141)
 
 [cols="1,4,1,1", options="header"]
 |===
@@ -286,7 +286,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 | SLD-BUILD-3 | Tâches typées cacheables + rendu incrémental par deck (`generateDashboard` typée, `cleanBuild` hors chemin nominal) | 4 | ✅ TERMINÉ (S-138)
 | SLD-BUILD-4 | Supprimer ou isoler `reportTests`/`reportFunctionalTests` (`firefox`) derrière opt-in | 1 | ✅ TERMINÉ (S-139)
 | SLD-BUILD-5 | Version dérivée du catalogue + garde anti split-brain + alignement conventions `0.0.55` | 2 | ✅ TERMINÉ (S-140)
-| SLD-BUILD-6 | Hygiène dépôt : retirer backups `.bak`/`.backup`, `.disabled`, `prompt.adoc`, purger `gradle.properties` | 1 | 🟡 À FAIRE
+| SLD-BUILD-6 | Hygiène dépôt : retirer backups `.bak`/`.backup`, `.disabled`, `prompt.adoc`, purger `gradle.properties` | 1 | ✅ TERMINÉ (S-141)
 |===
 
 == 🟡 EPIC SLD-DOCS-CONTINUITY — vérité documentaire (P1) — issu de S-130

@@ -1,0 +1,39 @@
+= Session 141 — SLD-BUILD-6 : hygiène du dépôt — EPIC `SLD-BUILD-CONTRACT` TERMINÉ
+:session: 141
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: chore / build contract (P1)
+:us: SLD-BUILD-6
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-11 du cadrage S-130)
+
+Le dépôt traînait des sauvegardes (`.bak`/`.backup`), des workflows désactivés
+(`.disabled`), un `prompt.adoc` de 57 Ko et des `gradle.properties` chargés de
+propriétés legacy inutilisées (`gradle.version=9.4.0`, jbake/android/node,
+langchain4j, site_push_*, etc.).
+
+== Livré
+
+* Suppression des fichiers trackés obsolètes :
+  * `build.gradle.kts.backup`, `build.gradle.kts.backup4`, `build.gradle.kts.bak3`
+  * `.github/workflows/generate_deck.yml.disabled`, `.github/workflows/website.yml.disabled`
+  * `prompt.adoc`
+  * `slides/misc/capsule-feed-demo-en-deck.adoc.backup`
+* `gradle.properties` racine purgé : seules les propriétés Gradle actives sont
+  conservées (`configuration-cache`, `daemon=false`, `daemon.performance.disable-logging`,
+  `unsafe.isolated-projects`).
+* `slider-plugin/gradle.properties` purgé : `caching`, `configuration-cache`,
+  `unsafe.isolated-projects` uniquement.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== EPIC `SLD-BUILD-CONTRACT` — TERMINÉ 6/6 US
+
+* S-136 `initSlides`/lazy · S-137 Node opt-in · S-138 tâches typées cacheables
+  + incrémental par deck · S-139 Firefox opt-in · S-140 version dérivée + garde
+  split-brain + conventions `0.0.55` · S-141 hygiène dépôt.
+* Prochaine vague P1 : `SLD-DOCS-CONTINUITY`.

@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 141 (2026-12-23) — SLD-BUILD-6 : hygiène dépôt ✅ TERMINÉ — EPIC `SLD-BUILD-CONTRACT` CLOS (6/6)
+
+* Suppression backups/workflows `.disabled`/`prompt.adoc` ; `gradle.properties`
+  purgés ; zéro publication.
+* Rapport `.agents/sessions/141-sld-build-6-repo-hygiene.adoc`.
+
 == Session 140 (2026-12-23) — SLD-BUILD-5 : version dérivée + garde split-brain ✅ TERMINÉ (US 5/6 P1)
 
 * `version` depuis `ws.versions.slider.plugin`, conventions `0.0.55`,

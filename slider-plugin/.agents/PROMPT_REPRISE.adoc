@@ -1,4 +1,15 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 141 — SLD-BUILD-6 : hygiène dépôt — EPIC `SLD-BUILD-CONTRACT` TERMINÉ (2026-12-23)
+
+* Suppression des fichiers obsolètes trackés (`build.gradle.kts.backup*`, `.bak3`,
+  workflows `.disabled`, `prompt.adoc`, deck `.backup`).
+* `gradle.properties` racine + plugin purgés aux propriétés actives.
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; zéro publication.
+* Rapport `.agents/sessions/141-sld-build-6-repo-hygiene.adoc`.
+* **EPIC `SLD-BUILD-CONTRACT` TERMINÉ 6/6 (S-136→S-141)**.
+* **Prochaine session : S-142 — SLD-DOCS-1** (README + README plugin réécrits
+  sur `0.0.27+` : kernel `0.1.7`, codebase `0.0.19`, dashboard opt-in, DSL réel).
+
 == Session 140 — SLD-BUILD-5 : version dérivée + garde split-brain + conventions 0.0.55 (2026-12-23)
 
 * `version` dérivée de `ws.versions.slider.plugin` ; conventions `education.cccp.build.*`

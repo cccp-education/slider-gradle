@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 141 — 2026-12-23 — SLD-BUILD-6 : hygiène dépôt
+
+* Suppression des backups / workflows désactivés / `prompt.adoc` ; purge des
+  `gradle.properties` ; **EPIC `SLD-BUILD-CONTRACT` TERMINÉ (6/6 US)**.
+
 == Session 140 — 2026-12-23 — SLD-BUILD-5 : version dérivée + garde split-brain
 
 * `version` depuis `ws.versions.slider.plugin` ; conventions `0.0.55` ; garde
