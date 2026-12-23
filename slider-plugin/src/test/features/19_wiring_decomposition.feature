@@ -43,7 +43,7 @@ Feature: Wiring domain decomposition (SLD-6.5)
 
   Scenario: The default wiring spec declares no plugin
     When the default wiring spec is built
-    Then the spec should declare 0 plugin(s)
+    Then the spec should declare 0 plugin
 
   Scenario: The default wiring spec declares no Ruby gem repository
     When the default wiring spec is built
