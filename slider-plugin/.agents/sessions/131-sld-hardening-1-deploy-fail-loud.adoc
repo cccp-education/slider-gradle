@@ -42,6 +42,18 @@ token invalide laissait le build **vert**.
 * `./gradlew validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commits `9d47d0f` (correctif + tests + clôture) puis `389bcbc` (ajustement
+  du répertoire cible du test de tâche : `to="slides-repo"`, le premier run
+  échouait sur « Cannot create repo dir » avant d'atteindre le chemin copy).
+* CI `Full Tests` run **`51369505722`** (workflow_dispatch) **VERTE 13/13**
+  (`Unit tests`, 7 shards BDD, 3 shards functional, `Deliverable smoke`,
+  `Coverage gate`).
+* Run intermédiaire `51368183822` rouge : `PublishTaskRegistrarTest` visait
+  une cause d'échec différente (`Cannot create repo dir`) — corrigé en
+  `389bcbc`.
+
 == Suite
 
 * **SLD-HARDENING-2** : secrets env-only (retrait `RepositoryCredentials.password`,

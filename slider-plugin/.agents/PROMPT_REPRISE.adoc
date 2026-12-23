@@ -7,7 +7,8 @@
 * Tests : `PublishTaskRegistrarTest` (actions de la tâche, slides vides →
   `Cannot copy slides`) + `SlidePublisherTest` (surcharge Gradle).
 * Local = Build : `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`validatePlugins`
-  VERTS ; aucun test local, zéro publication.
+  VERTS ; CI `Full Tests` **`51369505722`** verte (13/13) ; aucun test local,
+  zéro publication. Commits `9d47d0f`, `389bcbc`.
 * Rapport `.agents/sessions/131-sld-hardening-1-deploy-fail-loud.adoc`.
 * **Prochaine session : S-132 — SLD-HARDENING-2** (secrets env-only :
   retrait `RepositoryCredentials.password`, scaffold sans token, échec si
