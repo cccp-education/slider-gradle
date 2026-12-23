@@ -35,10 +35,10 @@ object ScaffoldDefaults {
                     repo =
                         RepositoryConfiguration(
                             name = "slides",
-                            repository = "https://github.com/your-org/your-slides-repo.git",
+                            repository = "https://github.com/pages-content/slides.git",
                             credentials =
                                 RepositoryCredentials(
-                                    username = "your-username",
+                                    username = "cheroliv",
                                     password = "your-token",
                                 ),
                         ),

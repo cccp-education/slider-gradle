@@ -41,6 +41,7 @@ subject → proposeDeckContext (RAG+LLM) → *-deck-context.yml → review → g
 User documentation lives in `slider-plugin/docs-site/`:
 
 - [Quickstart](slider-plugin/docs-site/quickstart.adoc)
+- [Presentations home page](slider-plugin/docs-site/dashboard.adoc)
 - [Task reference](slider-plugin/docs-site/tasks.adoc)
 - [Unified export HTML/PDF/PNG](slider-plugin/docs-site/export.adoc)
 - [Themes and `@theme` contract](slider-plugin/docs-site/themes.adoc)

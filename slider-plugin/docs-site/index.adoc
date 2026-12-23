@@ -12,6 +12,7 @@ vers les boroughs `document` (handout) et `capsule` (vidéo).
 == Parcours recommandé
 
 . <<quickstart, Démarrer un projet>>
+. <<dashboard, Page d'accueil des présentations>>
 . <<tasks, Référence des tâches>>
 . <<export, Exporter HTML / PDF / PNG>>
 . <<themes, Thèmes et contrat `@theme`>>
@@ -21,6 +22,9 @@ vers les boroughs `document` (handout) et `capsule` (vidéo).
 
 [#quickstart]
 include::quickstart.adoc[leveloffset=+1]
+
+[#dashboard]
+include::dashboard.adoc[leveloffset=+1]
 
 [#tasks]
 include::tasks.adoc[leveloffset=+1]

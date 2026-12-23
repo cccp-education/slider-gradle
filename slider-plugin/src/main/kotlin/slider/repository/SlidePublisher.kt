@@ -30,15 +30,21 @@ object SlidePublisher {
         val slidesDir = File(slidesDirPath())
         val repoDir = File(pathTo())
         val pushConf = conf.pushSlides ?: return
+        val overrideRepo = project.findProperty("deck.deployRepo")?.toString()?.takeIf { it.isNotBlank() }
+        val overrideBranch = project.findProperty("deck.deployBranch")?.toString()?.takeIf { it.isNotBlank() }
+        val overrideUsername = project.findProperty("deck.deployUsername")?.toString()?.takeIf { it.isNotBlank() }
+        val envToken =
+            (System.getenv("GITHUB_TOKEN") ?: System.getenv("GH_TOKEN"))
+                ?.takeIf { it.isNotBlank() }
         val request =
             SlideDeploymentRequest(
                 slidesDir = slidesDir,
                 repoDir = repoDir,
-                remoteUrl = pushConf.repo.repository,
-                branch = pushConf.branch,
+                remoteUrl = overrideRepo ?: pushConf.repo.repository,
+                branch = overrideBranch ?: pushConf.branch,
                 commitMessage = pushConf.message,
-                username = pushConf.repo.credentials.username,
-                password = pushConf.repo.credentials.password,
+                username = overrideUsername ?: pushConf.repo.credentials.username,
+                password = envToken ?: pushConf.repo.credentials.password,
             )
 
         val repoResult = SlideDeployer.createRepoDir(repoDir)

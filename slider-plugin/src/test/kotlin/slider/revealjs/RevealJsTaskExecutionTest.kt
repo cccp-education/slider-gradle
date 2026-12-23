@@ -16,12 +16,11 @@ class RevealJsTaskExecutionTest {
     }
 
     @Test
-    fun `generateDashboard writes slides json and copies index html`(
+    fun `generateDashboard writes slides json and generated index html`(
         @TempDir dir: File,
     ) {
         val misc = File(dir, "slides/misc").apply { mkdirs() }
         File(misc, "demo.adoc").writeText("= Demo\n")
-        File(misc, "index.html").writeText("<html>index</html>")
         val project = ProjectBuilder.builder().withProjectDir(dir).build()
         RevealJsTaskRegistrar.register(project)
 
@@ -30,7 +29,26 @@ class RevealJsTaskExecutionTest {
         val output = File(dir, "build/docs/asciidocRevealJs")
         assertThat(File(output, "slides.json")).exists()
         assertThat(File(output, "slides.json").readText()).contains("demo.html")
-        assertThat(File(output, "index.html").readText()).isEqualTo("<html>index</html>")
+        assertThat(File(output, "index.html").readText())
+            .contains("Presentations")
+            .contains("href=\"demo.html\"")
+            .contains("1 presentation")
+    }
+
+    @Test
+    fun `generateDashboard uses a custom dashboard template when configured`(
+        @TempDir dir: File,
+    ) {
+        val misc = File(dir, "slides/misc").apply { mkdirs() }
+        File(misc, "demo.adoc").writeText("= Demo\n")
+        val template = File(dir, "custom-dashboard.html").apply { writeText("<html>custom</html>") }
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        project.extensions.extraProperties.set("deck.dashboardTemplate", template.absolutePath)
+        RevealJsTaskRegistrar.register(project)
+
+        executeActions(project.tasks.getByName("generateDashboard"))
+
+        assertThat(File(dir, "build/docs/asciidocRevealJs/index.html").readText()).isEqualTo("<html>custom</html>")
     }
 
     @Test

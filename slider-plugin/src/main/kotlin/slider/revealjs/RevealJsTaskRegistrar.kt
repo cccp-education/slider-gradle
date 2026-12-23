@@ -4,6 +4,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.register
 import slider.i18n.SliderMessages
+import java.io.File
 
 /**
  * Thin Gradle adapter that registers the three Reveal.js-related tasks:
@@ -134,6 +135,10 @@ object RevealJsTaskRegistrar {
                     .asFile,
             )
         val lang = SliderMessages.resolveLanguage(project)
+        val customDashboardTemplate: File? =
+            (project.findProperty("deck.dashboardTemplate") as? String)
+                ?.takeIf { it.isNotBlank() }
+                ?.let { project.file(it) }
 
         project.tasks.register<DefaultTask>(TASK_DASHBOARD_SLIDES_BUILD) {
             group = SliderMessages.get("task.group.generate", lang)
@@ -162,9 +167,14 @@ object RevealJsTaskRegistrar {
                 // Serialise slides metadata to JSON via the domain serializer
                 DashboardJsonSerializer.serialize(metas).run(slidesJsonFile::writeText)
 
-                // Copy index.html from source to build output
-                val indexFile = sourceDir.asFile().resolve("index.html")
-                indexFile.copyTo(output.resolve("index.html"), overwrite = true)
+                // Generate the presentations home page. A custom template can be
+                // supplied with -Pdeck.dashboardTemplate=<path>.
+                val indexFile = output.resolve("index.html")
+                if (customDashboardTemplate != null) {
+                    customDashboardTemplate.copyTo(indexFile, overwrite = true)
+                } else {
+                    indexFile.writeText(DashboardHtmlRenderer.render(metas))
+                }
 
                 println(SliderMessages.get("task.generateDashboard.success", lang))
                 println(SliderMessages.get("task.generateDashboard.generated", lang))

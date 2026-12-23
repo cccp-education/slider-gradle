@@ -62,4 +62,54 @@ class SlidePublisherTest {
         assertThat(repoDir).doesNotExist()
         assertThat(slidesDir).doesNotExist()
     }
+
+    @Test
+    fun `project properties override the configured deploy target`(
+        @TempDir dir: File,
+    ) {
+        val remote = File(dir, "override-remote.git")
+        Git
+            .init()
+            .setBare(true)
+            .setDirectory(remote)
+            .call()
+            .close()
+        val slidesDir = File(dir, "docs/asciidocRevealJs").apply { mkdirs() }
+        File(slidesDir, "index.html").writeText("<html>slides</html>")
+        val repoDir = File(dir, "build/slides-repo")
+        File(dir, "build").mkdirs()
+        val config =
+            SlidesConfiguration(
+                srcPath = "docs/asciidocRevealJs",
+                pushSlides =
+                    GitPushConfiguration(
+                        from = "docs/asciidocRevealJs",
+                        to = "build/slides-repo",
+                        repo =
+                            RepositoryConfiguration(
+                                name = "slides",
+                                repository = "https://example.invalid/unconfigured.git",
+                                credentials = RepositoryCredentials("user", "token"),
+                            ),
+                        branch = "wrong-branch",
+                        message = "deploy slides",
+                    ),
+                ai = AiConfiguration(),
+            )
+        val configFile = File(dir, "slides-context.yml")
+        yamlMapper.writeValue(configFile, config)
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        project.extensions.extraProperties.set("managed_config_path", configFile.absolutePath)
+        project.extensions.extraProperties.set("deck.deployRepo", remote.toURI().toString())
+        project.extensions.extraProperties.set("deck.deployBranch", "main")
+
+        SlidePublisher.publish(
+            project = project,
+            slidesDirPath = { slidesDir.absolutePath },
+            pathTo = { repoDir.absolutePath },
+        )
+
+        assertThat(File(remote, "refs/heads/main")).exists()
+        assertThat(repoDir).doesNotExist()
+    }
 }

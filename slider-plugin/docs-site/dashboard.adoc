@@ -1,0 +1,43 @@
+= Page d'accueil des présentations
+
+Le plugin génère automatiquement une page d'accueil autonome
+(`index.html`) qui concentre toutes les présentations du dossier
+`slides/misc/` :
+
+* une carte par deck avec lien direct vers `<deck>.html` ;
+* compteur de présentations ;
+* filtre de recherche côté navigateur ;
+* CSS/JS embarqués (aucune dépendance CDN).
+
+La tâche `generateDashboard` écrit :
+
+* `build/docs/asciidocRevealJs/slides.json` (métadonnées des decks) ;
+* `build/docs/asciidocRevealJs/index.html` (page d'accueil générée).
+
+Aucun `index.html` source n'est requis. Pour personnaliser la page, fournir
+un template :
+
+[source,bash]
+----
+./gradlew generateDashboard -Pdeck.dashboardTemplate=my-dashboard.html
+----
+
+La page est copiée avec le reste du rendu par `deploySlides` vers le dépôt
+cible (`pages-content/slides` par défaut, branche `main`, Pages legacy `/`).
+
+== Déploiement vers pages-content/slides
+
+[source,bash]
+----
+# La configuration gitignorée slides-context.yml peut être surchargée :
+export GITHUB_TOKEN=<token>
+./gradlew deploySlides \
+  -Pdeck.deployRepo=https://github.com/pages-content/slides.git \
+  -Pdeck.deployUsername=cheroliv \
+  -Pdeck.deployBranch=main
+----
+
+`deck.deployRepo`, `deck.deployBranch` et `deck.deployUsername` surchargent la
+configuration ; le token est lu dans `GITHUB_TOKEN` ou `GH_TOKEN` (jamais
+journalisé). Le déploiement pousse l'arbre rendu complet (HTML, `slides.json`,
+`index.html`, `reveal.js/`, `images/`, thèmes).

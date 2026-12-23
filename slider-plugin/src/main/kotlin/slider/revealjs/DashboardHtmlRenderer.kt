@@ -1,0 +1,96 @@
+package slider.revealjs
+
+/**
+ * Pure generator for the presentations home page (`index.html`).
+ *
+ * The page is self-contained (no CDN dependency) and server-side rendered:
+ * every deck is a card with a direct link, and a small inline script filters
+ * the cards by name. The output is deterministic for a given slide list.
+ */
+object DashboardHtmlRenderer {
+    fun render(
+        slides: List<SlideMetadata>,
+        title: String = "Presentations",
+    ): String {
+        val sorted = slides.sortedBy { it.name }
+        val safeTitle = escapeHtml(title)
+        val cards =
+            if (sorted.isEmpty()) {
+                """<p class="empty">No presentation found. Add <code>.adoc</code> files under <code>slides/misc/</code> to get started.</p>"""
+            } else {
+                sorted.joinToString("\n") { slide ->
+                    val name = escapeHtml(slide.name)
+                    val href = escapeAttr(slide.filename)
+                    """      <a class="card" href="$href" data-name="${escapeAttr(slide.name.lowercase())}">
+        <span class="card-title">$name</span>
+        <span class="card-open">Open &rarr;</span>
+      </a>"""
+                }
+            }
+        return buildString {
+            appendLine("<!DOCTYPE html>")
+            appendLine("""<html lang="en">""")
+            appendLine("<head>")
+            appendLine("""  <meta charset="UTF-8">""")
+            appendLine("""  <meta name="viewport" content="width=device-width, initial-scale=1.0">""")
+            appendLine("  <title>$safeTitle</title>")
+            appendLine("  <style>")
+            appendLine(
+                """
+                :root { color-scheme: dark; --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+                * { box-sizing: border-box; }
+                body { margin:0; font-family: Inter, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+                header { max-width:1100px; margin:0 auto; padding:3rem 1.5rem 1.5rem; }
+                h1 { margin:0 0 .5rem; font-size:2rem; color:var(--accent); }
+                .count { color:var(--muted); margin:0 0 1.5rem; }
+                input[type=search] { width:100%; max-width:420px; padding:.75rem 1rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:1rem; }
+                main { max-width:1100px; margin:0 auto; padding:0 1.5rem 3rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
+                .card { display:flex; flex-direction:column; gap:1.25rem; padding:1.25rem; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; transition:transform .15s ease, border-color .15s ease; }
+                .card:hover { transform:translateY(-3px); border-color:var(--accent); }
+                .card-title { font-weight:700; word-break:break-word; }
+                .card-open { color:var(--accent); font-size:.9rem; }
+                .empty { grid-column:1 / -1; color:var(--muted); }
+                .hidden { display:none; }
+                """.trimIndent().prependIndent("    "),
+            )
+            appendLine("  </style>")
+            appendLine("</head>")
+            appendLine("<body>")
+            appendLine("  <header>")
+            appendLine("    <h1>$safeTitle</h1>")
+            appendLine("""    <p class="count">${sorted.size} presentation${if (sorted.size == 1) "" else "s"}</p>""")
+            appendLine("""    <input id="filter" type="search" placeholder="Filter presentations…" aria-label="Filter presentations">""")
+            appendLine("  </header>")
+            appendLine("  <main id=\"grid\">")
+            appendLine(cards)
+            appendLine("  </main>")
+            appendLine("  <script>")
+            appendLine(
+                """
+                const input = document.getElementById('filter');
+                const cards = Array.from(document.querySelectorAll('.card'));
+                input.addEventListener('input', () => {
+                  const query = input.value.trim().toLowerCase();
+                  cards.forEach((card) => {
+                    const match = card.dataset.name.includes(query);
+                    card.classList.toggle('hidden', !match);
+                  });
+                });
+                """.trimIndent().prependIndent("    "),
+            )
+            appendLine("  </script>")
+            appendLine("</body>")
+            appendLine("</html>")
+        }
+    }
+
+    internal fun escapeHtml(value: String): String =
+        value
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;")
+            .replace("\"", "&quot;")
+            .replace("'", "&#39;")
+
+    internal fun escapeAttr(value: String): String = escapeHtml(value)
+}

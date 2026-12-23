@@ -8,8 +8,9 @@
 
 | `asciidoctorRevealJs` | Rend `slides/misc/*.adoc` en HTML Reveal.js dans
   `build/docs/asciidocRevealJs` (converter et runtime Reveal.js embarqués).
-| `generateDashboard` | Écrit `slides.json` et copie `index.html` dans la
-  sortie de rendu.
+| `generateDashboard` | Écrit `slides.json` et génère la page d'accueil
+  `index.html` (toutes les présentations, recherche intégrée) ; template
+  personnalisé via `-Pdeck.dashboardTemplate=<fichier>`.
 | `cleanBuild` | Supprime les artefacts de présentation générés.
 | `generateDeck` / `generateDeckPipeline` | Génération de contenu assistée
   LLM/RAG (selon le contexte de deck et les providers configurés).
