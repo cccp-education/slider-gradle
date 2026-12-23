@@ -29,6 +29,11 @@ generation. », tag `mistal-ai` (faute), traducteur « 10 languages », aucun ta
 * `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commit `6c448dd` ; CI `Full Tests` run **`51406981274`** (workflow_dispatch)
+  **VERTE 13/13**.
+
 == EPIC `SLD-DOCS-CONTINUITY` — TERMINÉ 4/4 US
 
 * S-142 README/plugin README · S-143 docs-site + 18 traductions ·

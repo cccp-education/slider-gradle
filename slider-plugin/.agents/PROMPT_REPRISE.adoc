@@ -5,7 +5,8 @@
   `mistral-ai` (faute `mistal-ai` corrigée), `rag`, `22-languages` ; traducteur
   22 langues ; `pomDescription` alignée ; KDoc `SliderMessages`.
 * `CHANGELOG.md` : section `[Unreleased]` (P0 hardening + P1 build contract + docs).
-* Local = Build : compiles + ktlint + validatePlugins VERTS ; zéro publication.
+* Local = Build : compiles + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  **`51406981274`** verte (13/13) ; commit `6c448dd`.
 * Rapport `.agents/sessions/145-sld-docs-4-metadata-changelog.adoc`.
 * **EPIC `SLD-DOCS-CONTINUITY` TERMINÉ 4/4 (S-142→S-145)**.
 * **Prochaine session : S-146 — SLD-E2E-1** (Playwright/Chromium réel en CI :
