@@ -10,7 +10,9 @@
   si la signature change ; `RevealJsDeckRun.skipped`.
 * `cleanBuild` retiré du chemin nominal (`asciidoctorRevealJs` n'en dépend plus).
 * Tests : `RevealJsDeckPipelineTest` (+2), `RevealJsRegistrarTest` (+1 + assertions
-  cacheable/cleanBuild/stampDir) ; compiles ×3 + ktlint + validatePlugins VERTS.
+  cacheable/cleanBuild/stampDir) ; compiles ×3 + ktlint + validatePlugins VERTS ;
+  CI `Full Tests` **`51389460289`** verte (13/13) ; commits `980ff1f`, `6dfb240`
+  (cascade dashboard différée à l'exécution + `auditDeckRender mustRunAfter dashboard`).
 * Rapport `.agents/sessions/138-sld-build-3-typed-incremental.adoc`.
 * **Prochaine session : S-139 — SLD-BUILD-4** (`reportTests`/`reportFunctionalTests`
   `firefox` supprimés ou isolés derrière opt-in).

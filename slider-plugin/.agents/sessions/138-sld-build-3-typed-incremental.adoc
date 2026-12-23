@@ -47,6 +47,18 @@ tous les decks.
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Premier run `51387561053` rouge : `generateDashboard` lisait le YAML à la
+  configuration (cassait `tasks` chez les fixtures Cucumber sans
+  `slides-context.yml`) et `auditDeckRender` ne déclarait pas la dépendance sur
+  la sortie typée de `generateDashboard` (`implicit dependency`). Corrigé par
+  `6dfb240` : cascade dashboard résolue à l'exécution (inputs `dashboardProperty`,
+  `dashboardDsl`, `configPath`, `configFile` conditionnel), `auditDeckRender`
+  `mustRunAfter(generateDashboard)`.
+* CI `Full Tests` run **`51389460289`** (workflow_dispatch) **VERTE 13/13** ;
+  commit `980ff1f` + `6dfb240`.
+
 == Suite
 
 * **SLD-BUILD-4** : supprimer ou isoler `reportTests`/`reportFunctionalTests`
