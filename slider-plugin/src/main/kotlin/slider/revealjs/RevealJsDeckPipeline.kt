@@ -12,8 +12,58 @@ import java.io.File
 data class RevealJsDeckRun(
     val rendered: List<String>,
     val failures: List<String>,
+    val skipped: List<String> = emptyList(),
 ) {
     val passed: Boolean get() = failures.isEmpty()
+}
+
+/**
+ * Per-deck freshness fingerprint: a deck is skipped when its rendered HTML
+ * still exists and the recorded stamp matches the deck content plus the global
+ * render signature (attributes + language). Changing the signature forces a
+ * full re-render; editing one deck re-renders only that deck.
+ */
+object RevealJsDeckStamp {
+    fun signature(
+        attributes: Map<String, String>,
+        language: String,
+    ): String =
+        sha256(
+            attributes.toSortedMap().entries.joinToString("\n") { "${it.key}=${it.value}" } +
+                "\nlanguage=$language",
+        )
+
+    fun fingerprint(
+        deck: File,
+        signature: String,
+    ): String = sha256(signature + "\n" + deck.readText())
+
+    fun stampFile(
+        stampDir: File,
+        deck: File,
+    ): File = File(stampDir, "${deck.name}.sha256")
+
+    fun isFresh(
+        html: File,
+        stampFile: File,
+        fingerprint: String,
+    ): Boolean = html.isFile && stampFile.isFile && stampFile.readText().trim() == fingerprint
+
+    fun record(
+        stampFile: File,
+        fingerprint: String,
+    ) {
+        stampFile.parentFile.mkdirs()
+        stampFile.writeText(fingerprint)
+    }
+
+    private fun sha256(text: String): String {
+        val digest =
+            java.security.MessageDigest
+                .getInstance("SHA-256")
+                .digest(text.toByteArray(Charsets.UTF_8))
+        return digest.joinToString("") { "%02x".format(it) }
+    }
 }
 
 object RevealJsDeckPipeline {
@@ -23,9 +73,12 @@ object RevealJsDeckPipeline {
         output: File,
         settings: RevealJsRenderSettings,
         language: String,
+        stampDir: File? = null,
     ): RevealJsDeckRun {
         val rendered = mutableListOf<String>()
         val failures = mutableListOf<String>()
+        val skipped = mutableListOf<String>()
+        val signature = RevealJsDeckStamp.signature(settings.attributes, language)
         val decks =
             sourceRoot
                 .listFiles { file -> file.isFile && file.extension == "adoc" }
@@ -42,6 +95,16 @@ object RevealJsDeckPipeline {
                 } else {
                     settings.attributes
                 }
+            val htmlName = deck.nameWithoutExtension + ".html"
+            val stampFile = stampDir?.let { RevealJsDeckStamp.stampFile(it, deck) }
+            val fingerprint = stampDir?.let { RevealJsDeckStamp.fingerprint(deck, signature) }
+            if (stampFile != null &&
+                fingerprint != null &&
+                RevealJsDeckStamp.isFresh(File(output, htmlName), stampFile, fingerprint)
+            ) {
+                skipped += htmlName
+                return@forEach
+            }
             val result =
                 renderer.render(
                     RevealJsRequest(
@@ -58,11 +121,16 @@ object RevealJsDeckPipeline {
                     ),
                 )
             when (val outcome = result.outcome) {
-                is RevealJsOutcome.Rendered -> rendered += outcome.htmlFile.name
+                is RevealJsOutcome.Rendered -> {
+                    rendered += outcome.htmlFile.name
+                    if (stampFile != null && fingerprint != null) {
+                        RevealJsDeckStamp.record(stampFile, fingerprint)
+                    }
+                }
                 is RevealJsOutcome.Degraded -> failures += "${deck.name}: ${outcome.reason}"
             }
         }
-        return RevealJsDeckRun(rendered, failures)
+        return RevealJsDeckRun(rendered, failures, skipped)
     }
 }
 

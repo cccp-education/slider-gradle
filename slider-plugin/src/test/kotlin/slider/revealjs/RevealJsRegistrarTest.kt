@@ -1,6 +1,7 @@
 package slider.revealjs
 
 import org.assertj.core.api.Assertions.assertThat
+import org.gradle.api.tasks.CacheableTask
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
@@ -8,6 +9,8 @@ import slider.extension.SliderExtension
 import java.io.File
 
 class RevealJsRegistrarTest {
+    private fun isCacheable(type: Class<*>): Boolean = type.isAnnotationPresent(CacheableTask::class.java)
+
     @Test
     fun `registers render dashboard smoke and audit tasks`(
         @TempDir dir: File,
@@ -21,6 +24,24 @@ class RevealJsRegistrarTest {
         assertThat(project.tasks.findByName("cleanBuild")).isNotNull()
         assertThat(project.tasks.findByName("smokeTest")).isNotNull()
         assertThat(project.tasks.findByName("auditDeckRender")).isNotNull()
+        assertThat(project.tasks.getByName("generateDashboard")).isInstanceOf(GenerateDashboardTask::class.java)
+        assertThat(isCacheable(GenerateDashboardTask::class.java)).isTrue()
+        assertThat(isCacheable(RenderRevealJsTask::class.java)).isTrue()
+    }
+
+    @Test
+    fun `render no longer depends on cleanBuild and keeps an explicit stamp directory`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        RevealJsTaskRegistrar.register(project)
+
+        val task = project.tasks.getByName("asciidoctorRevealJs") as RenderRevealJsTask
+
+        assertThat(task.dependsOn).noneMatch { it.toString().contains("cleanBuild") }
+        val stampDir = task.stampDir.get().asFile
+        assertThat(stampDir.name).isEqualTo("render-stamps")
+        assertThat(project.tasks.findByName("cleanBuild")).isNotNull()
     }
 
     @Test

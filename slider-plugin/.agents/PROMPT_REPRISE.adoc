@@ -1,4 +1,20 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 138 — SLD-BUILD-3 : tâches typées cacheables + incrémental par deck (2026-12-23)
+
+* `GenerateDashboardTask` (`@CacheableTask`, `@InputDirectory sourceDir`,
+  `@Input dashboardEnabled`, `@Optional @InputFile dashboardTemplate`,
+  `@OutputDirectory outputDir`) remplace la `DefaultTask` avec `doLast`.
+* `RenderRevealJsTask` : `@CacheableTask` + `stampDir` (`build/slider/render-stamps`) ;
+  `RevealJsDeckStamp` (SHA-256 contenu deck + signature attributs/langue) —
+  skip des decks inchangés, re-rendu du seul deck modifié, invalidation globale
+  si la signature change ; `RevealJsDeckRun.skipped`.
+* `cleanBuild` retiré du chemin nominal (`asciidoctorRevealJs` n'en dépend plus).
+* Tests : `RevealJsDeckPipelineTest` (+2), `RevealJsRegistrarTest` (+1 + assertions
+  cacheable/cleanBuild/stampDir) ; compiles ×3 + ktlint + validatePlugins VERTS.
+* Rapport `.agents/sessions/138-sld-build-3-typed-incremental.adoc`.
+* **Prochaine session : S-139 — SLD-BUILD-4** (`reportTests`/`reportFunctionalTests`
+  `firefox` supprimés ou isolés derrière opt-in).
+
 == Session 137 — SLD-BUILD-2 : Node/Playwright opt-in (2026-12-23)
 
 * `SliderPlugin.apply` n'applique plus ni plugin Node ni dépôts (`configureRepositories`/

@@ -1,0 +1,53 @@
+= Session 138 — SLD-BUILD-3 : tâches typées cacheables + rendu incrémental par deck
+:session: 138
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: refactor / build contract (P1)
+:us: SLD-BUILD-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-8 du cadrage S-130)
+
+`generateDashboard` était une `DefaultTask` avec `doLast` (non typée, non
+cacheable, `println`), `cleanBuild` était dans le chemin nominal
+(`asciidoctorRevealJs` en dépendait) et tout changement d'un deck re-rendait
+tous les decks.
+
+== Livré
+
+* Nouvelle `GenerateDashboardTask` (`@CacheableTask`) : `@InputDirectory
+  sourceDir`, `@Input dashboardEnabled`, `@Optional @InputFile
+  dashboardTemplate`, `@OutputDirectory outputDir` ; `@TaskAction generate()`
+  écrit `slides.json` + `index.html` (ou supprime les fichiers périmés quand
+  désactivé). `RevealJsTaskRegistrar.registerDashboardTask` instancie cette
+  tâche typée et résout la cascade (CLI > DSL > YAML > défaut `false`) à la
+  configuration.
+* `RenderRevealJsTask` : `@CacheableTask` (fin de `@DisableCachingByDefault`),
+  `@OutputDirectory stampDir` (`build/slider/render-stamps`).
+* Rendu **incrémental par deck** : `RevealJsDeckStamp` (pur, SHA-256) empreinte
+  le contenu du deck + la signature globale (attributs + langue) ; un deck dont
+  le HTML existe et dont l'empreinte correspond est **skippé**, un deck modifié
+  seul est re-rendu, un changement de signature invalide tous les stamps.
+  `RevealJsDeckRun.skipped` expose la liste ; `RenderRevealJsTask` loggue
+  `Rendered`/`Skipped (up to date)`.
+* `cleanBuild` **retiré du chemin nominal** : `asciidoctorRevealJs` n'en dépend
+  plus (la tâche explicite reste enregistrée).
+
+== Tests
+
+* `RevealJsDeckPipelineTest` (+2) : 2e passage = tout skippé, deck modifié =
+  seul ce deck re-rendu ; changement de signature = invalidation complète.
+* `RevealJsRegistrarTest` (+1 + assertions) : `generateDashboard` est une
+  `GenerateDashboardTask` `@CacheableTask`, `RenderRevealJsTask` est
+  `@CacheableTask`, `asciidoctorRevealJs` ne dépend plus de `cleanBuild`,
+  `stampDir` = `render-stamps`, `cleanBuild` toujours enregistrée.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== Suite
+
+* **SLD-BUILD-4** : supprimer ou isoler `reportTests`/`reportFunctionalTests`
+  (`firefox`) derrière opt-in.

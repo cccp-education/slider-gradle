@@ -9,6 +9,7 @@ import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.InputFiles
@@ -16,7 +17,6 @@ import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
-import org.gradle.work.DisableCachingByDefault
 import slider.i18n.RevealRtlResolver
 
 /**
@@ -29,9 +29,7 @@ import slider.i18n.RevealRtlResolver
  * which pulled `grolifant5` and prevented Isolated Projects. The task keeps the
  * public name `asciidoctorRevealJs` and the same output layout.
  */
-@DisableCachingByDefault(
-    because = "AsciidoctorJ may embed render-time metadata in the generated HTML; caching could serve stale decks.",
-)
+@CacheableTask
 abstract class RenderRevealJsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -55,6 +53,9 @@ abstract class RenderRevealJsTask : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val themeFiles: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val stampDir: DirectoryProperty
 
     @TaskAction
     fun render() {
@@ -84,8 +85,10 @@ abstract class RenderRevealJsTask : DefaultTask() {
         RevealJsStaticAssets.writeTalariaCss(output)
         RevealJsStaticAssets.copyCustomThemes(themeFiles.files, output)
         RevealJsAssets.copy(sourceRoot, output)
-        val run = RevealJsDeckPipeline.render(renderer, sourceRoot, output, settings, resolvedLanguage)
+        val stamps = stampDir.orNull?.asFile
+        val run = RevealJsDeckPipeline.render(renderer, sourceRoot, output, settings, resolvedLanguage, stamps)
         run.rendered.forEach { logger.info("Rendered {}", it) }
+        run.skipped.forEach { logger.info("Skipped (up to date) {}", it) }
         if (!run.passed) {
             throw GradleException("Reveal.js rendering failed:\n${run.failures.joinToString("\n")}")
         }

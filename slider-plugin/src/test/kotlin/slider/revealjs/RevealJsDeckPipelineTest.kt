@@ -105,6 +105,70 @@ class RevealJsDeckPipelineTest {
     }
 
     @Test
+    fun `incremental stamps skip unchanged decks and re-render only modified ones`(
+        @TempDir dir: File,
+    ) {
+        val source = File(dir, "source").apply { mkdirs() }
+        File(source, "a.adoc").writeText("= A")
+        File(source, "b.adoc").writeText("= B")
+        val output = File(dir, "out").apply { mkdirs() }
+        val stamps = File(dir, "stamps")
+        val calls = mutableListOf<String>()
+        val renderer =
+            object : RevealJsRenderer {
+                override val id: String = "counting"
+                override val capabilities: RevealJsCapabilities = RevealJsCapabilities.ALL
+
+                override fun render(request: RevealJsRequest): RevealJsResult {
+                    val deckName = File(request.source.path).name
+                    calls += deckName
+                    val html = File(request.outputDir, deckName.removeSuffix(".adoc") + ".html")
+                    html.writeText("<html>${request.source.text}</html>")
+                    return RevealJsResult.rendered(html)
+                }
+            }
+
+        val first = RevealJsDeckPipeline.render(renderer, source, output, settings(), "en", stamps)
+        assertThat(first.rendered).containsExactly("a.html", "b.html")
+        assertThat(first.skipped).isEmpty()
+
+        val second = RevealJsDeckPipeline.render(renderer, source, output, settings(), "en", stamps)
+        assertThat(second.rendered).isEmpty()
+        assertThat(second.skipped).containsExactly("a.html", "b.html")
+
+        File(source, "a.adoc").writeText("= A v2")
+        calls.clear()
+        val third = RevealJsDeckPipeline.render(renderer, source, output, settings(), "en", stamps)
+        assertThat(calls).containsExactly("a.adoc")
+        assertThat(third.rendered).containsExactly("a.html")
+        assertThat(third.skipped).containsExactly("b.html")
+    }
+
+    @Test
+    fun `changing the render signature invalidates all incremental stamps`(
+        @TempDir dir: File,
+    ) {
+        val source = File(dir, "source").apply { mkdirs() }
+        File(source, "a.adoc").writeText("= A")
+        val output = File(dir, "out").apply { mkdirs() }
+        val stamps = File(dir, "stamps")
+
+        RevealJsDeckPipeline.render(FakeRenderer(), source, output, settings(), "en", stamps)
+        val changed =
+            RevealJsRenderSettings.from(
+                attributes = mapOf(RevealJsAttributeKeys.ENDPOINT_URL to "https://example.org/"),
+                rightToLeft = false,
+                buildGradleFile = "test",
+                capabilities = RevealJsCapabilities.ALL,
+            )
+
+        val rerun = RevealJsDeckPipeline.render(FakeRenderer(), source, output, changed, "en", stamps)
+
+        assertThat(rerun.rendered).containsExactly("a.html")
+        assertThat(rerun.skipped).isEmpty()
+    }
+
+    @Test
     fun `static assets writer copies the bundled stylesheet`(
         @TempDir dir: File,
     ) {

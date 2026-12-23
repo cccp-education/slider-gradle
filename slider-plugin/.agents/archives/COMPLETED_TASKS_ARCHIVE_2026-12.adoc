@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 138 — 2026-12-23 — SLD-BUILD-3 : tâches typées cacheables + incrémental
+
+* `GenerateDashboardTask` `@CacheableTask` ; `RenderRevealJsTask` cacheable +
+  stamps SHA-256 par deck ; `cleanBuild` hors chemin nominal.
+
 == Session 137 — 2026-12-23 — SLD-BUILD-2 : Node/Playwright opt-in
 
 * Aucun plugin Node ni dépôt imposé par défaut ; tâches Node enregistrées

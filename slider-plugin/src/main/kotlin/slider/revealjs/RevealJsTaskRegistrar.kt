@@ -4,7 +4,6 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.register
 import slider.i18n.SliderMessages
-import java.io.File
 
 /**
  * Thin Gradle adapter that registers the three Reveal.js-related tasks:
@@ -90,10 +89,10 @@ object RevealJsTaskRegistrar {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.asciidoctorRevealJs.description", lang)
-            dependsOn(TASK_CLEAN_SLIDES_BUILD)
             finalizedBy(TASK_DASHBOARD_SLIDES_BUILD)
             this.sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             this.outputDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
+            this.stampDir.set(project.layout.buildDirectory.dir("slider/render-stamps"))
             val endpointUrl =
                 slider.config.PluginConfigurationResolver.resolveString(
                     project.findProperty(slider.config.PluginConfigurationResolver.ENDPOINT_URL_PROPERTY)?.toString(),
@@ -128,27 +127,18 @@ object RevealJsTaskRegistrar {
     }
 
     /**
-     * Registers the `generateDashboard` task — writes `slides.json` and
-     * copies the source `index.html` into the build output dir.
+     * Registers the typed, cacheable `generateDashboard` task — writes
+     * `slides.json` and `index.html` into the build output dir (or removes
+     * stale hub files when the hub is disabled).
      */
     fun registerDashboardTask(project: Project) {
-        val sourceDir = SlideSourceDir(project.layout.projectDirectory.asFile)
-        val outputDir =
-            RevealJsOutputDir(
-                project.layout.buildDirectory
-                    .get()
-                    .asFile,
-            )
-        val customDashboardTemplate: File? =
-            (project.findProperty("deck.dashboardTemplate") as? String)
-                ?.takeIf { it.isNotBlank() }
-                ?.let { project.file(it) }
-
-        project.tasks.register<DefaultTask>(TASK_DASHBOARD_SLIDES_BUILD) {
+        project.tasks.register<GenerateDashboardTask>(TASK_DASHBOARD_SLIDES_BUILD) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.generateDashboard.description", lang)
             dependsOn(TASK_ASCIIDOCTOR_REVEALJS)
+            sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
+            outputDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             val dashboardProperty =
                 slider.config.PluginConfigurationResolver.resolveString(
                     project.findProperty(slider.config.PluginConfigurationResolver.DASHBOARD_PROPERTY)?.toString(),
@@ -160,64 +150,26 @@ object RevealJsTaskRegistrar {
                     ?.dashboard
                     ?.orNull
             val configPath = slider.SliderConfig.resolveConfigPath(project)
-            doLast {
-                val yamlDashboard =
-                    if (configPath.isBlank()) {
-                        null
-                    } else {
-                        slider.SliderConfig.readSlidesConfigurationFile { configPath }.dashboard
-                    }
-                val dashboardEnabled =
-                    slider.config.PluginConfigurationResolver.resolveBoolean(
-                        property = dashboardProperty,
-                        dsl = dashboardDsl,
-                        yaml = yamlDashboard,
-                        default = false,
-                    )
-                val output = outputDir.asFile()
-                output.mkdirs()
-                if (!dashboardEnabled) {
-                    output.resolve("index.html").delete()
-                    output.resolve("slides.json").delete()
-                    logger.lifecycle(
-                        "generateDashboard: disabled (enable with -Pslider.dashboard=true, " +
-                            "slider { dashboard = true } or slides-context.yml dashboard: true)",
-                    )
-                    return@doLast
-                }
-                // Log the source index.html content for traceability
-                sourceDir
-                    .asFile()
-                    .listFiles()
-                    ?.find { it.name == "index.html" }
-                    ?.readText()
-                    ?.trimIndent()
-                    ?.run { "index.html:\n$this" }
-                    ?.run(logger::info)
-
-                val slidesJsonFile = output.resolve("slides.json")
-
-                // Scan .adoc files via the domain scanner
-                val metas = SlideMetadataScanner.scan(sourceDir.asFile())
-                println(metas)
-
-                // Serialise slides metadata to JSON via the domain serializer
-                DashboardJsonSerializer.serialize(metas).run(slidesJsonFile::writeText)
-
-                // Generate the presentations home page. A custom template can be
-                // supplied with -Pdeck.dashboardTemplate=<path>.
-                val indexFile = output.resolve("index.html")
-                if (customDashboardTemplate != null) {
-                    customDashboardTemplate.copyTo(indexFile, overwrite = true)
+            val yamlDashboard =
+                if (configPath.isBlank()) {
+                    null
                 } else {
-                    indexFile.writeText(DashboardHtmlRenderer.render(metas))
+                    slider.SliderConfig.readSlidesConfigurationFile { configPath }.dashboard
                 }
-
-                println(SliderMessages.get("task.generateDashboard.success", lang))
-                println(SliderMessages.get("task.generateDashboard.generated", lang))
-                println("   - ${indexFile.absolutePath}")
-                println("   - ${slidesJsonFile.absolutePath}")
-                println(SliderMessages.format("task.generateDashboard.presentations", lang, metas.size))
+            dashboardEnabled.set(
+                slider.config.PluginConfigurationResolver.resolveBoolean(
+                    property = dashboardProperty,
+                    dsl = dashboardDsl,
+                    yaml = yamlDashboard,
+                    default = false,
+                ),
+            )
+            val customDashboardTemplate =
+                (project.findProperty("deck.dashboardTemplate") as? String)
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { project.file(it) }
+            if (customDashboardTemplate != null) {
+                dashboardTemplate.set(customDashboardTemplate)
             }
         }
     }

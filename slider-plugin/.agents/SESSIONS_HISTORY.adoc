@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 138 (2026-12-23) — SLD-BUILD-3 : tâches typées cacheables + incrémental par deck ✅ TERMINÉ (US 3/6 P1)
+
+* `GenerateDashboardTask` typée `@CacheableTask`, `RenderRevealJsTask` cacheable
+  avec stamps SHA-256 par deck (`RevealJsDeckStamp`, skip/re-rendu ciblé),
+  `cleanBuild` hors chemin nominal ; +3 tests.
+* Rapport `.agents/sessions/138-sld-build-3-typed-incremental.adoc`.
+
 == Session 137 (2026-12-23) — SLD-BUILD-2 : Node/Playwright opt-in ✅ TERMINÉ (US 2/6 P1)
 
 * Plus de plugin Node ni de dépôts imposés par défaut ; tâches Playwright/Node
