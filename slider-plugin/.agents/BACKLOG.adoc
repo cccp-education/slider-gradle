@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-22 — S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
+:last_update: 2026-12-23 — S-122 EPIC `SLD-PRODUCT-MATURITY` vague 1 (docs-site, exportDeck HTML/PDF/PNG, contrat @theme + listThemes, scaffoldVscode, CI `51243737918` verte) ; S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -186,6 +186,28 @@ portée par le thème et l'audit, pas comme retouche de deck.
 _Preuves_ : CI `Full Tests` `51117238781` verte (85,53 %) ; decks
 `bakery-gh-pages_{fr,en}-deck.html` audités `OK`. Détail session 119 :
 `DeckContentBudgetTest` 8 UT, slide « Ajouter le plugin » scindée en deux.
+
+== ✅ EPIC SLD-PRODUCT-MATURITY — maturité produit et écosystème — VAGUE 1 (S-122)
+
+_Cadrage_ : `.agents/CADRAGE_EPIC_SLD_PRODUCT_MATURITY.adoc` (benchmark web
+sourcé : Slidev, Marp, Quarto, reveal.js, Asciidoctor reveal.js, Slides.com,
+Google Slides, Beautiful.ai). Décision pilote : appliquer les recommandations
+**sauf** le numéro de version (`0.x`/`1.x` = convention).
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| PM-0 | Cadrage + benchmark + littérature agentique | 2 | ✅ TERMINÉ (S-122)
+| PM-1 | Documentation utilisateur : `docs-site/` + quickstart + référence + galerie + README | 4 | ✅ TERMINÉ (S-122)
+| PM-2 | `exportDeck` unifié HTML/PDF/PNG (domaine + adapter Playwright + tests) | 5 | ✅ TERMINÉ (S-122)
+| PM-3 | Contrat `@theme` + `listThemes` + thèmes d'exemple | 3 | ✅ TERMINÉ (S-122)
+| PM-4 | `scaffoldVscode` (tasks/snippets/extensions) + DX preview/watch documenté | 3 | ✅ TERMINÉ (S-122)
+| PM-5 | Adoption/communauté (site publié, premiers contributeurs, release notes) | 3 | 🟡 À PLANIFIER
+|===
+
+_Preuve S-122_ : CI `Full Tests` **`51243737918`** verte (13/13 jobs, commit
+`65fbd1c`) ; `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERTS.
 
 == ✅ EPIC SLD-LEGACY-DECKS — découper les decks historiques trop denses — TERMINÉ (S-121)
 

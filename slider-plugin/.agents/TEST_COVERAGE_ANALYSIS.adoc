@@ -1,5 +1,12 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 122_ : nouveaux tests `DeckExportPlannerTest` (3 UT),
+`DeckExportRunnerTest` (2 UT), `PlaywrightDeckExportBackendTest` (2 UT avec
+mocks Playwright, aucun navigateur), `ThemeContractTest` (5 UT),
+`VscodeWorkspaceFilesTest` (3 UT), `ProductMaturityTaskTest` (3 UT tâches) ;
+catalogues i18n étendus (3 tâches × 10 langues). CI `Full Tests`
+**`51243737918`** verte, `Coverage gate` verte (≥ 85 %).
+
 _Statut session 121_ : `DeckContentBudgetTest` +1 UT (titres verticaux `===`
 ouvrent une frame — `nested vertical slide headings start a new frame`) ;
 aucune baisse de couverture attendue (test unitaire supplémentaire, zéro

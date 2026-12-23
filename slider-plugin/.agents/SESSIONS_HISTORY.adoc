@@ -1,5 +1,15 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 122 (2026-12-23) — SLD-PRODUCT-MATURITY vague 1 ✅ TERMINÉ
+
+* Benchmark web + cadrage `CADRAGE_EPIC_SLD_PRODUCT_MATURITY.adoc` (D1→D10).
+* PM-1 docs-site + quickstart + galerie ; PM-2 `exportDeck` HTML/PDF/PNG
+  (`slider.export` + Playwright mocké) ; PM-3 `@theme` + `listThemes` +
+  `ocean`/`paper` ; PM-4 `scaffoldVscode` + preview/watch documenté.
+* CI `Full Tests` **`51243737918`** verte (13/13, commit `65fbd1c`).
+* Reste PM-5 (adoption/communauté) ; candidat release `0.0.26` (train).
+* Rapport `.agents/sessions/122-sld-product-maturity-wave1.adoc`.
+
 == Session 121 (2026-12-22) — SLD-LEGACY-DECKS : decks historiques conformes ✅ TERMINÉ
 
 * `DeckContentBudget` : `===` ouvre une frame (`SLIDE_HEADING = ^={2,}\s+.*`) ;

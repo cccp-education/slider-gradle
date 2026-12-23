@@ -1,0 +1,86 @@
+= Session 122 — SLD-PRODUCT-MATURITY vague 1 : docs, export, thèmes, VS Code
+:session: 122
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: cadrage + implémentation produit
+
+== Mission
+
+Après le benchmark web (Slidev, Marp, Quarto, reveal.js, Asciidoctor reveal.js,
+Slides.com, Google Slides, Beautiful.ai), appliquer les recommandations de
+maturité produit **sauf** celles sur le numéro de version (convention sans lien
+avec les fonctionnalités). Cadrer puis implémenter une première vague.
+
+== Cadrage et littérature agentique
+
+* `CADRAGE_EPIC_SLD_PRODUCT_MATURITY.adoc` : constats, 10 décisions, 6 US,
+  critères d'acceptation, preuve benchmark sourcée.
+* `BACKLOG.adoc`, `INDEX.adoc`, `SESSIONS_HISTORY.adoc`, ce rapport, archive
+  décembre, `TEST_COVERAGE_ANALYSIS.adoc`.
+
+== Livré (vague 1)
+
+=== PM-1 — Documentation utilisateur
+
+* `slider-plugin/docs-site/` : `index`, `quickstart`, `tasks`, `export`,
+  `themes`, `examples`, `i18n-accessibility`, `vscode`.
+* README racine : section Documentation avec liens directs.
+
+=== PM-2 — Export unifié HTML/PDF/PNG
+
+* Domaine pur `slider.export` : `DeckExportFormat` (parse/validation),
+  `DeckExportPlanner` (HTML adossés à un `.adoc`), `DeckExportRunner` +
+  `DeckExportBackend`, `DeckExportReport`.
+* Adapter `PlaywrightDeckExportBackend` : PDF via `?print-pdf` + `page.pdf`,
+  PNG via `Reveal.getTotalSlides()`/`Reveal.slide(i)` + screenshot.
+* Tâche `exportDeck` : `-Pdeck.exportFormats=html,pdf,png` (défaut), sorties
+  `build/slider/export/{html,pdf,png}`, rapport `export-report.txt`.
+
+=== PM-3 — Contrat de thèmes
+
+* `slider.theme.ThemeContract` (`@theme`, `@description`, validation),
+  `ThemeReport` JSON déterministe, tâche `listThemes` (thème embarqué `talaria`
+  + `slides/themes/*.css`) → `build/slider/themes.json`.
+* Thèmes d'exemple `slides/themes/ocean.css`, `slides/themes/paper.css`.
+
+=== PM-4 — DX VS Code et preview
+
+* `VscodeWorkspaceFiles` + tâche `scaffoldVscode` : `.vscode/tasks.json`
+  (render, serve, audit, export, translate), `.vscode/slider.code-snippets`
+  (`slide`, `speakernotes`, `codeblock`), `.vscode/extensions.json`.
+* Preview/watch documentés : `serveSlides` + `asciidoctorRevealJs --continuous`.
+
+=== i18n et tests
+
+* Descriptions de tâches ajoutées dans `Messages.properties`,
+  `Messages_en.properties`, `Messages_fr.properties` ; catalogues de tests
+  étendus (10 langues).
+* Tests unitaires ajoutés : `DeckExportTest` (planner, runner, adapter
+  Playwright mocké), `ThemeContractTest`, `VscodeWorkspaceFilesTest`,
+  `ProductMaturityTaskTest`.
+
+== Preuves
+
+* `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS (Local = Build).
+* CI `Full Tests` **`51243737918`** (commit `65fbd1c`) **VERTE** : 13/13 jobs,
+  `Unit tests`, `Deliverable smoke`, `Coverage gate`, BDD et functional verts.
+
+== Fichiers touchés
+
+* `README.md`, `slides/themes/{ocean,paper}.css`,
+  `slider-plugin/docs-site/*.adoc`
+* `slider-plugin/build.gradle.kts` (`implementation(libs.playwright)`)
+* `slider-plugin/src/main/kotlin/slider/{export,theme}/**`,
+  `slider/scaffold/{VscodeWorkspaceFiles,ScaffoldVscodeTask}.kt`,
+  `slider/SliderTasks.kt`, messages i18n
+* tests `slider/{export,theme,scaffold,product}/**`, catalogues i18n
+
+== Bilan
+
+* **EPIC `SLD-PRODUCT-MATURITY` vague 1 : PM-0→PM-4 TERMINÉS** ; PM-5
+  (adoption/communauté/site publié/release notes) reste à planifier.
+* Aucune publication : `slider-plugin 0.0.25` reste servie ; la vague 1 modifie
+  la surface consommateur (nouvelle dépendance Playwright, nouvelles tâches) →
+  candidat release `0.0.26` via train.
+* Non-objectifs respectés : pas de changement de numéro de version, pas de
+  PPTX, pas de SaaS/cloud.

@@ -1,4 +1,6 @@
 = INDEX — Slider Gradle
+_Derniere mise a jour_ : 2026-12-23 — Session **122** — **SLD-PRODUCT-MATURITY vague 1** : documentation `docs-site/`, `exportDeck` HTML/PDF/PNG (Playwright), contrat `@theme` + `listThemes` + thèmes `ocean`/`paper`, `scaffoldVscode` + preview/watch ; CI `Full Tests` `51243737918` verte (13/13, commit `65fbd1c`). Reste PM-5 (adoption/communauté). Rapport `.agents/sessions/122-sld-product-maturity-wave1.adoc`._
+
 _Derniere mise a jour_ : 2026-12-22 — Session **121** — **SLD-LEGACY-DECKS TERMINÉ (3/3 US)** : `DeckContentBudget` gère les titres verticaux `===` ; decks historiques (`kotlin-coroutines-zero*`, `kotlin-intro*`, `understand-gradle_*`) scindés/condensés ; `kotlin-coroutines-deck.adoc` (garbage) supprimé ; **preuve `auditDeckRender` root 80 decks / 0 finding** + étape CI stricte ajoutée à `full-tests.yml` ; CI `Full Tests` `51129837893` verte (13/13). Rapport `.agents/sessions/121-sld-legacy-decks.adoc`._
 
 _Derniere mise a jour_ : 2026-12-22 — Session **120** — **Audit RTL/notes/dashboard** : RTL par deck (directive ou variante `_ar/_fa/_ur`), notes `====`/paragraphe ignorées par le budget, `index.html` exclu de l'audit, mention historique `MEM-SLD-1` annotée ; CI `Full Tests` `51123069301` verte (85,61 %). Reste **57 findings de densité legacy** tracés `SLD-LEGACY-DECKS` ; decks Bakery `OK`. Rapport `.agents/sessions/120-audit-rtl-notes-legacy.adoc`._
@@ -225,6 +227,7 @@ _Resume public_ : link:../../BACKLOG.adoc[BACKLOG.adoc racine]
 | SLD-MATURITY | Mise à niveau produit de Slider (GBL-035) — preuves/doc + Kover, i18n 22 langues & variantes déterministes, handout support (document N2 via runner N3), rendu/a11y mesurés (`AK-SLD-1`), livraison multi-cible + smoke GBL-019, release train + dogfooding formation. 7 US ~23 pts. | ✅ TERMINÉ (S-103→S-111, release 0.0.25 + train 0.0.257) | P0
 | SLD-COVERAGE | Couverture mesurée 53,29 % → ≥ 85 % ; gate Kover 85.0 ; contraste Playwright | ✅ TERMINÉ (S-112→S-117, 85,35 %) | P1
 | SLD-LEGACY-DECKS | Decks historiques conformes au budget typographique (57 findings → 0) | ✅ TERMINÉ (S-121, audit 80 decks / 0 finding) | P1
+| SLD-PRODUCT-MATURITY | Maturité produit : docs-site, export unifié HTML/PDF/PNG, contrat `@theme`, VS Code, adoption | 🟡 VAGUE 1 TERMINÉE (S-122, PM-0→4) ; PM-5 à planifier | P1
 |===
 
 '''

@@ -75,10 +75,10 @@ avec les fonctionnalités).
 
 | PM-0 | Cadrage + benchmark + littérature agentique | 2 | ✅ S-122
 | PM-1 | Documentation utilisateur : site AsciiDoc, quickstart, référence
-  tâches, galerie d'exemples, README | 4 | 🟡 EN COURS
-| PM-2 | `exportDeck` unifié HTML/PDF/PNG (domaine + adapter Playwright + tests) | 5 | 🟡 EN COURS
-| PM-3 | Contrat `@theme` + `listThemes` + thèmes d'exemple | 3 | 🟡 EN COURS
-| PM-4 | `scaffoldVscode` (tasks + snippets + extensions) + DX preview/watch documenté | 3 | 🟡 EN COURS
+  tâches, galerie d'exemples, README | 4 | ✅ TERMINÉ (S-122)
+| PM-2 | `exportDeck` unifié HTML/PDF/PNG (domaine + adapter Playwright + tests) | 5 | ✅ TERMINÉ (S-122)
+| PM-3 | Contrat `@theme` + `listThemes` + thèmes d'exemple | 3 | ✅ TERMINÉ (S-122)
+| PM-4 | `scaffoldVscode` (tasks + snippets + extensions) + DX preview/watch documenté | 3 | ✅ TERMINÉ (S-122)
 | PM-5 | Adoption/communauté (site publié, premiers contributeurs, release notes) | 3 | 🟡 À PLANIFIER
 |===
 

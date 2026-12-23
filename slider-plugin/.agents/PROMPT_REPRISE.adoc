@@ -1,4 +1,19 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 122 — SLD-PRODUCT-MATURITY vague 1 (2026-12-23)
+
+* Benchmark web (Slidev, Marp, Quarto, reveal.js, Asciidoctor reveal.js,
+  Slides.com, Google Slides, Beautiful.ai) → cadrage
+  `.agents/CADRAGE_EPIC_SLD_PRODUCT_MATURITY.adoc` (décisions D1→D10).
+* **PM-1** docs `slider-plugin/docs-site/` + README ; **PM-2** `exportDeck`
+  unifié HTML/PDF/PNG (`slider.export`, adapter Playwright) ; **PM-3** contrat
+  `@theme` + `listThemes` + thèmes `ocean`/`paper` ; **PM-4** `scaffoldVscode`
+  + preview/watch documenté.
+* Tests ajoutés (export planner/runner/backend mocké, thèmes, VS Code, tasks) ;
+  CI `Full Tests` **`51243737918`** verte (13/13 jobs, commit `65fbd1c`).
+* **Reste PM-5** : adoption/communauté (site publié, contributeurs, release
+  notes) ; candidat release `0.0.26` (train, surface consommateur modifiée).
+* Rapport `.agents/sessions/122-sld-product-maturity-wave1.adoc`.
+
 == Session 121 — SLD-LEGACY-DECKS : decks historiques conformes (2026-12-22)
 
 * `DeckContentBudget` : les titres de sous-slides verticaux (`===`) ouvrent une
