@@ -1,0 +1,47 @@
+= Session 136 — SLD-BUILD-1 : scaffolding hors `apply`, tâche `initSlides`, enregistrement lazy
+:session: 136
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: refactor / build contract (P1)
+:us: SLD-BUILD-1
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-6 du cadrage S-130)
+
+`SliderPlugin.apply` écrivait des fichiers pendant la configuration
+(`slides/`, `slides-context.yml`, `example-deck-context.yml`) et enregistrait
+les tâches IA dans un `afterEvaluate` — effets de bord à la configuration,
+incompatibles avec une configuration propre (CC/IP).
+
+== Livré
+
+* `SliderScaffoldRegistrar.registerInitSlidesTask(project)` : tâche explicite
+  `initSlides` (groupe `setup`, description i18n) qui exécute
+  `scaffoldSlidesIfAbsent` + `scaffoldSlidesContextIfAbsent` +
+  `scaffoldDeckContextIfAbsent` **uniquement à l'exécution**.
+* `SliderTasks.registerTasks` enregistre `initSlides` (lazy `tasks.register`).
+* `SliderPlugin.apply` : **plus aucun scaffolding** et **plus d'`afterEvaluate`** —
+  `createChatTasks()` est appelé directement après l'enregistrement de
+  l'extension et des tâches (enregistrement lazy via `tasks.register`).
+* Constante `Slides.RevealJsSlides.TASK_INIT_SLIDES = "initSlides"`.
+* i18n : `task.initSlides.description` (EN base + FR traduit), catalogue
+  `TaskDescriptionsI18nCatalogTest` étendu.
+
+== Tests
+
+* `SliderScaffoldRegistrarTest` : `initSlides` enregistrée, aucun fichier avant
+  exécution, `slides/`, `slides-context.yml`, `example-deck-context.yml` créés
+  après exécution des actions.
+* `GradleWiringFunctionalTest` (TestKit) : l'application du plugin (`tasks`) ne
+  crée ni `slides/` ni `slides-context.yml` ; `gradlew initSlides` les crée
+  (avec `slides/misc/example-deck-context.yml`).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== Suite
+
+* **SLD-BUILD-2** : Node/Playwright opt-in (plus de plugin Node ni de dépôts
+  imposés par défaut).

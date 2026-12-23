@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 136 (2026-12-23) — SLD-BUILD-1 : scaffolding hors `apply` + `initSlides` lazily ✅ TERMINÉ (US 1/6 P1)
+
+* Tâche explicite `initSlides` (scaffolding à l'exécution seulement) ;
+  `SliderPlugin.apply` sans écriture de fichier et sans `afterEvaluate` ;
+  `createChatTasks()` appelé directement ; i18n + tests unit/TestKit.
+* Rapport `.agents/sessions/136-sld-build-1-init-slides-lazy.adoc`.
+
 == Session 135 (2026-12-23) — SLD-HARDENING-5 : config fail-fast ✅ TERMINÉ — EPIC P0 CLOS (5/5)
 
 * `SlidesConfigLoader` lève `GradleException` sur chemin blank / fichier absent

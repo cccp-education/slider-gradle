@@ -5,6 +5,7 @@ object Slides {
         const val GROUP_TASK_SLIDER = "slider"
         const val TASK_ASCIIDOCTOR_REVEALJS = "asciidoctorRevealJs"
         const val TASK_CLEAN_SLIDES_BUILD = "cleanBuild"
+        const val TASK_INIT_SLIDES = "initSlides"
         const val TASK_DASHBOARD_SLIDES_BUILD = "generateDashboard"
         const val TASK_PUBLISH_SLIDES = "deploySlides"
         const val BUILD_GRADLE_KEY = "build-gradle"

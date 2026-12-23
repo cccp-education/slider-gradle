@@ -1,13 +1,34 @@
 package slider.scaffold
 
+import org.gradle.api.DefaultTask
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.register
 import slider.SliderConfig.yamlMapper
 import slider.SliderPlugin
+import slider.Slides.RevealJsSlides.TASK_INIT_SLIDES
 import slider.Slides.Slide.DEFAULT_SLIDES_FOLDER
 import slider.Slides.Slide.SLIDES_CONTEXT_YML
 import slider.Slides.Slide.SLIDES_FOLDER
+import slider.i18n.SliderMessages
 
 object SliderScaffoldRegistrar {
+    /**
+     * Registers the explicit `initSlides` task. Scaffolding is never a side
+     * effect of plugin application: consumers opt in by running the task.
+     */
+    fun registerInitSlidesTask(project: Project) {
+        project.tasks.register<DefaultTask>(TASK_INIT_SLIDES) {
+            val lang = SliderMessages.resolveLanguage(project)
+            group = SliderMessages.get("task.group.setup", lang)
+            description = SliderMessages.get("task.initSlides.description", lang)
+            doLast {
+                scaffoldSlidesIfAbsent(project)
+                scaffoldSlidesContextIfAbsent(project)
+                scaffoldDeckContextIfAbsent(project)
+            }
+        }
+    }
+
     fun scaffoldSlidesIfAbsent(project: Project) {
         with(project) {
             val slidesDir = layout.projectDirectory.asFile.resolve(SLIDES_FOLDER)

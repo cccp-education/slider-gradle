@@ -53,6 +53,7 @@ class TaskDescriptionsI18nCatalogTest {
             "listThemes",
             "scaffoldVscode",
             "previewDeck",
+            "initSlides",
         ).map { "task.$it.description" }
 
     @ParameterizedTest

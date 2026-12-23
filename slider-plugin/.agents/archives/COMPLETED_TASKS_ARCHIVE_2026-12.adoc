@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 136 — 2026-12-23 — SLD-BUILD-1 : scaffolding hors `apply` + `initSlides`
+
+* Tâche explicite `initSlides`, fin du scaffolding à l'application et de
+  `afterEvaluate` ; enregistrement lazy ; tests unit + TestKit.
+
 == Session 135 — 2026-12-23 — SLD-HARDENING-5 : `SlidesConfigLoader` fail-fast
 
 * Fail-fast explicite (chemin blank, fichier absent, YAML malformé) ;

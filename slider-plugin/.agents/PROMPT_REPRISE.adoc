@@ -1,4 +1,20 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 136 — SLD-BUILD-1 : `initSlides` explicite, plus de scaffolding à `apply` (2026-12-23)
+
+* `SliderScaffoldRegistrar.registerInitSlidesTask` + `SliderTasks` : tâche
+  explicite `initSlides` (groupe `setup`, description i18n) ; le scaffolding
+  n'est plus un effet de bord de `SliderPlugin.apply`.
+* `afterEvaluate { createChatTasks() }` supprimé : `createChatTasks()` appelé
+  directement dans `apply` (tâches enregistrées lazy via `tasks.register`).
+* i18n `task.initSlides.description` (base EN + FR) + catalogue i18n étendu.
+* Tests : `SliderScaffoldRegistrarTest` (actions `initSlides`) +
+  `GradleWiringFunctionalTest` TestKit (apply ne crée rien, `initSlides` crée
+  `slides/`, `slides-context.yml`, `example-deck-context.yml`).
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; zéro publication.
+* Rapport `.agents/sessions/136-sld-build-1-init-slides-lazy.adoc`.
+* **Prochaine session : S-137 — SLD-BUILD-2** (Node/Playwright opt-in : plus de
+  plugin Node ni de dépôts imposés par défaut).
+
 == Session 135 — SLD-HARDENING-5 : `SlidesConfigLoader` fail-fast — EPIC P0 TERMINÉ (2026-12-23)
 
 * `SlidesConfigLoader` fail-fast : chemin blank, fichier absent, YAML malformé

@@ -20,6 +20,7 @@ object SliderTasks {
             slider.export.ExportDeckTaskRegistrar.register(this)
             slider.theme.ListThemesTaskRegistrar.register(this)
             slider.scaffold.ScaffoldVscodeTaskRegistrar.register(this)
+            slider.scaffold.SliderScaffoldRegistrar.registerInitSlidesTask(this)
             registerReportTestsTask()
             registerReportFunctionalTestsTask()
             registerGenerateRevealUiMessagesTask()

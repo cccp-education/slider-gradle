@@ -50,4 +50,32 @@ class GradleWiringFunctionalTest {
 
         assertThat(output).contains("asciidoctorRevealJs")
     }
+
+    @Test
+    fun `plugin application does not scaffold and initSlides creates the files`() {
+        writeBuildFile()
+
+        GradleRunner
+            .create()
+            .withProjectDir(projectDir)
+            .withPluginClasspath()
+            .withArguments("tasks", "--quiet")
+            .forwardOutput()
+            .build()
+
+        assertThat(projectDir.resolve("slides")).doesNotExist()
+        assertThat(projectDir.resolve("slides-context.yml")).doesNotExist()
+
+        GradleRunner
+            .create()
+            .withProjectDir(projectDir)
+            .withPluginClasspath()
+            .withArguments("initSlides", "--quiet")
+            .forwardOutput()
+            .build()
+
+        assertThat(projectDir.resolve("slides/misc").isDirectory).isTrue()
+        assertThat(projectDir.resolve("slides-context.yml")).exists()
+        assertThat(projectDir.resolve("slides/misc/example-deck-context.yml")).exists()
+    }
 }

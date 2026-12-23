@@ -1,6 +1,8 @@
 package slider.scaffold
 
 import org.assertj.core.api.Assertions.assertThat
+import org.gradle.api.Task
+import org.gradle.api.internal.TaskInternal
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
@@ -44,5 +46,28 @@ class SliderScaffoldRegistrarTest {
         SliderScaffoldRegistrar.scaffoldSlidesIfAbsent(project)
         assertThat(File(dir, "slides")).exists()
         assertThat(File(dir, "slides/misc").isDirectory).isTrue()
+    }
+
+    @Test
+    fun `initSlides task is registered and scaffolds only when executed`(
+        @TempDir dir: File,
+    ) {
+        val project = project(dir)
+        SliderScaffoldRegistrar.registerInitSlidesTask(project)
+
+        val task = project.tasks.getByName("initSlides")
+        assertThat(File(dir, "slides")).doesNotExist()
+        assertThat(File(dir, "slides-context.yml")).doesNotExist()
+        assertThat(File(dir, "slides/misc/example-deck-context.yml")).doesNotExist()
+
+        executeActions(task)
+
+        assertThat(File(dir, "slides/misc").isDirectory).isTrue()
+        assertThat(File(dir, "slides-context.yml")).exists()
+        assertThat(File(dir, "slides/misc/example-deck-context.yml")).exists()
+    }
+
+    private fun executeActions(task: Task) {
+        (task as TaskInternal).actions.forEach { it.execute(task) }
     }
 }
