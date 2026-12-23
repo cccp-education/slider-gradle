@@ -36,6 +36,20 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      # SLD-E2E-1 — cache the Playwright Chromium build matching the pinned
+      # version and generate LTR + RTL fixtures so the three browser suites
+      # are active (no assumeTrue skip).
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v6
+        with:
+          path: /ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('slider-plugin/gradle/libs.versions.toml') }}
+
+      - name: Prepare Playwright fixtures
+        run: ci/playwright-fixtures.sh
+        env:
+          CI: "true"
+
       # GBL-013 US-5 — the runtime image provides JDK 25; `ci/run.sh test`
       # runs unit tests and the ktlint gate in the same daemon.
       - name: Run unit tests and lint
@@ -258,6 +272,19 @@ jobs:
       # pre-pull done by the BDD `core` job.
       - name: Pre-pull pgvector image
         run: docker pull pgvector/pgvector:pg17
+
+      # SLD-E2E-1 — the coverage gate runs the unit suite (real browser suites
+      # included): same fixtures + Chromium setup as the unit job.
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v6
+        with:
+          path: /ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('slider-plugin/gradle/libs.versions.toml') }}
+
+      - name: Prepare Playwright fixtures
+        run: ci/playwright-fixtures.sh
+        env:
+          CI: "true"
 
       - name: Run coverage gate
         run: ./gradlew koverThresholdCheck --no-daemon --console=plain

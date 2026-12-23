@@ -27,8 +27,20 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      # SLD-E2E-1 — real Chromium + LTR/RTL fixtures so the browser suites run.
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v6
+        with:
+          path: /ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('slider-plugin/gradle/libs.versions.toml') }}
+
+      - name: Prepare Playwright fixtures
+        run: ci/playwright-fixtures.sh
+        env:
+          CI: "true"
+
       # GBL-013 US-5 — the runtime image provides JDK 25; `ci/run.sh fast`
-      # runs the unit tests (Playwright visual tests self-skip without fixtures).
+      # runs the unit tests including the real Playwright browser suites.
       - name: Run fast tests (unit)
         run: ci/run.sh fast
         env:
