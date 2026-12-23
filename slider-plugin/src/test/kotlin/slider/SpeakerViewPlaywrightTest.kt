@@ -51,22 +51,32 @@ class SpeakerViewPlaywrightTest {
 
             val popup = popupFuture.get(15, TimeUnit.SECONDS)
             popup.waitForLoadState()
-            popup.waitForFunction(
-                """() => {
-                    const el = document.querySelector('.speaker-controls-notes .value');
-                    return !!el && (el.textContent || '').includes('Welcome to this capsule feed pipeline demonstration.');
-                }""",
-                null,
-                Page.WaitForFunctionOptions().setTimeout(10_000.0),
-            )
+            var state = ""
+            val deadline = System.currentTimeMillis() + 10_000
+            while (System.currentTimeMillis() < deadline) {
+                state =
+                    popup.evaluate(
+                        """() => {
+                            const notes = document.querySelector('.speaker-controls-notes');
+                            const value = document.querySelector('.speaker-controls-notes .value');
+                            const status = document.querySelector('#connection-status');
+                            return JSON.stringify({
+                                title: document.title,
+                                notes: value ? value.textContent : null,
+                                notesClass: notes ? notes.className : null,
+                                status: status ? status.textContent : null,
+                                statusDisplay: status ? status.style.display : null,
+                                origin: window.location.origin,
+                                openerOrigin: window.opener ? window.opener.location.origin : null
+                            });
+                        }""",
+                    ) as String
+                if (state.contains("Welcome to this capsule feed pipeline demonstration.")) break
+                Thread.sleep(250)
+            }
 
+            assertThat(state).contains("Welcome to this capsule feed pipeline demonstration.")
             assertThat(popup.title()).contains("Speaker View")
-            val notes =
-                popup.evalOnSelector(
-                    ".speaker-controls-notes .value",
-                    "el => el.textContent",
-                ) as String
-            assertThat(notes).contains("Welcome to this capsule feed pipeline demonstration.")
             assertThat(popup.content()).contains("speaker-controls-notes")
         }
     }
