@@ -8,6 +8,7 @@
   `-Pdeck.deployRepo/Branch/Username` ; cible par défaut `pages-content/slides`.
 * Déploiement réel : backup `backup/pre-s125`, `main` `23ecb8b4` (81 decks +
   homepage), live vérifié `https://pages-content.github.io/slides/`.
+* CI `Full Tests` **`51321666303`** verte (13/13 jobs, commit `8e3cce3`).
 * Rapport `.agents/sessions/125-dashboard-homepage-deploy-pages-content.adoc`.
 
 == Session 124 (2026-12-23) — SLD-PRODUCT-MATURITY bouclage e2e ✅ TERMINÉ (hors Pages)

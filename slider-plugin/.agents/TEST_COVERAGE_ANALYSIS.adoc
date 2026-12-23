@@ -3,7 +3,8 @@
 _Statut session 125_ : `DashboardHtmlRendererTest` (4 UT : cartes triées,
 état vide, échappement HTML, singulier) ; `RevealJsTaskExecutionTest`
 (dashboard généré + template custom) ; `SlidePublisherTest` (surcharge cible
-par propriétés) ; CI `Full Tests` à relancer après push.
+par propriétés) ; CI `Full Tests` **`51321666303`** verte (13/13 jobs,
+`Coverage gate` verte).
 
 _Statut session 124_ : `RevealTaskSeamTest` +1 UT (copie des thèmes,
 `talaria.css` préservé), `PlaywrightTaskRegistrarTest` aligné

@@ -47,4 +47,7 @@ présentations, et brancher la cible de déploiement
 * `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS.
 * Root : `generateDashboard` → `81 presentations`, `index.html` sans CDN.
 * Déploiement : `deploySlides: published to https://github.com/pages-content/slides.git (main)`.
-* CI `Full Tests` à relancer après push (commit de clôture).
+* Live : Pages `status=built`, homepage « 81 presentations ».
+* CI `Full Tests` **`51321666303`** (commit `8e3cce3`) **VERTE** : 13/13 jobs
+  (dont `BDD · decomposition` après alignement du scénario scaffold,
+  `Coverage gate` et `Deliverable smoke`).
