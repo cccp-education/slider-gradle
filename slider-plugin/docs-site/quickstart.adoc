@@ -4,20 +4,50 @@
 
 * JDK 25 (toolchain Gradle)
 * Gradle 9.9.4 (wrapper recommandé)
+* Node.js / npx uniquement pour les tâches Playwright/preview (opt-in)
 * Pour `exportDeck` en PDF/PNG : Chromium installé pour Playwright
-  (`./gradlew installPlaywright` ou `npx playwright install chromium`)
+  (`./gradlew installPlaywright` avec le plugin Node opt-in, ou
+  `npx playwright install chromium`)
 
 == 2. Appliquer le plugin
 
 [source,kotlin]
 ----
 plugins {
-    id("education.cccp.slider") version "0.0.25"
+    id("education.cccp.slider") version "0.0.27"
+    // Node/Playwright opt-in (décommentez pour serveSlides / previewDeck /
+    // installPlaywright / visualTest) :
+    // id("com.github.node-gradle.node")
 }
 ----
 
-Au premier lancement, le plugin crée `slides/`, `slides-context.yml` et
-`slides/misc/example-deck-context.yml` s'ils sont absents.
+Le plugin n'écrit **aucun fichier** à l'application (`apply`). Le scaffold est
+une tâche explicite :
+
+[source,bash]
+----
+./gradlew initSlides
+----
+
+Elle crée `slides/`, `slides-context.yml` et
+`slides/misc/example-deck-context.yml` s'ils sont absents, sans jamais écraser
+le contenu existant.
+
+== 2 bis. Configurer le DSL (optionnel)
+
+[source,kotlin]
+----
+slider {
+    configPath = file("slides-context.yml").absolutePath // optionnel
+    language = "fr"
+    supportedLanguages = "fr,en,ar"
+    dashboard = false            // hub opt-in (défaut false)
+    endpointUrl = ""             // défaut neutre
+}
+----
+
+Cascade : CLI / `gradle.properties` > DSL > YAML > défaut. Un YAML configuré
+mais absent ou malformé échoue explicitement (fail-fast).
 
 == 3. Écrire un deck
 
@@ -43,9 +73,9 @@ Notes d'orateur invisibles pendant la présentation.
 
 [source,bash]
 ----
-./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs
-./gradlew previewDeck             # rend puis sert le HTML en local
-./gradlew serveSlides             # sert le HTML déjà rendu (npx serve)
+./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs (incrémental par deck)
+./gradlew previewDeck             # rend puis sert le HTML (plugin Node opt-in requis)
+./gradlew serveSlides             # sert le HTML déjà rendu (plugin Node opt-in requis)
 ----
 
 Mode « watch » : dans un second terminal, relancez la compilation en continu :

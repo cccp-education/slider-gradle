@@ -68,9 +68,10 @@ slider {
 ----
 
 Les clés legacy `deck.deployRepo`, `deck.deployBranch`, `deck.deployUsername`,
-`deck.dashboard` restent acceptées. Le token est lu dans `GITHUB_TOKEN` ou
-`GH_TOKEN` (jamais journalisé) avec repli sur les credentials de
-`slides-context.yml`.
+`deck.dashboard` restent acceptées. Le token est lu **uniquement** dans
+l'environnement : `GITHUB_TOKEN`, repli `GH_TOKEN` (jamais journalisé, jamais
+lu dans le YAML). Un token absent ou blanc fait échouer `deploySlides`
+explicitement.
 
 `deploySlides` pousse l'arbre rendu complet (HTML, `slides.json`, `index.html`,
 `reveal.js/`, `images/`, thèmes) vers la branche cible ; en mode sans hub,

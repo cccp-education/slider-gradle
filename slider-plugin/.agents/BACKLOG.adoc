@@ -247,7 +247,7 @@ aucune publication dans le cadrage.
 
 | `SLD-HARDENING` | P0 | 9 | Bugs bloquants : deploy fail-loud, secrets env-only, DSL réel, endpoint-url, config fail-fast | ✅ TERMINÉ (S-131..S-135)
 | `SLD-BUILD-CONTRACT` | P1 | 13 | Architecture Gradle : lazy/typed/cacheable, incrémental, Node opt-in, version dérivée, hygiène | ✅ TERMINÉ (S-136..S-141)
-| `SLD-DOCS-CONTINUITY` | P1 | 8 | Vérité documentaire : README/docs-site/traductions/métadonnées/CHANGELOG | 🟡 EN COURS (1/4 — S-142)
+| `SLD-DOCS-CONTINUITY` | P1 | 8 | Vérité documentaire : README/docs-site/traductions/métadonnées/CHANGELOG | 🟡 EN COURS (2/4 — S-142/S-143)
 | `SLD-E2E-CI` | P1 | 10 | Preuves réelles en CI : Playwright, speaker view, export, matrice compat | 🟡 À FAIRE
 | `SLD-LINT-AUTHOR` | P1 | 6 | Lint d'auteur : `lintDeck`, a11y/contraste, rapport JSON | 🟡 À FAIRE
 | `SLD-DEVLOOP` | P2 | 13 | Killer DX : `sliderDev` hot reload, `initDeck`, extension VS Code | 🟡 À FAIRE
@@ -289,14 +289,14 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 | SLD-BUILD-6 | Hygiène dépôt : retirer backups `.bak`/`.backup`, `.disabled`, `prompt.adoc`, purger `gradle.properties` | 1 | ✅ TERMINÉ (S-141)
 |===
 
-== 🟡 EPIC SLD-DOCS-CONTINUITY — vérité documentaire (P1) — issu de S-130 — 1/4 US (S-142)
+== 🟡 EPIC SLD-DOCS-CONTINUITY — vérité documentaire (P1) — issu de S-130 — 2/4 US (S-142/S-143)
 
 [cols="1,4,1,1", options="header"]
 |===
 | US | Livrable | Pts | Statut
 
 | SLD-DOCS-1 | README + README plugin réécrits sur `0.0.27+` (kernel `0.1.7`, codebase `0.0.19`, dashboard opt-in, DSL réel) | 2 | ✅ TERMINÉ (S-142)
-| SLD-DOCS-2 | docs-site synchronisé (quickstart, tâches, index.html régénéré) + 10 traductions README alignées | 2 | 🟡 À FAIRE
+| SLD-DOCS-2 | docs-site synchronisé (quickstart, tâches, index.html régénéré) + 10 traductions README alignées | 2 | ✅ TERMINÉ (S-143)
 | SLD-DOCS-3 | Déploiement du docs-site (Pages ou CI) + lien vers la démo publique `pages-content/slides` | 2 | 🟡 À FAIRE
 | SLD-DOCS-4 | Métadonnées plugin à jour (22 langues, tags `mistral-ai`, description) + CHANGELOG/release notes | 2 | 🟡 À FAIRE
 |===

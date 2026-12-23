@@ -1,4 +1,17 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 143 — SLD-DOCS-2 : docs-site synchronisé + traductions README alignées (2026-12-23)
+
+* `docs-site` : quickstart (`0.0.27`, `initSlides`, DSL/cascade, fail-fast, Node
+  opt-in, incrémental), tasks (`initSlides`, `listThemes`, `generateRevealUiMessages`,
+  opt-ins, dashboard opt-in, deploy fail-loud env-only), dashboard (suppression
+  du repli YAML token) ; `index.html` régénéré Asciidoctor (0 warning).
+* 18 traductions (9 consommateurs + 9 plugin) réécrites sur `rev 0.0.27`
+  (versions/toolchain/kernel/codebase/contrats/liens).
+* Session documentaire : aucun code, aucun test, aucune CI, aucune publication.
+* Rapport `.agents/sessions/143-sld-docs-2-docs-site-translations.adoc`.
+* **Prochaine session : S-144 — SLD-DOCS-3** (déploiement du docs-site + lien
+  vers la démo publique `pages-content/slides`).
+
 == Session 142 — SLD-DOCS-1 : README + README plugin réalignés `0.0.27+` (2026-12-23)
 
 * `README.md` racine réécrit (guide consommateur) : `0.0.27`, kernel `0.1.7`,

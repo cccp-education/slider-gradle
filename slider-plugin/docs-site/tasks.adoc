@@ -6,17 +6,23 @@
 |===
 | Tâche | Rôle
 
+| `initSlides` | Scaffold explicite de `slides/`, `slides-context.yml` et
+  `example-deck-context.yml` (jamais exécuté à `apply`).
 | `asciidoctorRevealJs` | Rend `slides/misc/*.adoc` en HTML Reveal.js dans
-  `build/docs/asciidocRevealJs` (converter et runtime Reveal.js embarqués).
-| `generateDashboard` | Écrit `slides.json` et génère la page d'accueil
-  `index.html` (toutes les présentations, recherche intégrée) ; template
+  `build/docs/asciidocRevealJs` (converter et runtime Reveal.js embarqués,
+  **incrémental par deck** ; ne dépend plus de `cleanBuild`).
+| `generateDashboard` | Tâche typée cacheable : écrit `slides.json` et génère
+  `index.html` si `dashboard=true` (opt-in, défaut `false`) ; template
   personnalisé via `-Pdeck.dashboardTemplate=<fichier>`.
-| `cleanBuild` | Supprime les artefacts de présentation générés.
+| `cleanBuild` | Supprime les artefacts de présentation générés (tâche explicite, hors chemin nominal).
 | `generateDeck` / `generateDeckPipeline` | Génération de contenu assistée
   LLM/RAG (selon le contexte de deck et les providers configurés).
 | `proposeDeckContext` | Propose un `deck-context.yml` depuis un sujet.
 | `reindexRag` | Reconstruit l'index d'embeddings RAG.
 | `exportDeck` | Exporte HTML/PDF/PNG vers `build/slider/export`.
+| `listThemes` | Catalogue les thèmes (`slides/themes/*.css` + `talaria`) dans
+  `build/slider/themes.json`.
+| `generateRevealUiMessages` | Génère les `messages_<lang>.js` Reveal.js (sous-ensemble via `supportedLanguages`).
 |===
 
 == Traduction et variantes
@@ -57,9 +63,18 @@
 |===
 | Tâche | Rôle
 
-| `deploySlides` | Déploie les slides vers le dépôt Git configuré.
-| `serveSlides` | Sert le rendu localement via `npx serve`.
-| `previewDeck` | Alias : rend puis sert (`serveSlides`) ; watch via `asciidoctorRevealJs --continuous`.
-| `installPlaywright` | Installe Chromium pour Playwright.
+| `deploySlides` | Déploie les slides vers le dépôt Git configuré. Token **env-only** (`GITHUB_TOKEN` puis `GH_TOKEN`) ; échec bruyant (`GradleException`) sur toute erreur ; aucun `password` dans le YAML.
+| `serveSlides` | Sert le rendu localement via `npx serve` — **opt-in** : appliquer `com.github.node-gradle.node`.
+| `previewDeck` | Rend puis sert (`serveSlides`) — même opt-in Node ; watch via `asciidoctorRevealJs --continuous`.
+| `installPlaywright` | Installe Chromium pour Playwright — opt-in Node.
 | `scaffoldVscode` | Génère `.vscode/tasks.json`, snippets et extensions.
+| `reportTests` / `reportFunctionalTests` | Ouvre les rapports HTML dans Firefox — opt-in `-Pslider.reportTasks=true`.
 |===
+
+== Configuration (cascade)
+
+CLI / `gradle.properties` > DSL `slider {}` > YAML > défaut :
+`managed_config_path` (ou `slider { configPath }`), `language`,
+`supportedLanguages`, `slider.dashboard` (legacy `deck.dashboard`, défaut
+`false`), `slider.deploy.repo|branch|username` (legacy `deck.deploy*`),
+`slider.endpointUrl` (défaut vide neutre), `slider.reportTasks`.

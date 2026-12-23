@@ -1,0 +1,47 @@
+= Session 143 — SLD-DOCS-2 : docs-site synchronisé + traductions README alignées
+:session: 143
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: docs / continuity (P1)
+:us: SLD-DOCS-2
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-12 du cadrage S-130)
+
+`docs-site/` annonçait encore `0.0.25`, un scaffold automatique à `apply`,
+`previewDeck`/`serveSlides` sans opt-in Node, un repli YAML pour le token de
+déploiement et ne listait pas `initSlides`/`listThemes`/opt-ins. Les 18
+traductions README (9 consommateurs + 9 plugin) étaient figées en `rev 0.0.9`
+(fausses versions, toolchain, codebase `0.0.5`, ancienne arborescence).
+
+== Livré
+
+* `slider-plugin/docs-site/` :
+  * `quickstart.adoc` — `0.0.27`, `initSlides` explicite, DSL/cascade, fail-fast,
+    Node/Playwright opt-in, rendu incrémental par deck ;
+  * `tasks.adoc` — ajout `initSlides`, `listThemes`, `generateRevealUiMessages`,
+    opt-ins (`Node`, `reportTasks`), `cleanBuild` hors chemin nominal, dashboard
+    opt-in, déploiement fail-loud env-only, tableau cascade ;
+  * `dashboard.adoc` — suppression du « repli credentials YAML », token
+    strictement env-only (`GITHUB_TOKEN` puis `GH_TOKEN`).
+  * `index.html` régénéré via Asciidoctor (rendu 0 ERROR/WARNING).
+* Traductions alignées (9 langues × 2 familles) :
+  * `README.consommateurs/README.{fr,es,pt,ru,zh,hi,bn,ar,ur}.md` réécrits sur
+    `rev 0.0.27` (version, toolchain, kernel `0.1.7`, codebase `0.0.19`,
+    `initSlides`, cascade, secrets env-only, fail-loud/fail-fast, dashboard
+    opt-in, Node opt-in, tâches principales, liens corrigés) ;
+  * `slider-plugin/README.plugin/README.{fr,es,pt,ru,zh,hi,bn,ar,ur}.md`
+    réécrits sur `rev 0.0.27` (internes : contrats runtime clés, conventions
+    `0.0.55`, version dérivée + garde, opt-ins, liens).
+
+== Preuves (documentation seule)
+
+* Aucun code Kotlin modifié ; zéro test local, zéro publication, zéro secret.
+* `asciidoctor -o slider-plugin/docs-site/index.html slider-plugin/docs-site/index.adoc`
+  exécuté (0 message d'erreur/avertissement) ; `index.html` 67 Ko.
+* CI non déclenchée (session documentaire).
+
+== Suite
+
+* **SLD-DOCS-3** : déploiement du docs-site (Pages ou CI) + lien vers la démo
+  publique `pages-content/slides`.

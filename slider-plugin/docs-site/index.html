@@ -446,6 +446,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <ul class="sectlevel2">
 <li><a href="#_1_prérequis">1. Prérequis</a></li>
 <li><a href="#_2_appliquer_le_plugin">2. Appliquer le plugin</a></li>
+<li><a href="#_2_bis_configurer_le_dsl_optionnel">2 bis. Configurer le DSL (optionnel)</a></li>
 <li><a href="#_3_écrire_un_deck">3. Écrire un deck</a></li>
 <li><a href="#_4_rendre_et_prévisualiser">4. Rendre et prévisualiser</a></li>
 <li><a href="#_5_vérifier_la_qualité">5. Vérifier la qualité</a></li>
@@ -464,6 +465,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_traduction_et_variantes">Traduction et variantes</a></li>
 <li><a href="#_vérification">Vérification</a></li>
 <li><a href="#_publication_et_dx">Publication et DX</a></li>
+<li><a href="#_configuration_cascade">Configuration (cascade)</a></li>
 </ul>
 </li>
 <li><a href="#export">Export HTML / PDF / PNG</a>
@@ -568,8 +570,12 @@ vers les boroughs <code>document</code> (handout) et <code>capsule</code> (vidé
 <p>Gradle 9.9.4 (wrapper recommandé)</p>
 </li>
 <li>
+<p>Node.js / npx uniquement pour les tâches Playwright/preview (opt-in)</p>
+</li>
+<li>
 <p>Pour <code>exportDeck</code> en PDF/PNG : Chromium installé pour Playwright
-(<code>./gradlew installPlaywright</code> ou <code>npx playwright install chromium</code>)</p>
+(<code>./gradlew installPlaywright</code> avec le plugin Node opt-in, ou
+<code>npx playwright install chromium</code>)</p>
 </li>
 </ul>
 </div>
@@ -579,13 +585,44 @@ vers les boroughs <code>document</code> (handout) et <code>capsule</code> (vidé
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-kotlin" data-lang="kotlin">plugins {
-    id("education.cccp.slider") version "0.0.25"
+    id("education.cccp.slider") version "0.0.27"
+    // Node/Playwright opt-in (décommentez pour serveSlides / previewDeck /
+    // installPlaywright / visualTest) :
+    // id("com.github.node-gradle.node")
 }</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Au premier lancement, le plugin crée <code>slides/</code>, <code>slides-context.yml</code> et
-<code>slides/misc/example-deck-context.yml</code> s&#8217;ils sont absents.</p>
+<p>Le plugin n&#8217;écrit <strong>aucun fichier</strong> à l&#8217;application (<code>apply</code>). Le scaffold est
+une tâche explicite :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew initSlides</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Elle crée <code>slides/</code>, <code>slides-context.yml</code> et
+<code>slides/misc/example-deck-context.yml</code> s&#8217;ils sont absents, sans jamais écraser
+le contenu existant.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_2_bis_configurer_le_dsl_optionnel">2 bis. Configurer le DSL (optionnel)</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-kotlin" data-lang="kotlin">slider {
+    configPath = file("slides-context.yml").absolutePath // optionnel
+    language = "fr"
+    supportedLanguages = "fr,en,ar"
+    dashboard = false            // hub opt-in (défaut false)
+    endpointUrl = ""             // défaut neutre
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Cascade : CLI / <code>gradle.properties</code> &gt; DSL &gt; YAML &gt; défaut. Un YAML configuré
+mais absent ou malformé échoue explicitement (fail-fast).</p>
 </div>
 </div>
 <div class="sect2">
@@ -614,9 +651,9 @@ Notes d'orateur invisibles pendant la présentation.
 <h3 id="_4_rendre_et_prévisualiser">4. Rendre et prévisualiser</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs
-./gradlew previewDeck             # rend puis sert le HTML en local
-./gradlew serveSlides             # sert le HTML déjà rendu (npx serve)</code></pre>
+<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs (incrémental par deck)
+./gradlew previewDeck             # rend puis sert le HTML (plugin Node opt-in requis)
+./gradlew serveSlides             # sert le HTML déjà rendu (plugin Node opt-in requis)</code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -742,9 +779,10 @@ DSL :</p>
 </div>
 <div class="paragraph">
 <p>Les clés legacy <code>deck.deployRepo</code>, <code>deck.deployBranch</code>, <code>deck.deployUsername</code>,
-<code>deck.dashboard</code> restent acceptées. Le token est lu dans <code>GITHUB_TOKEN</code> ou
-<code>GH_TOKEN</code> (jamais journalisé) avec repli sur les credentials de
-<code>slides-context.yml</code>.</p>
+<code>deck.dashboard</code> restent acceptées. Le token est lu <strong>uniquement</strong> dans
+l&#8217;environnement : <code>GITHUB_TOKEN</code>, repli <code>GH_TOKEN</code> (jamais journalisé, jamais
+lu dans le YAML). Un token absent ou blanc fait échouer <code>deploySlides</code>
+explicitement.</p>
 </div>
 <div class="paragraph">
 <p><code>deploySlides</code> pousse l&#8217;arbre rendu complet (HTML, <code>slides.json</code>, <code>index.html</code>,
@@ -772,19 +810,25 @@ DSL :</p>
 </thead>
 <tbody>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>initSlides</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scaffold explicite de <code>slides/</code>, <code>slides-context.yml</code> et
+  <code>example-deck-context.yml</code> (jamais exécuté à <code>apply</code>).</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>asciidoctorRevealJs</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Rend <code>slides/misc/*.adoc</code> en HTML Reveal.js dans
-  <code>build/docs/asciidocRevealJs</code> (converter et runtime Reveal.js embarqués).</p></td>
+  <code>build/docs/asciidocRevealJs</code> (converter et runtime Reveal.js embarqués,
+  <strong>incrémental par deck</strong> ; ne dépend plus de <code>cleanBuild</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>generateDashboard</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Écrit <code>slides.json</code> et génère la page d&#8217;accueil
-  <code>index.html</code> (toutes les présentations, recherche intégrée) ; template
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tâche typée cacheable : écrit <code>slides.json</code> et génère
+  <code>index.html</code> si <code>dashboard=true</code> (opt-in, défaut <code>false</code>) ; template
   personnalisé via <code>-Pdeck.dashboardTemplate=&lt;fichier&gt;</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>cleanBuild</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Supprime les artefacts de présentation générés.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Supprime les artefacts de présentation générés (tâche explicite, hors chemin nominal).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>generateDeck</code> / <code>generateDeckPipeline</code></p></td>
@@ -802,6 +846,15 @@ DSL :</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>exportDeck</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Exporte HTML/PDF/PNG vers <code>build/slider/export</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>listThemes</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Catalogue les thèmes (<code>slides/themes/*.css</code> + <code>talaria</code>) dans
+  <code>build/slider/themes.json</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>generateRevealUiMessages</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Génère les <code>messages_&lt;lang&gt;.js</code> Reveal.js (sous-ensemble via <code>supportedLanguages</code>).</p></td>
 </tr>
 </tbody>
 </table>
@@ -896,26 +949,40 @@ DSL :</p>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>deploySlides</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Déploie les slides vers le dépôt Git configuré.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Déploie les slides vers le dépôt Git configuré. Token <strong>env-only</strong> (<code>GITHUB_TOKEN</code> puis <code>GH_TOKEN</code>) ; échec bruyant (<code>GradleException</code>) sur toute erreur ; aucun <code>password</code> dans le YAML.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>serveSlides</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Sert le rendu localement via <code>npx serve</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sert le rendu localement via <code>npx serve</code> — <strong>opt-in</strong> : appliquer <code>com.github.node-gradle.node</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>previewDeck</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Alias : rend puis sert (<code>serveSlides</code>) ; watch via <code>asciidoctorRevealJs --continuous</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rend puis sert (<code>serveSlides</code>) — même opt-in Node ; watch via <code>asciidoctorRevealJs --continuous</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>installPlaywright</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Installe Chromium pour Playwright.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Installe Chromium pour Playwright — opt-in Node.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>scaffoldVscode</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Génère <code>.vscode/tasks.json</code>, snippets et extensions.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reportTests</code> / <code>reportFunctionalTests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre les rapports HTML dans Firefox — opt-in <code>-Pslider.reportTasks=true</code>.</p></td>
+</tr>
 </tbody>
 </table>
+</div>
+<div class="sect2">
+<h3 id="_configuration_cascade">Configuration (cascade)</h3>
+<div class="paragraph">
+<p>CLI / <code>gradle.properties</code> &gt; DSL <code>slider {}</code> &gt; YAML &gt; défaut :
+<code>managed_config_path</code> (ou <code>slider { configPath }</code>), <code>language</code>,
+<code>supportedLanguages</code>, <code>slider.dashboard</code> (legacy <code>deck.dashboard</code>, défaut
+<code>false</code>), <code>slider.deploy.repo|branch|username</code> (legacy <code>deck.deploy*</code>),
+<code>slider.endpointUrl</code> (défaut vide neutre), <code>slider.reportTasks</code>.</p>
+</div>
 </div>
 </div>
 </div>

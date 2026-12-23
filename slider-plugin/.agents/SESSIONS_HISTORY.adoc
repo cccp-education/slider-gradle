@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 143 (2026-12-23) — SLD-DOCS-2 : docs-site + traductions README ✅ TERMINÉ (US 2/4 P1 DOCS)
+
+* docs-site synchronisé (quickstart/tasks/dashboard) + `index.html` régénéré ;
+  18 traductions README/README.plugin réécrites sur `rev 0.0.27`.
+* Session documentaire ; zéro code/test/publication.
+* Rapport `.agents/sessions/143-sld-docs-2-docs-site-translations.adoc`.
+
 == Session 142 (2026-12-23) — SLD-DOCS-1 : README + README plugin réalignés ✅ TERMINÉ (US 1/4 P1 DOCS)
 
 * Les deux README réécrits sur `0.0.27+` (kernel 0.1.7, codebase 0.0.19, DSL
