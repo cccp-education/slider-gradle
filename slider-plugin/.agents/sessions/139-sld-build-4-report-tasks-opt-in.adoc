@@ -33,6 +33,11 @@ Linux-only) et étaient enregistrées par défaut en dépendant de `check`.
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commit `ed9469d` ; CI `Full Tests` run **`51391235189`** (workflow_dispatch)
+  **VERTE 13/13**.
+
 == Suite
 
 * **SLD-BUILD-5** : version dérivée du catalogue + garde anti split-brain +
