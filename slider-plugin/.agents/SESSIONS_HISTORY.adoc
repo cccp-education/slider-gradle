@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 137 (2026-12-23) — SLD-BUILD-2 : Node/Playwright opt-in ✅ TERMINÉ (US 2/6 P1)
+
+* Plus de plugin Node ni de dépôts imposés par défaut ; tâches Playwright/Node
+  enregistrées uniquement si le consommateur applique le plugin Node (`withId`).
+* Tests unit/functional/BDD alignés ; zéro publication.
+* Rapport `.agents/sessions/137-sld-build-2-node-opt-in.adoc`.
+
 == Session 136 (2026-12-23) — SLD-BUILD-1 : scaffolding hors `apply` + `initSlides` lazily ✅ TERMINÉ (US 1/6 P1)
 
 * Tâche explicite `initSlides` (scaffolding à l'exécution seulement) ;

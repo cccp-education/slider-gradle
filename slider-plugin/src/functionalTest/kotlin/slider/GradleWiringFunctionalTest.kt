@@ -49,6 +49,8 @@ class GradleWiringFunctionalTest {
                 .output
 
         assertThat(output).contains("asciidoctorRevealJs")
+        assertThat(output).doesNotContain("serveSlides")
+        assertThat(output).doesNotContain("installPlaywright")
     }
 
     @Test

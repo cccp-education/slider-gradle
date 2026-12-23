@@ -25,12 +25,12 @@ class GradleWiringTest {
     }
 
     @Test
-    fun `slider wiring registrar declares the default repositories`() {
+    fun `slider wiring registrar declares no default repositories`() {
         val project = ProjectBuilder.builder().build()
 
         SliderWiringRegistrar.configureRepositories(project)
 
-        assertThat(project.repositories.map { it.name }).contains("MavenRepo")
+        assertThat(project.repositories).isEmpty()
     }
 
     @Test

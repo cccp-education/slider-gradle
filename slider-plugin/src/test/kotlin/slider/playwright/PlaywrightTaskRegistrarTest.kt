@@ -14,6 +14,35 @@ class PlaywrightTaskRegistrarTest {
         }
 
     @Test
+    fun `registers no node task when the node plugin is not applied`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+
+        PlaywrightTaskRegistrar.register(project)
+
+        assertThat(project.tasks.findByName("serveSlides")).isNull()
+        assertThat(project.tasks.findByName("previewDeck")).isNull()
+        assertThat(project.tasks.findByName("installPlaywright")).isNull()
+        assertThat(project.tasks.findByName("visualTest")).isNull()
+    }
+
+    @Test
+    fun `registers node tasks when the node plugin is applied after registration`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+
+        PlaywrightTaskRegistrar.register(project)
+        project.plugins.apply("com.github.node-gradle.node")
+
+        assertThat(project.tasks.findByName("serveSlides")).isNotNull()
+        assertThat(project.tasks.findByName("previewDeck")).isNotNull()
+        assertThat(project.tasks.findByName("installPlaywright")).isNotNull()
+        assertThat(project.tasks.findByName("visualTest")).isNotNull()
+    }
+
+    @Test
     fun `registers serve install and visual test tasks`(
         @TempDir dir: File,
     ) {

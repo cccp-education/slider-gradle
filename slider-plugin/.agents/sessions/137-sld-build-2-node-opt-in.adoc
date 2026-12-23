@@ -1,0 +1,52 @@
+= Session 137 — SLD-BUILD-2 : Node/Playwright strictement opt-in
+:session: 137
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: refactor / build contract (P1)
+:us: SLD-BUILD-2
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-7 du cadrage S-130)
+
+Le plugin appliquait `com.github.node-gradle.node` et imposait deux dépôts
+(`plugins.gradle.org/m2` + Maven Central) à **tout** consommateur, même ceux
+qui ne rendent que des slides. Les tâches `serveSlides`/`previewDeck`/
+`installPlaywright`/`visualTest` dépendaient de ce plugin.
+
+== Livré
+
+* `SliderPlugin.apply` : suppression de `configureRepositories` et
+  `applyPlugins` — **aucun dépôt ni plugin Node imposé par défaut**.
+* `WiringSpec.DEFAULT` : vide (aucun dépôt, aucun plugin) — KDoc alignée.
+* `PlaywrightTaskRegistrar.register(project)` : enregistrement des tâches
+  Node/Playwright **uniquement si le consommateur opte pour le plugin Node**
+  (`com.github.node-gradle.node`) via `project.plugins.withId(...)` — fonctionne
+  quel que soit l'ordre d'application (Node avant ou après slider).
+  Constante `NODE_PLUGIN_ID`.
+* `SliderWiringRegistrar`/`GradleWiring` conservés comme utilitaires explicites
+  (plus appelés par `apply`).
+
+== Tests
+
+* `WiringSpecTest` : défaut = 0 dépôt, 0 plugin (plus de plugins portal ni
+  Maven Central imposés).
+* `GradleWiringTest` : `SliderWiringRegistrar.configureRepositories` ne déclare
+  aucun dépôt par défaut.
+* `PlaywrightTaskRegistrarTest` (+2) : aucune tâche Node sans plugin Node ;
+  tâches enregistrées si le plugin Node est appliqué **après** `register`.
+* `GradleWiringFunctionalTest` : `tasks --all` sans Node n'expose ni
+  `serveSlides` ni `installPlaywright`.
+* `TaskDescriptionsI18nFunctionalTest` : applique explicitement le plugin Node
+  (opt-in) pour lister les tâches Playwright.
+* `19_wiring_decomposition.feature` : scénarios par défaut alignés (0 dépôt,
+  0 plugin).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== Suite
+
+* **SLD-BUILD-3** : tâches typées cacheables + rendu incrémental par deck
+  (`generateDashboard` typée, `cleanBuild` hors chemin nominal).

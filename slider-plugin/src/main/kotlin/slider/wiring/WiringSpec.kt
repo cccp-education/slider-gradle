@@ -80,30 +80,17 @@ data class WiringSpec(
 ) {
     companion object {
         /**
-         * Default wiring used by [slider.SliderPlugin]:
+         * Default wiring: nothing is imposed on the consumer.
          *
-         * - 2 repositories: the Gradle Plugin Portal (node-gradle resolution)
-         *   and Maven Central.
-         * - 1 plugin: node-gradle (`NpxTask` for `serveSlides`,
-         *   `installPlaywright`, `visualTest`).
+         * Node/Playwright support is strictly opt-in — the consumer applies
+         * `com.github.node-gradle.node` itself (and declares its own
+         * repositories). The slider plugin no longer adds repositories or
+         * applies the Node plugin on its behalf.
          */
         val DEFAULT: WiringSpec =
             WiringSpec(
-                repositories =
-                    listOf(
-                        RepositorySpec(
-                            kind = RepositoryKind.MAVEN,
-                            url = "https://plugins.gradle.org/m2/",
-                        ),
-                        RepositorySpec(
-                            kind = RepositoryKind.MAVEN_CENTRAL,
-                            url = null,
-                        ),
-                    ),
-                plugins =
-                    listOf(
-                        PluginSpec("com.github.node-gradle.node"),
-                    ),
+                repositories = emptyList(),
+                plugins = emptyList(),
             )
     }
 }

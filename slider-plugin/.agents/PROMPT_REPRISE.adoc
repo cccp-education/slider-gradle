@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 137 — SLD-BUILD-2 : Node/Playwright opt-in (2026-12-23)
+
+* `SliderPlugin.apply` n'applique plus ni plugin Node ni dépôts (`configureRepositories`/
+  `applyPlugins` retirés du chemin d'apply) ; `WiringSpec.DEFAULT` vide.
+* `PlaywrightTaskRegistrar.register` enregistre `serveSlides`/`previewDeck`/
+  `installPlaywright`/`visualTest` seulement via `plugins.withId("com.github.node-gradle.node")`
+  (opt-in consommateur, avant ou après slider).
+* Tests alignés (`WiringSpecTest`, `GradleWiringTest`, `PlaywrightTaskRegistrarTest`,
+  `GradleWiringFunctionalTest`, `TaskDescriptionsI18nFunctionalTest`, BDD 19).
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; zéro publication.
+* Rapport `.agents/sessions/137-sld-build-2-node-opt-in.adoc`.
+* **Prochaine session : S-138 — SLD-BUILD-3** (tâches typées cacheables + rendu
+  incrémental par deck : `generateDashboard` typée, `cleanBuild` hors chemin nominal).
+
 == Session 136 — SLD-BUILD-1 : `initSlides` explicite, plus de scaffolding à `apply` (2026-12-23)
 
 * `SliderScaffoldRegistrar.registerInitSlidesTask` + `SliderTasks` : tâche
@@ -10,7 +24,9 @@
 * Tests : `SliderScaffoldRegistrarTest` (actions `initSlides`) +
   `GradleWiringFunctionalTest` TestKit (apply ne crée rien, `initSlides` crée
   `slides/`, `slides-context.yml`, `example-deck-context.yml`).
-* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; zéro publication.
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  **`51383531058`** verte (13/13) ; commits `70ad169`, `1cd1f53`, `58dbfa3`
+  (consommateur racine : `configPath` conditionnel + retrait property legacy).
 * Rapport `.agents/sessions/136-sld-build-1-init-slides-lazy.adoc`.
 * **Prochaine session : S-137 — SLD-BUILD-2** (Node/Playwright opt-in : plus de
   plugin Node ni de dépôts imposés par défaut).

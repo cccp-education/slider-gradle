@@ -37,23 +37,13 @@ Feature: Wiring domain decomposition (SLD-6.5)
 
   # WiringSpec DEFAULT -----------------------------------------------------------------------
 
-  Scenario: The default wiring spec declares two repositories
+  Scenario: The default wiring spec declares no repositories
     When the default wiring spec is built
-    Then the spec should declare 2 repositories
+    Then the spec should declare 0 repositories
 
-  Scenario: The default wiring spec targets the plugins portal first
+  Scenario: The default wiring spec declares no plugin
     When the default wiring spec is built
-    Then the first repository url should be "https://plugins.gradle.org/m2/"
-    And the first repository kind should be "MAVEN"
-
-  Scenario: The default wiring spec targets mavenCentral
-    When the default wiring spec is built
-    Then the spec should contain a "MAVEN_CENTRAL" repository
-
-  Scenario: The default wiring spec declares one plugin
-    When the default wiring spec is built
-    Then the spec should declare 1 plugin
-    And the first plugin id should be "com.github.node-gradle.node"
+    Then the spec should declare 0 plugin(s)
 
   Scenario: The default wiring spec declares no Ruby gem repository
     When the default wiring spec is built

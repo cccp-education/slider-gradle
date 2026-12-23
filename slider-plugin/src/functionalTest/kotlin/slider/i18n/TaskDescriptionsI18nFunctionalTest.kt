@@ -25,6 +25,7 @@ class TaskDescriptionsI18nFunctionalTest {
             plugins {
                 id("education.cccp.slider")
             }
+            apply(plugin = "com.github.node-gradle.node")
             """.trimIndent(),
         )
         testProjectDir.resolve("settings.gradle.kts").writeText(

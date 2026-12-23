@@ -41,6 +41,17 @@ incompatibles avec une configuration propre (CC/IP).
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commits `70ad169` (livrable), `1cd1f53` (consommateur racine : `configPath`
+  conditionnel au fichier présent), `58dbfa3` (retrait de la propriété legacy
+  `managed_config_path=slides-context.yml` de `gradle.properties` root).
+* Runs intermédiaires rouges sur `Deliverable smoke` (`generateDashboard` →
+  `Slides configuration file not found: …/slides-context.yml`) : le consommateur
+  racine dépendait du scaffold à `apply` pour créer le fichier gitignoré.
+  Corrigé côté consommateur (racine).
+* CI `Full Tests` run **`51383531058`** (workflow_dispatch) **VERTE 13/13**.
+
 == Suite
 
 * **SLD-BUILD-2** : Node/Playwright opt-in (plus de plugin Node ni de dépôts

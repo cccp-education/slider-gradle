@@ -85,27 +85,13 @@ class WiringSpecTest {
     // ---------------------------------------------------------------------------
 
     @Test
-    fun `the default wiring spec declares two repositories`() {
-        assertEquals(2, WiringSpec.DEFAULT.repositories.size)
+    fun `the default wiring spec declares no repositories`() {
+        assertEquals(0, WiringSpec.DEFAULT.repositories.size)
     }
 
     @Test
-    fun `the default wiring spec declares one plugin`() {
-        assertEquals(1, WiringSpec.DEFAULT.plugins.size)
-        assertEquals(listOf("com.github.node-gradle.node"), WiringSpec.DEFAULT.plugins.map { it.id })
-    }
-
-    @Test
-    fun `the default wiring spec targets the plugins gradle org maven repository first`() {
-        val first = WiringSpec.DEFAULT.repositories.first()
-        assertEquals(RepositoryKind.MAVEN, first.kind)
-        assertEquals("https://plugins.gradle.org/m2/", first.url)
-    }
-
-    @Test
-    fun `the default wiring spec targets mavenCentral without a url`() {
-        val mavenCentral = WiringSpec.DEFAULT.repositories.first { it.kind == RepositoryKind.MAVEN_CENTRAL }
-        assertNull(mavenCentral.url)
+    fun `the default wiring spec declares no plugin`() {
+        assertEquals(0, WiringSpec.DEFAULT.plugins.size)
     }
 
     @Test
