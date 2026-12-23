@@ -36,6 +36,10 @@ slider {
     configPath = "slides-context.yml"
         .run(::file)
         .absolutePath
+    dashboard.set(true)
+    deployRepo.set("https://github.com/pages-content/slides.git")
+    deployBranch.set("main")
+    deployUsername.set("cheroliv")
 }
 
 // ── Playwright visual test fixtures ──────────────────────────────────────────

@@ -67,8 +67,8 @@ Feature: Scaffold domain decomposition (SLD-6.1)
     And the push branch should be "main"
     And the push message should be "deploy slides"
     And the repo name should be "slides"
-    And the repo url should be "https://github.com/pages-content/slides.git"
-    And the credentials username should be "cheroliv"
+    And the repo url should be "https://github.com/your-org/your-slides-repo.git"
+    And the credentials username should be "your-username"
     And the credentials password should be "your-token"
 
   Scenario: The default SlidesConfiguration has placeholder AI provider keys

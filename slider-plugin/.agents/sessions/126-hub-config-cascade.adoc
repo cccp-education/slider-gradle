@@ -1,0 +1,47 @@
+= Session 126 — configuration du hub de présentations (cascade CLI / DSL / gradle.properties / YAML)
+:session: 126
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: configuration + correctif de cadrage
+
+== Décision pilote
+
+Une présentation générée ne doit pas être forcément servie dans le dépôt avec
+`index.html` concentrateur des autres présentations. L'activation du hub et la
+cible de déploiement doivent être **explicites** via argument CLI, DSL,
+`gradle.properties` ou YAML, selon la cascade de configuration habituelle.
+
+== Livré
+
+* `PluginConfigurationResolver` (pur) : cascade
+  **CLI / `gradle.properties` > DSL `slider {}` > YAML > défaut** ;
+  `parseBoolean`, `resolveBoolean`, `resolveString`.
+* `SliderExtension` : nouvelles propriétés `dashboard`, `deployRepo`,
+  `deployBranch`, `deployUsername` (sans convention pour laisser la cascade
+  s'appliquer).
+* `SlidesConfiguration.dashboard: Boolean?` (source YAML).
+* Clés canoniques `slider.dashboard`, `slider.deploy.repo`,
+  `slider.deploy.branch`, `slider.deploy.username` + alias legacy
+  `deck.deployRepo|Branch|Username`, `deck.dashboard`.
+* `generateDashboard` : **opt-in** (défaut `false`) ; désactivé → supprime
+  `index.html` / `slides.json` périmés et ne génère rien ; activé → écrit
+  `slides.json` + `index.html` autonome (template custom conservé).
+* `deploySlides` : CC-safe, passe `includeDashboard` ; en mode sans hub,
+  `index.html` et `slides.json` sont exclus du commit ; cible/branche/username
+  résolus par la cascade ; token `GITHUB_TOKEN`/`GH_TOKEN`.
+* `ScaffoldDefaults` : valeurs d'exemple génériques restaurées (la cible n'est
+  pas forcée par le plugin).
+* Projet racine : `build.gradle.kts` configure explicitement
+  `slider { dashboard.set(true); deployRepo.set("https://github.com/pages-content/slides.git");
+  deployBranch.set("main"); deployUsername.set("cheroliv") }`.
+* Docs : `dashboard.adoc` réécrit (cascade, opt-in, cible), `CHANGELOG.md`.
+
+== Preuves
+
+* `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS.
+* Dogfooding cascade : `generateDashboard` (DSL `dashboard=true`) → hub
+  généré ; `-Pslider.dashboard=false` → `index.html` + `slides.json` absents ;
+  rerun → restauré.
+* Tests : `PluginConfigurationResolverTest` (5 UT), `RevealJsTaskExecutionTest`
+  (défaut désactivé + activation), `SlidePublisherTest` (déploiement standalone
+  sans hub) ; CI `Full Tests` à confirmer après push.

@@ -23,14 +23,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     Java Playwright version.
   - Real Chromium dogfooding of `exportDeck` (HTML tree, PDF pages, PNG slides);
     generated `docs-site/index.html` and a manual docs workflow.
-- **Presentations home page**: `generateDashboard` now generates a
-  self-contained `index.html` (all decks, count, client-side filter, no CDN);
-  custom template via `-Pdeck.dashboardTemplate=<file>`.
-- **Deployment target**: default scaffold target is
-  `https://github.com/pages-content/slides.git`; `deploySlides` supports
-  `-Pdeck.deployRepo`, `-Pdeck.deployBranch`, `-Pdeck.deployUsername` and the
-  `GITHUB_TOKEN` / `GH_TOKEN` environment token, and is configuration-cache
-  safe.
+- **Presentations home page (opt-in)**: when `slider.dashboard` is enabled
+  (CLI `-Pslider.dashboard=true`, `gradle.properties`, DSL
+  `slider { dashboard.set(true) }` or YAML `dashboard: true`),
+  `generateDashboard` writes a self-contained `index.html` (all decks, count,
+  client-side filter, no CDN) + `slides.json`; custom template via
+  `-Pdeck.dashboardTemplate=<file>`. Default is `false` (standalone deck);
+  `deploySlides` then excludes the hub files.
+- **Deployment target cascade**: `slider.deploy.repo`, `slider.deploy.branch`,
+  `slider.deploy.username` (legacy `deck.deploy*` accepted) via CLI /
+  `gradle.properties` > DSL `slider {}` > YAML > scaffold placeholder;
+  `deploySlides` is configuration-cache safe and reads the token from
+  `GITHUB_TOKEN` / `GH_TOKEN` (never logged).
 - **Legacy decks**: all root decks conform to the slide budget
   (`auditDeckRender` 80 decks, 0 finding); nested `===` vertical headings open
   a new frame.

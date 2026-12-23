@@ -143,7 +143,42 @@ object RevealJsTaskRegistrar {
         project.tasks.register<DefaultTask>(TASK_DASHBOARD_SLIDES_BUILD) {
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.generateDashboard.description", lang)
+            val dashboardProperty =
+                slider.config.PluginConfigurationResolver.resolveString(
+                    project.findProperty(slider.config.PluginConfigurationResolver.DASHBOARD_PROPERTY)?.toString(),
+                    project.findProperty(slider.config.PluginConfigurationResolver.DASHBOARD_LEGACY_PROPERTY)?.toString(),
+                )
+            val dashboardDsl =
+                project.extensions
+                    .findByType(slider.extension.SliderExtension::class.java)
+                    ?.dashboard
+                    ?.orNull
+            val configPath = project.findProperty(slider.SliderConfig.CONFIG_PATH_KEY)?.toString().orEmpty()
             doLast {
+                val yamlDashboard =
+                    if (configPath.isBlank()) {
+                        null
+                    } else {
+                        slider.SliderConfig.readSlidesConfigurationFile { configPath }.dashboard
+                    }
+                val dashboardEnabled =
+                    slider.config.PluginConfigurationResolver.resolveBoolean(
+                        property = dashboardProperty,
+                        dsl = dashboardDsl,
+                        yaml = yamlDashboard,
+                        default = false,
+                    )
+                val output = outputDir.asFile()
+                output.mkdirs()
+                if (!dashboardEnabled) {
+                    output.resolve("index.html").delete()
+                    output.resolve("slides.json").delete()
+                    logger.lifecycle(
+                        "generateDashboard: disabled (enable with -Pslider.dashboard=true, " +
+                            "slider { dashboard = true } or slides-context.yml dashboard: true)",
+                    )
+                    return@doLast
+                }
                 // Log the source index.html content for traceability
                 sourceDir
                     .asFile()
@@ -154,11 +189,7 @@ object RevealJsTaskRegistrar {
                     ?.run { "index.html:\n$this" }
                     ?.run(logger::info)
 
-                val output = outputDir.asFile()
                 val slidesJsonFile = output.resolve("slides.json")
-
-                // Ensure the output directory exists before writing
-                output.mkdirs()
 
                 // Scan .adoc files via the domain scanner
                 val metas = SlideMetadataScanner.scan(sourceDir.asFile())

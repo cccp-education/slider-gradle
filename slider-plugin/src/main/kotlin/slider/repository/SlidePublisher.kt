@@ -30,7 +30,10 @@ object SlidePublisher {
      * safe): creates the clean temporary repo dir, copies slides, commits and
      * pushes, then cleans up.
      */
-    fun publish(request: SlideDeploymentRequest): SlidePublishResult {
+    fun publish(
+        request: SlideDeploymentRequest,
+        includeDashboard: Boolean = true,
+    ): SlidePublishResult {
         val repoResult = SlideDeployer.createRepoDir(request.repoDir)
         if (repoResult is RepoDirResult.Failure) {
             return SlidePublishResult.Failure("Cannot create repo dir: ${repoResult.error}")
@@ -40,6 +43,11 @@ object SlidePublisher {
         if (copyResult is CopyResult.Failure) {
             SlideDeployer.cleanupRepoDir(request)
             return SlidePublishResult.Failure("Cannot copy slides: ${copyResult.error}")
+        }
+
+        if (!includeDashboard) {
+            request.repoDir.resolve("index.html").delete()
+            request.repoDir.resolve("slides.json").delete()
         }
 
         val commitResult = JGitSlidePusher.initAndCommit(request)
@@ -89,7 +97,7 @@ object SlidePublisher {
                 password = envToken ?: pushConf.repo.credentials.password,
             )
 
-        when (val result = publish(request)) {
+        when (val result = publish(request, includeDashboard = conf.dashboard ?: true)) {
             is SlidePublishResult.Success -> Unit
             is SlidePublishResult.Failure -> project.logger.error(result.error)
         }

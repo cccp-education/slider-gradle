@@ -32,4 +32,20 @@ open class SliderExtension
 
         @Suppress("unused")
         val supportedLanguages: Property<String> = objects.property(String::class.java)
+
+        /**
+         * Generate and publish the presentations hub (`index.html` +
+         * `slides.json`). Defaults to false: a generated presentation is
+         * standalone unless the hub is explicitly enabled.
+         */
+        val dashboard: Property<Boolean> = objects.property(Boolean::class.java)
+
+        /** Optional deployment target repository (DSL source of the cascade). */
+        val deployRepo: Property<String> = objects.property(String::class.java)
+
+        /** Optional deployment branch (DSL source of the cascade). */
+        val deployBranch: Property<String> = objects.property(String::class.java)
+
+        /** Optional deployment username (DSL source of the cascade). */
+        val deployUsername: Property<String> = objects.property(String::class.java)
     }

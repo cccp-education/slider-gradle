@@ -112,4 +112,45 @@ class SlidePublisherTest {
         assertThat(File(remote, "refs/heads/main")).exists()
         assertThat(repoDir).doesNotExist()
     }
+
+    @Test
+    fun `standalone deployment excludes hub index and slides json`(
+        @TempDir dir: File,
+    ) {
+        val remote = File(dir, "standalone.git")
+        Git
+            .init()
+            .setBare(true)
+            .setDirectory(remote)
+            .call()
+            .close()
+        val slidesDir = File(dir, "docs/asciidocRevealJs").apply { mkdirs() }
+        File(slidesDir, "deck.html").writeText("<html>deck</html>")
+        File(slidesDir, "index.html").writeText("<html>hub</html>")
+        File(slidesDir, "slides.json").writeText("[]")
+        val request =
+            SlideDeploymentRequest(
+                slidesDir = slidesDir,
+                repoDir = File(dir, "build/slides-repo"),
+                remoteUrl = remote.toURI().toString(),
+                branch = "main",
+                commitMessage = "deploy deck",
+                username = "user",
+                password = "token",
+            )
+
+        val result = SlidePublisher.publish(request, includeDashboard = false)
+
+        assertThat(result).isEqualTo(SlidePublishResult.Success)
+        val checkout = File(dir, "checkout")
+        Git
+            .cloneRepository()
+            .setURI(remote.toURI().toString())
+            .setDirectory(checkout)
+            .call()
+            .close()
+        assertThat(File(checkout, "deck.html")).exists()
+        assertThat(File(checkout, "index.html")).doesNotExist()
+        assertThat(File(checkout, "slides.json")).doesNotExist()
+    }
 }

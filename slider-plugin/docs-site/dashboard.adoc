@@ -1,43 +1,75 @@
 = Page d'accueil des présentations
 
-Le plugin génère automatiquement une page d'accueil autonome
-(`index.html`) qui concentre toutes les présentations du dossier
-`slides/misc/` :
+La page d'accueil qui concentre toutes les présentations est **opt-in** :
+une présentation générée reste autonome sauf si le hub est explicitement
+activé dans la configuration du projet.
 
-* une carte par deck avec lien direct vers `<deck>.html` ;
-* compteur de présentations ;
-* filtre de recherche côté navigateur ;
-* CSS/JS embarqués (aucune dépendance CDN).
+== Activation (cascade de configuration)
 
-La tâche `generateDashboard` écrit :
+Ordre de précédence : CLI / `gradle.properties` > DSL `slider {}` > YAML
+`slides-context.yml` > défaut (`false`).
+
+[source,bash]
+----
+# CLI (ou gradle.properties : slider.dashboard=true)
+./gradlew generateDashboard -Pslider.dashboard=true
+
+# DSL build.gradle.kts
+slider {
+    dashboard.set(true)
+}
+----
+
+[source,yaml]
+----
+# slides-context.yml
+dashboard: true
+----
+
+Quand `slider.dashboard` est `false` (défaut), `generateDashboard` ne produit
+ni `index.html` ni `slides.json` (les fichiers périmés sont supprimés), et
+`deploySlides` exclut ces deux fichiers du dépôt cible.
+
+Quand il est `true`, le plugin génère :
 
 * `build/docs/asciidocRevealJs/slides.json` (métadonnées des decks) ;
-* `build/docs/asciidocRevealJs/index.html` (page d'accueil générée).
+* `build/docs/asciidocRevealJs/index.html` — page autonome (CSS/JS embarqués,
+  zéro CDN) : une carte par deck avec lien direct, compteur, filtre de
+  recherche, état vide, échappement HTML.
 
-Aucun `index.html` source n'est requis. Pour personnaliser la page, fournir
-un template :
+Template personnalisé : `-Pdeck.dashboardTemplate=my-dashboard.html`.
+
+== Cible de déploiement
+
+La cible n'est pas codée en dur par défaut : le scaffold pose des valeurs
+d'exemple et chaque projet choisit sa cible par CLI, `gradle.properties` ou
+DSL :
+
+[source,kotlin]
+----
+slider {
+    dashboard.set(true)
+    deployRepo.set("https://github.com/pages-content/slides.git")
+    deployBranch.set("main")
+    deployUsername.set("cheroliv")
+}
+----
 
 [source,bash]
 ----
-./gradlew generateDashboard -Pdeck.dashboardTemplate=my-dashboard.html
-----
-
-La page est copiée avec le reste du rendu par `deploySlides` vers le dépôt
-cible (`pages-content/slides` par défaut, branche `main`, Pages legacy `/`).
-
-== Déploiement vers pages-content/slides
-
-[source,bash]
-----
-# La configuration gitignorée slides-context.yml peut être surchargée :
-export GITHUB_TOKEN=<token>
+# Équivalent CLI
 ./gradlew deploySlides \
-  -Pdeck.deployRepo=https://github.com/pages-content/slides.git \
-  -Pdeck.deployUsername=cheroliv \
-  -Pdeck.deployBranch=main
+  -Pslider.dashboard=true \
+  -Pslider.deploy.repo=https://github.com/pages-content/slides.git \
+  -Pslider.deploy.branch=main \
+  -Pslider.deploy.username=cheroliv
 ----
 
-`deck.deployRepo`, `deck.deployBranch` et `deck.deployUsername` surchargent la
-configuration ; le token est lu dans `GITHUB_TOKEN` ou `GH_TOKEN` (jamais
-journalisé). Le déploiement pousse l'arbre rendu complet (HTML, `slides.json`,
-`index.html`, `reveal.js/`, `images/`, thèmes).
+Les clés legacy `deck.deployRepo`, `deck.deployBranch`, `deck.deployUsername`,
+`deck.dashboard` restent acceptées. Le token est lu dans `GITHUB_TOKEN` ou
+`GH_TOKEN` (jamais journalisé) avec repli sur les credentials de
+`slides-context.yml`.
+
+`deploySlides` pousse l'arbre rendu complet (HTML, `slides.json`, `index.html`,
+`reveal.js/`, `images/`, thèmes) vers la branche cible ; en mode sans hub,
+`index.html` et `slides.json` sont exclus du commit.

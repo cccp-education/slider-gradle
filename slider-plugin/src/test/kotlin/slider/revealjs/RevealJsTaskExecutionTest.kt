@@ -22,6 +22,7 @@ class RevealJsTaskExecutionTest {
         val misc = File(dir, "slides/misc").apply { mkdirs() }
         File(misc, "demo.adoc").writeText("= Demo\n")
         val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        project.extensions.extraProperties.set("slider.dashboard", "true")
         RevealJsTaskRegistrar.register(project)
 
         executeActions(project.tasks.getByName("generateDashboard"))
@@ -36,6 +37,24 @@ class RevealJsTaskExecutionTest {
     }
 
     @Test
+    fun `generateDashboard is disabled by default and removes stale hub files`(
+        @TempDir dir: File,
+    ) {
+        val misc = File(dir, "slides/misc").apply { mkdirs() }
+        File(misc, "demo.adoc").writeText("= Demo\n")
+        val output = File(dir, "build/docs/asciidocRevealJs").apply { mkdirs() }
+        File(output, "index.html").writeText("stale")
+        File(output, "slides.json").writeText("stale")
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        RevealJsTaskRegistrar.register(project)
+
+        executeActions(project.tasks.getByName("generateDashboard"))
+
+        assertThat(File(output, "index.html")).doesNotExist()
+        assertThat(File(output, "slides.json")).doesNotExist()
+    }
+
+    @Test
     fun `generateDashboard uses a custom dashboard template when configured`(
         @TempDir dir: File,
     ) {
@@ -43,6 +62,7 @@ class RevealJsTaskExecutionTest {
         File(misc, "demo.adoc").writeText("= Demo\n")
         val template = File(dir, "custom-dashboard.html").apply { writeText("<html>custom</html>") }
         val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        project.extensions.extraProperties.set("slider.dashboard", "true")
         project.extensions.extraProperties.set("deck.dashboardTemplate", template.absolutePath)
         RevealJsTaskRegistrar.register(project)
 

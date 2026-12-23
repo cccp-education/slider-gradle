@@ -35,9 +35,9 @@ class ScaffoldDefaultsTest {
         assertEquals("main", conf.pushSlides?.branch)
         assertEquals("deploy slides", conf.pushSlides?.message)
         assertEquals("slides", conf.pushSlides?.repo?.name)
-        assertEquals("https://github.com/pages-content/slides.git", conf.pushSlides?.repo?.repository)
+        assertEquals("https://github.com/your-org/your-slides-repo.git", conf.pushSlides?.repo?.repository)
         assertEquals(
-            "cheroliv",
+            "your-username",
             conf.pushSlides
                 ?.repo
                 ?.credentials

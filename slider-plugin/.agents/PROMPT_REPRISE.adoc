@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 126 — hub opt-in et configuration en cascade (2026-12-23)
+
+* `PluginConfigurationResolver` : cascade CLI/`gradle.properties` > DSL > YAML
+  > défaut ; `SliderExtension` expose `dashboard`, `deployRepo`, `deployBranch`,
+  `deployUsername` ; `SlidesConfiguration.dashboard`.
+* `generateDashboard` **opt-in** (défaut `false`) : supprime les fichiers hub
+  périmés si désactivé ; `deploySlides` exclut `index.html`/`slides.json` du
+  commit en mode sans hub ; cible/branche/username résolus par cascade ;
+  scaffold par défaut générique (cible non forcée).
+* Projet racine : DSL `slider { dashboard.set(true); deployRepo.set(pages-content/slides);
+  deployBranch.set(main); deployUsername.set(cheroliv) }`.
+* Dogfooding cascade vérifié (`-Pslider.dashboard=false` retire le hub).
+* Rapport `.agents/sessions/126-hub-config-cascade.adoc`.
+
 == Session 125 — page d'accueil générée + déploiement pages-content/slides (2026-12-23)
 
 * `DashboardHtmlRenderer` pur : `generateDashboard` génère `index.html`

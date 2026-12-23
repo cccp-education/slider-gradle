@@ -454,7 +454,8 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 </li>
 <li><a href="#dashboard">Page d&#8217;accueil des présentations</a>
 <ul class="sectlevel2">
-<li><a href="#_déploiement_vers_pages_contentslides">Déploiement vers pages-content/slides</a></li>
+<li><a href="#_activation_cascade_de_configuration">Activation (cascade de configuration)</a></li>
+<li><a href="#_cible_de_déploiement">Cible de déploiement</a></li>
 </ul>
 </li>
 <li><a href="#tasks">Référence des tâches</a>
@@ -659,28 +660,40 @@ typographique. <code>smokeTest</code> produit un livrable réduit et écrit
 <h2 id="dashboard">Page d&#8217;accueil des présentations</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Le plugin génère automatiquement une page d&#8217;accueil autonome
-(<code>index.html</code>) qui concentre toutes les présentations du dossier
-<code>slides/misc/</code> :</p>
+<p>La page d&#8217;accueil qui concentre toutes les présentations est <strong>opt-in</strong> :
+une présentation générée reste autonome sauf si le hub est explicitement
+activé dans la configuration du projet.</p>
 </div>
-<div class="ulist">
-<ul>
-<li>
-<p>une carte par deck avec lien direct vers <code>&lt;deck&gt;.html</code> ;</p>
-</li>
-<li>
-<p>compteur de présentations ;</p>
-</li>
-<li>
-<p>filtre de recherche côté navigateur ;</p>
-</li>
-<li>
-<p>CSS/JS embarqués (aucune dépendance CDN).</p>
-</li>
-</ul>
+<div class="sect2">
+<h3 id="_activation_cascade_de_configuration">Activation (cascade de configuration)</h3>
+<div class="paragraph">
+<p>Ordre de précédence : CLI / <code>gradle.properties</code> &gt; DSL <code>slider {}</code> &gt; YAML
+<code>slides-context.yml</code> &gt; défaut (<code>false</code>).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash"># CLI (ou gradle.properties : slider.dashboard=true)
+./gradlew generateDashboard -Pslider.dashboard=true
+
+# DSL build.gradle.kts
+slider {
+    dashboard.set(true)
+}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-yaml" data-lang="yaml"># slides-context.yml
+dashboard: true</code></pre>
+</div>
 </div>
 <div class="paragraph">
-<p>La tâche <code>generateDashboard</code> écrit :</p>
+<p>Quand <code>slider.dashboard</code> est <code>false</code> (défaut), <code>generateDashboard</code> ne produit
+ni <code>index.html</code> ni <code>slides.json</code> (les fichiers périmés sont supprimés), et
+<code>deploySlides</code> exclut ces deux fichiers du dépôt cible.</p>
+</div>
+<div class="paragraph">
+<p>Quand il est <code>true</code>, le plugin génère :</p>
 </div>
 <div class="ulist">
 <ul>
@@ -688,40 +701,53 @@ typographique. <code>smokeTest</code> produit un livrable réduit et écrit
 <p><code>build/docs/asciidocRevealJs/slides.json</code> (métadonnées des decks) ;</p>
 </li>
 <li>
-<p><code>build/docs/asciidocRevealJs/index.html</code> (page d&#8217;accueil générée).</p>
+<p><code>build/docs/asciidocRevealJs/index.html</code> — page autonome (CSS/JS embarqués,
+zéro CDN) : une carte par deck avec lien direct, compteur, filtre de
+recherche, état vide, échappement HTML.</p>
 </li>
 </ul>
 </div>
 <div class="paragraph">
-<p>Aucun <code>index.html</code> source n&#8217;est requis. Pour personnaliser la page, fournir
-un template :</p>
+<p>Template personnalisé : <code>-Pdeck.dashboardTemplate=my-dashboard.html</code>.</p>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew generateDashboard -Pdeck.dashboardTemplate=my-dashboard.html</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>La page est copiée avec le reste du rendu par <code>deploySlides</code> vers le dépôt
-cible (<code>pages-content/slides</code> par défaut, branche <code>main</code>, Pages legacy <code>/</code>).</p>
 </div>
 <div class="sect2">
-<h3 id="_déploiement_vers_pages_contentslides">Déploiement vers pages-content/slides</h3>
+<h3 id="_cible_de_déploiement">Cible de déploiement</h3>
+<div class="paragraph">
+<p>La cible n&#8217;est pas codée en dur par défaut : le scaffold pose des valeurs
+d&#8217;exemple et chaque projet choisit sa cible par CLI, <code>gradle.properties</code> ou
+DSL :</p>
+</div>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash"># La configuration gitignorée slides-context.yml peut être surchargée :
-export GITHUB_TOKEN=&lt;token&gt;
+<pre class="highlight"><code class="language-kotlin" data-lang="kotlin">slider {
+    dashboard.set(true)
+    deployRepo.set("https://github.com/pages-content/slides.git")
+    deployBranch.set("main")
+    deployUsername.set("cheroliv")
+}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash"># Équivalent CLI
 ./gradlew deploySlides \
-  -Pdeck.deployRepo=https://github.com/pages-content/slides.git \
-  -Pdeck.deployUsername=cheroliv \
-  -Pdeck.deployBranch=main</code></pre>
+  -Pslider.dashboard=true \
+  -Pslider.deploy.repo=https://github.com/pages-content/slides.git \
+  -Pslider.deploy.branch=main \
+  -Pslider.deploy.username=cheroliv</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>deck.deployRepo</code>, <code>deck.deployBranch</code> et <code>deck.deployUsername</code> surchargent la
-configuration ; le token est lu dans <code>GITHUB_TOKEN</code> ou <code>GH_TOKEN</code> (jamais
-journalisé). Le déploiement pousse l&#8217;arbre rendu complet (HTML, <code>slides.json</code>,
-<code>index.html</code>, <code>reveal.js/</code>, <code>images/</code>, thèmes).</p>
+<p>Les clés legacy <code>deck.deployRepo</code>, <code>deck.deployBranch</code>, <code>deck.deployUsername</code>,
+<code>deck.dashboard</code> restent acceptées. Le token est lu dans <code>GITHUB_TOKEN</code> ou
+<code>GH_TOKEN</code> (jamais journalisé) avec repli sur les credentials de
+<code>slides-context.yml</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>deploySlides</code> pousse l&#8217;arbre rendu complet (HTML, <code>slides.json</code>, <code>index.html</code>,
+<code>reveal.js/</code>, <code>images/</code>, thèmes) vers la branche cible ; en mode sans hub,
+<code>index.html</code> et <code>slides.json</code> sont exclus du commit.</p>
 </div>
 </div>
 </div>

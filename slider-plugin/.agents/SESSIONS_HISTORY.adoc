@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 126 (2026-12-23) — Hub opt-in + configuration en cascade ✅ TERMINÉ
+
+* `slider.dashboard` (défaut false), `slider.deploy.repo|branch|username` +
+  legacy `deck.*` ; cascade CLI/`gradle.properties` > DSL > YAML > défaut.
+* `generateDashboard` opt-in (nettoie les fichiers hub si désactivé) ;
+  `deploySlides` exclut `index.html`/`slides.json` hors hub ; scaffold générique.
+* Racine configurée en DSL (`dashboard=true`, cible `pages-content/slides`).
+* Rapport `.agents/sessions/126-hub-config-cascade.adoc`.
+
 == Session 125 (2026-12-23) — Page d'accueil générée + déploiement pages-content/slides ✅ TERMINÉ
 
 * `DashboardHtmlRenderer` : `generateDashboard` génère `index.html` autonome

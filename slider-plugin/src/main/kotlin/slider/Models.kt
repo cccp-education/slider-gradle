@@ -6,6 +6,7 @@ data class SlidesConfiguration(
     val srcPath: String? = null,
     val pushSlides: GitPushConfiguration? = null,
     val ai: AiConfiguration? = null,
+    val dashboard: Boolean? = null,
 )
 
 @JvmRecord
