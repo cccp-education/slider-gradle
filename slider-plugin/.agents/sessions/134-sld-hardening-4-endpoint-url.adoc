@@ -32,6 +32,12 @@ plugin — une marque/un dépôt imposé par le plugin.
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commit `7f335f1` ; CI `Full Tests` run **`51377216587`** (workflow_dispatch)
+  **VERTE 13/13** (`Unit tests`, 7 shards BDD, 3 shards functional,
+  `Deliverable smoke`, `Coverage gate`).
+
 == Suite
 
 * **SLD-HARDENING-5** : `SlidesConfigLoader` fail-fast (YAML invalide/absent

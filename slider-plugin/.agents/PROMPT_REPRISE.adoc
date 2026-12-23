@@ -5,7 +5,8 @@
   `endpoint-url` est résolu en cascade CLI > DSL > vide neutre — plus aucune URL
   `pages-content/slides` codée en dur dans `src/main`.
 * Tests `RevealJsRegistrarTest` (+3 : défaut vide, DSL, CLI) ; compiles + ktlint
-  + validatePlugins VERTS.
+  + validatePlugins VERTS ; CI `Full Tests` **`51377216587`** verte (13/13) ;
+  commit `7f335f1`.
 * Rapport `.agents/sessions/134-sld-hardening-4-endpoint-url.adoc`.
 * **Prochaine session : S-135 — SLD-HARDENING-5** (dernière US P0 :
   `SlidesConfigLoader` fail-fast — YAML invalide/absent explicite + tests).
