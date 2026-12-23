@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 146 (2026-12-23) — SLD-E2E-1 : Playwright/Chromium réel en CI ✅ TERMINÉ (US 1/4 P1 E2E)
+
+* Fixtures LTR/RTL générées en CI + Chromium épinglé ; plus d'`assumeTrue` ;
+  serveur HTTP JDK (zéro Python) ; 3 suites navigateur PASSED (CI `51432238392`).
+* Rapport `.agents/sessions/146-sld-e2e-1-playwright-real-ci.adoc`.
+
 == Session 145 (2026-12-23) — SLD-DOCS-4 : métadonnées + CHANGELOG ✅ TERMINÉ — EPIC `SLD-DOCS-CONTINUITY` CLOS (4/4)
 
 * Métadonnées plugin/traducteur (22 langues, tags `mistral-ai`/`rag`/`22-languages`),

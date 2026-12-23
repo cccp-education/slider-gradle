@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 146 — 2026-12-23 — SLD-E2E-1 : Playwright/Chromium réel en CI
+
+* Fixtures LTR/RTL + Chromium en CI, plus d'`assumeTrue`, serveur HTTP JDK ;
+  3 suites navigateur passent.
+
 == Session 145 — 2026-12-23 — SLD-DOCS-4 : métadonnées + CHANGELOG
 
 * Métadonnées 22 langues + tags corrigés + CHANGELOG ; **EPIC

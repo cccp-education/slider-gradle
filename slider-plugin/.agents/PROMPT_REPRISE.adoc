@@ -1,4 +1,20 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 146 — SLD-E2E-1 : Playwright/Chromium réel en CI (2026-12-23)
+
+* `ci/playwright-fixtures.sh` : Chromium Playwright épinglé (retry ×3, timeout),
+  publication mavenLocal, fixtures LTR/RTL via `generatePlaywrightFixtures`,
+  override `ubuntu24.04-x64` + cache `~/.cache/ms-playwright`.
+* `PlaywrightFixtureSupport` : `requireFixture` fail-explicit (plus d'`assumeTrue`),
+  HTTP server JDK in-process (zéro Python).
+* Workflows `full-tests.yml` (unit + coverage) et `test.yml` (fast) : cache,
+  fixtures, jobs unit/fast sur ubuntu host + `setup-java@v6` JDK 25.
+* Fixtures root : `copyPlaywrightLtrFixture` dépend de `generateDashboard`
+  (sortie typée), `generateRtlFixture` sans capture `Project` (CC).
+* CI `Full Tests` **`51432238392`** verte (13/13) — 3 suites navigateur PASSED.
+* Rapport `.agents/sessions/146-sld-e2e-1-playwright-real-ci.adoc`.
+* **Prochaine session : S-147 — SLD-E2E-2** (test comportemental speaker view
+  `touche S` → popup avec notes + garde `runtime-assets` conservée).
+
 == Session 145 — SLD-DOCS-4 : métadonnées + CHANGELOG — EPIC `SLD-DOCS-CONTINUITY` TERMINÉ (2026-12-23)
 
 * Métadonnées `gradlePlugin` : description 22 langues/incrémental/RAG, tags

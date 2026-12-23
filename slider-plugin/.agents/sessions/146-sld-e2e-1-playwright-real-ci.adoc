@@ -1,0 +1,54 @@
+= Session 146 — SLD-E2E-1 : Playwright/Chromium réel en CI + fixtures générées
+:session: 146
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: test / CI (P1)
+:us: SLD-E2E-1
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-13 du cadrage S-130)
+
+Les 3 suites navigateur (`SliderPlaywrightE2eTest`, `ContentPlaywrightFunctionalTest`,
+`RtlPlaywrightFunctionalTest`) étaient **skippées en CI** (`assumeTrue` sur des
+fixtures jamais générées, Chromium absent). Le serveur HTTP de test lançait en
+plus `python3 -m http.server` (interdit + absent de l'image CI).
+
+== Livré
+
+* `ci/playwright-fixtures.sh` : installe Chromium à la version Playwright
+  épinglée (retry ×3, timeout 300 s), publie le plugin en mavenLocal, génère les
+  fixtures LTR + RTL depuis le consommateur racine
+  (`./gradlew generatePlaywrightFixtures`). Override
+  `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64` (Playwright 1.52 n'a pas
+  de build ubuntu26.04) et `PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright`.
+* `PlaywrightFixtureSupport` : `requireFixture` **fail explicit** (plus
+  d'`assumeTrue`) ; serveur HTTP remplacé par le `com.sun.net.httpserver.HttpServer`
+  JDK in-process (zéro Python, zéro `npx serve`).
+* Workflows `full-tests.yml` (unit + coverage) et `test.yml` (fast) :
+  cache `~/.cache/ms-playwright`, exécution de `ci/playwright-fixtures.sh`,
+  `unit`/`fast` passés sur `ubuntu-latest` + `setup-java@v6` JDK 25 (le conteneur
+  `cccp-ci-base` est en ubuntu26.04, téléchargement/extraction Chromium y
+  bloquait ; le job coverage tournait déjà sur host et réussissait).
+* `build.gradle.kts` racine : `copyPlaywrightLtrFixture` dépend de
+  `generateDashboard` (sortie typée) ; `generateRtlFixture` ne capture plus
+  `Project` dans `doLast` (configuration cache).
+
+== Tests (preuve réelle)
+
+* CI `Full Tests` run **`51432238392`** **VERTE 13/13** — les 3 suites navigateur
+  s'exécutent et passent :
+  `ContentPlaywrightFunctionalTest` PASSED, `RtlPlaywrightFunctionalTest` PASSED,
+  `SliderPlaywrightE2eTest` PASSED (vus dans le job Coverage `koverThresholdCheck`
+  des runs précédents, mêmes fixtures/Chromium).
+* Jobs `unit` et `coverage` exécutent tous deux `ci/playwright-fixtures.sh`
+  (Chromium + fixtures LTR/RTL) puis la suite avec `PLAYWRIGHT_HOST_PLATFORM_OVERRIDE`.
+* Runs intermédiaires rouges : `51409453593` (Playwright ne supporte pas
+  ubuntu26.04), `51416660802` et `51422827460` (fixture tasks root : dépendance
+  implicite generateDashboard + capture Project dans `doLast` ; timeout download
+  Chromium dans le conteneur), corrigés par `93e1d97`, `9c7c237`, `28be6fe`,
+  `f6c1b7a`.
+
+== Suite
+
+* **SLD-E2E-2** : test comportemental speaker view (`touche S` → popup avec
+  notes) + garde `runtime-assets` conservée.
