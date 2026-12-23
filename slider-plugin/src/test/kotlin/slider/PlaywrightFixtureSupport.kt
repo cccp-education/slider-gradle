@@ -81,6 +81,13 @@ class PlaywrightFixtureSupport {
         relativePath: String,
         port: Int = 4335,
         block: (Page) -> Unit,
+    ) = withPageAndContext(serveRoot, relativePath, port) { page, _ -> block(page) }
+
+    fun withPageAndContext(
+        serveRoot: Path,
+        relativePath: String,
+        port: Int = 4335,
+        block: (Page, BrowserContext) -> Unit,
     ) {
         val server = startHttpServer(serveRoot, port)
         var context: BrowserContext? = null
@@ -90,7 +97,7 @@ class PlaywrightFixtureSupport {
             val url = "http://localhost:$port/$relativePath"
             page.navigate(url)
             page.waitForSelector(".reveal .slides")
-            block(page)
+            block(page, context)
         } finally {
             context?.close()
             server.stop(0)
