@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 130 (2026-12-23) — Code review + cadrage EPICs de maturité professionnelle ✅ TERMINÉ
+
+* Revue complète de `slider-plugin 0.0.27` : 15 constats, 12 décisions.
+* 10 EPICs / 93 pts cadrés (P0 HARDENING → P1 BUILD/DOCS/E2E/LINT → P2
+  DEVLOOP/EXPORT/HUB/DEPLOY/AI) dans `CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc`
+  et BACKLOG.
+* Gouvernance pure — zéro code, zéro test, zéro publication.
+* Rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.
+
 == Session 129 (2026-12-23) — Fix speaker view Reveal.js + release 0.0.27 ✅ TERMINÉ
 
 * Adoption `asciidoc-kernel 0.1.7` (plugins notes/zoom/search embarqués).

@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 130 — code review + cadrage EPICs de maturité professionnelle (2026-12-23)
+
+* Revue complète de `0.0.27` : socle solide (~7/10), produit pas encore prêt
+  (~4,5/10) ; 15 constats C-1→C-15, 12 décisions D1→D12.
+* **10 EPICs / 93 pts** cadrés dans `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` :
+  P0 `SLD-HARDENING` (9) ; P1 `SLD-BUILD-CONTRACT` (13), `SLD-DOCS-CONTINUITY`
+  (8), `SLD-E2E-CI` (10), `SLD-LINT-AUTHOR` (6) ; P2 `SLD-DEVLOOP` (13),
+  `SLD-EXPORT-PRO` (10), `SLD-HUB-PORTAL` (8), `SLD-DEPLOY-PRO` (9),
+  `SLD-AI-OPTIN` (7).
+* P0 : deploySlides fail-loud, secrets env-only, DSL réel, endpoint-url,
+  config fail-fast. Prochaine session : **S-131 — SLD-HARDENING-1**.
+* Zéro code, aucun test, aucune publication.
+* Rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.
+
 == Session 129 — fix speaker view Reveal.js (kernel 0.1.7) + garde runtime-assets (2026-12-23)
 
 * `asciidoc-kernel 0.1.7` : `plugin/notes/notes.js`, `zoom.js`, `search.js`

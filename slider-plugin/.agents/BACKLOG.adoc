@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-23 — S-127 sélecteur de thème du hub (light/dark/high-contrast, patron Bakery) ; S-126 hub opt-in (`slider.dashboard` défaut false) + cascade `slider.deploy.*` CLI/`gradle.properties` > DSL > YAML ; `deploySlides` exclut `index.html`/`slides.json` hors hub ; S-125 page d'accueil générée + déploiement réel `pages-content/slides` (81 decks, homepage, backup `backup/pre-s125`) ; S-124 bouclage e2e (thèmes câblés, export Chromium réel, `previewDeck`, docs HTML + workflow Pages) ; S-123 EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-5 : CONTRIBUTING/CoC/SECURITY, templates GitHub, CHANGELOG, doc publishing) ; S-122 vague 1 (docs-site, exportDeck HTML/PDF/PNG, contrat @theme + listThemes, scaffoldVscode, CI `51243737918` verte) ; S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
+:last_update: 2026-12-23 — S-130 cadrage EPICs de maturité professionnelle (code review → 10 EPICs, 93 pts, `CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc`) ; S-129 fix speaker view Reveal.js + release 0.0.27 ; S-128 release 0.0.26 ; S-127 sélecteur de thème du hub (light/dark/high-contrast, patron Bakery) ; S-126 hub opt-in (`slider.dashboard` défaut false) + cascade `slider.deploy.*` CLI/`gradle.properties` > DSL > YAML ; `deploySlides` exclut `index.html`/`slides.json` hors hub ; S-125 page d'accueil générée + déploiement réel `pages-content/slides` (81 decks, homepage, backup `backup/pre-s125`) ; S-124 bouclage e2e (thèmes câblés, export Chromium réel, `previewDeck`, docs HTML + workflow Pages) ; S-123 EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-5 : CONTRIBUTING/CoC/SECURITY, templates GitHub, CHANGELOG, doc publishing) ; S-122 vague 1 (docs-site, exportDeck HTML/PDF/PNG, contrat @theme + listThemes, scaffoldVscode, CI `51243737918` verte) ; S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -233,3 +233,156 @@ _Preuve S-121_ : `./gradlew auditDeckRender` → 80 decks, **0 finding** ;
 `Run deck render audit (root consumer)` avec `-Pdeck.renderAuditStrict=true`
 dans le job `Deliverable smoke` ; CI `Full Tests` **`51129837893`** verte
 (13/13 jobs, commit `c3b360b`).
+
+== 🟡 Portefeuille S-130 — maturité professionnelle (issu de la code review)
+
+_Cadrage_ : `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130,
+2026-12-23). Code review de `slider-plugin 0.0.27` : 15 constats C-1→C-15,
+12 décisions D1→D12, 10 EPICs en 3 vagues, **93 pts**. Aucun code, aucun test,
+aucune publication dans le cadrage.
+
+[cols="2,1,1,2,1", options="header"]
+|===
+| EPIC | Vague | Pts | Objet | Statut
+
+| `SLD-HARDENING` | P0 | 9 | Bugs bloquants : deploy fail-loud, secrets env-only, DSL réel, endpoint-url, config fail-fast | 🟡 À FAIRE
+| `SLD-BUILD-CONTRACT` | P1 | 13 | Architecture Gradle : lazy/typed/cacheable, incrémental, Node opt-in, version dérivée, hygiène | 🟡 À FAIRE
+| `SLD-DOCS-CONTINUITY` | P1 | 8 | Vérité documentaire : README/docs-site/traductions/métadonnées/CHANGELOG | 🟡 À FAIRE
+| `SLD-E2E-CI` | P1 | 10 | Preuves réelles en CI : Playwright, speaker view, export, matrice compat | 🟡 À FAIRE
+| `SLD-LINT-AUTHOR` | P1 | 6 | Lint d'auteur : `lintDeck`, a11y/contraste, rapport JSON | 🟡 À FAIRE
+| `SLD-DEVLOOP` | P2 | 13 | Killer DX : `sliderDev` hot reload, `initDeck`, extension VS Code | 🟡 À FAIRE
+| `SLD-EXPORT-PRO` | P2 | 10 | Export PPTX, notes/handout PDF, HTML single-file, ZIP PNG | 🟡 À FAIRE
+| `SLD-HUB-PORTAL` | P2 | 8 | Hub riche : récursif, métadonnées, langues/tags, JSON/RSS | 🟡 À FAIRE
+| `SLD-DEPLOY-PRO` | P2 | 9 | Déploiement multi-cible, previews, rollback, tests loopback | 🟡 À FAIRE
+| `SLD-AI-OPTIN` | P2 | 7 | IA/RAG strictement optionnels, BYOK, évaluation golden | 🟡 À FAIRE
+| *Total* | | *93* | | |
+|===
+
+_Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
+`E2E-CI`, `LINT-AUTHOR`) → P2 (`DEVLOOP`, `EXPORT-PRO`, `HUB-PORTAL`,
+`DEPLOY-PRO`, `AI-OPTIN`).
+
+== 🟡 EPIC SLD-HARDENING — fiabilité & sécurité (P0) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-HARDENING-1 | `deploySlides` fail-loud : `SlidePublishResult.Failure` → `GradleException` + tests (`PublishTaskRegistrar.kt:109`, `SlidePublisher.kt:102`) | 2 | 🟡 À FAIRE
+| SLD-HARDENING-2 | Secrets env-only : retrait `RepositoryCredentials.password`, scaffold sans token, échec si token absent, zéro log de secret | 2 | 🟡 À FAIRE
+| SLD-HARDENING-3 | DSL `SliderExtension` câblé (`configPath`, `language`, `supportedLanguages`) ou supprimé + cascade CLI > DSL > YAML testée | 2 | 🟡 À FAIRE
+| SLD-HARDENING-4 | Suppression de `endpoint-url` codé en dur (`RevealJsTaskRegistrar.kt:93`) | 1 | 🟡 À FAIRE
+| SLD-HARDENING-5 | `SlidesConfigLoader` fail-fast (YAML invalide/absent explicite) + tests | 2 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-BUILD-CONTRACT — architecture Gradle & hygiène (P1) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-BUILD-1 | Sortir scaffolding/`afterEvaluate` de `apply` : tâche explicite `initSlides` + lazy registration (CC/IP) | 3 | 🟡 À FAIRE
+| SLD-BUILD-2 | Node/Playwright opt-in : plus de plugin Node ni de dépôts imposés par défaut | 2 | 🟡 À FAIRE
+| SLD-BUILD-3 | Tâches typées cacheables + rendu incrémental par deck (`generateDashboard` typée, `cleanBuild` hors chemin nominal) | 4 | 🟡 À FAIRE
+| SLD-BUILD-4 | Supprimer ou isoler `reportTests`/`reportFunctionalTests` (`firefox`) derrière opt-in | 1 | 🟡 À FAIRE
+| SLD-BUILD-5 | Version dérivée du catalogue + garde anti split-brain + alignement conventions `0.0.55` | 2 | 🟡 À FAIRE
+| SLD-BUILD-6 | Hygiène dépôt : retirer backups `.bak`/`.backup`, `.disabled`, `prompt.adoc`, purger `gradle.properties` | 1 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-DOCS-CONTINUITY — vérité documentaire (P1) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-DOCS-1 | README + README plugin réécrits sur `0.0.27+` (kernel `0.1.7`, codebase `0.0.19`, dashboard opt-in, DSL réel) | 2 | 🟡 À FAIRE
+| SLD-DOCS-2 | docs-site synchronisé (quickstart, tâches, index.html régénéré) + 10 traductions README alignées | 2 | 🟡 À FAIRE
+| SLD-DOCS-3 | Déploiement du docs-site (Pages ou CI) + lien vers la démo publique `pages-content/slides` | 2 | 🟡 À FAIRE
+| SLD-DOCS-4 | Métadonnées plugin à jour (22 langues, tags `mistral-ai`, description) + CHANGELOG/release notes | 2 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-E2E-CI — preuves réelles et compatibilité (P1) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-E2E-1 | Playwright/Chromium réel en CI (fixtures générées, 3 suites navigateur actives hors `assumeTrue`) | 3 | 🟡 À FAIRE
+| SLD-E2E-2 | Test comportemental speaker view (`touche S` → popup avec notes) + garde `runtime-assets` conservée | 2 | 🟡 À FAIRE
+| SLD-E2E-3 | Export réel PDF/PNG en CI (pages/tailles) + contraste WCAG raccordé au gate | 3 | 🟡 À FAIRE
+| SLD-E2E-4 | Matrice compatibilité Gradle/JDK + Linux/macOS/Windows + déclaration `compatibility` | 2 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-LINT-AUTHOR — lint d'auteur (P1) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-LINT-1 | `lintDeck`/`validateDeck` : includes/images/liens cassés, ancres dupliquées, warnings Asciidoctor en findings | 3 | 🟡 À FAIRE
+| SLD-LINT-2 | Lint a11y/contraste + budget réutilisant `DeckRenderAudit`/`ContrastReport` | 2 | 🟡 À FAIRE
+| SLD-LINT-3 | Opt-in `check` consommateur + rapport JSON (non bloquant par défaut) | 1 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-DEVLOOP — boucle de développement (P2) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-DEV-1 | `sliderDev` : serveur local + rebuild ciblé + hot reload navigateur (SSE/WebSocket) | 5 | 🟡 À FAIRE
+| SLD-DEV-2 | `initDeck`/`newDeck` interactif + galerie de templates/starter kits | 3 | 🟡 À FAIRE
+| SLD-DEV-3 | Extension VS Code : preview intégrée, outline, diagnostics | 3 | 🟡 À FAIRE
+| SLD-DEV-4 | Watch multi-decks, sélection du deck, partage live/QR | 2 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-EXPORT-PRO — livrables professionnels (P2) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-EXPORT-1 | Export PPTX | 3 | 🟡 À FAIRE
+| SLD-EXPORT-2 | PDF notes d'orateur / handout + thème d'impression | 3 | 🟡 À FAIRE
+| SLD-EXPORT-3 | HTML single-file autonome (inline CSS/JS/images) + ZIP PNG | 2 | 🟡 À FAIRE
+| SLD-EXPORT-4 | DSL d'export typé + rapport déterministe + tests | 2 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-HUB-PORTAL — hub comme portail (P2) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-HUB-1 | Scan récursif + métadonnées riches (titre, description, langue, tags, date, vignettes) | 3 | 🟡 À FAIRE
+| SLD-HUB-2 | Regroupement variantes linguistiques, recherche tags/langue, tri | 2 | 🟡 À FAIRE
+| SLD-HUB-3 | API JSON/RSS + pages par langue + feuille de style impression | 2 | 🟡 À FAIRE
+| SLD-HUB-4 | Tests golden + déploiement du hub | 1 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-DEPLOY-PRO — déploiement multi-cible (P2) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-DEPLOY-1 | Abstraction `DeployTarget` multi-cibles (Pages, Netlify, Cloudflare, S3) | 3 | 🟡 À FAIRE
+| SLD-DEPLOY-2 | Previews par branche/PR + dry-run + rapport de déploiement | 2 | 🟡 À FAIRE
+| SLD-DEPLOY-3 | Atomicité/rollback + gardes permissions/redaction | 2 | 🟡 À FAIRE
+| SLD-DEPLOY-4 | Tests d'intégration cibles sur stub loopback (pattern Netlify bakery) | 2 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC SLD-AI-OPTIN — IA/RAG strictement optionnels (P2) — issu de S-130
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-AI-OPTIN-1 | RAG/pgvector/Ollama strictement opt-in : aucune dépendance Docker/LLM/Node par défaut | 3 | 🟡 À FAIRE
+| SLD-AI-OPTIN-2 | BYOK providers unifiés via `LlmBuildService` + configuration DSL | 2 | 🟡 À FAIRE
+| SLD-AI-OPTIN-3 | Évaluation golden des prompts + traçabilité des citations + documentation | 2 | 🟡 À FAIRE
+|===
+
+_Preuve S-130_ : gouvernance pure — aucun code, aucun test, aucune publication ;
+`git diff --check` propre ; cadrage `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc`
+et rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.

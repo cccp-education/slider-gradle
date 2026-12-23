@@ -1,0 +1,55 @@
+= Session 130 — Code review + cadrage EPICs de maturité professionnelle
+:session: 130
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: code review / cadrage / gouvernance pure
+
+== Mission
+
+Code review complète de `slider-plugin 0.0.27` et cadrage des EPICs nécessaires
+pour porter le borough à un niveau professionnellement utilisable et
+« killer product ».
+
+== Constats (15)
+
+* Socle technique solide : 116 fichiers Kotlin prod (≈9 558 l.), 143 fichiers de
+  test (≈16 368 l.), 24 features, 85,35 % de couverture (gate 85), 13 jobs CI,
+  release train DAG/dual-channel.
+* Produit pas encore prêt : 5 bugs P0 (deploySlides avale les échecs ; secret
+  YAML en fallback ; DSL `SliderExtension` mort ; `endpoint-url` codé en dur ;
+  `SlidesConfigLoader` dégrade en silence), dette d'architecture/build
+  (scaffolding à `apply`, `afterEvaluate`, node-gradle imposé, tâches non
+  typées/non incrémentales, `cleanBuild` systématique, `firefox` en dur,
+  version éclatée, backups suivis, docs fausses), tests navigateur skippés en
+  CI, et briques produit manquantes (dev server hot reload, export PPTX/notes/
+  single-file, hub riche, déploiement multi-cible, IA strictement optionnelle).
+
+== Livré
+
+* `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` : méthode, mesures,
+  15 constats C-1→C-15, 12 décisions D1→D12, 10 EPICs / 93 pts en 3 vagues,
+  ordre d'exécution, critères d'acceptation, hors scope.
+* `.agents/BACKLOG.adoc` : portefeuille S-130 + détail des 10 EPICs et 40 US
+  (tous `🟡 À FAIRE`).
+* `.agents/INDEX.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`.
+
+== EPICs cadrés
+
+* **P0 — `SLD-HARDENING`** (9 pts) : deploy fail-loud, secrets env-only, DSL
+  réel, endpoint-url, config fail-fast.
+* **P1** : `SLD-BUILD-CONTRACT` (13), `SLD-DOCS-CONTINUITY` (8), `SLD-E2E-CI`
+  (10), `SLD-LINT-AUTHOR` (6).
+* **P2** : `SLD-DEVLOOP` (13), `SLD-EXPORT-PRO` (10), `SLD-HUB-PORTAL` (8),
+  `SLD-DEPLOY-PRO` (9), `SLD-AI-OPTIN` (7).
+
+== Preuves
+
+* Gouvernance pure : aucun code, aucun test, aucune publication, zéro secret.
+* `git diff --check` propre.
+* Aucun fichier de production/test modifié.
+
+== Prochaine session
+
+**S-131 — `SLD-HARDENING-1`** : `deploySlides` fail-loud (RED d'abord : test
+du contrat de tâche en échec → correctif `GradleException`).

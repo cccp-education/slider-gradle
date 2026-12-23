@@ -238,3 +238,8 @@
 * Adoption kernel 0.1.7 (plugins notes/zoom/search), garde smoke
   `runtime-assets`, release 0.0.27 Central + Portal, train 0.259, live déployé.
 * Rapport `.agents/sessions/129-fix-revealjs-plugins-speaker-view.adoc`.
+
+== Session 130 (2026-12-23) — Code review + cadrage EPICs de maturité professionnelle
+
+* 15 constats, 12 décisions, 10 EPICs / 93 pts (P0→P2), BACKLOG mis à jour.
+* Gouvernance pure ; rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.

@@ -1,0 +1,344 @@
+= CADRAGE — EPICs de maturité professionnelle (SLD-HARDENING → SLD-AI-OPTIN)
+:session: 130
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:dag: N2
+:statut: 🟡 CADRÉ (aucun code — backlog prêt à l'exécution)
+:owner: slider-gradle (MIAMI)
+
+== 1. Origine et méthode
+
+Code review complète de `slider-plugin 0.0.27` (S-130), demandée par le pilote :
+« code review de slider et ce qui manque pour en faire un killer-product et
+mettre le borough à un niveau professionnellement utilisable ».
+
+La revue combine : lecture statique du code et du build, mesures du dépôt,
+audit des tests/CI/workflows, audit de la documentation et benchmark produit
+(Slidev, Marp, Quarto, reveal.js / Asciidoctor reveal.js, Slides.com).
+
+=== 1.1 Mesures (S-130)
+
+[cols="2,3", options="header"]
+|===
+| Indicateur | Valeur
+
+| Code prod | 116 fichiers Kotlin, ≈ 9 558 lignes
+| Tests | 143 fichiers, ≈ 16 368 lignes, 24 features Cucumber
+| Couverture | Kover ≥ 85 % (mesurée 85,35 %, gate 85,0)
+| CI | 13 jobs (`full-tests.yml`) : unit, 7 shards BDD, 3 shards functional, smoke, coverage
+| Publication | Central (nmcp) + Gradle Plugin Portal, train MEMPHIS `0.0.259`
+| Docs | `docs-site/` ≈ 500 lignes, 10 READMEs traduits
+|===
+
+=== 1.2 Verdict
+
+* **Socle technique : solide (~7/10)** — architecture par domaines +
+  registrars, tests riches, CI shardée, gate de couverture, smoke livrable,
+  release train DAG/signé.
+* **Produit : pas encore (~4,5/10)** — bugs bloquants pour un usage externe,
+  API DSL en partie morte, dette de build/doc visible, briques produit
+  attendues manquantes (dev server, export pro, hub riche, déploiement
+  multi-cible, compatibilité).
+
+== 2. Constats factuels (traçables)
+
+[cols="1,3,4", options="header"]
+|===
+| # | Constat | Preuve
+
+| C-1
+| `deploySlides` avale les échecs : un push/token en échec laisse le build vert.
+| `PublishTaskRegistrar.kt:109`, `SlidePublisher.kt:102` (`logger.error` sans `throw`)
+
+| C-2
+| Secret accepté en clair dans le YAML (`password` en fallback) et placeholder
+  `your-token` scaffoldé ; risque de commit de token.
+| `PublishTaskRegistrar.kt:102`, `SlidePublisher.kt:97`, `ScaffoldDefaults.kt:42`
+
+| C-3
+| Le DSL `SliderExtension.configPath/language/supportedLanguages` est **mort** :
+  le plugin lit `managed_config_path` et `-Planguage`.
+| `SliderExtension.kt:28-34`, `SliderConfig.kt:10-15`, `RevealJsTaskRegistrar.kt:106,157`, `SliderMessages.kt:100`
+
+| C-4
+| `endpoint-url` codé en dur sur `https://github.com/pages-content/slides/`
+  pour tous les consommateurs.
+| `RevealJsTaskRegistrar.kt:93`
+
+| C-5
+| YAML invalide/absent = configuration vide silencieuse (pas d'échec).
+| `SlidesConfigLoader.kt:34-36`
+
+| C-6
+| Effets de bord à la configuration : écriture de `slides/`, `slides-context.yml`,
+  `example-deck-context.yml` pendant `apply` ; `afterEvaluate`.
+| `SliderPlugin.kt:17-19,25`
+
+| C-7
+| `com.github.node-gradle.node` + dépôts imposés à tout consommateur.
+| `WiringSpec.kt`, `GradleWiring.kt`
+
+| C-8
+| Tâches non typées / non cacheables (`cleanBuild`, `generateDashboard` en
+  `DefaultTask` + `doLast`, `println(metas)`), `cleanBuild` dans le chemin
+  nominal + `DisableCachingByDefault` → aucun rendu incrémental.
+| `RevealJsTaskRegistrar.kt:55,100-101,143,197`, `RenderRevealJsTask.kt:32`
+
+| C-9
+| Chemins source/sortie codés en dur (`slides/misc`, `build/docs/asciidocRevealJs`) ;
+  le scanner du hub est non récursif et ne lit que `name`/`filename`.
+| `RevealJsTaskRegistrar.kt:102-104`, `RevealJsDomain.kt:157-162`
+
+| C-10
+| `reportTests` / `reportFunctionalTests` lancent `firefox` (non portable,
+  dépend de `check`).
+| `SliderTasks.kt:38,58`
+
+| C-11
+| Version éclatée (3 fichiers) et conventions `0.0.32` au lieu de `0.0.55` ;
+  dépôt encombré de backups `.bak`/`.backup`, `.disabled`, `prompt.adoc`,
+  `gradle.properties` obsolète (`gradle.version=9.4.0`, jbake/android/node).
+| `build.gradle.kts:30`, `slider-plugin/gradle/libs.versions.toml`
+
+| C-12
+| Documentation fausse pour un nouvel adoptant : `0.0.25`, kernel `0.1.5`,
+  codebase `0.0.18`, dashboard annoncé par défaut, `docs-site/index.html`
+  périmé, « 10 languages ».
+| `README.md:11,29-30,67,90`, `docs-site/quickstart.adoc:15`, `build.gradle.kts:218`, `SliderMessages.kt:15`
+
+| C-13
+| Les tests navigateur sont **skippés en CI** (fixtures absentes) ; export
+  PDF/PNG réel non gardé ; pas de golden visuel ; une seule version
+  Gradle/JDK testée ; `firefox` Linux-only.
+| `PlaywrightFixtureSupport.kt:53`, `full-tests.yml`
+
+| C-14
+| Le hub est minimal (nom/fichier, non récursif, pas de langues/tags/date/
+  vignettes) et le déploiement se limite à un force-push Git.
+| `RevealJsDomain.kt:157-170`, `SlidePublisher.kt`
+
+| C-15
+| IA/RAG lourds par défaut (Docker pgvector, Ollama `localhost:11439`,
+  `AssistantManager`), pas strictement optionnels.
+| `AssistantManager.kt:210-217`, `PgVectorService.kt`, `RagManager.kt:143`
+|===
+
+== 3. Décisions de cadrage
+
+* **D1 — P0 avant toute capacité nouvelle** : corriger les bugs bloquants
+  (`C-1`→`C-5`) avant d'ajouter des features. Un déploiement doit échouer
+  bruyamment, un secret ne vit jamais dans le YAML, un DSL documenté fonctionne.
+* **D2 — Secrets env-only** : suppression du `password` du modèle de
+  configuration ; token lu depuis `GITHUB_TOKEN`/`GH_TOKEN` uniquement,
+  obligatoire, jamais loggé ; test anti-secret.
+* **D3 — Configuration fail-fast** : un YAML invalide ou absent en échec
+  explicite (chemin, cause), sauf absence totale explicitement tolérée.
+* **D4 — API DSL réelle ou supprimée** : `SliderExtension` câblé dans la
+  cascade CLI > DSL > YAML > défaut, testé ; pas de propriété morte.
+* **D5 — Zéro URL/chemin de marque en dur** : `endpoint-url`, source, sortie
+  configurables ou neutres.
+* **D6 — Tâches Gradle professionnelles** : types dédiés, `Provider` API,
+  inputs/outputs déclarés, cache/up-to-date, aucun scaffolding à `apply`,
+  aucun `afterEvaluate`, aucun `println` de debug.
+* **D7 — Node/Playwright opt-in** : le plugin n'impose ni plugin Node ni dépôt
+  au consommateur ; preview/visual/export tirent leurs prérequis à la demande.
+* **D8 — Rendu incrémental** : suppression de `cleanBuild` du chemin nominal ;
+  un deck inchangé n'est pas re-rendu (cache par fichier).
+* **D9 — Documents = code** : README/README.plugin/docs-site/traductions
+  alignés sur la version courante, docs-site déployé, démo publique liée.
+* **D10 — Preuves réelles en CI** : Playwright/Chromium en CI (speaker view,
+  export PDF/PNG, contraste), golden visuel, matrice Gradle/JDK/OS.
+* **D11 — Killer product par vagues** : vague P0 (fiabilité) → P1
+  (professional usability) → P2 (différenciation : dev server, export pro, hub,
+  déploiement multi-cible, IA optionnelle).
+* **D12 — Aucun code dans ce cadrage** : S-130 est de la gouvernance pure ;
+  chaque US sera exécutée en baby-step DDD/TDD/BDD avec preuve CI.
+
+== 4. EPICs cadrés
+
+=== 4.1 Vague P0 — crédibilité immédiate
+
+==== EPIC `SLD-HARDENING` — fiabilité & sécurité (9 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-HARDENING-1 | `deploySlides` fail-loud : `SlidePublishResult.Failure` → `GradleException` + tests (task & publisher) | 2 | 🟡 À FAIRE
+| SLD-HARDENING-2 | Secrets env-only : retrait de `RepositoryCredentials.password`, scaffold sans token, échec explicite si token absent, zéro log de secret | 2 | 🟡 À FAIRE
+| SLD-HARDENING-3 | DSL `SliderExtension` câblé (`configPath`, `language`, `supportedLanguages`) ou supprimé + cascade CLI > DSL > YAML testée | 2 | 🟡 À FAIRE
+| SLD-HARDENING-4 | Suppression de `endpoint-url` codé en dur (configurable/dérivé, défaut neutre) | 1 | 🟡 À FAIRE
+| SLD-HARDENING-5 | `SlidesConfigLoader` fail-fast (YAML invalide/absent explicite) + tests | 2 | 🟡 À FAIRE
+| *Total* | | *9* |
+|===
+
+=== 4.2 Vague P1 — utilisable professionnellement
+
+==== EPIC `SLD-BUILD-CONTRACT` — architecture Gradle & hygiène (13 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-BUILD-1 | Sortir le scaffolding et `afterEvaluate` de `apply` : tâche explicite `initSlides` + enregistrement lazy (CC/IP) | 3 | 🟡 À FAIRE
+| SLD-BUILD-2 | Node/Playwright opt-in : plus de plugin Node ni de dépôts imposés par défaut | 2 | 🟡 À FAIRE
+| SLD-BUILD-3 | Tâches typées cacheables + rendu incrémental par deck (`generateDashboard` typée, `cleanBuild` hors chemin nominal) | 4 | 🟡 À FAIRE
+| SLD-BUILD-4 | Supprimer ou isoler `reportTests`/`reportFunctionalTests` (`firefox`) derrière opt-in | 1 | 🟡 À FAIRE
+| SLD-BUILD-5 | Version dérivée du catalogue `ws.versions.slider.plugin` + garde anti split-brain + alignement conventions `0.0.55` | 2 | 🟡 À FAIRE
+| SLD-BUILD-6 | Hygiène dépôt : retirer backups `.bak`/`.backup`, `.disabled`, `prompt.adoc`, purger `gradle.properties` | 1 | 🟡 À FAIRE
+| *Total* | | *13* |
+|===
+
+==== EPIC `SLD-DOCS-CONTINUITY` — vérité documentaire (8 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-DOCS-1 | README + README plugin réécrits sur `0.0.27+` (kernel `0.1.7`, codebase `0.0.19`, dashboard opt-in, DSL réel) | 2 | 🟡 À FAIRE
+| SLD-DOCS-2 | docs-site synchronisé (quickstart, tâches, index.html régénéré) + 10 traductions README alignées | 2 | 🟡 À FAIRE
+| SLD-DOCS-3 | Déploiement du docs-site (Pages activé ou CI) + lien vers la démo publique `pages-content/slides` | 2 | 🟡 À FAIRE
+| SLD-DOCS-4 | Métadonnées plugin à jour (22 langues, tags `mistral-ai`, description) + CHANGELOG/release notes | 2 | 🟡 À FAIRE
+| *Total* | | *8* |
+|===
+
+==== EPIC `SLD-E2E-CI` — preuves réelles et compatibilité (10 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-E2E-1 | Playwright/Chromium réel en CI : génération de fixtures + 3 suites navigateur actives (hors `assumeTrue`) | 3 | 🟡 À FAIRE
+| SLD-E2E-2 | Test comportemental speaker view (`touche S` → popup `speaker-view` avec notes) + garde `runtime-assets` conservée | 2 | 🟡 À FAIRE
+| SLD-E2E-3 | Export réel PDF/PNG en CI (pages/tailles) + contraste WCAG raccordé au gate | 3 | 🟡 À FAIRE
+| SLD-E2E-4 | Matrice compatibilité Gradle/JDK + Linux/macOS/Windows + déclaration `compatibility` du plugin | 2 | 🟡 À FAIRE
+| *Total* | | *10* |
+|===
+
+==== EPIC `SLD-LINT-AUTHOR` — lint d'auteur (6 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-LINT-1 | `lintDeck`/`validateDeck` : includes/images/liens cassés, ancres dupliquées, warnings Asciidoctor promus en findings | 3 | 🟡 À FAIRE
+| SLD-LINT-2 | Lint a11y/contraste + budget de contenu réutilisant `DeckRenderAudit`/`ContrastReport` | 2 | 🟡 À FAIRE
+| SLD-LINT-3 | Opt-in `check` consommateur + rapport JSON (non bloquant par défaut) | 1 | 🟡 À FAIRE
+| *Total* | | *6* |
+|===
+
+=== 4.3 Vague P2 — différenciation « killer product »
+
+==== EPIC `SLD-DEVLOOP` — boucle de développement (13 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-DEV-1 | `sliderDev` : serveur local + rebuild ciblé + hot reload navigateur (SSE/WebSocket) | 5 | 🟡 À FAIRE
+| SLD-DEV-2 | `initDeck`/`newDeck` interactif + galerie de templates/starter kits | 3 | 🟡 À FAIRE
+| SLD-DEV-3 | Extension VS Code : preview intégrée, outline, diagnostics | 3 | 🟡 À FAIRE
+| SLD-DEV-4 | Watch multi-decks, sélection du deck, partage live/QR | 2 | 🟡 À FAIRE
+| *Total* | | *13* |
+|===
+
+==== EPIC `SLD-EXPORT-PRO` — livrables professionnels (10 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-EXPORT-1 | Export PPTX | 3 | 🟡 À FAIRE
+| SLD-EXPORT-2 | PDF notes d'orateur / handout + thème d'impression | 3 | 🟡 À FAIRE
+| SLD-EXPORT-3 | HTML single-file autonome (inline CSS/JS/images) + ZIP PNG | 2 | 🟡 À FAIRE
+| SLD-EXPORT-4 | DSL d'export typé + rapport déterministe + tests | 2 | 🟡 À FAIRE
+| *Total* | | *10* |
+|===
+
+==== EPIC `SLD-HUB-PORTAL` — hub comme portail (8 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-HUB-1 | Scan récursif + métadonnées riches (titre, description, langue, tags, date, vignettes) | 3 | 🟡 À FAIRE
+| SLD-HUB-2 | Regroupement variantes linguistiques, recherche tags/langue, tri | 2 | 🟡 À FAIRE
+| SLD-HUB-3 | API JSON/RSS + pages par langue + feuille de style impression | 2 | 🟡 À FAIRE
+| SLD-HUB-4 | Tests golden + déploiement du hub | 1 | 🟡 À FAIRE
+| *Total* | | *8* |
+|===
+
+==== EPIC `SLD-DEPLOY-PRO` — déploiement multi-cible (9 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-DEPLOY-1 | Abstraction `DeployTarget` multi-cibles (Pages, Netlify, Cloudflare, S3) | 3 | 🟡 À FAIRE
+| SLD-DEPLOY-2 | Previews par branche/PR + dry-run + rapport de déploiement | 2 | 🟡 À FAIRE
+| SLD-DEPLOY-3 | Atomicité/rollback + gardes de permissions/redaction | 2 | 🟡 À FAIRE
+| SLD-DEPLOY-4 | Tests d'intégration cibles sur stub loopback (pattern Netlify bakery) | 2 | 🟡 À FAIRE
+| *Total* | | *9* |
+|===
+
+==== EPIC `SLD-AI-OPTIN` — IA/RAG strictement optionnels (7 pts)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-AI-OPTIN-1 | RAG/pgvector/Ollama strictement opt-in : aucune dépendance Docker/LLM/Node par défaut | 3 | 🟡 À FAIRE
+| SLD-AI-OPTIN-2 | BYOK providers unifiés via `LlmBuildService` + configuration DSL | 2 | 🟡 À FAIRE
+| SLD-AI-OPTIN-3 | Évaluation golden des prompts + traçabilité des citations + documentation | 2 | 🟡 À FAIRE
+| *Total* | | *7* |
+|===
+
+== 5. Portefeuille et ordre d'exécution
+
+[cols="2,1,1,2", options="header"]
+|===
+| EPIC | Vague | Pts | Dépend de
+
+| `SLD-HARDENING` | P0 | 9 | —
+| `SLD-BUILD-CONTRACT` | P1 | 13 | `SLD-HARDENING` (DSL/secrets)
+| `SLD-DOCS-CONTINUITY` | P1 | 8 | `SLD-HARDENING`
+| `SLD-E2E-CI` | P1 | 10 | `SLD-BUILD-CONTRACT` (tâches stables)
+| `SLD-LINT-AUTHOR` | P1 | 6 | `SLD-HARDENING` (config fail-fast)
+| `SLD-DEVLOOP` | P2 | 13 | `SLD-BUILD-CONTRACT` (incrémental)
+| `SLD-EXPORT-PRO` | P2 | 10 | `SLD-E2E-CI` (export testé), `SLD-BUILD-CONTRACT`
+| `SLD-HUB-PORTAL` | P2 | 8 | `SLD-BUILD-CONTRACT`
+| `SLD-DEPLOY-PRO` | P2 | 9 | `SLD-HARDENING` (secrets/fail-loud), `SLD-E2E-CI`
+| `SLD-AI-OPTIN` | P2 | 7 | `SLD-BUILD-CONTRACT` (wiring opt-in)
+| *Total* | | *93* |
+|===
+
+=== Ordre recommandé
+
+1. **S-131 → S-135** : `SLD-HARDENING` (5 US, une par session ou groupées)
+   — release `0.0.28` à la fin si surface consommateur modifiée.
+2. **P1** : `SLD-BUILD-CONTRACT`, `SLD-DOCS-CONTINUITY`, `SLD-E2E-CI`,
+   `SLD-LINT-AUTHOR` — release `0.0.29`/`0.1.0` après `BUILD-CONTRACT`.
+3. **P2** : `SLD-DEVLOOP`, `SLD-EXPORT-PRO`, `SLD-HUB-PORTAL`,
+   `SLD-DEPLOY-PRO`, `SLD-AI-OPTIN`, par ordre de valeur perçue : DEVLOOP →
+   EXPORT-PRO → HUB → DEPLOY → AI-OPTIN.
+
+== 6. Critères d'acceptation transverses
+
+* Chaque US : baby-step DDD/TDD/BDD, test de régression ajouté (RED prouvé),
+  `compileKotlin`/`compileTestKotlin`/`ktlintCheck` verts, preuve CI manuelle.
+* Les P0 corrigent un test qui **échoue avant** le correctif (ex. déploiement en
+  échec → tâche rouge).
+* `SLD-HARDENING` et `SLD-BUILD-CONTRACT` : aucune régression de couverture
+  (gate 85 % maintenu).
+* Chaque EPIC se termine par une mise à jour BACKLOG/INDEX/HISTORY/rapport et
+  un train de release si la surface consommateur change.
+* Zéro secret commité ; zéro Python ; `docs` synchronisées dans la même vague.
+
+== 7. Hors scope immédiat
+
+* Numéro de version `0.x` → `1.x` (décision pilote S-122 : convention).
+* Réécriture complète du renderer (le noyau N1 `asciidoc-kernel` reste la
+  dépendance de rendu).
+* Refonte de l'API interne au-delà des points cités (le socle domaines /
+  registrars est conservé).
+* Multi-tenant / backend SaaS (Edster reste hors du plugin).
