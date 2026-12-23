@@ -32,10 +32,14 @@ repositories {
     mavenCentral()
 }
 
+val slidesContextFile = file("slides-context.yml")
+if (slidesContextFile.exists()) {
+    logger.lifecycle("Using slides configuration: ${slidesContextFile.absolutePath}")
+}
 slider {
-    configPath = "slides-context.yml"
-        .run(::file)
-        .absolutePath
+    if (slidesContextFile.exists()) {
+        configPath = slidesContextFile.absolutePath
+    }
     dashboard.set(true)
     deployRepo.set("https://github.com/pages-content/slides.git")
     deployBranch.set("main")
