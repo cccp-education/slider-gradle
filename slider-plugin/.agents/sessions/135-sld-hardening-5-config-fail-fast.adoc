@@ -41,6 +41,12 @@ désactivé par accident, etc.).
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commit `e60248e` ; CI `Full Tests` run **`51379235485`** (workflow_dispatch)
+  **VERTE 13/13** (`Unit tests`, 7 shards BDD, 3 shards functional,
+  `Deliverable smoke`, `Coverage gate`).
+
 == EPIC P0 `SLD-HARDENING` — TERMINÉ 5/5 US
 
 * S-131 fail-loud · S-132 secrets env-only · S-133 DSL câblé ·

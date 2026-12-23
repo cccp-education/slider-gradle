@@ -7,7 +7,8 @@
 * Tests `SlidesConfigLoaderTest` (absent / malformé / blank) + BDD feature 16
   (scénarios missing/malformed en échec explicite).
 * Local = Build : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/
-  `ktlintCheck`/`validatePlugins` VERTS ; aucun test local, zéro publication.
+  `ktlintCheck`/`validatePlugins` VERTS ; CI `Full Tests` **`51379235485`**
+  verte (13/13) ; aucun test local, zéro publication. Commit `e60248e`.
 * Rapport `.agents/sessions/135-sld-hardening-5-config-fail-fast.adoc`.
 * **EPIC `SLD-HARDENING` TERMINÉ 5/5 (S-131→S-135)**.
 * **Prochaine session : release `0.0.28` (surface consommateur modifiée) puis
