@@ -4,7 +4,8 @@
 * Suppression des fichiers obsolètes trackés (`build.gradle.kts.backup*`, `.bak3`,
   workflows `.disabled`, `prompt.adoc`, deck `.backup`).
 * `gradle.properties` racine + plugin purgés aux propriétés actives.
-* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; zéro publication.
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  **`51395244526`** verte (13/13) ; commit `2d29a00`.
 * Rapport `.agents/sessions/141-sld-build-6-repo-hygiene.adoc`.
 * **EPIC `SLD-BUILD-CONTRACT` TERMINÉ 6/6 (S-136→S-141)**.
 * **Prochaine session : S-142 — SLD-DOCS-1** (README + README plugin réécrits

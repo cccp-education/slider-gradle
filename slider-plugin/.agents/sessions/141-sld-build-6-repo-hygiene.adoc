@@ -31,6 +31,11 @@ langchain4j, site_push_*, etc.).
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commit `2d29a00` ; CI `Full Tests` run **`51395244526`** (workflow_dispatch)
+  **VERTE 13/13**.
+
 == EPIC `SLD-BUILD-CONTRACT` — TERMINÉ 6/6 US
 
 * S-136 `initSlides`/lazy · S-137 Node opt-in · S-138 tâches typées cacheables
