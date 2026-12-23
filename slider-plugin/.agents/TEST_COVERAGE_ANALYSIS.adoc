@@ -2,7 +2,8 @@
 
 _Statut session 127_ : `DashboardHtmlRendererTest` +1 UT (sélecteur de thème,
 storage et media query) ; `SlidePublisherTest` standalone corrigé (parent
-`build/` créé) ; CI `Full Tests` à relancer après push.
+`build/`, clone `main` créé) ; CI `Full Tests` **`51328215215`** verte
+(13/13 jobs, `Coverage gate` verte).
 
 _Statut session 126_ : `PluginConfigurationResolverTest` (5 UT : précédence
 propriété > DSL > YAML > défaut, resolveString), `RevealJsTaskExecutionTest`

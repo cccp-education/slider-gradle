@@ -4,7 +4,10 @@
 * `DashboardHtmlRenderer` : sélecteur `light` / `dark` / `high-contrast`
   (`preferred-theme`, `data-bs-theme`, `prefers-color-scheme`), CSS variables
   par thème, accessible, zéro CDN.
-* Correctif test `SlidePublisherTest` standalone (parent `build/` créé).
+* Correctif test `SlidePublisherTest` standalone (parent `build/`, clone
+  `main`) + ordre de graphe `generateDashboard` → `deploySlides`.
+* CI `Full Tests` **`51328215215`** verte (13/13 jobs, commit `ada1e56`) ;
+  live `pages-content/slides` `main` `1c52e7ef` avec thème (HTTP 200, 81 decks).
 * Rapport `.agents/sessions/127-dashboard-theme-selector.adoc`.
 
 == Session 126 — hub opt-in et configuration en cascade (2026-12-23)

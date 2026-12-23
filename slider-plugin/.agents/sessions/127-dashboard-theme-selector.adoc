@@ -26,7 +26,15 @@ Le hub `index.html` gagne un **sélecteur de thème** aligné sur le patron Bake
 == Preuves
 
 * `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS.
-* CI `Full Tests` à relancer après push ; déploiement live à rafraîchir.
+* CI `Full Tests` **`51328215215`** (commit `ada1e56`) **VERTE** : 13/13 jobs
+  (`Unit tests` après correctif clone `main`, `Coverage gate`, `Deliverable
+  smoke`).
+* Déploiement live : `pages-content/slides` `main` `1c52e7ef` avec
+  `index.html` (23 007 o), `slides.json` (7 357 o) et sélecteur de thème ;
+  `https://pages-content.github.io/slides/` HTTP 200, « 81 presentations ».
+* Correctif de graphe : `generateDashboard` `dependsOn asciidoctorRevealJs` et
+  `deploySlides` `dependsOn generateDashboard` (le hub est toujours généré
+  avant la copie du déploiement).
 
 == Avis maturité (réponse pilote)
 
