@@ -11,7 +11,9 @@
   publisher (succès avec env, token absent, copy failure), scaffold sans
   `password`/`token`, loader + steps + feature 15 alignés.
 * Local = Build : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/
-  `ktlintCheck`/`validatePlugins` VERTS ; aucun test local, zéro publication.
+  `ktlintCheck`/`validatePlugins` VERTS ; CI `Full Tests` **`51373120234`**
+  verte (13/13) ; aucun test local, zéro publication. Commits `a4dd0fb`,
+  `16371c0` (repli `GH_TOKEN` si `GITHUB_TOKEN` blanc).
 * Rapport `.agents/sessions/132-sld-hardening-2-secrets-env-only.adoc`.
 * **Prochaine session : S-133 — SLD-HARDENING-3** (DSL `SliderExtension` câblé
   `configPath`/`language`/`supportedLanguages` ou supprimé + cascade CLI > DSL >
