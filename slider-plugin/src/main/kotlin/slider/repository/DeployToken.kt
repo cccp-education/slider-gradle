@@ -18,11 +18,13 @@ object DeployToken {
      * process environment). Throws a [GradleException] naming the expected
      * variables when no non-blank token is available.
      */
-    fun fromEnvironment(env: (String) -> String? = System::getenv): String =
-        (env(ENV_VAR) ?: env(LEGACY_ENV_VAR))
-            ?.takeIf { it.isNotBlank() }
-            ?: throw GradleException(
-                "deploySlides: missing deployment token — set $ENV_VAR (or $LEGACY_ENV_VAR); " +
-                    "secrets are read from the environment only",
-            )
+    fun fromEnvironment(env: (String) -> String? = System::getenv): String {
+        val token =
+            env(ENV_VAR)?.takeIf { it.isNotBlank() }
+                ?: env(LEGACY_ENV_VAR)?.takeIf { it.isNotBlank() }
+        return token ?: throw GradleException(
+            "deploySlides: missing deployment token — set $ENV_VAR (or $LEGACY_ENV_VAR); " +
+                "secrets are read from the environment only",
+        )
+    }
 }
