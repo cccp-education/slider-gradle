@@ -12,7 +12,8 @@
   Export, Themes, ScaffoldVscode, Audit, Translate, DeckMaintenance, SliderTasks (×3).
 * Tests +13 (`SliderMessagesTest` ×4, `SliderConfigResolveTest` ×4,
   `RevealUiMessagesWriterTest` ×2, `SliderTasksRegistrationTest` ×2,
-  `RevealJsRegistrarTest` ×1) ; compiles + ktlint + validatePlugins VERTS.
+  `RevealJsRegistrarTest` ×1) ; compiles + ktlint + validatePlugins VERTS ;
+  CI `Full Tests` **`51375319366`** verte (13/13) ; commit `d3dd916`.
 * Rapport `.agents/sessions/133-sld-hardening-3-dsl-wired.adoc`.
 * **Prochaine session : S-134 — SLD-HARDENING-4** (suppression de `endpoint-url`
   codé en dur `RevealJsTaskRegistrar.kt:93`).

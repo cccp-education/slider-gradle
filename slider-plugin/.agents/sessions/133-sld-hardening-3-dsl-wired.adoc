@@ -50,6 +50,12 @@ résolu par réflexion sur un `Property<String>` (cast raté → toujours « en 
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commit `d3dd916` ; CI `Full Tests` run **`51375319366`** (workflow_dispatch)
+  **VERTE 13/13** (`Unit tests`, 7 shards BDD, 3 shards functional,
+  `Deliverable smoke`, `Coverage gate`).
+
 == Suite
 
 * **SLD-HARDENING-4** : suppression de `endpoint-url` codé en dur
