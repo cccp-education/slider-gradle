@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 145 — 2026-12-23 — SLD-DOCS-4 : métadonnées + CHANGELOG
+
+* Métadonnées 22 langues + tags corrigés + CHANGELOG ; **EPIC
+  `SLD-DOCS-CONTINUITY` TERMINÉ (4/4 US)**.
+
 == Session 144 — 2026-12-23 — SLD-DOCS-3 : publication docs-site + lien démo
 
 * Artefact CI `slider-docs-site` + Pages conditionnel ; lien démo publique.

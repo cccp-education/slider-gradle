@@ -1,0 +1,36 @@
+= Session 145 — SLD-DOCS-4 : métadonnées plugin + CHANGELOG — EPIC `SLD-DOCS-CONTINUITY` TERMINÉ
+:session: 145
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: docs / metadata (P1)
+:us: SLD-DOCS-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-12 du cadrage S-130)
+
+Métadonnées plugin obsolètes : description « Gradle plugin for slider
+generation. », tag `mistal-ai` (faute), traducteur « 10 languages », aucun tag
+22 langues/RAG ; CHANGELOG sans section pour les vagues P0/P1.
+
+== Livré
+
+* `build.gradle.kts` :
+  * description plugin : 22 langues, rendu incrémental par deck, RAG/LLM optionnel ;
+  * tags corrigés : `mistal-ai` → `mistral-ai`, ajout `rag`, `22-languages` ;
+  * plugin traducteur : description 22 langues + tag `22-languages` ;
+  * `pomDescription` alignée.
+* `SliderMessages` KDoc précisé (10 bundles UI, catalogue langues 22 via
+  `LanguageCatalog` N0).
+* `CHANGELOG.md` : section `[Unreleased]` complète (product hardening P0 +
+  build contract P1 + docs) — Added/Changed/Fixed.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== EPIC `SLD-DOCS-CONTINUITY` — TERMINÉ 4/4 US
+
+* S-142 README/plugin README · S-143 docs-site + 18 traductions ·
+  S-144 publication artefact CI + démo · S-145 métadonnées + CHANGELOG.
+* Prochaine vague P1 : `SLD-E2E-CI`.

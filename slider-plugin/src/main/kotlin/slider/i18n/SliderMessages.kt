@@ -12,8 +12,9 @@ import java.util.ResourceBundle
  * Internationalization (i18n) message resolver for the Slider plugin.
  *
  * Loads messages from `i18n/Messages_{code}.properties` resource bundles
- * using UTF-8 encoding. Supports 10 languages: en, zh, hi, es, fr, ar, bn,
- * pt, ru, ur.
+ * using UTF-8 encoding. Core UI bundles are provided for 10 languages:
+ * en, zh, hi, es, fr, ar, bn, pt, ru, ur (the deck/language catalogue covers
+ * 22 languages through `LanguageCatalog` N0).
  *
  * Usage:
  * ```

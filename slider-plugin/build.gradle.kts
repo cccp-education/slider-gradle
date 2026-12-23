@@ -205,7 +205,9 @@ gradlePlugin {
                     .pluginId
             implementationClass = "slider.SliderPlugin"
             displayName = "Slider Plugin"
-            description = "Gradle plugin for slider generation."
+            description =
+                "Gradle plugin that compiles AsciiDoc sources into Reveal.js HTML presentations " +
+                "with 22 languages, incremental per-deck rendering and optional RAG/LLM authoring."
             listOf(
                 "revealjs",
                 "slide-generator",
@@ -214,9 +216,11 @@ gradlePlugin {
                 "asciidoc",
                 "langchain4j",
                 "ollama",
-                "mistal-ai",
+                "mistral-ai",
                 "huggingface",
                 "gemini",
+                "rag",
+                "22-languages",
                 "kotlin-DSL",
             ).run(tags::set)
         }
@@ -224,8 +228,8 @@ gradlePlugin {
             id = "education.cccp.slider.translator"
             implementationClass = "slider.translate.TranslatorPlugin"
             displayName = "Slider Translator Plugin"
-            description = "Gradle plugin for slide translation across 10 languages."
-            tags.set(listOf("translation", "i18n", "llm", "ollama", "kotlin-DSL"))
+            description = "Gradle plugin for slide translation across 22 languages."
+            tags.set(listOf("translation", "i18n", "llm", "ollama", "22-languages", "kotlin-DSL"))
         }
     }
 }
@@ -233,7 +237,9 @@ gradlePlugin {
 publishingConventions {
     publicationType = "PLUGIN"
     pomName = "Slider Gradle Plugin"
-    pomDescription = "Gradle plugin for slider generation."
+    pomDescription =
+        "Gradle plugin that compiles AsciiDoc sources into Reveal.js HTML presentations " +
+        "(22 languages, incremental rendering, optional RAG/LLM authoring)."
 }
 
 koverConventions {

@@ -1,4 +1,16 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 145 — SLD-DOCS-4 : métadonnées + CHANGELOG — EPIC `SLD-DOCS-CONTINUITY` TERMINÉ (2026-12-23)
+
+* Métadonnées `gradlePlugin` : description 22 langues/incrémental/RAG, tags
+  `mistral-ai` (faute `mistal-ai` corrigée), `rag`, `22-languages` ; traducteur
+  22 langues ; `pomDescription` alignée ; KDoc `SliderMessages`.
+* `CHANGELOG.md` : section `[Unreleased]` (P0 hardening + P1 build contract + docs).
+* Local = Build : compiles + ktlint + validatePlugins VERTS ; zéro publication.
+* Rapport `.agents/sessions/145-sld-docs-4-metadata-changelog.adoc`.
+* **EPIC `SLD-DOCS-CONTINUITY` TERMINÉ 4/4 (S-142→S-145)**.
+* **Prochaine session : S-146 — SLD-E2E-1** (Playwright/Chromium réel en CI :
+  fixtures générées, 3 suites navigateur actives hors `assumeTrue`).
+
 == Session 144 — SLD-DOCS-3 : publication docs-site (artefact CI) + lien démo (2026-12-23)
 
 * `docs.yml` : dispatch + push filtré docs, build Asciidoctor, artefact CI

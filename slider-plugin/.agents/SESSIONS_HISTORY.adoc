@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 145 (2026-12-23) — SLD-DOCS-4 : métadonnées + CHANGELOG ✅ TERMINÉ — EPIC `SLD-DOCS-CONTINUITY` CLOS (4/4)
+
+* Métadonnées plugin/traducteur (22 langues, tags `mistral-ai`/`rag`/`22-languages`),
+  CHANGELOG `[Unreleased]` P0+P1+docs ; zéro publication.
+* Rapport `.agents/sessions/145-sld-docs-4-metadata-changelog.adoc`.
+
 == Session 144 (2026-12-23) — SLD-DOCS-3 : publication docs-site + lien démo ✅ TERMINÉ (US 3/4 P1 DOCS)
 
 * `docs.yml` publie l'artefact CI `slider-docs-site` (Pages conditionnel

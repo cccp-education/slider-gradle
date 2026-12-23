@@ -3,6 +3,55 @@
 All notable changes to `slider-gradle` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased] — product hardening (P0) & build contract (P1)
+
+### Added
+
+- Explicit `initSlides` task (group `setup`): scaffolds `slides/`,
+  `slides-context.yml` and `example-deck-context.yml` only when run — no
+  file writes during plugin `apply`, no `afterEvaluate`.
+- `DeployToken` env-only resolver (`GITHUB_TOKEN`, fallback `GH_TOKEN`).
+- `endpointUrl` DSL option + `slider.endpointUrl` property (neutral empty
+  default, no hardcoded brand URL).
+- Per-deck incremental rendering: `RevealJsDeckStamp` SHA-256 stamps
+  (`build/slider/render-stamps`), skipped list exposed in `RevealJsDeckRun`.
+- `SliderVersionAlignmentTest` anti split-brain guard (build version ==
+  published workspace catalog == local catalog).
+- Docs published as CI artifact `slider-docs-site` (+ optional GitHub Pages
+  when `DOCS_PAGES_ENABLED=true`), public demo link
+  `https://pages-content.github.io/slides/`.
+- README (consumer + plugin) and 18 translations rewritten for `0.0.27`.
+
+### Changed
+
+- `SliderPlugin.apply` no longer applies the Node plugin nor imposes
+  repositories; `serveSlides`/`previewDeck`/`installPlaywright`/`visualTest`
+  register only when the consumer applies `com.github.node-gradle.node`.
+- `generateDashboard` is a typed `@CacheableTask` (`GenerateDashboardTask`);
+  `RenderRevealJsTask` is `@CacheableTask`; `cleanBuild` removed from the
+  nominal render path.
+- `reportTests`/`reportFunctionalTests` (Firefox) are opt-in via
+  `-Pslider.reportTasks=true`.
+- Plugin version is derived from `ws.versions.slider.plugin`; build
+  conventions aligned to `education.cccp.build.*` `0.0.55`.
+- Repository hygiene: removed backups, disabled workflows and `prompt.adoc`;
+  purged root and plugin `gradle.properties` to active properties only.
+- Plugin metadata: description updated (22 languages, incremental, RAG/LLM),
+  tags fixed (`mistral-ai`, `rag`, `22-languages`), translator description 22
+  languages.
+
+### Fixed
+
+- `deploySlides` fails loudly (`GradleException`) on any publish failure.
+- Secrets are environment-only: `RepositoryCredentials.password` removed,
+  scaffold has no token, missing token fails explicitly, token never logged.
+- `SliderExtension` DSL is wired (`configPath`, `language`,
+  `supportedLanguages`, `dashboard`, `deploy*`, `endpointUrl`) with
+  CLI/`gradle.properties` > DSL > YAML > default cascade resolved in task
+  configuration actions.
+- `SlidesConfigLoader` fail-fast: blank path, missing file or malformed YAML
+  fails explicitly with path and cause.
+
 ## [0.0.27] — 2026-12-23
 
 ### Fixed
