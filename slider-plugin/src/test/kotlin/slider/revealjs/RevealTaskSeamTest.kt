@@ -57,6 +57,26 @@ class RevealTaskSeamTest {
     }
 
     @Test
+    fun `renderWith copies consumer themes next to rendered html without overriding talaria`(
+        @TempDir dir: File,
+    ) {
+        val source = File(dir, "slides/misc").apply { mkdirs() }
+        File(source, "demo.adoc").writeText("= Demo\n")
+        val themes = File(dir, "slides/themes").apply { mkdirs() }
+        val ocean = File(themes, "ocean.css").apply { writeText("/* @theme ocean */") }
+        val customTalaria = File(themes, RevealJsStaticAssets.TALARIA_CSS).apply { writeText("/* custom */") }
+        val task = renderTask(dir)
+        task.themeFiles.from(ocean, customTalaria)
+
+        task.renderWith(FakeRenderer())
+
+        val output = File(dir, "build/docs/asciidocRevealJs")
+        assertThat(File(output, "ocean.css")).exists()
+        assertThat(File(output, "ocean.css").readText()).contains("@theme ocean")
+        assertThat(File(output, RevealJsStaticAssets.TALARIA_CSS).readText()).doesNotContain("/* custom */")
+    }
+
+    @Test
     fun `renderWith fails when a deck degrades`(
         @TempDir dir: File,
     ) {

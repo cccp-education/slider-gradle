@@ -60,6 +60,7 @@ class MessagesEnReferenceTest {
             "task.exportDeck.description",
             "task.listThemes.description",
             "task.scaffoldVscode.description",
+            "task.previewDeck.description",
         ],
     )
     fun `english reference key is non blank`(key: String) {

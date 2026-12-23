@@ -22,6 +22,7 @@ class PlaywrightTaskRegistrarTest {
         PlaywrightTaskRegistrar.register(project)
 
         assertThat(project.tasks.findByName("serveSlides")).isNotNull()
+        assertThat(project.tasks.findByName("previewDeck")).isNotNull()
         assertThat(project.tasks.findByName("installPlaywright")).isNotNull()
         assertThat(project.tasks.findByName("visualTest")).isNotNull()
     }
@@ -49,7 +50,7 @@ class PlaywrightTaskRegistrarTest {
         PlaywrightTaskRegistrar.register(project)
 
         val install = project.tasks.getByName("installPlaywright") as NpxTask
-        assertThat(install.command.get()).isEqualTo("playwright")
+        assertThat(install.command.get()).startsWith("playwright@")
         assertThat(install.args.get()).containsExactly("install", "chromium")
 
         val visual = project.tasks.getByName("visualTest") as NpxTask

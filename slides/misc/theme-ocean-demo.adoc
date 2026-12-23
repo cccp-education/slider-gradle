@@ -1,0 +1,38 @@
+= Ocean Theme Demo
+cheroliv <cheroliv@mail.net>
+:revealjs_theme: sky
+:revealjs_transition: slide
+:revealjs_slideNumber: c/t
+:revealjs_width: 1408
+:revealjs_height: 792
+:revealjs_controls: true
+:source-highlighter: rouge
+:revealjs_customcss: ocean.css
+
+== Ocean Theme
+
+Une démonstration minimale du contrat de thème `@theme`.
+
+[%step]
+* Thème dans `slides/themes/ocean.css`
+* Attribut `:revealjs_customcss: ocean.css`
+* CSS copié à côté du HTML par `asciidoctorRevealJs`
+
+[NOTE.speaker]
+--
+This deck demonstrates the theme contract: the custom CSS file is copied next
+to the generated HTML so the relative link resolves in the browser.
+--
+
+== Blocs de code
+
+[source,kotlin]
+----
+fun greet(name: String): String = "Hello, $name"
+----
+
+== Résumé
+
+* Thème `ocean` chargé sans configuration supplémentaire
+* Catalogue : `./gradlew listThemes`
+* Exports : `./gradlew exportDeck`

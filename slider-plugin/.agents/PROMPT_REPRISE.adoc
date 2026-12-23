@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 124 — SLD-PRODUCT-MATURITY bouclage e2e (2026-12-23)
+
+* **Thèmes câblés** : `copyCustomThemes` copie `slides/themes/*.css` dans la
+  sortie rendue ; deck `theme-ocean-demo` ; `auditDeckRender` **81 decks / 0** ;
+  `listThemes` **3 thèmes**.
+* **Export réel Chromium** : dogfooding `/tmp` `exportDeck` → HTML + PDF
+  (3/8 pages) + PNG (1280×720), rapport `export-report.txt` ; `installPlaywright`
+  épinglé `playwright@1.52.0` et exécuté.
+* **DX** : tâche `previewDeck` ; `scaffoldVscode` l'expose.
+* **Docs HTML** : `docs-site/index.html` (58 Ko) + workflow `docs.yml`
+  (workflow_dispatch) ; Pages non activé (blocage owner/token, 404 API).
+* Preuves : compiles + ktlint VERTS ; CI `Full Tests` à confirmer après push.
+* Rapport `.agents/sessions/124-sld-product-maturity-e2e-closure.adoc`.
+
 == Session 123 — SLD-PRODUCT-MATURITY PM-5 : adoption/communauté (2026-12-23)
 
 * `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, templates GitHub

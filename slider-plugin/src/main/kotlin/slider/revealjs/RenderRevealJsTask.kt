@@ -5,11 +5,13 @@ import asciidoc.kernel.revealjs.AsciidoctorJRevealJsRenderer
 import asciidoc.kernel.revealjs.RevealJsRenderer
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
+import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
@@ -50,6 +52,10 @@ abstract class RenderRevealJsTask : DefaultTask() {
     @get:Input
     abstract val engine: Property<String>
 
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val themeFiles: ConfigurableFileCollection
+
     @TaskAction
     fun render() {
         val engineId = engine.get().ifBlank { RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ }
@@ -76,6 +82,7 @@ abstract class RenderRevealJsTask : DefaultTask() {
                 capabilities = renderer.capabilities,
             )
         RevealJsStaticAssets.writeTalariaCss(output)
+        RevealJsStaticAssets.copyCustomThemes(themeFiles.files, output)
         RevealJsAssets.copy(sourceRoot, output)
         val run = RevealJsDeckPipeline.render(renderer, sourceRoot, output, settings, resolvedLanguage)
         run.rendered.forEach { logger.info("Rendered {}", it) }

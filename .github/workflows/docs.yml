@@ -1,0 +1,49 @@
+name: Docs site
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this docs publication (visible in the run)"
+        required: false
+        default: "manual docs publication"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: "Build AsciiDoc docs"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Install Asciidoctor
+        run: gem install asciidoctor --no-document
+      - name: Build single-page docs HTML
+        run: asciidoctor -o slider-plugin/docs-site/index.html slider-plugin/docs-site/index.adoc
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: slider-plugin/docs-site
+
+  deploy:
+    name: "Deploy to GitHub Pages"
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

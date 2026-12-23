@@ -14,6 +14,11 @@ asciidoctor -o /tmp/slider-doc/index.html slider-plugin/docs-site/index.adoc
 
 Un rendu sans ERROR/WARNING est la preuve documentation de la session.
 
+Le site statique single-page est aussi généré dans `docs-site/index.html` et
+versionné pour consultation directe. Le workflow `.github/workflows/docs.yml`
+(publié sur `workflow_dispatch`) reconstruit le HTML et déploie GitHub Pages
+dès que Pages est activé sur le dépôt (mode « GitHub Actions »).
+
 == Page d'accueil publiée
 
 La page d'accueil du site est `index.adoc`. Les sections incluses couvrent :

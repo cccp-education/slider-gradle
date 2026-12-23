@@ -1,4 +1,6 @@
 = INDEX — Slider Gradle
+_Derniere mise a jour_ : 2026-12-23 — Session **124** — **Bouclage e2e `SLD-PRODUCT-MATURITY`** : thèmes copiés au rendu (`theme-ocean-demo`, audit **81 decks / 0**, `listThemes` 3), export réel Chromium HTML/PDF/PNG (dogfooding `/tmp`), `installPlaywright` épinglé 1.52.0, `previewDeck`, `docs-site/index.html` + workflow `docs.yml` (Pages non activé : blocage owner/404 API). Rapport `.agents/sessions/124-sld-product-maturity-e2e-closure.adoc`._
+
 _Derniere mise a jour_ : 2026-12-23 — Session **123** — **`SLD-PRODUCT-MATURITY` TERMINÉ (PM-0→PM-5)** : PM-5 adoption/communauté — `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, templates issues/PR, `CHANGELOG.md` (0.0.26 candidate), `docs-site/publishing.adoc`, README communauté ; rendu docs `DOC OK`. Rapport `.agents/sessions/123-sld-product-maturity-pm5-adoption.adoc`._
 
 _Derniere mise a jour_ : 2026-12-23 — Session **122** — **SLD-PRODUCT-MATURITY vague 1** : documentation `docs-site/`, `exportDeck` HTML/PDF/PNG (Playwright), contrat `@theme` + `listThemes` + thèmes `ocean`/`paper`, `scaffoldVscode` + preview/watch ; CI `Full Tests` `51243737918` verte (13/13, commit `65fbd1c`). Reste PM-5 (adoption/communauté). Rapport `.agents/sessions/122-sld-product-maturity-wave1.adoc`._

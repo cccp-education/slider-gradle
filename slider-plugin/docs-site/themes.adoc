@@ -30,6 +30,11 @@ Puis référencez-le dans le deck :
 * `/* @description <texte> */` : description lisible.
 * Sans `@theme`, le nom du fichier (sans `.css`) sert d'identifiant.
 
+`asciidoctorRevealJs` copie automatiquement `slides/themes/*.css` à côté du
+HTML rendu : `:revealjs_customcss: ocean.css` fonctionne donc sans copie
+manuelle. Le fichier `talaria.css` embarqué n'est jamais remplacé par un
+fichier consommateur du même nom.
+
 == Catalogue
 
 [source,bash]

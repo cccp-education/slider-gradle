@@ -1,5 +1,13 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 124 (2026-12-23) — SLD-PRODUCT-MATURITY bouclage e2e ✅ TERMINÉ (hors Pages)
+
+* Thèmes copiés au rendu + deck `theme-ocean-demo` (audit 81/0) ;
+  export réel Chromium HTML/PDF/PNG (dogfooding `/tmp`) ;
+  `installPlaywright` épinglé 1.52.0 ; `previewDeck` ; docs HTML + workflow.
+* Blocage externe : Pages non activé (404 API) — activation owner requise.
+* Rapport `.agents/sessions/124-sld-product-maturity-e2e-closure.adoc`.
+
 == Session 123 (2026-12-23) — SLD-PRODUCT-MATURITY PM-5 adoption/communauté ✅ TERMINÉ
 
 * `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, templates GitHub

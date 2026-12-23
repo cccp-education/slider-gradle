@@ -52,6 +52,7 @@ class TaskDescriptionsI18nCatalogTest {
             "exportDeck",
             "listThemes",
             "scaffoldVscode",
+            "previewDeck",
         ).map { "task.$it.description" }
 
     @ParameterizedTest

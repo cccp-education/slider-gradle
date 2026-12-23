@@ -79,4 +79,22 @@ object RevealJsStaticAssets {
             output.resolve(TALARIA_CSS).outputStream().use { stream -> input.copyTo(stream) }
         }
     }
+
+    /**
+     * Copies consumer custom themes (`slides/themes` CSS files) next to the
+     * rendered HTML so `:revealjs_customcss: ocean.css` resolves at runtime.
+     * The bundled `talaria.css` is never overwritten by a consumer file.
+     */
+    fun copyCustomThemes(
+        themeFiles: Collection<File>,
+        output: File,
+    ): List<File> =
+        themeFiles
+            .filter { file -> file.isFile && file.extension.equals("css", ignoreCase = true) && file.name != TALARIA_CSS }
+            .sortedBy { it.name }
+            .map { css ->
+                val target = output.resolve(css.name)
+                css.copyTo(target, overwrite = true)
+                target
+            }
 }

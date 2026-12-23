@@ -25,6 +25,13 @@ object VscodeWorkspaceFiles {
               "problemMatcher": []
             },
             {
+              "label": "slider: preview",
+              "type": "shell",
+              "command": "./gradlew previewDeck",
+              "isBackground": true,
+              "problemMatcher": []
+            },
+            {
               "label": "slider: serve",
               "type": "shell",
               "command": "./gradlew serveSlides",

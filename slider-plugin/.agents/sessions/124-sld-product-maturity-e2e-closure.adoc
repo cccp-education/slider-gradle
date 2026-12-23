@@ -1,0 +1,59 @@
+= Session 124 — SLD-PRODUCT-MATURITY : bouclage bout en bout (thèmes, export réel, preview, docs)
+:session: 124
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: correctifs + dogfooding
+
+== Mission
+
+Après audit honnête de S-122/S-123, fermer les écarts de bout en bout :
+thèmes réellement câblés, export Chromium réel, preview/install alignés,
+site documentaire HTML généré.
+
+== Livré
+
+=== PM-3 — Thèmes câblés au rendu
+
+* `RevealJsStaticAssets.copyCustomThemes` copie `slides/themes/*.css` à côté du
+  HTML rendu (sans écraser `talaria.css` embarqué).
+* `RenderRevealJsTask.themeFiles` (`@InputFiles`), alimenté par
+  `RevealJsTaskRegistrar` depuis `slides/themes`.
+* Deck dogfood `slides/misc/theme-ocean-demo.adoc` (`:revealjs_customcss: ocean.css`).
+* Preuve : `asciidoctorRevealJs` root copie `ocean.css` et `paper.css`,
+  `auditDeckRender` **81 decks, 0 finding**, `listThemes` **3 thèmes**.
+
+=== PM-2 — Export réel Chromium
+
+* Dogfooding consommateur `/tmp/slider-export-dogfood` (plugin mavenLocal) :
+  `exportDeck` exécuté avec Chromium Playwright 1.52.0 réel.
+* Résultat : `OK html`, `pdf/dogfood.pdf` **3 pages**, `pdf/example-deck.pdf`
+  **8 pages**, PNG `1280×720` (`slide-001.png`...), `export-report.txt`.
+* `installPlaywright` aligné sur la version Java Playwright
+  (`playwright@1.52.0`, fallback) ; exécuté sur le consommateur.
+
+=== PM-4 — Preview et DX
+
+* Tâche `previewDeck` (alias render + serve) + description i18n ;
+  watch documenté `asciidoctorRevealJs --continuous`.
+* `scaffoldVscode` propose aussi `slider: preview`.
+
+=== PM-5 — Documentation HTML
+
+* `slider-plugin/docs-site/index.html` (single-page AsciiDoc, 58 Ko) généré et
+  versionné ; workflow `.github/workflows/docs.yml` (workflow_dispatch) prêt
+  pour GitHub Pages. *Blocage externe* : Pages non activé sur le dépôt et l'API
+  renvoie 404 avec le token courant — activation côté pilote/owner requise.
+
+=== Tests
+
+* `RevealTaskSeamTest` : thèmes copiés, `talaria.css` non écrasé.
+* `PlaywrightTaskRegistrarTest` : `previewDeck` enregistré, `installPlaywright`
+  épinglé `playwright@…` ; catalogue i18n étendu (`previewDeck`).
+
+== Preuves
+
+* `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS.
+* Root : `auditDeckRender` 81 decks / 0 finding ; thèmes copiés ; `listThemes` 3.
+* Export réel Chromium : HTML + PDF + PNG vérifiés (`file` → PDF 1.4, PNG 1280×720).
+* Docs : `DOC OK` (Asciidoctor, 0 erreur).
+* CI `Full Tests` à confirmer après push.

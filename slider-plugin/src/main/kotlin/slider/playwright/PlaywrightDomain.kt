@@ -115,6 +115,7 @@ data class VisualTestCommand(
  */
 object PlaywrightTaskNames {
     const val SERVE_SLIDES = "serveSlides"
+    const val PREVIEW_DECK = "previewDeck"
     const val VISUAL_TEST = "visualTest"
     const val INSTALL_PLAYWRIGHT = "installPlaywright"
 }

@@ -16,7 +16,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     `build/slider/themes.json`, and `ocean` / `paper` example themes.
   - `scaffoldVscode` task generating `.vscode/tasks.json`,
     `.vscode/slider.code-snippets` and `.vscode/extensions.json`.
-  - Preview/watch guidance (`serveSlides`, `asciidoctorRevealJs --continuous`).
+  - `previewDeck` alias (render + serve) and continuous watch guidance
+    (`asciidoctorRevealJs --continuous`).
+  - Consumer themes (`slides/themes/*.css`) copied next to rendered HTML so
+    `:revealjs_customcss: ocean.css` works; `installPlaywright` pinned to the
+    Java Playwright version.
+  - Real Chromium dogfooding of `exportDeck` (HTML tree, PDF pages, PNG slides);
+    generated `docs-site/index.html` and a manual docs workflow.
 - **Legacy decks**: all root decks conform to the slide budget
   (`auditDeckRender` 80 decks, 0 finding); nested `===` vertical headings open
   a new frame.

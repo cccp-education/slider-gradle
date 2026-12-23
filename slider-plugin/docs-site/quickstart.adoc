@@ -44,7 +44,8 @@ Notes d'orateur invisibles pendant la présentation.
 [source,bash]
 ----
 ./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs
-./gradlew serveSlides             # sert le HTML en local (npx serve)
+./gradlew previewDeck             # rend puis sert le HTML en local
+./gradlew serveSlides             # sert le HTML déjà rendu (npx serve)
 ----
 
 Mode « watch » : dans un second terminal, relancez la compilation en continu :

@@ -1,6 +1,8 @@
 package slider.playwright
 
 import com.github.gradle.node.npm.task.NpxTask
+import com.microsoft.playwright.Playwright
+import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.register
 import slider.Slides.RevealJsSlides.GROUP_TASK_SLIDER
@@ -24,6 +26,8 @@ import slider.revealjs.RevealJsTaskRegistrar
  * this object only translates that data into Gradle `NpxTask` declarations.
  */
 object PlaywrightTaskRegistrar {
+    private const val DEFAULT_PLAYWRIGHT_VERSION: String = "1.52.0"
+
     /**
      * Registers the three Playwright tasks on [project], wired in the
      * dependency order: `serveSlides` and `visualTest` both depend on the
@@ -31,8 +35,23 @@ object PlaywrightTaskRegistrar {
      */
     fun register(project: Project) {
         registerServeSlidesTask(project)
+        registerPreviewDeckTask(project)
         registerInstallPlaywrightTask(project)
         registerVisualTestTask(project)
+    }
+
+    /**
+     * Registers `previewDeck` — convenience alias rendering then serving the
+     * deck. Continuous rebuild stays native Gradle:
+     * `./gradlew asciidoctorRevealJs --continuous`.
+     */
+    fun registerPreviewDeckTask(project: Project) {
+        val lang = SliderMessages.resolveLanguage(project)
+        project.tasks.register<DefaultTask>(PlaywrightTaskNames.PREVIEW_DECK) {
+            group = SliderMessages.get("task.group.info", lang)
+            description = SliderMessages.get("task.previewDeck.description", lang)
+            dependsOn(PlaywrightTaskNames.SERVE_SLIDES)
+        }
     }
 
     /**
@@ -69,15 +88,15 @@ object PlaywrightTaskRegistrar {
      * [InstallCommand.DEFAULT].
      */
     fun registerInstallPlaywrightTask(project: Project) {
-        val playwrightDir = PlaywrightDir(project.layout.projectDirectory.asFile)
-        val installCommand = InstallCommand.DEFAULT
+        val playwrightVersion = Playwright::class.java.`package`.implementationVersion ?: DEFAULT_PLAYWRIGHT_VERSION
+        val installCommand = InstallCommand.DEFAULT.copy(binary = "playwright@$playwrightVersion")
         val lang = SliderMessages.resolveLanguage(project)
         project.tasks.register<NpxTask>(PlaywrightTaskNames.INSTALL_PLAYWRIGHT) {
             group = SliderMessages.get("task.group.setup", lang)
             description = SliderMessages.get("task.installPlaywright.description", lang)
             command.set(installCommand.binary)
             args.set(installCommand.npxArgs())
-            workingDir.set(project.file(playwrightDir.asFile()))
+            workingDir.set(project.layout.projectDirectory.asFile)
         }
     }
 

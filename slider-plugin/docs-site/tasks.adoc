@@ -58,6 +58,7 @@
 
 | `deploySlides` | Déploie les slides vers le dépôt Git configuré.
 | `serveSlides` | Sert le rendu localement via `npx serve`.
+| `previewDeck` | Alias : rend puis sert (`serveSlides`) ; watch via `asciidoctorRevealJs --continuous`.
 | `installPlaywright` | Installe Chromium pour Playwright.
 | `scaffoldVscode` | Génère `.vscode/tasks.json`, snippets et extensions.
 |===

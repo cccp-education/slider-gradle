@@ -1,5 +1,11 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 124_ : `RevealTaskSeamTest` +1 UT (copie des thèmes,
+`talaria.css` préservé), `PlaywrightTaskRegistrarTest` aligné
+(`previewDeck`, `installPlaywright` épinglé), catalogue i18n
+`previewDeck` ; dogfooding réel `exportDeck` (hors tests unitaires) ;
+CI `Full Tests` à confirmer après push.
+
 _Statut session 122_ : nouveaux tests `DeckExportPlannerTest` (3 UT),
 `DeckExportRunnerTest` (2 UT), `PlaywrightDeckExportBackendTest` (2 UT avec
 mocks Playwright, aucun navigateur), `ThemeContractTest` (5 UT),

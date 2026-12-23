@@ -109,6 +109,13 @@ object RevealJsTaskRegistrar {
                     .file("build.gradle.kts")
                     .asFile.absolutePath,
             )
+            val themesDir =
+                project.layout.projectDirectory
+                    .dir("slides/themes")
+                    .asFile
+            val themesTree = project.fileTree(themesDir)
+            themesTree.setIncludes(listOf("*.css"))
+            themeFiles.from(themesTree)
             logger.info("Slide source absolute path: ${sourceDir.asFile().absolutePath}")
             logger.info("Slide output directory: ${outputDir.asFile().absolutePath}")
         }
