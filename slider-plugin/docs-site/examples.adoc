@@ -1,0 +1,34 @@
+= Galerie d'exemples
+
+Les decks de référence vivent dans `slides/misc/` et sont rendus par le
+dogfooding racine (`./gradlew asciidoctorRevealJs`).
+
+[cols="2,3", options="header"]
+|===
+| Deck | Ce qu'il démontre
+
+| `bakery-gh-pages_en-deck.adoc` / `_fr-deck.adoc` | Deck produit niveau Bakery,
+  thème et contenu contraints, audit `OK`.
+| `kotlin-coroutines-zero-deck.adoc` / `_fr-deck.adoc` | Deck historique
+  scindé/conformé au budget typographique.
+| `capsule-feed-demo-<lang>-deck.adoc` | Matrice 22 langues / RTL (alimente le
+  smoke `22 langues + RTL`).
+| `understand-gradle_{en,fr,ne}_deck` | Exemple multilingue historique (EN/FR/NE).
+| `kotlin-intro-deck.adoc` | Deck d'introduction Kotlin.
+|===
+
+== Lancer la galerie
+
+[source,bash]
+----
+./gradlew asciidoctorRevealJs
+./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
+./gradlew serveSlides
+----
+
+== Thèmes d'exemple
+
+* `slides/themes/ocean.css` — palette bleue technique.
+* `slides/themes/paper.css` — thème clair pour supports imprimés.
+
+Voir `themes.adoc`.

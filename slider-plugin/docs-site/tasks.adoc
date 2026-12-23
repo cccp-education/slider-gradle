@@ -1,0 +1,63 @@
+= Référence des tâches
+
+== Génération
+
+[cols="2,4", options="header"]
+|===
+| Tâche | Rôle
+
+| `asciidoctorRevealJs` | Rend `slides/misc/*.adoc` en HTML Reveal.js dans
+  `build/docs/asciidocRevealJs` (converter et runtime Reveal.js embarqués).
+| `generateDashboard` | Écrit `slides.json` et copie `index.html` dans la
+  sortie de rendu.
+| `cleanBuild` | Supprime les artefacts de présentation générés.
+| `generateDeck` / `generateDeckPipeline` | Génération de contenu assistée
+  LLM/RAG (selon le contexte de deck et les providers configurés).
+| `proposeDeckContext` | Propose un `deck-context.yml` depuis un sujet.
+| `reindexRag` | Reconstruit l'index d'embeddings RAG.
+| `exportDeck` | Exporte HTML/PDF/PNG vers `build/slider/export`.
+|===
+
+== Traduction et variantes
+
+[cols="2,4", options="header"]
+|===
+| Tâche | Rôle
+
+| `translateDeck` | Traduit un deck vers les langues cibles du catalogue
+  (22 langues, RTL inclus).
+| `scanDeckDefects` / `repairDeckDefects` | Détecte/répare les défauts
+  déterministes des variantes (titre, direction RTL/LTR).
+| `scanDeckRefusals` / `reopenDeckRefusals` | Détecte et met en quarantaine les
+  refus LLM (`.refused`).
+| `scanIncompleteDecks` / `reopenIncompleteDecks` | Détecte et met en
+  quarantaine les variantes incomplètes (`.incomplete`).
+|===
+
+== Vérification
+
+[cols="2,4", options="header"]
+|===
+| Tâche | Rôle
+
+| `auditDeckRender` | Audite les HTML rendus (conteneurs, slides, titres, notes,
+  RTL, langue) + budget de contenu ; rapport `build/slider/render-audit.txt`.
+  Strict avec `-Pdeck.renderAuditStrict=true`.
+| `smokeTest` | Smoke de livrable (hors `check`) : rend un deck réduit et écrit
+  `build/smoke/report.json`.
+| `listThemes` | Catalogue les thèmes (`slides/themes/*.css` + `talaria`) dans
+  `build/slider/themes.json`.
+| `visualTest` | Tests visuels Playwright (nécessite `installPlaywright`).
+|===
+
+== Publication et DX
+
+[cols="2,4", options="header"]
+|===
+| Tâche | Rôle
+
+| `deploySlides` | Déploie les slides vers le dépôt Git configuré.
+| `serveSlides` | Sert le rendu localement via `npx serve`.
+| `installPlaywright` | Installe Chromium pour Playwright.
+| `scaffoldVscode` | Génère `.vscode/tasks.json`, snippets et extensions.
+|===

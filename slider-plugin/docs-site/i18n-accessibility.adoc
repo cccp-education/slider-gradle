@@ -1,0 +1,42 @@
+= i18n et accessibilité
+
+== Langues
+
+Le catalogue N0 `i18n-contracts` fournit 22 langues, dont les langues RTL
+`ar`, `ur` et `fa`. `translateDeck` produit les variantes locales et
+`DeckVariantLayout` normalise le nommage `_<lang>-deck.adoc`.
+
+[source,bash]
+----
+./gradlew translateDeck
+./gradlew scanDeckDefects
+./gradlew repairDeckDefects
+----
+
+== Audit de rendu
+
+`auditDeckRender` vérifie sur chaque HTML adossé à un `.adoc` :
+
+* conteneur `reveal` et `slides` ;
+* présence de diapositives et hiérarchie des titres ;
+* notes d'orateur (`aside.notes`) ;
+* direction RTL/LTR cohérente avec la source ou la langue de variante ;
+* `<html lang="…">` ;
+* budget de contenu (`CODE_LINE_TOO_LONG`, `CODE_BLOCK_TOO_TALL`,
+  `SLIDE_CONTENT_TOO_DENSE`) et contraste Playwright lorsqu'un rapport existe.
+
+[source,bash]
+----
+./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
+----
+
+Rapport : `build/slider/render-audit.txt`.
+
+== Limites déclarées
+
+* Le contraste dépend d'un rapport `build/slider/contrast-report.json`
+  produit par les tests Playwright ; sans rapport, seule la structure est
+  auditée.
+* Les moteurs `asciidoc-kmp` expérimental et AsciidoctorJ partagent le même
+  contrat de rendu mais n'ont pas les mêmes capacités (voir
+  `RevealJsCapabilityMatrix`).

@@ -53,6 +53,7 @@ dependencies {
     implementation(gradleKotlinDsl())
     implementation(libs.asciidoc.kernel)
     implementation(libs.node.gradle)
+    implementation(libs.playwright)
 
     api(libs.bundles.slider)
     api(libs.bundles.jgit)

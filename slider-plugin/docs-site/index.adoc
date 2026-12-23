@@ -1,0 +1,41 @@
+= Slider — Documentation utilisateur
+:toc: left
+:toclevels: 2
+
+== Slider en une minute
+
+`slider` transforme des sources AsciiDoc en présentations Reveal.js
+autonomes, avec un pipeline Gradle reproductible, 22 langues (RTL inclus),
+audit de rendu, export PDF/PNG, génération assistée par LLM/RAG et passation
+vers les boroughs `document` (handout) et `capsule` (vidéo).
+
+== Parcours recommandé
+
+. <<quickstart, Démarrer un projet>>
+. <<tasks, Référence des tâches>>
+. <<export, Exporter HTML / PDF / PNG>>
+. <<themes, Thèmes et contrat `@theme`>>
+. <<examples, Galerie d'exemples>>
+. <<i18n-accessibility, i18n et accessibilité>>
+. <<vscode, VS Code>>
+
+[#quickstart]
+include::quickstart.adoc[leveloffset=+1]
+
+[#tasks]
+include::tasks.adoc[leveloffset=+1]
+
+[#export]
+include::export.adoc[leveloffset=+1]
+
+[#themes]
+include::themes.adoc[leveloffset=+1]
+
+[#examples]
+include::examples.adoc[leveloffset=+1]
+
+[#i18n-accessibility]
+include::i18n-accessibility.adoc[leveloffset=+1]
+
+[#vscode]
+include::vscode.adoc[leveloffset=+1]

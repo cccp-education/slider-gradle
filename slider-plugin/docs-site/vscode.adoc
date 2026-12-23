@@ -1,0 +1,32 @@
+= VS Code
+
+== Générer la configuration workspace
+
+[source,bash]
+----
+./gradlew scaffoldVscode
+----
+
+Fichiers créés à la racine du projet consommateur :
+
+[cols="1,3", options="header"]
+|===
+| Fichier | Contenu
+
+| `.vscode/tasks.json` | Tâches `slider: render`, `serve`, `audit`, `export`,
+  `translate`.
+| `.vscode/slider.code-snippets` | Snippets `slide`, `speakernotes`,
+  `codeblock`.
+| `.vscode/extensions.json` | Recommandation de l'extension AsciiDoc.
+|===
+
+== Boucle de travail
+
+1. Ouvrir le dossier dans VS Code.
+2. Lancer `slider: render` ou `slider: serve`.
+3. Éditer le `.adoc` ; pour le suivi continu, lancer dans un terminal :
+   `./gradlew asciidoctorRevealJs --continuous`.
+4. Avant commit : `slider: audit` puis `slider: export`.
+
+La commande `scaffoldVscode` est idempotente : elle réécrit les trois fichiers
+de configuration à chaque appel.

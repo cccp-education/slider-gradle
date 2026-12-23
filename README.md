@@ -36,6 +36,18 @@ Internationalisation uses the shared N0 `i18n-contracts` `LanguageCatalog`
 subject → proposeDeckContext (RAG+LLM) → *-deck-context.yml → review → generateDeck (RAG+LLM) → <slug>_<lang>-deck.adoc → asciidoctorRevealJs → HTML deck
 ```
 
+## Documentation
+
+User documentation lives in `slider-plugin/docs-site/`:
+
+- [Quickstart](slider-plugin/docs-site/quickstart.adoc)
+- [Task reference](slider-plugin/docs-site/tasks.adoc)
+- [Unified export HTML/PDF/PNG](slider-plugin/docs-site/export.adoc)
+- [Themes and `@theme` contract](slider-plugin/docs-site/themes.adoc)
+- [Examples gallery](slider-plugin/docs-site/examples.adoc)
+- [i18n and accessibility](slider-plugin/docs-site/i18n-accessibility.adoc)
+- [VS Code workspace](slider-plugin/docs-site/vscode.adoc)
+
 ## Quick Start
 
 ### 1. Apply the plugin

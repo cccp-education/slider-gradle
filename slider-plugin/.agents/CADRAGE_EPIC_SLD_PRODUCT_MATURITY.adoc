@@ -1,0 +1,94 @@
+= CADRAGE EPIC SLD-PRODUCT-MATURITY — maturité produit et écosystème
+:session: 122
+:date: 2026-12-22
+:borough: MIAMI — slider-gradle
+:statut: CADRÉ + IMPLÉMENTATION VAGUE 1
+
+== Contexte
+
+Benchmark web du 2026-12-22 (Slidev, Marp CLI, Quarto, reveal.js, Asciidoctor
+reveal.js, Slides.com, Google Slides, Beautiful.ai) : slider est solide en
+ingénierie (CI, couverture ≥ 85 %, smoke, audit 80 decks / 0 finding, i18n 22
+langues/RTL, a11y) mais en retard sur **maturité produit** : documentation
+utilisateur, formats d'export natifs, expérience développeur, écosystème de
+thèmes/exemples et adoption communautaire.
+
+Décision pilote (2026-12-22) : appliquer les recommandations du benchmark
+**sauf** celles sur le numéro de version (`0.x`/`1.x` = convention sans rapport
+avec les fonctionnalités).
+
+== Benchmark — synthèse des écarts
+
+[cols="1,3,3", options="header"]
+|===
+| Axe | Référence marché | Écart slider / cible
+
+| Docs utilisateur | Slidev/Quarto : site, quickstart, galerie, référence |
+  Site AsciiDoc, quickstart, référence des tâches, thèmes, exemples, i18n/a11y
+| Export | Marp/Slidev : HTML/PDF/PPTX/PNG/SPA en une commande |
+  `exportDeck` unifié HTML/PDF/PNG (adapter Playwright, dégradation explicite)
+| DX | Slidev : HMR, preview, serveur, watch |
+  preview/serve + watch documenté (`--continuous`), scaffold VS Code, snippets
+| Écosystème | Slidev : thèmes/addons npm ; Marp : `@theme` CSS |
+  contrat `@theme` CSS + catalogue `listThemes` + thèmes d'exemple
+| i18n/a11y | rare/différenciant | déjà en avance (22 langues, RTL, budget, audit)
+|===
+
+== Décisions
+
+* **D1 — Documentation dans le dépôt** : sources AsciiDoc dans
+  `slider-plugin/docs-site/` (index, quickstart, tâches, export, thèmes,
+  exemples, i18n/a11y, VS Code) ; README racine pointe vers le quickstart.
+* **D2 — Export unifié** : domaine pur `slider.export` (`DeckExportFormat`,
+  `DeckExportPlan`, `DeckExportPlanner`, `DeckExportRunner`) + adapter
+  `PlaywrightDeckExportBackend` ; tâche `exportDeck` :
+  `-Pdeck.exportFormats=html,pdf,png` (défaut `html,pdf,png`), sorties
+  `build/slider/export/{html,pdf,png}` ; rapport `export-report.txt`.
+* **D3 — PDF/PNG par Playwright** : PDF via `?print-pdf` + `page.pdf`
+  (printBackground, landscape) ; PNG via `Reveal.slide(i)` + screenshot
+  viewport par slide ; navigateur requis, échec actionnable si absent.
+* **D4 — Contrat de thème** : convention CSS `/* @theme <id> */` +
+  `/* @description ... */` ; `ThemeContract` pur (parse/validate) ;
+  `listThemes` scanne `slides/themes/*.css` + thème embarqué `talaria` et écrit
+  `build/slider/themes.json`.
+* **D5 — Thèmes d'exemple** : `slides/themes/{ocean,paper}.css` fournis comme
+  galerie minimale et documentés.
+* **D6 — DX VS Code** : tâche `scaffoldVscode` générant `.vscode/tasks.json`
+  (render, serve, audit, export, translate), `.vscode/slider.code-snippets`
+  (slide, speaker notes, code block) et `.vscode/extensions.json`
+  (asciidoctor) ; domaine pur `VscodeWorkspaceFiles`.
+* **D7 — Preview/watch** : `serveSlides` existant + mode continu documenté
+  (`./gradlew asciidoctorRevealJs --continuous`) ; pas de serveur custom.
+* **D8 — i18n** : clés de description dans `Messages.properties`,
+  `Messages_en.properties`, `Messages_fr.properties` ; fallback base pour les
+  autres langues ; catalogue de test étendu.
+* **D9 — Zéro publication** : pas de bump/publication dans cette EPIC ; le
+  train publiera `0.0.26` si la surface consommateur est confirmée.
+* **D10 — Littérature agentique** : ce cadrage + BACKLOG/INDEX/SESSIONS_HISTORY
+  + rapport de session ; benchmark sourcé dans le rapport de session.
+
+== User Stories
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| PM-0 | Cadrage + benchmark + littérature agentique | 2 | ✅ S-122
+| PM-1 | Documentation utilisateur : site AsciiDoc, quickstart, référence
+  tâches, galerie d'exemples, README | 4 | 🟡 EN COURS
+| PM-2 | `exportDeck` unifié HTML/PDF/PNG (domaine + adapter Playwright + tests) | 5 | 🟡 EN COURS
+| PM-3 | Contrat `@theme` + `listThemes` + thèmes d'exemple | 3 | 🟡 EN COURS
+| PM-4 | `scaffoldVscode` (tasks + snippets + extensions) + DX preview/watch documenté | 3 | 🟡 EN COURS
+| PM-5 | Adoption/communauté (site publié, premiers contributeurs, release notes) | 3 | 🟡 À PLANIFIER
+|===
+
+== Critères d'acceptation vague 1
+
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` VERTS.
+* Tests unitaires `slider.export.*`, `slider.theme.*`, `slider.scaffold.*`
+  ajoutés ; couverture CI maintenue ≥ 85 %.
+* `exportDeck` enregistrée et testée (planner + runner + adapter mocké).
+* `listThemes` enregistrée et testée ; `themes.json` déterministe.
+* `scaffoldVscode` enregistrée et testée (fichiers générés).
+* Documentation lisible et liée depuis le README.
+* Aucune publication, zéro secret, zéro Python.

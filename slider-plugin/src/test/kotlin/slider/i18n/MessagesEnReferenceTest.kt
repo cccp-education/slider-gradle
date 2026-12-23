@@ -57,6 +57,9 @@ class MessagesEnReferenceTest {
             "task.helloMistralStreaming.description",
             "task.helloHuggingFace.description",
             "task.helloHuggingFaceStreaming.description",
+            "task.exportDeck.description",
+            "task.listThemes.description",
+            "task.scaffoldVscode.description",
         ],
     )
     fun `english reference key is non blank`(key: String) {

@@ -1,0 +1,77 @@
+= Quickstart
+
+== 1. Prérequis
+
+* JDK 25 (toolchain Gradle)
+* Gradle 9.9.4 (wrapper recommandé)
+* Pour `exportDeck` en PDF/PNG : Chromium installé pour Playwright
+  (`./gradlew installPlaywright` ou `npx playwright install chromium`)
+
+== 2. Appliquer le plugin
+
+[source,kotlin]
+----
+plugins {
+    id("education.cccp.slider") version "0.0.25"
+}
+----
+
+Au premier lancement, le plugin crée `slides/`, `slides-context.yml` et
+`slides/misc/example-deck-context.yml` s'ils sont absents.
+
+== 3. Écrire un deck
+
+Créez `slides/misc/mon-deck.adoc` :
+
+[source,asciidoc]
+----
+= Mon premier deck
+Votre Nom
+
+== Bienvenue
+
+* Premier point
+* Deuxième point
+
+[NOTE.speaker]
+--
+Notes d'orateur invisibles pendant la présentation.
+--
+----
+
+== 4. Rendre et prévisualiser
+
+[source,bash]
+----
+./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs
+./gradlew serveSlides             # sert le HTML en local (npx serve)
+----
+
+Mode « watch » : dans un second terminal, relancez la compilation en continu :
+
+[source,bash]
+----
+./gradlew asciidoctorRevealJs --continuous
+----
+
+== 5. Vérifier la qualité
+
+[source,bash]
+----
+./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
+./gradlew smokeTest
+----
+
+`auditDeckRender` vérifie structure, titres, notes, RTL, langue et budget
+typographique. `smokeTest` produit un livrable réduit et écrit
+`build/smoke/report.json`.
+
+== 6. Exporter
+
+[source,bash]
+----
+./gradlew exportDeck
+----
+
+Sorties : `build/slider/export/html/`, `pdf/`, `png/` et
+`export-report.txt`. Voir <<export.adoc#, Export>>.

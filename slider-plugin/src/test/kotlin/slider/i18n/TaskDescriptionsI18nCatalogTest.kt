@@ -49,6 +49,9 @@ class TaskDescriptionsI18nCatalogTest {
             "reopenIncompleteDecks",
             "auditDeckRender",
             "smokeTest",
+            "exportDeck",
+            "listThemes",
+            "scaffoldVscode",
         ).map { "task.$it.description" }
 
     @ParameterizedTest

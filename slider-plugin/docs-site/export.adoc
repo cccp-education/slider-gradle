@@ -1,0 +1,40 @@
+= Export HTML / PDF / PNG
+
+`exportDeck` unifie les sorties :
+
+[source,bash]
+----
+./gradlew exportDeck
+./gradlew exportDeck -Pdeck.exportFormats=html
+./gradlew exportDeck -Pdeck.exportFormats=pdf,png
+----
+
+[cols="1,3", options="header"]
+|===
+| Dossier | Contenu
+
+| `build/slider/export/html/` | Copie complète du rendu (HTML + assets).
+| `build/slider/export/pdf/` | Un PDF par deck (`<deck>.pdf`), mise en page
+  `?print-pdf` de Reveal.js.
+| `build/slider/export/png/` | Un dossier par deck avec `slide-001.png`, etc.
+| `build/slider/export/export-report.txt` | Lignes `OK html/pdf/png …`.
+|===
+
+== Prérequis navigateur
+
+PDF et PNG sont produits par Chromium via Playwright :
+
+[source,bash]
+----
+./gradlew installPlaywright
+----
+
+Sans navigateur, demandez seulement `html` ou installez Chromium. Un format
+inconnu échoue avec un message explicite (`html, pdf, png`).
+
+== Limites connues
+
+* Les formats PDF/PNG dépendent de la version de Chromium installée.
+* `exportDeck` n'est pas mis en cache (`DisableCachingByDefault`) pour éviter
+  de servir un export obsolète après mise à jour du navigateur.
+* Aucun exporter PPTX n'est fourni par slider à ce jour (hors périmètre vague 1).

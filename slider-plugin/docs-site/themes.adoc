@@ -1,0 +1,43 @@
+= Thèmes et contrat `@theme`
+
+== Thème embarqué
+
+`talaria.css` reste le thème par défaut embarqué (palette Talaria/CCCP, budget
+typographique sans scrollbar). Il est sélectionné via
+`:revealjs_customcss: talaria.css`.
+
+== Thème consommateur
+
+Déposez un fichier CSS dans `slides/themes/` :
+
+[source,css]
+----
+/* @theme ocean */
+/* @description Deep blue palette for technical decks */
+.reveal { color: #e6f3ff; }
+----
+
+Puis référencez-le dans le deck :
+
+[source,asciidoc]
+----
+:revealjs_customcss: ocean.css
+----
+
+== Convention
+
+* `/* @theme <id> */` : identifiant (minuscules, sans espace).
+* `/* @description <texte> */` : description lisible.
+* Sans `@theme`, le nom du fichier (sans `.css`) sert d'identifiant.
+
+== Catalogue
+
+[source,bash]
+----
+./gradlew listThemes
+----
+
+Écrit `build/slider/themes.json` (id, description, source) et avertit si un
+identifiant est vide, contient un espace ou n'est pas en minuscules.
+
+Exemples fournis : `slides/themes/ocean.css`, `slides/themes/paper.css`.
