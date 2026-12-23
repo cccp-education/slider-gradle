@@ -1,4 +1,19 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 135 — SLD-HARDENING-5 : `SlidesConfigLoader` fail-fast — EPIC P0 TERMINÉ (2026-12-23)
+
+* `SlidesConfigLoader` fail-fast : chemin blank, fichier absent, YAML malformé
+  → `GradleException` explicite (chemin absolu + cause) ; plus de repli silencieux
+  vers `emptyConfiguration()`.
+* Tests `SlidesConfigLoaderTest` (absent / malformé / blank) + BDD feature 16
+  (scénarios missing/malformed en échec explicite).
+* Local = Build : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/
+  `ktlintCheck`/`validatePlugins` VERTS ; aucun test local, zéro publication.
+* Rapport `.agents/sessions/135-sld-hardening-5-config-fail-fast.adoc`.
+* **EPIC `SLD-HARDENING` TERMINÉ 5/5 (S-131→S-135)**.
+* **Prochaine session : release `0.0.28` (surface consommateur modifiée) puis
+  P1 `SLD-BUILD-CONTRACT`** (US-1 : scaffolding hors `apply` / `initSlides` +
+  lazy registration).
+
 == Session 134 — SLD-HARDENING-4 : `endpoint-url` configurable (2026-12-23)
 
 * `SliderExtension.endpointUrl` + propriété `slider.endpointUrl` ; l'attribut

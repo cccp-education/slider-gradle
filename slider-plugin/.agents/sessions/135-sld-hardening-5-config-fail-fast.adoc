@@ -1,0 +1,49 @@
+= Session 135 — SLD-HARDENING-5 : `SlidesConfigLoader` fail-fast
+:session: 135
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: fix / hardening (P0)
+:us: SLD-HARDENING-5
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-5 du cadrage S-130)
+
+`SlidesConfigLoader.load` avalait **toute** erreur (fichier absent, chemin
+blank, YAML malformé) et retournait une configuration vide silencieuse : une
+faute de configuration passait inaperçue (déploiement sans cible, dashboard
+désactivé par accident, etc.).
+
+== Livré
+
+* `SlidesConfigLoader.load(configFile, mapper)` — fail-fast explicite :
+  * chemin vide/blank → `GradleException` « Slides configuration path is blank
+    — set managed_config_path or slider { configPath } » ;
+  * fichier absent ou non-fichier → `GradleException` « Slides configuration
+    file not found: <chemin absolu> » ;
+  * YAML invalide → `GradleException` « Invalid slides configuration file:
+    <chemin absolu> — <cause> » (cause conservée).
+* `load(configPath, baseDir, mapper)` — même garde de chemin blank, puis délègue.
+* KDoc aligné sur le contrat fail-fast (D3) ; `emptyConfiguration()` reste la
+  valeur neutre explicite (aucun repli silencieux).
+
+== Tests
+
+* `SlidesConfigLoaderTest` : 3 tests réécrits/ajoutés — fichier absent (message
+  + chemin absolu), YAML malformé (message + chemin absolu), chemin blank.
+* `16_config_decomposition.feature` + `ConfigDecompositionSteps` : scénarios
+  « missing »/« malformed » promus en échecs explicites avec assertion du
+  message et du chemin.
+* Les tests valides (chargement YAML, chargement par chemin/base, valeur neutre
+  `emptyConfiguration`) sont conservés.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== EPIC P0 `SLD-HARDENING` — TERMINÉ 5/5 US
+
+* S-131 fail-loud · S-132 secrets env-only · S-133 DSL câblé ·
+  S-134 `endpoint-url` · S-135 config fail-fast.
+* Prochaine étape : release `0.0.28` (surface consommateur modifiée) puis vague
+  P1 (`SLD-BUILD-CONTRACT`).

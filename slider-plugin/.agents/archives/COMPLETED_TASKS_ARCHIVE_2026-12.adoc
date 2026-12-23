@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 135 — 2026-12-23 — SLD-HARDENING-5 : `SlidesConfigLoader` fail-fast
+
+* Fail-fast explicite (chemin blank, fichier absent, YAML malformé) ;
+  **EPIC `SLD-HARDENING` TERMINÉ (5/5 US, S-131→S-135)**.
+
 == Session 134 — 2026-12-23 — SLD-HARDENING-4 : `endpoint-url` configurable
 
 * `endpoint-url` en cascade CLI > DSL > vide neutre ; plus d'URL de marque

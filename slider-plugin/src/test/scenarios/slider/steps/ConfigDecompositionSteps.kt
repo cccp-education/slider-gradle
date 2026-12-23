@@ -15,6 +15,7 @@ class ConfigDecompositionSteps : En {
     private var configPathString: String? = null
     private var resolvedPath: String? = null
     private var loadedConfig: SlidesConfiguration? = null
+    private var loadError: Throwable? = null
     private var constructionError: Throwable? = null
     private var yamlContent: String? = null
     private var parsedName: String? = null
@@ -104,7 +105,21 @@ class ConfigDecompositionSteps : En {
 
         When("the configuration is loaded") {
             val configFile = File(baseDir, "slides-context.yml")
-            loadedConfig = SlidesConfigLoader.load(configFile, YamlMapperFactory.create())
+            try {
+                loadedConfig = SlidesConfigLoader.load(configFile, YamlMapperFactory.create())
+            } catch (e: Throwable) {
+                loadError = e
+            }
+        }
+
+        Then("the configuration load should fail with {string}") { expected: String ->
+            assertThat(loadError).isInstanceOf(org.gradle.api.GradleException::class.java)
+            assertThat(loadError).hasMessageContaining(expected)
+        }
+
+        Then("the load error should mention the configuration file path") {
+            val expectedPath = File(baseDir, "slides-context.yml").absolutePath
+            assertThat(loadError?.message).contains(expectedPath)
         }
 
         Then("the config source path should be {string}") { expected: String ->
@@ -117,16 +132,6 @@ class ConfigDecompositionSteps : En {
 
         Then("the config repo name should be {string}") { expected: String ->
             assertThat(loadedConfig?.pushSlides?.repo?.name).isEqualTo(expected)
-        }
-
-        Then("the fallback configuration should be returned") {
-            val empty = SlidesConfigLoader.emptyConfiguration()
-            assertThat(loadedConfig?.srcPath).isEqualTo(empty.srcPath)
-            assertThat(loadedConfig?.pushSlides?.repo?.name).isEqualTo(empty.pushSlides?.repo?.name)
-        }
-
-        Then("the config source path should be empty") {
-            assertThat(loadedConfig?.srcPath).isEmpty()
         }
 
         Given("a slides-context.yml file in the base directory with srcPath {string}") { srcPath: String ->

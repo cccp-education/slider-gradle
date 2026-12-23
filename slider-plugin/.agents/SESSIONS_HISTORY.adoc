@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 135 (2026-12-23) — SLD-HARDENING-5 : config fail-fast ✅ TERMINÉ — EPIC P0 CLOS (5/5)
+
+* `SlidesConfigLoader` lève `GradleException` sur chemin blank / fichier absent
+  / YAML malformé (chemin + cause) ; fin du repli silencieux.
+* Tests loader (3) + BDD feature 16 alignée ; zéro publication.
+* Rapport `.agents/sessions/135-sld-hardening-5-config-fail-fast.adoc`.
+
 == Session 134 (2026-12-23) — SLD-HARDENING-4 : `endpoint-url` configurable ✅ TERMINÉ (US 4/5 P0)
 
 * `SliderExtension.endpointUrl` + `slider.endpointUrl` ; attribut `endpoint-url`

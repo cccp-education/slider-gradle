@@ -1,12 +1,13 @@
 package slider.config
 
+import org.gradle.api.GradleException
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import java.nio.file.Path
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SlidesConfigLoaderTest {
@@ -57,22 +58,36 @@ class SlidesConfigLoaderTest {
     }
 
     @Test
-    fun `load returns an empty configuration when the file does not exist`() {
+    fun `load fails explicitly when the file does not exist`() {
         val missing = File(projectDir.toFile(), "missing.yml")
-        val config = SlidesConfigLoader.load(missing, mapper)
 
-        assertIsEmptyFallback(config)
+        val error = assertFailsWith<GradleException> { SlidesConfigLoader.load(missing, mapper) }
+
+        assertTrue(error.message.orEmpty().contains("not found"))
+        assertTrue(error.message.orEmpty().contains(missing.absolutePath))
     }
 
     @Test
-    fun `load returns an empty configuration when the YAML is malformed`() {
+    fun `load fails explicitly when the YAML is malformed`() {
         val malformed =
             File(projectDir.toFile(), "bad.yml").apply {
                 writeText(":::not yaml:::")
             }
-        val config = SlidesConfigLoader.load(malformed, mapper)
 
-        assertIsEmptyFallback(config)
+        val error = assertFailsWith<GradleException> { SlidesConfigLoader.load(malformed, mapper) }
+
+        assertTrue(error.message.orEmpty().contains("Invalid slides configuration file"))
+        assertTrue(error.message.orEmpty().contains(malformed.absolutePath))
+    }
+
+    @Test
+    fun `load fails explicitly when the configuration path is blank`() {
+        val error =
+            assertFailsWith<GradleException> {
+                SlidesConfigLoader.load("", projectDir.toFile().absolutePath, mapper)
+            }
+
+        assertTrue(error.message.orEmpty().contains("blank"))
     }
 
     @Test
@@ -114,12 +129,5 @@ class SlidesConfigLoaderTest {
         val a = SlidesConfigLoader.emptyConfiguration()
         val b = SlidesConfigLoader.emptyConfiguration()
         assertTrue(a !== b)
-    }
-
-    private fun assertIsEmptyFallback(config: slider.SlidesConfiguration) {
-        assertEquals("", config.srcPath)
-        assertEquals("", config.pushSlides?.to)
-        assertEquals("", config.pushSlides?.repo?.name)
-        assertNull(config.srcPath?.takeIf { it.isNotBlank() })
     }
 }

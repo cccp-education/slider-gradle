@@ -38,16 +38,17 @@ Feature: Config domain decomposition (SLD-6.2)
     And the config push to should be "build/slides-repo"
     And the config repo name should be "slides"
 
-  Scenario: A missing YAML file falls back to an empty configuration
+  Scenario: A missing YAML file fails explicitly with its path
     Given no slides-context.yml file exists
     When the configuration is loaded
-    Then the fallback configuration should be returned
-    And the config source path should be empty
+    Then the configuration load should fail with "not found"
+    And the load error should mention the configuration file path
 
-  Scenario: A malformed YAML file falls back to an empty configuration
+  Scenario: A malformed YAML file fails explicitly with its path
     Given a slides-context.yml file with malformed YAML content
     When the configuration is loaded
-    Then the fallback configuration should be returned
+    Then the configuration load should fail with "Invalid slides configuration file"
+    And the load error should mention the configuration file path
 
   Scenario: Loading by path and base dir resolves a relative path
     Given a slides-context.yml file in the base directory with srcPath "out"
