@@ -5,7 +5,8 @@
   alignées `0.0.32 → 0.0.55`.
 * Garde `SliderVersionAlignmentTest` : build == catalogue publié == catalogue
   local (propriétés Gradle injectées).
-* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; zéro publication.
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  **`51393675592`** verte (13/13) ; commit `6b8fa43`.
 * Rapport `.agents/sessions/140-sld-build-5-version-derived-guard.adoc`.
 * **Prochaine session : S-141 — SLD-BUILD-6** (hygiène dépôt — dernière US de
   `SLD-BUILD-CONTRACT` : `.bak`/`.backup`, `.disabled`, `prompt.adoc`,

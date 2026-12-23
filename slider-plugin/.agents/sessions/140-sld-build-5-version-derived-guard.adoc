@@ -33,6 +33,11 @@ catalogue local et du catalogue workspace publié, et les conventions de build
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
 * Aucun test local, aucune publication, zéro secret.
 
+== Preuve CI
+
+* Commit `6b8fa43` ; CI `Full Tests` run **`51393675592`** (workflow_dispatch)
+  **VERTE 13/13** avec les conventions `0.0.55`.
+
 == Suite
 
 * **SLD-BUILD-6** : hygiène dépôt (`.bak`/`.backup`, `.disabled`, `prompt.adoc`,
