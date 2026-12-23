@@ -1,5 +1,15 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 125 (2026-12-23) — Page d'accueil générée + déploiement pages-content/slides ✅ TERMINÉ
+
+* `DashboardHtmlRenderer` : `generateDashboard` génère `index.html` autonome
+  (81 cartes, compteur, filtre, zéro CDN) ; template custom opt-in.
+* `deploySlides` CC-safe (config lue à l'exécution, token env), surcharges
+  `-Pdeck.deployRepo/Branch/Username` ; cible par défaut `pages-content/slides`.
+* Déploiement réel : backup `backup/pre-s125`, `main` `23ecb8b4` (81 decks +
+  homepage), live vérifié `https://pages-content.github.io/slides/`.
+* Rapport `.agents/sessions/125-dashboard-homepage-deploy-pages-content.adoc`.
+
 == Session 124 (2026-12-23) — SLD-PRODUCT-MATURITY bouclage e2e ✅ TERMINÉ (hors Pages)
 
 * Thèmes copiés au rendu + deck `theme-ocean-demo` (audit 81/0) ;

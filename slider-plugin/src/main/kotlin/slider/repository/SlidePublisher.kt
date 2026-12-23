@@ -5,6 +5,17 @@ import slider.SliderConfig.localConf
 import java.io.File
 
 /**
+ * Outcome of a slide publication attempt.
+ */
+sealed class SlidePublishResult {
+    data object Success : SlidePublishResult()
+
+    data class Failure(
+        val error: String,
+    ) : SlidePublishResult()
+}
+
+/**
  * Thin Gradle adapter that orchestrates the full slide-publish pipeline.
  *
  * Reads the YAML configuration via [localConf], builds a
@@ -15,11 +26,42 @@ import java.io.File
  */
 object SlidePublisher {
     /**
-     * Full publish pipeline:
-     * - Creates a clean temporary repo directory at [pathTo]
-     * - Copies slides from [slidesDirPath] into it via [SlideDeployer]
-     * - Commits and pushes if the copy succeeds
-     * - Cleans up both the repo dir and the source slides dir on success
+     * Full publish pipeline without Gradle `Project` access (configuration-cache
+     * safe): creates the clean temporary repo dir, copies slides, commits and
+     * pushes, then cleans up.
+     */
+    fun publish(request: SlideDeploymentRequest): SlidePublishResult {
+        val repoResult = SlideDeployer.createRepoDir(request.repoDir)
+        if (repoResult is RepoDirResult.Failure) {
+            return SlidePublishResult.Failure("Cannot create repo dir: ${repoResult.error}")
+        }
+
+        val copyResult = SlideDeployer.copySlides(request)
+        if (copyResult is CopyResult.Failure) {
+            SlideDeployer.cleanupRepoDir(request)
+            return SlidePublishResult.Failure("Cannot copy slides: ${copyResult.error}")
+        }
+
+        val commitResult = JGitSlidePusher.initAndCommit(request)
+        if (commitResult is CommitResult.Failure) {
+            SlideDeployer.cleanupRepoDir(request)
+            return SlidePublishResult.Failure("Cannot init and commit: ${commitResult.error}")
+        }
+
+        val pushResult = JGitSlidePusher.push(request)
+        if (pushResult is SlidePushResult.Failure) {
+            SlideDeployer.cleanupRepoDir(request)
+            return SlidePublishResult.Failure("Cannot push slides: ${pushResult.error}")
+        }
+
+        SlideDeployer.cleanupRepoDir(request)
+        SlideDeployer.cleanupSlidesDir(request)
+        return SlidePublishResult.Success
+    }
+
+    /**
+     * Gradle-facing overload kept for tests and direct callers: resolves the
+     * configuration from [project] and delegates to [publish].
      */
     fun publish(
         project: Project,
@@ -47,34 +89,9 @@ object SlidePublisher {
                 password = envToken ?: pushConf.repo.credentials.password,
             )
 
-        val repoResult = SlideDeployer.createRepoDir(repoDir)
-        if (repoResult is RepoDirResult.Failure) {
-            project.logger.error("Cannot create repo dir: ${repoResult.error}")
-            return
+        when (val result = publish(request)) {
+            is SlidePublishResult.Success -> Unit
+            is SlidePublishResult.Failure -> project.logger.error(result.error)
         }
-
-        val copyResult = SlideDeployer.copySlides(request)
-        if (copyResult is CopyResult.Failure) {
-            project.logger.error("Cannot copy slides: ${copyResult.error}")
-            SlideDeployer.cleanupRepoDir(request)
-            return
-        }
-
-        val commitResult = JGitSlidePusher.initAndCommit(request)
-        if (commitResult is CommitResult.Failure) {
-            project.logger.error("Cannot init and commit: ${commitResult.error}")
-            SlideDeployer.cleanupRepoDir(request)
-            return
-        }
-
-        val pushResult = JGitSlidePusher.push(request)
-        if (pushResult is SlidePushResult.Failure) {
-            project.logger.error("Cannot push slides: ${pushResult.error}")
-            SlideDeployer.cleanupRepoDir(request)
-            return
-        }
-
-        SlideDeployer.cleanupRepoDir(request)
-        SlideDeployer.cleanupSlidesDir(request)
     }
 }

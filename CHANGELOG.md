@@ -23,6 +23,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
     Java Playwright version.
   - Real Chromium dogfooding of `exportDeck` (HTML tree, PDF pages, PNG slides);
     generated `docs-site/index.html` and a manual docs workflow.
+- **Presentations home page**: `generateDashboard` now generates a
+  self-contained `index.html` (all decks, count, client-side filter, no CDN);
+  custom template via `-Pdeck.dashboardTemplate=<file>`.
+- **Deployment target**: default scaffold target is
+  `https://github.com/pages-content/slides.git`; `deploySlides` supports
+  `-Pdeck.deployRepo`, `-Pdeck.deployBranch`, `-Pdeck.deployUsername` and the
+  `GITHUB_TOKEN` / `GH_TOKEN` environment token, and is configuration-cache
+  safe.
 - **Legacy decks**: all root decks conform to the slide budget
   (`auditDeckRender` 80 decks, 0 finding); nested `===` vertical headings open
   a new frame.

@@ -1,4 +1,16 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 125 — page d'accueil générée + déploiement pages-content/slides (2026-12-23)
+
+* `DashboardHtmlRenderer` pur : `generateDashboard` génère `index.html`
+  autonome (cartes, compteur, filtre, zéro CDN) ; template custom via
+  `-Pdeck.dashboardTemplate`.
+* Cible de déploiement `https://github.com/pages-content/slides.git` (défaut
+  scaffold) ; surcharges `-Pdeck.deployRepo/Branch/Username` + token
+  `GITHUB_TOKEN`/`GH_TOKEN` ; `deploySlides` configuration-cache safe.
+* Déploiement réel effectué : backup `backup/pre-s125`, `main` `23ecb8b4`
+  (81 decks + homepage), live vérifié `https://pages-content.github.io/slides/`.
+* Rapport `.agents/sessions/125-dashboard-homepage-deploy-pages-content.adoc`.
+
 == Session 124 — SLD-PRODUCT-MATURITY bouclage e2e (2026-12-23)
 
 * **Thèmes câblés** : `copyCustomThemes` copie `slides/themes/*.css` dans la

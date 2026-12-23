@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 125 — 2026-12-23 — Page d'accueil générée + déploiement pages-content/slides
+
+* `DashboardHtmlRenderer` autonome, `deploySlides` CC-safe + surcharges/token
+  env, cible `pages-content/slides` ; déploiement réel 81 decks + homepage.
+
 == Session 124 — 2026-12-23 — SLD-PRODUCT-MATURITY bouclage e2e
 
 * Thèmes câblés au rendu, export Chromium réel PDF/PNG, `previewDeck`,

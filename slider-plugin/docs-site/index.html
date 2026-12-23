@@ -452,6 +452,11 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_6_exporter">6. Exporter</a></li>
 </ul>
 </li>
+<li><a href="#dashboard">Page d&#8217;accueil des présentations</a>
+<ul class="sectlevel2">
+<li><a href="#_déploiement_vers_pages_contentslides">Déploiement vers pages-content/slides</a></li>
+</ul>
+</li>
 <li><a href="#tasks">Référence des tâches</a>
 <ul class="sectlevel2">
 <li><a href="#_génération">Génération</a></li>
@@ -522,6 +527,9 @@ vers les boroughs <code>document</code> (handout) et <code>capsule</code> (vidé
 <ol class="arabic">
 <li>
 <p><a href="#quickstart">Démarrer un projet</a></p>
+</li>
+<li>
+<p><a href="#dashboard">Page d&#8217;accueil des présentations</a></p>
 </li>
 <li>
 <p><a href="#tasks">Référence des tâches</a></p>
@@ -648,6 +656,77 @@ typographique. <code>smokeTest</code> produit un livrable réduit et écrit
 </div>
 </div>
 <div class="sect1">
+<h2 id="dashboard">Page d&#8217;accueil des présentations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Le plugin génère automatiquement une page d&#8217;accueil autonome
+(<code>index.html</code>) qui concentre toutes les présentations du dossier
+<code>slides/misc/</code> :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>une carte par deck avec lien direct vers <code>&lt;deck&gt;.html</code> ;</p>
+</li>
+<li>
+<p>compteur de présentations ;</p>
+</li>
+<li>
+<p>filtre de recherche côté navigateur ;</p>
+</li>
+<li>
+<p>CSS/JS embarqués (aucune dépendance CDN).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>La tâche <code>generateDashboard</code> écrit :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>build/docs/asciidocRevealJs/slides.json</code> (métadonnées des decks) ;</p>
+</li>
+<li>
+<p><code>build/docs/asciidocRevealJs/index.html</code> (page d&#8217;accueil générée).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Aucun <code>index.html</code> source n&#8217;est requis. Pour personnaliser la page, fournir
+un template :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew generateDashboard -Pdeck.dashboardTemplate=my-dashboard.html</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>La page est copiée avec le reste du rendu par <code>deploySlides</code> vers le dépôt
+cible (<code>pages-content/slides</code> par défaut, branche <code>main</code>, Pages legacy <code>/</code>).</p>
+</div>
+<div class="sect2">
+<h3 id="_déploiement_vers_pages_contentslides">Déploiement vers pages-content/slides</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash"># La configuration gitignorée slides-context.yml peut être surchargée :
+export GITHUB_TOKEN=&lt;token&gt;
+./gradlew deploySlides \
+  -Pdeck.deployRepo=https://github.com/pages-content/slides.git \
+  -Pdeck.deployUsername=cheroliv \
+  -Pdeck.deployBranch=main</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>deck.deployRepo</code>, <code>deck.deployBranch</code> et <code>deck.deployUsername</code> surchargent la
+configuration ; le token est lu dans <code>GITHUB_TOKEN</code> ou <code>GH_TOKEN</code> (jamais
+journalisé). Le déploiement pousse l&#8217;arbre rendu complet (HTML, <code>slides.json</code>,
+<code>index.html</code>, <code>reveal.js/</code>, <code>images/</code>, thèmes).</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="tasks">Référence des tâches</h2>
 <div class="sectionbody">
 <div class="sect2">
@@ -671,8 +750,9 @@ typographique. <code>smokeTest</code> produit un livrable réduit et écrit
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>generateDashboard</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Écrit <code>slides.json</code> et copie <code>index.html</code> dans la
-  sortie de rendu.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Écrit <code>slides.json</code> et génère la page d&#8217;accueil
+  <code>index.html</code> (toutes les présentations, recherche intégrée) ; template
+  personnalisé via <code>-Pdeck.dashboardTemplate=&lt;fichier&gt;</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>cleanBuild</code></p></td>
@@ -1238,7 +1318,7 @@ rendu Asciidoctor propre.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-23 05:19:53 +0100
+Last updated 2026-12-23 12:23:15 +0100
 </div>
 </div>
 </body>

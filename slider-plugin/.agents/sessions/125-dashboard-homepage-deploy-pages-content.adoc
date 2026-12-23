@@ -1,0 +1,50 @@
+= Session 125 — page d'accueil des présentations + déploiement pages-content/slides
+:session: 125
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: feature + déploiement réel
+
+== Mission
+
+Faire du plugin le générateur de la page d'accueil qui concentre toutes les
+présentations, et brancher la cible de déploiement
+`https://github.com/pages-content/slides.git` (GitHub Pages activé).
+
+== Livré
+
+=== Page d'accueil générée par le plugin
+
+* `DashboardHtmlRenderer` pur : page autonome (CSS/JS embarqués, zéro CDN),
+  une carte par deck avec lien, compteur, filtre de recherche, état vide,
+  échappement HTML.
+* `generateDashboard` écrit toujours `slides.json` et génère `index.html` ;
+  `-Pdeck.dashboardTemplate=<fichier>` permet un template personnalisé.
+* Tests `DashboardHtmlRendererTest` (4 UT) + `RevealJsTaskExecutionTest` mis à
+  jour (dashboard généré + template custom).
+
+=== Déploiement vers pages-content/slides
+
+* `ScaffoldDefaults` : cible par défaut `https://github.com/pages-content/slides.git`
+  (branche `main`, username `cheroliv`).
+* `deploySlides` : surcharges `-Pdeck.deployRepo`, `-Pdeck.deployBranch`,
+  `-Pdeck.deployUsername`, token lu dans `GITHUB_TOKEN`/`GH_TOKEN` (jamais
+  journalisé) ; tâche **configuration-cache safe** (config lue à l'exécution,
+  aucun `Project` sérialisé).
+* `SlidePublisher.publish(request)` (sans `Project`) + `SlidePublishResult`.
+* Test `SlidePublisherTest` : surcharge de cible par propriétés du projet.
+
+=== Déploiement réel effectué
+
+* Backup de l'état existant : branche `backup/pre-s125` sur
+  `pages-content/slides` (SHA `45d7e766`).
+* `deploySlides` exécuté avec le token utilisateur : force-push `main`
+  SHA `23ecb8b4`, 81 présentations + `index.html` (81 cartes) + `slides.json`.
+* Pages : `https://pages-content.github.io/slides/` — live vérifié
+  (`slides.json` 81 entrées, homepage « 81 presentations »).
+
+== Preuves
+
+* `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS.
+* Root : `generateDashboard` → `81 presentations`, `index.html` sans CDN.
+* Déploiement : `deploySlides: published to https://github.com/pages-content/slides.git (main)`.
+* CI `Full Tests` à relancer après push (commit de clôture).
