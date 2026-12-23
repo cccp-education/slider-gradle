@@ -1,5 +1,9 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 139 — 2026-12-23 — SLD-BUILD-4 : tâches Firefox opt-in
+
+* `reportTests`/`reportFunctionalTests` uniquement sur `-Pslider.reportTasks=true`.
+
 == Session 138 — 2026-12-23 — SLD-BUILD-3 : tâches typées cacheables + incrémental
 
 * `GenerateDashboardTask` `@CacheableTask` ; `RenderRevealJsTask` cacheable +

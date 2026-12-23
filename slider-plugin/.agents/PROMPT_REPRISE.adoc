@@ -1,4 +1,14 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 139 — SLD-BUILD-4 : `reportTests`/`reportFunctionalTests` opt-in (2026-12-23)
+
+* Les tâches `Exec` Firefox ne sont enregistrées que si `-Pslider.reportTasks=true`
+  (`PluginConfigurationResolver.REPORT_TASKS_PROPERTY`) ; absentes par défaut.
+* Test TestKit d'absence par défaut + run catalogue avec opt-in ; compiles +
+  ktlint + validatePlugins VERTS ; zéro publication.
+* Rapport `.agents/sessions/139-sld-build-4-report-tasks-opt-in.adoc`.
+* **Prochaine session : S-140 — SLD-BUILD-5** (version dérivée du catalogue +
+  garde anti split-brain + alignement conventions `0.0.55`).
+
 == Session 138 — SLD-BUILD-3 : tâches typées cacheables + incrémental par deck (2026-12-23)
 
 * `GenerateDashboardTask` (`@CacheableTask`, `@InputDirectory sourceDir`,

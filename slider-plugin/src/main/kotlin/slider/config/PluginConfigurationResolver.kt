@@ -18,6 +18,7 @@ object PluginConfigurationResolver {
     const val DEPLOY_USERNAME_PROPERTY: String = "slider.deploy.username"
     const val DEPLOY_USERNAME_LEGACY_PROPERTY: String = "deck.deployUsername"
     const val ENDPOINT_URL_PROPERTY: String = "slider.endpointUrl"
+    const val REPORT_TASKS_PROPERTY: String = "slider.reportTasks"
 
     fun parseBoolean(raw: String?): Boolean? = raw?.trim()?.lowercase()?.toBooleanStrictOrNull()
 

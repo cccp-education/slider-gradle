@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 139 (2026-12-23) — SLD-BUILD-4 : tâches Firefox opt-in ✅ TERMINÉ (US 4/6 P1)
+
+* `reportTests`/`reportFunctionalTests` derrière `-Pslider.reportTasks=true` ;
+  absentes par défaut ; test TestKit + catalogue opt-in.
+* Rapport `.agents/sessions/139-sld-build-4-report-tasks-opt-in.adoc`.
+
 == Session 138 (2026-12-23) — SLD-BUILD-3 : tâches typées cacheables + incrémental par deck ✅ TERMINÉ (US 3/6 P1)
 
 * `GenerateDashboardTask` typée `@CacheableTask`, `RenderRevealJsTask` cacheable

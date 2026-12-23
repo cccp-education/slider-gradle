@@ -36,11 +36,39 @@ class TaskDescriptionsI18nFunctionalTest {
         return GradleRunner
             .create()
             .withProjectDir(testProjectDir)
-            .withArguments("tasks", "--all", "-Planguage=$language")
+            .withArguments("tasks", "--all", "-Planguage=$language", "-Pslider.reportTasks=true")
             .withPluginClasspath()
             .forwardOutput()
             .build()
             .output
+    }
+
+    @Test
+    fun `firefox report tasks are hidden unless opted in`() {
+        testProjectDir.resolve("build.gradle.kts").writeText(
+            """
+            plugins {
+                id("education.cccp.slider")
+            }
+            """.trimIndent(),
+        )
+        testProjectDir.resolve("settings.gradle.kts").writeText(
+            """
+            rootProject.name = "task-descriptions-i18n-test"
+            """.trimIndent(),
+        )
+        val output =
+            GradleRunner
+                .create()
+                .withProjectDir(testProjectDir)
+                .withArguments("tasks", "--all", "--quiet")
+                .withPluginClasspath()
+                .forwardOutput()
+                .build()
+                .output
+
+        assertThat(output).doesNotContain("reportTests")
+        assertThat(output).doesNotContain("reportFunctionalTests")
     }
 
     @Test

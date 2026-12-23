@@ -1,0 +1,39 @@
+= Session 139 — SLD-BUILD-4 : tâches `reportTests`/`reportFunctionalTests` opt-in
+:session: 139
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: refactor / build contract (P1)
+:us: SLD-BUILD-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-10 du cadrage S-130)
+
+`reportTests` et `reportFunctionalTests` lançaient `firefox` (non portable,
+Linux-only) et étaient enregistrées par défaut en dépendant de `check`.
+
+== Livré
+
+* `SliderTasks.reportTasksEnabled(project)` : opt-in via `-Pslider.reportTasks=true`
+  (constante `PluginConfigurationResolver.REPORT_TASKS_PROPERTY = "slider.reportTasks"`).
+* `SliderTasks.registerTasks` : les deux tâches `Exec` `firefox` ne sont
+  enregistrées **que si l'opt-in est actif** — absentes par défaut du graphe et
+  de la liste `tasks`.
+* Les fonctions `registerReportTestsTask`/`registerReportFunctionalTestsTask`
+  restent disponibles (tests unitaires directs inchangés).
+
+== Tests
+
+* `TaskDescriptionsI18nFunctionalTest` : le run catalogue passe
+  `-Pslider.reportTasks=true` (les deux tâches restent listées à l'opt-in) ;
+  nouveau test TestKit — sans la propriété, `reportTests` et
+  `reportFunctionalTests` n'apparaissent pas dans `tasks --all`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== Suite
+
+* **SLD-BUILD-5** : version dérivée du catalogue + garde anti split-brain +
+  alignement conventions `0.0.55`.

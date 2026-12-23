@@ -7,6 +7,7 @@ import org.gradle.kotlin.dsl.register
 import slider.Slides.RevealJsSlides.GROUP_TASK_SLIDER
 import slider.Slides.RevealJsSlides.REVEAL_I18N_OUTPUT_DIR
 import slider.Slides.RevealJsSlides.TASK_GENERATE_REVEAL_UI_MESSAGES
+import slider.config.PluginConfigurationResolver
 import slider.i18n.SliderMessages
 import slider.translation.registerTranslateDeckTask
 import slider.translation.variant.DeckMaintenanceTaskRegistrar
@@ -21,12 +22,23 @@ object SliderTasks {
             slider.theme.ListThemesTaskRegistrar.register(this)
             slider.scaffold.ScaffoldVscodeTaskRegistrar.register(this)
             slider.scaffold.SliderScaffoldRegistrar.registerInitSlidesTask(this)
-            registerReportTestsTask()
-            registerReportFunctionalTestsTask()
+            if (reportTasksEnabled(this)) {
+                registerReportTestsTask()
+                registerReportFunctionalTestsTask()
+            }
             registerGenerateRevealUiMessagesTask()
             registerTranslateDeckTask()
             DeckMaintenanceTaskRegistrar.register(this)
         }
+    }
+
+    /**
+     * The Firefox HTML report tasks are opt-in (non-portable, they open a
+     * browser on `check`): enable with `-Pslider.reportTasks=true`.
+     */
+    internal fun reportTasksEnabled(project: Project): Boolean {
+        val raw = project.findProperty(PluginConfigurationResolver.REPORT_TASKS_PROPERTY)?.toString()
+        return raw?.toBooleanStrictOrNull() == true
     }
 
     internal fun Project.registerReportTestsTask() {
