@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a problem with slider-gradle
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: slider-gradle version
+      placeholder: "0.0.25"
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: JDK / Gradle versions
+      placeholder: "Java 25, Gradle 9.9.4"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command, the observed result and the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: An `.adoc` deck and the smallest command that fails.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell

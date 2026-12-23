@@ -1,0 +1,31 @@
+= Publier la documentation
+
+Le dossier `slider-plugin/docs-site/` est la source de vérité de la
+documentation utilisateur (AsciiDoc). Il est lisible directement sur GitHub et
+peut être publié sur GitHub Pages ou tout générateur AsciiDoc.
+
+== Vérification locale
+
+[source,bash]
+----
+# Depuis la racine du dépôt
+asciidoctor -o /tmp/slider-doc/index.html slider-plugin/docs-site/index.adoc
+----
+
+Un rendu sans ERROR/WARNING est la preuve documentation de la session.
+
+== Page d'accueil publiée
+
+La page d'accueil du site est `index.adoc`. Les sections incluses couvrent :
+
+* quickstart et référence des tâches ;
+* export unifié HTML/PDF/PNG ;
+* contrat `@theme` et catalogue `listThemes` ;
+* galerie d'exemples et thèmes `ocean` / `paper` ;
+* i18n/a11y et configuration VS Code.
+
+== Contribuer à la documentation
+
+Voir `CONTRIBUTING.md` à la racine : une contribution documentaire se limite
+à un fichier `docs-site/*.adoc` ou à une mise à jour du `README.md`, avec un
+rendu Asciidoctor propre.

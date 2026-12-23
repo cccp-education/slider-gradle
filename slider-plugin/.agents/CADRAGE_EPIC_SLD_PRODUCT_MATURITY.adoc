@@ -79,7 +79,7 @@ avec les fonctionnalités).
 | PM-2 | `exportDeck` unifié HTML/PDF/PNG (domaine + adapter Playwright + tests) | 5 | ✅ TERMINÉ (S-122)
 | PM-3 | Contrat `@theme` + `listThemes` + thèmes d'exemple | 3 | ✅ TERMINÉ (S-122)
 | PM-4 | `scaffoldVscode` (tasks + snippets + extensions) + DX preview/watch documenté | 3 | ✅ TERMINÉ (S-122)
-| PM-5 | Adoption/communauté (site publié, premiers contributeurs, release notes) | 3 | 🟡 À PLANIFIER
+| PM-5 | Adoption/communauté (site publié, premiers contributeurs, release notes) | 3 | ✅ TERMINÉ (S-123)
 |===
 
 == Critères d'acceptation vague 1

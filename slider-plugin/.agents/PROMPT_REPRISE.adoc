@@ -1,4 +1,14 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 123 — SLD-PRODUCT-MATURITY PM-5 : adoption/communauté (2026-12-23)
+
+* `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, templates GitHub
+  (bug/feature/documentation + PR), `CHANGELOG.md` (0.0.26 candidate),
+  `docs-site/publishing.adoc`, README communauté.
+* **EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-0→PM-5)** ; rendu docs
+  `DOC OK` ; aucun code Kotlin modifié ; preuve CI inchangée `51243737918`.
+* Rapport `.agents/sessions/123-sld-product-maturity-pm5-adoption.adoc`.
+* Reste : aucun EPIC ouvert ; candidat release `0.0.26` via train.
+
 == Session 122 — SLD-PRODUCT-MATURITY vague 1 (2026-12-23)
 
 * Benchmark web (Slidev, Marp, Quarto, reveal.js, Asciidoctor reveal.js,

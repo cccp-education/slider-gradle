@@ -47,6 +47,15 @@ User documentation lives in `slider-plugin/docs-site/`:
 - [Examples gallery](slider-plugin/docs-site/examples.adoc)
 - [i18n and accessibility](slider-plugin/docs-site/i18n-accessibility.adoc)
 - [VS Code workspace](slider-plugin/docs-site/vscode.adoc)
+- [Publishing the documentation](slider-plugin/docs-site/publishing.adoc)
+
+## Contributing and community
+
+- [Contributing guide](CONTRIBUTING.md) — local workflow, layout, good first issues
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
+- Issues and feature requests: <https://github.com/cccp-education/slider-gradle/issues>
 
 ## Quick Start
 

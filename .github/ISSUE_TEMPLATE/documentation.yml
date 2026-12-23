@@ -1,0 +1,21 @@
+name: Documentation / good first issue
+description: Small, well-scoped contribution (docs, example, theme, unit test)
+labels: [documentation, good first issue]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be added or corrected?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Suggested scope
+      description: Files/pages likely involved, and what is out of scope.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Build/lint green, docs linked, unit test if code.

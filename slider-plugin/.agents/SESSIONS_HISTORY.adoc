@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 123 (2026-12-23) — SLD-PRODUCT-MATURITY PM-5 adoption/communauté ✅ TERMINÉ
+
+* `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, templates GitHub
+  (issues + PR), `CHANGELOG.md` (0.0.26 candidate), `docs-site/publishing.adoc`,
+  README communauté.
+* **EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-0→PM-5)** ; rendu documentation
+  `DOC OK` ; aucun code Kotlin modifié.
+* Rapport `.agents/sessions/123-sld-product-maturity-pm5-adoption.adoc`.
+
 == Session 122 (2026-12-23) — SLD-PRODUCT-MATURITY vague 1 ✅ TERMINÉ
 
 * Benchmark web + cadrage `CADRAGE_EPIC_SLD_PRODUCT_MATURITY.adoc` (D1→D10).

@@ -1,0 +1,42 @@
+= Session 123 — SLD-PRODUCT-MATURITY PM-5 : adoption, communauté, release notes
+:session: 123
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: adoption + documentation
+
+== Mission
+
+Clore PM-5 de `SLD-PRODUCT-MATURITY` : adoption/communauté (onboarding
+contributeur, modèles d'issues/PR, politique sécurité, release notes/site doc).
+
+== Livré
+
+* **Community files** : `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,
+  `SECURITY.md` (politique de divulgation, zéro secret).
+* **GitHub templates** : `.github/ISSUE_TEMPLATE/{bug_report,feature_request,documentation}.yml`,
+  `.github/PULL_REQUEST_TEMPLATE.md` (checklist build/lint/test/docs/CI).
+* **Release notes** : `CHANGELOG.md` (Keep a Changelog) avec section
+  `Unreleased — 0.0.26 candidate` couvrant la vague 1 (`SLD-PRODUCT-MATURITY`),
+  `SLD-LEGACY-DECKS`, `SLD-MATURITY`, `SLD-COVERAGE`, `SLD-RENDER-FIT`.
+* **Documentation publiée** : `docs-site/publishing.adoc` (source de vérité
+  AsciiDoc, commande de rendu, page d'accueil) ; README : sections
+  Documentation + Contributing/community (liens CONTRIBUTING, CoC, SECURITY,
+  CHANGELOG, issues).
+* **Littérature agentique** : `CADRAGE_EPIC_SLD_PRODUCT_MATURITY.adoc` PM-5 ✅,
+  BACKLOG/INDEX/SESSIONS_HISTORY/archive/rapport.
+
+== Preuves
+
+* Rendu documentation : `ruby /usr/local/bin/asciidoctor -o /tmp/slider-doc/index.html
+  slider-plugin/docs-site/index.adoc` → **DOC OK** (0 erreur).
+* Changement documentation/communauté uniquement : aucun code Kotlin modifié,
+  aucune nouvelle CI requise (règle CI manuelle ; la dernière CI verte reste
+  `51243737918` sur le même code plugin).
+
+== Bilan
+
+* **EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-0→PM-5)** — vague 1 produit + PM-5
+  adoption/communauté livrés.
+* Aucune publication : `slider-plugin 0.0.25` reste servie ; `0.0.26` reste
+  candidate au train (surface consommateur modifiée : dépendance Playwright,
+  nouvelles tâches).

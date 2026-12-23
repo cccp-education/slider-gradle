@@ -39,3 +39,6 @@ include::i18n-accessibility.adoc[leveloffset=+1]
 
 [#vscode]
 include::vscode.adoc[leveloffset=+1]
+
+[#publishing]
+include::publishing.adoc[leveloffset=+1]

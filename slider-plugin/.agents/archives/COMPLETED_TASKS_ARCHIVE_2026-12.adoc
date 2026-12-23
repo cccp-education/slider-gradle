@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 123 — 2026-12-23 — SLD-PRODUCT-MATURITY PM-5 adoption/communauté
+
+* CONTRIBUTING/CoC/SECURITY, templates GitHub, CHANGELOG 0.0.26 candidate,
+  docs-site/publishing, README communauté ; **EPIC TERMINÉ (PM-0→PM-5)**.
+
 == Session 122 — 2026-12-23 — SLD-PRODUCT-MATURITY vague 1
 
 * PM-1 docs-site, PM-2 `exportDeck` HTML/PDF/PNG, PM-3 `@theme`/`listThemes`,
