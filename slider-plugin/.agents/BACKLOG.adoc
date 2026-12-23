@@ -245,7 +245,7 @@ aucune publication dans le cadrage.
 |===
 | EPIC | Vague | Pts | Objet | Statut
 
-| `SLD-HARDENING` | P0 | 9 | Bugs bloquants : deploy fail-loud, secrets env-only, DSL réel, endpoint-url, config fail-fast | 🟡 EN COURS (3/5 — S-131/S-132/S-133)
+| `SLD-HARDENING` | P0 | 9 | Bugs bloquants : deploy fail-loud, secrets env-only, DSL réel, endpoint-url, config fail-fast | 🟡 EN COURS (4/5 — S-131..S-134)
 | `SLD-BUILD-CONTRACT` | P1 | 13 | Architecture Gradle : lazy/typed/cacheable, incrémental, Node opt-in, version dérivée, hygiène | 🟡 À FAIRE
 | `SLD-DOCS-CONTINUITY` | P1 | 8 | Vérité documentaire : README/docs-site/traductions/métadonnées/CHANGELOG | 🟡 À FAIRE
 | `SLD-E2E-CI` | P1 | 10 | Preuves réelles en CI : Playwright, speaker view, export, matrice compat | 🟡 À FAIRE
@@ -262,7 +262,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 `E2E-CI`, `LINT-AUTHOR`) → P2 (`DEVLOOP`, `EXPORT-PRO`, `HUB-PORTAL`,
 `DEPLOY-PRO`, `AI-OPTIN`).
 
-== 🟡 EPIC SLD-HARDENING — fiabilité & sécurité (P0) — issu de S-130 — 3/5 US (S-131/S-132/S-133)
+== 🟡 EPIC SLD-HARDENING — fiabilité & sécurité (P0) — issu de S-130 — 4/5 US (S-131..S-134)
 
 [cols="1,4,1,1", options="header"]
 |===
@@ -271,7 +271,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 | SLD-HARDENING-1 | `deploySlides` fail-loud : `SlidePublishResult.Failure` → `GradleException` + tests (`PublishTaskRegistrar.kt:109`, `SlidePublisher.kt:102`) | 2 | ✅ TERMINÉ (S-131)
 | SLD-HARDENING-2 | Secrets env-only : retrait `RepositoryCredentials.password`, scaffold sans token, échec si token absent, zéro log de secret | 2 | ✅ TERMINÉ (S-132)
 | SLD-HARDENING-3 | DSL `SliderExtension` câblé (`configPath`, `language`, `supportedLanguages`) ou supprimé + cascade CLI > DSL > YAML testée | 2 | ✅ TERMINÉ (S-133)
-| SLD-HARDENING-4 | Suppression de `endpoint-url` codé en dur (`RevealJsTaskRegistrar.kt:93`) | 1 | 🟡 À FAIRE
+| SLD-HARDENING-4 | Suppression de `endpoint-url` codé en dur (`RevealJsTaskRegistrar.kt:93`) | 1 | ✅ TERMINÉ (S-134)
 | SLD-HARDENING-5 | `SlidesConfigLoader` fail-fast (YAML invalide/absent explicite) + tests | 2 | 🟡 À FAIRE
 |===
 

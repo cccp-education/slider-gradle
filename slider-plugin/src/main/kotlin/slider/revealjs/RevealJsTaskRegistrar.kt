@@ -86,13 +86,6 @@ object RevealJsTaskRegistrar {
                     .get()
                     .asFile,
             )
-        val attributes =
-            RevealJsAttributesSpec.DEFAULT
-                .withOverrides(
-                    mapOf(
-                        RevealJsAttributeKeys.ENDPOINT_URL to "https://github.com/pages-content/slides/",
-                    ),
-                ).attributes
         project.tasks.register<RenderRevealJsTask>(TASK_ASCIIDOCTOR_REVEALJS) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)
@@ -101,7 +94,20 @@ object RevealJsTaskRegistrar {
             finalizedBy(TASK_DASHBOARD_SLIDES_BUILD)
             this.sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             this.outputDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
-            this.attributes.set(attributes)
+            val endpointUrl =
+                slider.config.PluginConfigurationResolver.resolveString(
+                    project.findProperty(slider.config.PluginConfigurationResolver.ENDPOINT_URL_PROPERTY)?.toString(),
+                    project.extensions
+                        .findByType(slider.extension.SliderExtension::class.java)
+                        ?.endpointUrl
+                        ?.orNull,
+                ) ?: ""
+            this.attributes.set(
+                RevealJsAttributesSpec.DEFAULT
+                    .withOverrides(
+                        mapOf(RevealJsAttributeKeys.ENDPOINT_URL to endpointUrl),
+                    ).attributes,
+            )
             language.set(SliderMessages.resolveLanguage(project))
             engine.set(project.findProperty("prevealjs.engine") as? String ?: RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ)
             buildGradleFile.set(

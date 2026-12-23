@@ -55,6 +55,46 @@ class RevealJsRegistrarTest {
     }
 
     @Test
+    fun `render task exposes an empty neutral endpoint url by default`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        RevealJsTaskRegistrar.register(project)
+
+        val task = project.tasks.getByName("asciidoctorRevealJs") as RenderRevealJsTask
+
+        assertThat(task.attributes.get()[RevealJsAttributeKeys.ENDPOINT_URL]).isEmpty()
+    }
+
+    @Test
+    fun `render task consumes the DSL endpointUrl`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.endpointUrl.set("https://example.org/slides/")
+        RevealJsTaskRegistrar.register(project)
+
+        val task = project.tasks.getByName("asciidoctorRevealJs") as RenderRevealJsTask
+        assertThat(task.attributes.get()[RevealJsAttributeKeys.ENDPOINT_URL]).isEqualTo("https://example.org/slides/")
+    }
+
+    @Test
+    fun `render task CLI endpointUrl property wins over the DSL`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val ext = project.extensions.create("slider", SliderExtension::class.java)
+        ext.endpointUrl.set("https://example.org/slides/")
+        project.extensions.extraProperties.set("slider.endpointUrl", "https://cli.example.org/slides/")
+        RevealJsTaskRegistrar.register(project)
+
+        val task = project.tasks.getByName("asciidoctorRevealJs") as RenderRevealJsTask
+        assertThat(task.attributes.get()[RevealJsAttributeKeys.ENDPOINT_URL])
+            .isEqualTo("https://cli.example.org/slides/")
+    }
+
+    @Test
     fun `smoke and audit tasks expose their report files`(
         @TempDir dir: File,
     ) {

@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 134 (2026-12-23) — SLD-HARDENING-4 : `endpoint-url` configurable ✅ TERMINÉ (US 4/5 P0)
+
+* `SliderExtension.endpointUrl` + `slider.endpointUrl` ; attribut `endpoint-url`
+  en cascade (défaut vide neutre), plus d'URL de marque codée en dur ; +3 tests.
+* Rapport `.agents/sessions/134-sld-hardening-4-endpoint-url.adoc`.
+
 == Session 133 (2026-12-23) — SLD-HARDENING-3 : DSL `SliderExtension` câblé ✅ TERMINÉ (US 3/5 P0)
 
 * `configPath`, `language`, `supportedLanguages` réellement consommés avec

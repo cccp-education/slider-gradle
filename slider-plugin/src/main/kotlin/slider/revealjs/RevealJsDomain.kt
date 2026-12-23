@@ -65,7 +65,8 @@ data class RevealJsAttributesSpec(
          * The dynamic `build-gradle` and `endpoint-url` attributes are NOT
          * included here — they are injected by the Gradle adapter
          * [RevealJsTaskRegistrar] because they depend on the consumer
-         * project's layout.
+         * project's layout (`endpoint-url` defaults to an empty neutral value
+         * and is configurable through `slider { endpointUrl }`).
          */
         val DEFAULT: RevealJsAttributesSpec =
             RevealJsAttributesSpec(

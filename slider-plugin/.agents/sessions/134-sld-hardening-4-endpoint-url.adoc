@@ -1,0 +1,38 @@
+= Session 134 — SLD-HARDENING-4 : suppression de l'`endpoint-url` codé en dur
+:session: 134
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: fix / hardening (P0)
+:us: SLD-HARDENING-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-4 du cadrage S-130)
+
+`RevealJsTaskRegistrar` injectait l'URL `https://github.com/pages-content/slides/`
+en dur dans l'attribut AsciiDoc `endpoint-url` pour tous les consommateurs du
+plugin — une marque/un dépôt imposé par le plugin.
+
+== Livré
+
+* `SliderExtension.endpointUrl: Property<String>` (DSL, KDoc) +
+  `PluginConfigurationResolver.ENDPOINT_URL_PROPERTY = "slider.endpointUrl"`.
+* `RevealJsTaskRegistrar` : l'attribut `endpoint-url` est résolu à la
+  configuration de la tâche par la cascade CLI / `gradle.properties`
+  (`slider.endpointUrl`) > DSL `slider { endpointUrl }` > **défaut neutre vide**.
+  Plus aucune URL de marque dans `src/main`.
+* KDoc `RevealJsAttributesSpec.DEFAULT` mise à jour.
+
+== Tests
+
+* `RevealJsRegistrarTest` (+3) : `endpoint-url` vide par défaut, DSL
+  `endpointUrl` consommé, propriété CLI `slider.endpointUrl` prioritaire.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins` VERT.
+* Aucun test local, aucune publication, zéro secret.
+
+== Suite
+
+* **SLD-HARDENING-5** : `SlidesConfigLoader` fail-fast (YAML invalide/absent
+  explicite) + tests — dernière US du P0.

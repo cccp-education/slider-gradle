@@ -48,4 +48,11 @@ open class SliderExtension
 
         /** Optional deployment username (DSL source of the cascade). */
         val deployUsername: Property<String> = objects.property(String::class.java)
+
+        /**
+         * Optional public endpoint URL exposed to decks through the
+         * `endpoint-url` AsciiDoc attribute. Defaults to an empty neutral
+         * value; no brand URL is hardcoded by the plugin.
+         */
+        val endpointUrl: Property<String> = objects.property(String::class.java)
     }
