@@ -143,6 +143,7 @@ object RevealJsTaskRegistrar {
         project.tasks.register<DefaultTask>(TASK_DASHBOARD_SLIDES_BUILD) {
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.generateDashboard.description", lang)
+            dependsOn(TASK_ASCIIDOCTOR_REVEALJS)
             val dashboardProperty =
                 slider.config.PluginConfigurationResolver.resolveString(
                     project.findProperty(slider.config.PluginConfigurationResolver.DASHBOARD_PROPERTY)?.toString(),

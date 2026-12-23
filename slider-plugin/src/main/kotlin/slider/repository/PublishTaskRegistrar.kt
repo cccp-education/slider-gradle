@@ -9,6 +9,7 @@ import slider.Slides.RevealJsSlides.TASK_PUBLISH_SLIDES
 import slider.config.PluginConfigurationResolver
 import slider.extension.SliderExtension
 import slider.i18n.SliderMessages
+import slider.revealjs.RevealJsTaskRegistrar
 import java.io.File
 
 /**
@@ -56,7 +57,7 @@ object PublishTaskRegistrar {
         project.tasks.register<DefaultTask>(TASK_PUBLISH_SLIDES) {
             group = SliderMessages.get("task.group.deploy", lang)
             description = SliderMessages.get("task.deploySlides.description", lang)
-            dependsOn(TASK_ASCIIDOCTOR_REVEALJS)
+            dependsOn(TASK_ASCIIDOCTOR_REVEALJS, RevealJsTaskRegistrar.TASK_DASHBOARD_SLIDES_BUILD)
             val sliderExt = project.extensions.findByType(SliderExtension::class.java)
             val dashboardDsl = sliderExt?.dashboard?.orNull
             val deployRepoDsl = sliderExt?.deployRepo?.orNull
