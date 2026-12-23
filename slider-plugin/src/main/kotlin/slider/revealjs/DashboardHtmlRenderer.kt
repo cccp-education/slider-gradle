@@ -4,8 +4,11 @@ package slider.revealjs
  * Pure generator for the presentations home page (`index.html`).
  *
  * The page is self-contained (no CDN dependency) and server-side rendered:
- * every deck is a card with a direct link, and a small inline script filters
- * the cards by name. The output is deterministic for a given slide list.
+ * every deck is a card with a direct link, a small inline script filters the
+ * cards by name, and a theme selector (light / dark / high-contrast, persisted
+ * in `localStorage` under `preferred-theme`, system preference fallback)
+ * follows the Bakery convention. The output is deterministic for a given
+ * slide list.
  */
 object DashboardHtmlRenderer {
     fun render(
@@ -29,7 +32,7 @@ object DashboardHtmlRenderer {
             }
         return buildString {
             appendLine("<!DOCTYPE html>")
-            appendLine("""<html lang="en">""")
+            appendLine("""<html lang="en" data-bs-theme="light">""")
             appendLine("<head>")
             appendLine("""  <meta charset="UTF-8">""")
             appendLine("""  <meta name="viewport" content="width=device-width, initial-scale=1.0">""")
@@ -37,13 +40,18 @@ object DashboardHtmlRenderer {
             appendLine("  <style>")
             appendLine(
                 """
-                :root { color-scheme: dark; --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+                :root { color-scheme: light; --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#0369a1; --border:#cbd5e1; }
+                [data-bs-theme="dark"] { color-scheme: dark; --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+                [data-bs-theme="high-contrast"] { color-scheme: dark; --bg:#000000; --card:#000000; --text:#ffffff; --muted:#ffe600; --accent:#ffe600; --border:#ffffff; }
                 * { box-sizing: border-box; }
                 body { margin:0; font-family: Inter, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
                 header { max-width:1100px; margin:0 auto; padding:3rem 1.5rem 1.5rem; }
                 h1 { margin:0 0 .5rem; font-size:2rem; color:var(--accent); }
                 .count { color:var(--muted); margin:0 0 1.5rem; }
-                input[type=search] { width:100%; max-width:420px; padding:.75rem 1rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:1rem; }
+                .toolbar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+                input[type=search], select { padding:.75rem 1rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:1rem; }
+                input[type=search] { width:100%; max-width:420px; }
+                label.theme-label { color:var(--muted); font-size:.9rem; }
                 main { max-width:1100px; margin:0 auto; padding:0 1.5rem 3rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
                 .card { display:flex; flex-direction:column; gap:1.25rem; padding:1.25rem; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; transition:transform .15s ease, border-color .15s ease; }
                 .card:hover { transform:translateY(-3px); border-color:var(--accent); }
@@ -59,7 +67,15 @@ object DashboardHtmlRenderer {
             appendLine("  <header>")
             appendLine("    <h1>$safeTitle</h1>")
             appendLine("""    <p class="count">${sorted.size} presentation${if (sorted.size == 1) "" else "s"}</p>""")
-            appendLine("""    <input id="filter" type="search" placeholder="Filter presentations…" aria-label="Filter presentations">""")
+            appendLine("""    <div class="toolbar">""")
+            appendLine("""      <input id="filter" type="search" placeholder="Filter presentations…" aria-label="Filter presentations">""")
+            appendLine("""      <label class="theme-label" for="theme-select">Theme</label>""")
+            appendLine("""      <select id="theme-select" aria-label="Interface theme">""")
+            appendLine("""        <option value="light">Light</option>""")
+            appendLine("""        <option value="dark">Dark</option>""")
+            appendLine("""        <option value="high-contrast">High contrast</option>""")
+            appendLine("""      </select>""")
+            appendLine("""    </div>""")
             appendLine("  </header>")
             appendLine("  <main id=\"grid\">")
             appendLine(cards)
@@ -67,6 +83,38 @@ object DashboardHtmlRenderer {
             appendLine("  <script>")
             appendLine(
                 """
+                const THEME_STORAGE_KEY = 'preferred-theme';
+                const THEMES = ['light', 'dark', 'high-contrast'];
+                const themeSelect = document.getElementById('theme-select');
+                const root = document.documentElement;
+
+                function applyTheme(theme) {
+                  if (!THEMES.includes(theme)) return;
+                  root.setAttribute('data-bs-theme', theme);
+                  if (themeSelect) themeSelect.value = theme;
+                }
+
+                (function initTheme() {
+                  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+                  if (saved && THEMES.includes(saved)) {
+                    applyTheme(saved);
+                  } else {
+                    applyTheme(window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                  }
+                })();
+
+                themeSelect?.addEventListener('change', () => {
+                  const theme = themeSelect.value;
+                  applyTheme(theme);
+                  localStorage.setItem(THEME_STORAGE_KEY, theme);
+                });
+
+                window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+                  if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+                    applyTheme(event.matches ? 'dark' : 'light');
+                  }
+                });
+
                 const input = document.getElementById('filter');
                 const cards = Array.from(document.querySelectorAll('.card'));
                 input.addEventListener('input', () => {

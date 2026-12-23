@@ -43,4 +43,16 @@ class DashboardHtmlRendererTest {
         val html = DashboardHtmlRenderer.render(listOf(SlideMetadata("only", "only.html")))
         assertThat(html).contains("1 presentation<")
     }
+
+    @Test
+    fun `renders bakery-style theme selector with persisted preference`() {
+        val html = DashboardHtmlRenderer.render(listOf(SlideMetadata("demo", "demo.html")))
+        assertThat(html).contains("id=\"theme-select\"")
+        assertThat(html).contains("value=\"light\"")
+        assertThat(html).contains("value=\"dark\"")
+        assertThat(html).contains("value=\"high-contrast\"")
+        assertThat(html).contains("preferred-theme")
+        assertThat(html).contains("data-bs-theme")
+        assertThat(html).contains("prefers-color-scheme: dark")
+    }
 }

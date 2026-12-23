@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 127 (2026-12-23) — Sélecteur de thème du hub (patron Bakery) ✅ TERMINÉ
+
+* `DashboardHtmlRenderer` : thèmes `light` / `dark` / `high-contrast`,
+  persistance `preferred-theme`, `data-bs-theme`, `prefers-color-scheme`.
+* Correctif test `SlidePublisherTest` standalone (parent `build/`).
+* Rapport `.agents/sessions/127-dashboard-theme-selector.adoc`.
+
 == Session 126 (2026-12-23) — Hub opt-in + configuration en cascade ✅ TERMINÉ
 
 * `slider.dashboard` (défaut false), `slider.deploy.repo|branch|username` +

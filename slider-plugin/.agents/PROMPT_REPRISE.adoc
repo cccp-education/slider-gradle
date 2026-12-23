@@ -1,4 +1,12 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 127 — sélecteur de thème du hub (patron Bakery) (2026-12-23)
+
+* `DashboardHtmlRenderer` : sélecteur `light` / `dark` / `high-contrast`
+  (`preferred-theme`, `data-bs-theme`, `prefers-color-scheme`), CSS variables
+  par thème, accessible, zéro CDN.
+* Correctif test `SlidePublisherTest` standalone (parent `build/` créé).
+* Rapport `.agents/sessions/127-dashboard-theme-selector.adoc`.
+
 == Session 126 — hub opt-in et configuration en cascade (2026-12-23)
 
 * `PluginConfigurationResolver` : cascade CLI/`gradle.properties` > DSL > YAML

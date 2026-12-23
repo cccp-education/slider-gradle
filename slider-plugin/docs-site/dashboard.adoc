@@ -35,7 +35,9 @@ Quand il est `true`, le plugin génère :
 * `build/docs/asciidocRevealJs/slides.json` (métadonnées des decks) ;
 * `build/docs/asciidocRevealJs/index.html` — page autonome (CSS/JS embarqués,
   zéro CDN) : une carte par deck avec lien direct, compteur, filtre de
-  recherche, état vide, échappement HTML.
+  recherche, état vide, échappement HTML et **sélecteur de thème** `light` /
+  `dark` / `high-contrast` (préférence persistée dans `localStorage` sous
+  `preferred-theme`, repli sur `prefers-color-scheme`, patron Bakery).
 
 Template personnalisé : `-Pdeck.dashboardTemplate=my-dashboard.html`.
 

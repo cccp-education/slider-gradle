@@ -1,0 +1,38 @@
+= Session 127 — sélecteur de thème du hub (patron Bakery) + correctif test standalone
+:session: 127
+:date: 2026-12-23
+:borough: MIAMI — slider-gradle
+:type: UX hub + test
+
+== Décision
+
+Le hub `index.html` gagne un **sélecteur de thème** aligné sur le patron Bakery
+(`preferred-theme`, `data-bs-theme`, `prefers-color-scheme`) : `light`, `dark`,
+`high-contrast`, CSS variables dédiées, sélection persistée en `localStorage`,
+`aria-label` accessible, zéro CDN.
+
+== Livré
+
+* `DashboardHtmlRenderer` : `<select id="theme-select">` (Light/Dark/High
+  contrast), attribut `data-bs-theme`, variables CSS `light`/`dark`/
+  `high-contrast`, script de préférence (localStorage + système).
+* `DashboardHtmlRendererTest` : test du sélecteur (options, storage, media
+  query, attribut).
+* `SlidePublisherTest` : correctif du test standalone (création du parent
+  `build/` avant `SlideDeployer.createRepoDir`).
+* Docs `dashboard.adoc` + `CHANGELOG.md` mis à jour ; `docs-site/index.html`
+  régénéré.
+
+== Preuves
+
+* `compileKotlin` + `compileTestKotlin` + `ktlintCheck` VERTS.
+* CI `Full Tests` à relancer après push ; déploiement live à rafraîchir.
+
+== Avis maturité (réponse pilote)
+
+Slider est désormais **nettement plus mature côté produit** : documentation,
+export réel, thèmes, VS Code, hub opt-in configurable en cascade, déploiement
+réel Pages. Les écarts restants sont l'adoption/communauté, un site docs
+déployé automatiquement (Pages non activé sur le dépôt plugin) et l'absence
+d'export PPTX/édition WYSIWYG (hors scope outil dev-first). Le sélecteur de
+thème du hub comble un manque UX visible par rapport à Bakery.

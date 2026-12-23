@@ -703,7 +703,9 @@ ni <code>index.html</code> ni <code>slides.json</code> (les fichiers périmés s
 <li>
 <p><code>build/docs/asciidocRevealJs/index.html</code> — page autonome (CSS/JS embarqués,
 zéro CDN) : une carte par deck avec lien direct, compteur, filtre de
-recherche, état vide, échappement HTML.</p>
+recherche, état vide, échappement HTML et <strong>sélecteur de thème</strong> <code>light</code> /
+<code>dark</code> / <code>high-contrast</code> (préférence persistée dans <code>localStorage</code> sous
+<code>preferred-theme</code>, repli sur <code>prefers-color-scheme</code>, patron Bakery).</p>
 </li>
 </ul>
 </div>

@@ -27,7 +27,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (CLI `-Pslider.dashboard=true`, `gradle.properties`, DSL
   `slider { dashboard.set(true) }` or YAML `dashboard: true`),
   `generateDashboard` writes a self-contained `index.html` (all decks, count,
-  client-side filter, no CDN) + `slides.json`; custom template via
+  client-side filter, no CDN, light/dark/high-contrast theme selector persisted
+  in `localStorage`) + `slides.json`; custom template via
   `-Pdeck.dashboardTemplate=<file>`. Default is `false` (standalone deck);
   `deploySlides` then excludes the hub files.
 - **Deployment target cascade**: `slider.deploy.repo`, `slider.deploy.branch`,

@@ -128,6 +128,7 @@ class SlidePublisherTest {
         File(slidesDir, "deck.html").writeText("<html>deck</html>")
         File(slidesDir, "index.html").writeText("<html>hub</html>")
         File(slidesDir, "slides.json").writeText("[]")
+        File(dir, "build").mkdirs()
         val request =
             SlideDeploymentRequest(
                 slidesDir = slidesDir,

@@ -1,5 +1,9 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 127_ : `DashboardHtmlRendererTest` +1 UT (sélecteur de thème,
+storage et media query) ; `SlidePublisherTest` standalone corrigé (parent
+`build/` créé) ; CI `Full Tests` à relancer après push.
+
 _Statut session 126_ : `PluginConfigurationResolverTest` (5 UT : précédence
 propriété > DSL > YAML > défaut, resolveString), `RevealJsTaskExecutionTest`
 (hub désactivé par défaut + nettoyage, activation CLI, template custom),

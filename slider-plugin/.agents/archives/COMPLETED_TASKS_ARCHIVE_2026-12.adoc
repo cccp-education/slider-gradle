@@ -1,5 +1,9 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 127 — 2026-12-23 — Sélecteur de thème du hub (patron Bakery)
+
+* Thèmes light/dark/high-contrast persistés localStorage + préférence système.
+
 == Session 126 — 2026-12-23 — Hub opt-in + configuration en cascade
 
 * `slider.dashboard` / `slider.deploy.*` en cascade CLI > `gradle.properties` >
