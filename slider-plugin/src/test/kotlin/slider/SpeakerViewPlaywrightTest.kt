@@ -55,6 +55,13 @@ class SpeakerViewPlaywrightTest {
                     });
                 }""",
             )
+            // Move from the title slide (no speaker notes) to the Introduction slide.
+            page.keyboard().press("ArrowRight")
+            page.waitForFunction(
+                "() => window.Reveal && Reveal.getIndices().h >= 1",
+                null,
+                Page.WaitForFunctionOptions().setTimeout(5_000.0),
+            )
             page.keyboard().press("S")
 
             val popup = popupFuture.get(15, TimeUnit.SECONDS)
