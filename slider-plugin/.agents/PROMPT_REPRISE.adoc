@@ -8,7 +8,8 @@
   (opt-in consommateur, avant ou après slider).
 * Tests alignés (`WiringSpecTest`, `GradleWiringTest`, `PlaywrightTaskRegistrarTest`,
   `GradleWiringFunctionalTest`, `TaskDescriptionsI18nFunctionalTest`, BDD 19).
-* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; zéro publication.
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  **`51385795496`** verte (13/13) ; commits `b3fb4fa`, `95687ae`.
 * Rapport `.agents/sessions/137-sld-build-2-node-opt-in.adoc`.
 * **Prochaine session : S-138 — SLD-BUILD-3** (tâches typées cacheables + rendu
   incrémental par deck : `generateDashboard` typée, `cleanBuild` hors chemin nominal).
