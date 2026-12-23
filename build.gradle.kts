@@ -64,10 +64,9 @@ slider {
 tasks.register<Copy>("copyPlaywrightLtrFixture") {
     group = "verification"
     description = "Copy LTR Reveal.js HTML fixture and assets for Playwright tests."
-    dependsOn("asciidoctorRevealJs")
+    dependsOn("generateDashboard")
     from(layout.buildDirectory.dir("docs/asciidocRevealJs"))
     into(layout.buildDirectory.dir("playwright-fixtures/ltr"))
-    mustRunAfter("asciidoctorRevealJs")
 }
 
 tasks.register<Exec>("generateRtlFixture") {
@@ -81,10 +80,10 @@ tasks.register<Exec>("generateRtlFixture") {
         "./gradlew", "asciidoctorRevealJs", "-Planguage=ar",
         "--no-daemon"
     )
+    val sourceDir = layout.buildDirectory.dir("docs/asciidocRevealJs").get().asFile
     val rtlFixtureDir = layout.buildDirectory.dir("playwright-fixtures/rtl").get().asFile
     doLast {
-        val sourceDir = layout.buildDirectory.dir("docs/asciidocRevealJs").get().asFile
-        if (!sourceDir.exists()) error("asciidocRevealJs output not found: $sourceDir")
+        if (!sourceDir.exists()) error("asciidoctorRevealJs output not found: $sourceDir")
         rtlFixtureDir.deleteRecursively()
         sourceDir.copyRecursively(rtlFixtureDir, overwrite = true)
     }
