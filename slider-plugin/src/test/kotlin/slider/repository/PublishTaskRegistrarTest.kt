@@ -65,7 +65,7 @@ class PublishTaskRegistrarTest {
     fun `deploySlides fails loudly when the publish fails`(
         @TempDir dir: File,
     ) {
-        val configFile = writeConfig(dir, to = "build/slides-repo")
+        val configFile = writeConfig(dir, to = "slides-repo")
         File(dir, "build/docs/asciidocRevealJs").mkdirs()
         val project = ProjectBuilder.builder().withProjectDir(dir).build()
         project.extensions.extraProperties.set(SliderConfig.CONFIG_PATH_KEY, configFile.absolutePath)
