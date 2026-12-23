@@ -42,7 +42,7 @@ class SlidePublisherTest {
                             RepositoryConfiguration(
                                 name = "slides",
                                 repository = remote.toURI().toString(),
-                                credentials = RepositoryCredentials("user", "token"),
+                                credentials = RepositoryCredentials("user"),
                             ),
                         branch = "main",
                         message = "deploy slides",
@@ -58,6 +58,7 @@ class SlidePublisherTest {
             project = project,
             slidesDirPath = { slidesDir.absolutePath },
             pathTo = { repoDir.absolutePath },
+            env = { "token" },
         )
 
         assertThat(File(remote, "refs/heads/main")).exists()
@@ -91,7 +92,7 @@ class SlidePublisherTest {
                             RepositoryConfiguration(
                                 name = "slides",
                                 repository = "https://example.invalid/unconfigured.git",
-                                credentials = RepositoryCredentials("user", "token"),
+                                credentials = RepositoryCredentials("user"),
                             ),
                         branch = "wrong-branch",
                         message = "deploy slides",
@@ -109,10 +110,53 @@ class SlidePublisherTest {
             project = project,
             slidesDirPath = { slidesDir.absolutePath },
             pathTo = { repoDir.absolutePath },
+            env = { "token" },
         )
 
         assertThat(File(remote, "refs/heads/main")).exists()
         assertThat(repoDir).doesNotExist()
+    }
+
+    @Test
+    fun `publish overload fails loudly when the deployment token is missing`(
+        @TempDir dir: File,
+    ) {
+        val slidesDir = File(dir, "docs/asciidocRevealJs").apply { mkdirs() }
+        File(slidesDir, "index.html").writeText("<html>slides</html>")
+        File(dir, "build").mkdirs()
+        val config =
+            SlidesConfiguration(
+                srcPath = "docs/asciidocRevealJs",
+                pushSlides =
+                    GitPushConfiguration(
+                        from = "docs/asciidocRevealJs",
+                        to = "slides-repo",
+                        repo =
+                            RepositoryConfiguration(
+                                name = "slides",
+                                repository = "https://example.invalid/slides.git",
+                                credentials = RepositoryCredentials("user"),
+                            ),
+                        branch = "main",
+                        message = "deploy slides",
+                    ),
+                ai = AiConfiguration(),
+            )
+        val configFile = File(dir, "slides-context.yml")
+        yamlMapper.writeValue(configFile, config)
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        project.extensions.extraProperties.set("managed_config_path", configFile.absolutePath)
+
+        assertThatThrownBy {
+            SlidePublisher.publish(
+                project = project,
+                slidesDirPath = { slidesDir.absolutePath },
+                pathTo = { File(dir, "build/slides-repo").absolutePath },
+                env = { null },
+            )
+        }.isInstanceOf(GradleException::class.java)
+            .hasMessageContaining("deploySlides")
+            .hasMessageContaining("missing deployment token")
     }
 
     @Test
@@ -133,7 +177,7 @@ class SlidePublisherTest {
                             RepositoryConfiguration(
                                 name = "slides",
                                 repository = "https://example.invalid/slides.git",
-                                credentials = RepositoryCredentials("user", "token"),
+                                credentials = RepositoryCredentials("user"),
                             ),
                         branch = "main",
                         message = "deploy slides",
@@ -150,6 +194,7 @@ class SlidePublisherTest {
                 project = project,
                 slidesDirPath = { slidesDir.absolutePath },
                 pathTo = { repoDir.absolutePath },
+                env = { "token" },
             )
         }.isInstanceOf(GradleException::class.java)
             .hasMessageContaining("deploySlides")

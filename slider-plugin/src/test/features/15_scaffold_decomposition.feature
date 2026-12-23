@@ -69,7 +69,7 @@ Feature: Scaffold domain decomposition (SLD-6.1)
     And the repo name should be "slides"
     And the repo url should be "https://github.com/your-org/your-slides-repo.git"
     And the credentials username should be "your-username"
-    And the credentials password should be "your-token"
+    And the scaffolded configuration should not contain any password
 
   Scenario: The default SlidesConfiguration has placeholder AI provider keys
     When the default SlidesConfiguration is built

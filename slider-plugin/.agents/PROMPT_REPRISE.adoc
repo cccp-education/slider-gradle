@@ -1,4 +1,22 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 132 — SLD-HARDENING-2 : secrets env-only (2026-12-23)
+
+* `RepositoryCredentials.password` retiré du modèle YAML ; scaffold sans token ;
+  `SlidesConfigLoader.emptyConfiguration` aligné.
+* Nouveau `slider.repository.DeployToken` : `GITHUB_TOKEN` puis `GH_TOKEN`
+  (blanc ignoré), `GradleException` actionnable si absent, `env` injectable.
+  `PublishTaskRegistrar` et `SlidePublisher.publish(project, …, env)` l'utilisent ;
+  plus aucun repli sur le YAML, token jamais journalisé.
+* Tests : `DeployTokenTest` (5), task « missing deployment token »,
+  publisher (succès avec env, token absent, copy failure), scaffold sans
+  `password`/`token`, loader + steps + feature 15 alignés.
+* Local = Build : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/
+  `ktlintCheck`/`validatePlugins` VERTS ; aucun test local, zéro publication.
+* Rapport `.agents/sessions/132-sld-hardening-2-secrets-env-only.adoc`.
+* **Prochaine session : S-133 — SLD-HARDENING-3** (DSL `SliderExtension` câblé
+  `configPath`/`language`/`supportedLanguages` ou supprimé + cascade CLI > DSL >
+  YAML testée).
+
 == Session 131 — SLD-HARDENING-1 : `deploySlides` fail-loud (2026-12-23)
 
 * `PublishTaskRegistrar` : `SlidePublishResult.Failure` → `throw GradleException("deploySlides: …")`

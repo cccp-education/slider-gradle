@@ -30,7 +30,6 @@ class SlidesConfigLoaderTest {
                         repository: "https://github.com/org/repo.git"
                         credentials:
                           username: "user"
-                          password: "token"
                       branch: "main"
                       message: "deploy slides"
                     ai:
@@ -53,13 +52,6 @@ class SlidesConfigLoaderTest {
                 ?.repo
                 ?.credentials
                 ?.username,
-        )
-        assertEquals(
-            "token",
-            config.pushSlides
-                ?.repo
-                ?.credentials
-                ?.password,
         )
         assertTrue(config.ai?.gemini?.contains("key1") ?: false)
     }
@@ -113,13 +105,6 @@ class SlidesConfigLoaderTest {
                 ?.repo
                 ?.credentials
                 ?.username,
-        )
-        assertEquals(
-            "",
-            empty.pushSlides
-                ?.repo
-                ?.credentials
-                ?.password,
         )
         assertNotNull(empty.ai)
     }

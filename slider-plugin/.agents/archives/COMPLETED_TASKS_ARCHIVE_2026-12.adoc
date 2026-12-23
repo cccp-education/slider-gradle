@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 132 — 2026-12-23 — SLD-HARDENING-2 : secrets env-only
+
+* `RepositoryCredentials.password` retiré, scaffold sans token, `DeployToken`
+  env-only + échec explicite si absent, `SlidePublisher` env injectable.
+
 == Session 131 — 2026-12-23 — SLD-HARDENING-1 : `deploySlides` fail-loud
 
 * `SlidePublishResult.Failure` → `GradleException` (task + surcharge Gradle de

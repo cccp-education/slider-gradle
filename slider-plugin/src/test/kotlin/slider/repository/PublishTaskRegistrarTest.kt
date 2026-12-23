@@ -6,6 +6,7 @@ import org.gradle.api.GradleException
 import org.gradle.api.Task
 import org.gradle.api.internal.TaskInternal
 import org.gradle.testfixtures.ProjectBuilder
+import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import slider.AiConfiguration
@@ -37,7 +38,7 @@ class PublishTaskRegistrarTest {
                             RepositoryConfiguration(
                                 name = "slides",
                                 repository = "https://example.invalid/slides.git",
-                                credentials = RepositoryCredentials("user", "token"),
+                                credentials = RepositoryCredentials("user"),
                             ),
                         branch = "gh-pages",
                         message = "deploy slides",
@@ -62,9 +63,13 @@ class PublishTaskRegistrarTest {
     }
 
     @Test
-    fun `deploySlides fails loudly when the publish fails`(
+    fun `deploySlides fails loudly when the deployment token is missing`(
         @TempDir dir: File,
     ) {
+        assumeTrue(
+            System.getenv(DeployToken.ENV_VAR).isNullOrBlank() &&
+                System.getenv(DeployToken.LEGACY_ENV_VAR).isNullOrBlank(),
+        )
         val configFile = writeConfig(dir, to = "slides-repo")
         File(dir, "build/docs/asciidocRevealJs").mkdirs()
         val project = ProjectBuilder.builder().withProjectDir(dir).build()
@@ -76,6 +81,6 @@ class PublishTaskRegistrarTest {
         assertThatThrownBy { executeActions(task) }
             .isInstanceOf(GradleException::class.java)
             .hasMessageContaining("deploySlides")
-            .hasMessageContaining("Cannot copy slides")
+            .hasMessageContaining("missing deployment token")
     }
 }

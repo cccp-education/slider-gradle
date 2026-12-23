@@ -1,5 +1,14 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 132 (2026-12-23) — SLD-HARDENING-2 : secrets env-only ✅ TERMINÉ (US 2/5 P0)
+
+* `RepositoryCredentials.password` supprimé (modèle YAML), scaffold sans token,
+  `DeployToken` env-only (`GITHUB_TOKEN`/`GH_TOKEN`) avec `GradleException` si
+  absent, surcharge `SlidePublisher.publish(project, …, env)`.
+* Tests : `DeployTokenTest` (5) + task/publisher/scaffold/loader/BDD alignés ;
+  Local = Build : compiles + ktlint + validatePlugins VERTS ; zéro publication.
+* Rapport `.agents/sessions/132-sld-hardening-2-secrets-env-only.adoc`.
+
 == Session 131 (2026-12-23) — SLD-HARDENING-1 : `deploySlides` fail-loud ✅ TERMINÉ (US 1/5 P0)
 
 * `SlidePublishResult.Failure` lève `GradleException("deploySlides: …")` dans

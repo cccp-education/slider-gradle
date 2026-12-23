@@ -76,9 +76,7 @@ object PublishTaskRegistrar {
                 }
                 val slidesDir = File(buildDir, conf.srcPath ?: "docs/asciidocRevealJs")
                 val repoDir = File(buildDir, pushConf.to)
-                val envToken =
-                    (System.getenv("GITHUB_TOKEN") ?: System.getenv("GH_TOKEN"))
-                        ?.takeIf { it.isNotBlank() }
+                val token = DeployToken.fromEnvironment()
                 val includeDashboard =
                     PluginConfigurationResolver.resolveBoolean(
                         property = dashboardProperty,
@@ -100,7 +98,7 @@ object PublishTaskRegistrar {
                         username =
                             PluginConfigurationResolver.resolveString(deployUsernameProperty, deployUsernameDsl)
                                 ?: pushConf.repo.credentials.username,
-                        password = envToken ?: pushConf.repo.credentials.password,
+                        password = token,
                     )
                 when (val result = SlidePublisher.publish(request, includeDashboard)) {
                     is SlidePublishResult.Success ->

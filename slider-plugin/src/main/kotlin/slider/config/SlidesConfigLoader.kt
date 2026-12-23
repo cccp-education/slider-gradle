@@ -63,7 +63,7 @@ object SlidesConfigLoader {
                         RepositoryConfiguration(
                             name = "",
                             repository = "",
-                            credentials = RepositoryCredentials(username = "", password = ""),
+                            credentials = RepositoryCredentials(username = ""),
                         ),
                     branch = "",
                     message = "",

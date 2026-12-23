@@ -43,16 +43,22 @@ class ScaffoldDefaultsTest {
                 ?.credentials
                 ?.username,
         )
-        assertEquals(
-            "your-token",
-            conf.pushSlides
-                ?.repo
-                ?.credentials
-                ?.password,
-        )
         assertEquals(listOf("your-gemini-api-key"), conf.ai?.gemini)
         assertEquals(listOf("your-mistral-api-key"), conf.ai?.mistral)
         assertEquals(listOf("your-huggingface-api-key"), conf.ai?.huggingface)
+    }
+
+    @Test
+    fun `defaultSlidesConfiguration serialises without any token or password`() {
+        val conf = ScaffoldDefaults.defaultSlidesConfiguration()
+        val target = File(tmpDir.toFile(), "slides-context.yml")
+
+        yamlMapper.writeValue(target, conf)
+
+        val content = target.readText()
+        assertTrue(content.contains("username: \"your-username\""))
+        assertTrue(!content.contains("password"))
+        assertTrue(!content.contains("your-token"))
     }
 
     @Test

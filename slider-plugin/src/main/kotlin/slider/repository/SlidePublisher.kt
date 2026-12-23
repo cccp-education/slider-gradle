@@ -76,6 +76,7 @@ object SlidePublisher {
         project: Project,
         slidesDirPath: () -> String,
         pathTo: () -> String,
+        env: (String) -> String? = System::getenv,
     ) {
         val conf = project.localConf
         val slidesDir = File(slidesDirPath())
@@ -84,9 +85,7 @@ object SlidePublisher {
         val overrideRepo = project.findProperty("deck.deployRepo")?.toString()?.takeIf { it.isNotBlank() }
         val overrideBranch = project.findProperty("deck.deployBranch")?.toString()?.takeIf { it.isNotBlank() }
         val overrideUsername = project.findProperty("deck.deployUsername")?.toString()?.takeIf { it.isNotBlank() }
-        val envToken =
-            (System.getenv("GITHUB_TOKEN") ?: System.getenv("GH_TOKEN"))
-                ?.takeIf { it.isNotBlank() }
+        val token = DeployToken.fromEnvironment(env)
         val request =
             SlideDeploymentRequest(
                 slidesDir = slidesDir,
@@ -95,7 +94,7 @@ object SlidePublisher {
                 branch = overrideBranch ?: pushConf.branch,
                 commitMessage = pushConf.message,
                 username = overrideUsername ?: pushConf.repo.credentials.username,
-                password = envToken ?: pushConf.repo.credentials.password,
+                password = token,
             )
 
         when (val result = publish(request, includeDashboard = conf.dashboard ?: true)) {

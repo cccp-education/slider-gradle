@@ -87,7 +87,6 @@ class ConfigDecompositionSteps : En {
                     repository: "https://github.com/org/repo.git"
                     credentials:
                       username: "user"
-                      password: "token"
                   branch: "main"
                   message: "deploy slides"
                 """.trimIndent(),

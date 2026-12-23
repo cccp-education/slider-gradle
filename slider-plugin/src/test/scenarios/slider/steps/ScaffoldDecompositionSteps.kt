@@ -3,6 +3,7 @@ package slider.steps
 import io.cucumber.java8.En
 import org.assertj.core.api.Assertions.assertThat
 import slider.DeckContext
+import slider.SliderConfig
 import slider.SlidesConfiguration
 import slider.scaffold.ScaffoldDefaults
 import slider.scaffold.ScaffoldResult
@@ -154,14 +155,9 @@ class ScaffoldDecompositionSteps : En {
             ).isEqualTo(expected)
         }
 
-        Then("the credentials password should be {string}") { expected: String ->
-            assertThat(
-                slidesConfig
-                    ?.pushSlides
-                    ?.repo
-                    ?.credentials
-                    ?.password,
-            ).isEqualTo(expected)
+        Then("the scaffolded configuration should not contain any password") {
+            val yaml = SliderConfig.yamlMapper.writeValueAsString(slidesConfig)
+            assertThat(yaml).doesNotContain("password").doesNotContain("token")
         }
 
         Then("the gemini key list should contain {string}") { expected: String ->

@@ -19,7 +19,6 @@ data class RepositoryConfiguration(
 @JvmRecord
 data class RepositoryCredentials(
     val username: String,
-    val password: String,
 )
 
 @JvmRecord
