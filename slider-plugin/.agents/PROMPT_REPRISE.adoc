@@ -7,7 +7,8 @@
   `LintDeckTaskRegistrar` (`lintDeck` consultatif / `validateDeck` strict).
 * `asciidoctorj 3.0.1` ajouté au catalogue local ; i18n (EN/FR) + catalogue.
 * Tests : `DeckAuthorLinterTest` (3), `AsciidoctorWarningCollectorTest`,
-  `LintDeckTaskTest` (2) ; compiles + ktlint + validatePlugins VERTS.
+  `LintDeckTaskTest` (2) ; compiles + ktlint + validatePlugins VERTS ; CI
+  `Full Tests` **`51526634794`** verte (17/17) ; commits `26374a8`, `2c377e3`.
 * Rapport `.agents/sessions/150-sld-lint-1-author-lint.adoc`.
 * **Prochaine session : S-151 — SLD-LINT-2** (lint a11y/contraste + budget
   réutilisant `DeckRenderAudit`/`ContrastReport`).

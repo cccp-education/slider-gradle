@@ -46,6 +46,16 @@ jamais). Le plugin n'exposait ni `lintDeck` ni `validateDeck`.
 
 * `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
 
+== Preuves CI
+
+* Run intermédiaire `51525322289` rouge : `DeckAuthorLinterTest` (ligne
+  d'ancre dupliquée attendue 7 au lieu de 6 ; xref vers un autre fichier
+  résolu dans les ancres du deck au lieu du fichier cible ; `<<anchor>>` traité
+  comme fichier). Corrigé par `2c377e3`.
+* CI `Full Tests` run **`51526634794`** **VERTE 17/17** après re-run du job
+  macOS préempté (unit + BDD ×7 + functional ×3 + smoke + coverage + compat
+  ubuntu/macOS/Windows).
+
 == Suite
 
 * **SLD-LINT-2** : lint a11y/contraste + budget réutilisant
