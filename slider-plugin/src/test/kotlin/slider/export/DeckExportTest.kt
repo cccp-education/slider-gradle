@@ -17,21 +17,26 @@ import java.io.File
 
 class DeckExportPlannerTest {
     @Test
-    fun `default formats are html pdf png pptx`() {
-        assertThat(DeckExportFormat.parse(""))
-            .containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PNG, DeckExportFormat.PPTX)
+    fun `default formats are html pdf png pptx handout`() {
+        assertThat(DeckExportFormat.parse("")).containsExactly(
+            DeckExportFormat.HTML,
+            DeckExportFormat.PDF,
+            DeckExportFormat.PNG,
+            DeckExportFormat.PPTX,
+            DeckExportFormat.HANDOUT,
+        )
     }
 
     @Test
     fun `parse formats trims lowercases deduplicates`() {
-        assertThat(DeckExportFormat.parse(" HTML, pdf ,html , pptx "))
-            .containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PPTX)
+        assertThat(DeckExportFormat.parse(" HTML, pdf ,html , pptx , handout "))
+            .containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PPTX, DeckExportFormat.HANDOUT)
     }
 
     @Test
     fun `parse rejects unknown format with actionable message`() {
         val error = assertThrows<IllegalStateException> { DeckExportFormat.parse("html,keynote") }
-        assertThat(error).hasMessageContaining("keynote").hasMessageContaining("html, pdf, png, pptx")
+        assertThat(error).hasMessageContaining("keynote").hasMessageContaining("html, pdf, png, pptx, handout")
     }
 
     @Test
@@ -97,7 +102,14 @@ class DeckExportRunnerTest {
                 htmlRoot = htmlRoot,
                 sourceRoot = sourceRoot,
                 outputDir = out,
-                formats = listOf(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PNG, DeckExportFormat.PPTX),
+                formats =
+                    listOf(
+                        DeckExportFormat.HTML,
+                        DeckExportFormat.PDF,
+                        DeckExportFormat.PNG,
+                        DeckExportFormat.PPTX,
+                        DeckExportFormat.HANDOUT,
+                    ),
             )
         val backend = RecordingBackend()
 
@@ -108,14 +120,17 @@ class DeckExportRunnerTest {
         assertThat(out.resolve("pdf/deck.pdf")).exists()
         assertThat(out.resolve("png/deck/slide-001.png")).exists()
         assertThat(out.resolve("pptx/deck.pptx")).exists()
-        assertThat(backend.pdfs).containsExactly("deck.pdf")
+        assertThat(out.resolve("handout/deck.html")).exists()
+        assertThat(out.resolve("handout/deck.pdf")).exists()
+        assertThat(backend.pdfs).containsExactly("deck.pdf", "deck.pdf")
         assertThat(backend.pngs).containsExactly("deck")
-        assertThat(report.exportedCount).isEqualTo(4)
+        assertThat(report.exportedCount).isEqualTo(5)
         assertThat(report.render())
             .contains("OK html")
             .contains("OK pdf deck")
             .contains("OK png deck")
             .contains("OK pptx deck")
+            .contains("OK handout deck")
     }
 
     @Test

@@ -17,6 +17,18 @@ interface DeckExportBackend : AutoCloseable {
         pngDir: File,
     )
 
+    /**
+     * Renders a print-ready handout HTML document (no Reveal.js runtime) to
+     * PDF. Backends that only know the Reveal.js layout can fall back to
+     * [exportPdf]; the Playwright backend overrides it to navigate directly.
+     */
+    fun exportDocumentPdf(
+        html: File,
+        pdf: File,
+    ) {
+        exportPdf(html, pdf)
+    }
+
     override fun close() {}
 }
 
@@ -32,6 +44,7 @@ object DeckExportRunner {
     fun run(
         plan: DeckExportPlan,
         backend: DeckExportBackend,
+        printTheme: DeckPrintTheme = DeckPrintTheme.PRINT,
     ): DeckExportReport {
         val lines = mutableListOf<String>()
         plan.outputDir.mkdirs()
@@ -63,6 +76,22 @@ object DeckExportRunner {
                     PptxExporter.exportTitle(deck.deckName, pptx)
                 }
                 lines += "OK pptx ${deck.deckName}"
+            }
+            if (plan.include(DeckExportFormat.HANDOUT)) {
+                val source = deck.sourceFile
+                val handoutHtml = plan.handoutHtmlFile(deck)
+                handoutHtml.parentFile.mkdirs()
+                val content =
+                    if (source != null && source.isFile) {
+                        DeckHandoutRenderer.render(source, printTheme)
+                    } else {
+                        DeckHandoutRenderer.render(deck.deckName, emptyList(), printTheme)
+                    }
+                handoutHtml.writeText(content)
+                val handoutPdf = plan.handoutFile(deck)
+                handoutPdf.parentFile.mkdirs()
+                backend.exportDocumentPdf(handoutHtml, handoutPdf)
+                lines += "OK handout ${deck.deckName}"
             }
         }
         return DeckExportReport(lines)

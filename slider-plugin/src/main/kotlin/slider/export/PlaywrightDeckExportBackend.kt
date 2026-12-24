@@ -63,6 +63,28 @@ class PlaywrightDeckExportBackend(
         }
     }
 
+    override fun exportDocumentPdf(
+        html: File,
+        pdf: File,
+    ) {
+        pdf.parentFile.mkdirs()
+        val context = context()
+        try {
+            val page = context.newPage()
+            page.navigate(html.toURI().toURL().toString())
+            page.waitForSelector("body")
+            page.pdf(
+                Page
+                    .PdfOptions()
+                    .setPath(pdf.toPath())
+                    .setPrintBackground(true)
+                    .setPreferCSSPageSize(true),
+            )
+        } finally {
+            context.close()
+        }
+    }
+
     override fun exportPng(
         html: File,
         pngDir: File,

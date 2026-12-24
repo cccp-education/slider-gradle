@@ -37,6 +37,9 @@ abstract class ExportDeckTask : DefaultTask() {
     @get:Input
     abstract val formats: Property<String>
 
+    @get:Input
+    abstract val printTheme: Property<String>
+
     @get:Internal
     var backendFactory: () -> DeckExportBackend = { PlaywrightDeckExportBackend() }
 
@@ -51,7 +54,7 @@ abstract class ExportDeckTask : DefaultTask() {
             )
         val backend = backendFactory()
         try {
-            val report = DeckExportRunner.run(plan, backend)
+            val report = DeckExportRunner.run(plan, backend, DeckPrintTheme.parse(printTheme.get()))
             val reportFile = File(outputDir.get().asFile, "export-report.txt")
             reportFile.parentFile.mkdirs()
             reportFile.writeText(report.render())
@@ -74,7 +77,8 @@ object ExportDeckTaskRegistrar {
             htmlDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             outputDir.set(project.layout.buildDirectory.dir("slider/export"))
-            formats.set(project.providers.gradleProperty("deck.exportFormats").orElse("html,pdf,png,pptx"))
+            formats.set(project.providers.gradleProperty("deck.exportFormats").orElse("html,pdf,png,pptx,handout"))
+            printTheme.set(project.providers.gradleProperty("deck.printTheme").orElse("print"))
         }
     }
 }
