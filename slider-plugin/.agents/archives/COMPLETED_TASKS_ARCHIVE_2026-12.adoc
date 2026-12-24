@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 158 — 2026-12-24 — SLD-EXPORT-2 : handout PDF + thème d'impression
+
+* `DeckPrintTheme` (print/high-contrast), `DeckHandoutRenderer` (HTML + notes),
+  format `handout` + `exportDocumentPdf` Playwright + `-Pdeck.printTheme` ;
+  3 UT + planner/runner ; CI `51563049815` (tests verts).
+
 == Session 157 — 2026-12-24 — SLD-EXPORT-1 : export PPTX
 
 * `PptxExporter` OOXML pur (ZIP minimal, titre + slides, échappement XML,

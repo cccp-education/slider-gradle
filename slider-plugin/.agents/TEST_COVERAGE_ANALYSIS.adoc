@@ -1,5 +1,11 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 158_ : `DeckHandoutRendererTest` (3 UT : handout complet,
+thèmes print/high-contrast + erreur, titre seul), `DeckExportPlannerTest`/
+`DeckExportRunnerTest` alignés (5 formats défaut, `handout`). CI `Full Tests`
+**`51563049815`** (tests verts, coverage/macOS en file infra). EPIC
+`SLD-EXPORT-PRO` 2/4.
+
 _Statut session 157_ : `PptxExporterTest` (2 UT : package ZIP complet,
 contenu échappé, deck titre seul), `DeckExportPlannerTest`/`DeckExportRunnerTest`
 alignés (défaut 4 formats, `pptx`). CI `Full Tests` **`51561633128`** (tests

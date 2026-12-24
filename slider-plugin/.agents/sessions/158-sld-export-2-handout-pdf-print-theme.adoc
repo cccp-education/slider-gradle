@@ -1,0 +1,56 @@
+= Session 158 — SLD-EXPORT-2 : PDF notes d'orateur / handout + thème d'impression
+:session: 158
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / export (P2)
+:us: SLD-EXPORT-2
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-EXPORT-PRO`
+
+== Problème
+
+`exportDeck` ne produisait que le PDF de slides (`?print-pdf`) : aucun handout
+PDF avec notes d'orateur ni thème d'impression configurable.
+
+== Livré
+
+* `DeckPrintTheme` — thèmes d'impression `print` (défaut) et `high-contrast`
+  (CSS `@page A4 landscape`, sauts de page, typographie, encadré notes,
+  `@media print`), `parse` actionnable sur thème inconnu.
+* `DeckHandoutRenderer` — HTML print-ready pur : titre + une section par slide
+  (`AsciidocContentParser` : sous-titres, paragraphes, listes, notes
+  d'orateur), échappement HTML, thème injecté.
+* `DeckExportFormat.HANDOUT` (`handout`) + `DeckExportPlan.handoutHtmlFile`/
+  `handoutFile` ; runner génère `handout/<deck>.html` puis
+  `backend.exportDocumentPdf(html, pdf)` → `handout/<deck>.pdf`, ligne
+  `OK handout <deck>`.
+* `DeckExportBackend.exportDocumentPdf` (défaut délègue à `exportPdf`) ;
+  `PlaywrightDeckExportBackend` l'implémente (navigation HTML directe,
+  `waitForSelector("body")`, `printBackground` + `preferCSSPageSize`).
+* `ExportDeckTask.printTheme` (`-Pdeck.printTheme`, défaut `print`) ; défaut
+  formats `html,pdf,png,pptx,handout` ; i18n `exportDeck` mis à jour.
+
+== Tests
+
+* `DeckHandoutRendererTest` (3 UT) : handout complet (titre, slides, listes,
+  notes, échappement, CSS), thèmes (défaut/parse/erreur/CSS distincts), deck
+  titre seul.
+* `DeckExportPlannerTest`/`DeckExportRunnerTest` alignés (5 formats défaut,
+  parse `handout`, runner produit `handout/<deck>.html` + `.pdf`, compteur 5).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51563049815`** — rapport de clôture ci-dessous.
+
+== Suite
+
+* **S-159 — SLD-EXPORT-3** : HTML single-file autonome (inline CSS/JS/images)
+  + ZIP PNG.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (format `handout`, `-Pdeck.printTheme`)
+  → **candidat train** (aucune publication en session, GBL-017 D12).

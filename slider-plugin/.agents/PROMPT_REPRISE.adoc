@@ -1,4 +1,21 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 158 — SLD-EXPORT-2 : handout PDF notes d'orateur + thème d'impression (2026-12-24)
+
+* `DeckPrintTheme` (`print`/`high-contrast`, CSS A4 paysage `@page`/`@media print`),
+  `DeckHandoutRenderer` (HTML print-ready : titre + slides + notes, échappement),
+  format `handout` (`handout/<deck>.html` + `.pdf`), `exportDocumentPdf` sur
+  backend (Playwright navigation directe), `ExportDeckTask.printTheme`
+  (`-Pdeck.printTheme`, défaut `print`), défaut formats
+  `html,pdf,png,pptx,handout` ; i18n.
+* Tests : `DeckHandoutRendererTest` (3 UT), planner/runner alignés ; compiles +
+  ktlint + validatePlugins VERTS ; CI `Full Tests` `51563049815` (tests verts,
+  coverage/macOS en file infra) ; commit `10fe24f`.
+* Rapport `.agents/sessions/158-sld-export-2-handout-pdf-print-theme.adoc`.
+* **Prochaine session : S-159 — SLD-EXPORT-3** (HTML single-file autonome +
+  ZIP PNG — EPIC `SLD-EXPORT-PRO`).
+* Surface consommateur modifiée ? **oui** → candidat train ; aucune publication
+  en session.
+
 == Session 157 — SLD-EXPORT-1 : export PPTX Open XML pur (2026-12-24)
 
 * `PptxExporter` (ZIP OOXML minimal validé par LibreOffice) : slide de titre +

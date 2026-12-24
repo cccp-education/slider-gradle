@@ -38,6 +38,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   configurable host `-Pslider.dev.host`.
 - `exportDeck` adds a pure Open XML PPTX format (`pptx`, in defaults) with
   title slide + one slide per AsciiDoc heading, bullet lists and XML escaping.
+- `exportDeck` adds a print-ready handout PDF format (`handout`, speaker notes
+  included) with selectable print themes (`-Pdeck.printTheme=print|high-contrast`).
 - Real Chromium coverage in CI: 3 Playwright browser suites + generated LTR/RTL
   fixtures (`ci/playwright-fixtures.sh`), behavioural speaker-view test (`S`),
   real PDF/PNG export assertions and WCAG contrast wired to the strict audit gate.

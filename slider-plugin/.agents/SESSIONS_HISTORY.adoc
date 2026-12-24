@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 158 (2026-12-24) — SLD-EXPORT-2 : handout PDF + thème d'impression ✅ TERMINÉ (US 2/4 P2 EXPORT)
+
+* `DeckPrintTheme` (print/high-contrast) + `DeckHandoutRenderer` (HTML
+  print-ready avec notes) + format `handout` + `exportDocumentPdf` Playwright
+  + `printTheme` task ; 3 UT + planner/runner ; CI `51563049815` (tests verts).
+* Rapport `.agents/sessions/158-sld-export-2-handout-pdf-print-theme.adoc`.
+
 == Session 157 (2026-12-24) — SLD-EXPORT-1 : export PPTX Open XML pur ✅ TERMINÉ (US 1/4 P2 EXPORT)
 
 * `PptxExporter` OOXML pur (titre + slides, listes, échappement, ZIP
