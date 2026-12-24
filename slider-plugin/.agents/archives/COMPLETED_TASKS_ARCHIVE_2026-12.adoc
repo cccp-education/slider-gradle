@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 155 — 2026-12-24 — SLD-DEV-3 : extension VS Code
+
+* Extension locale `slider-extension` (preview WebviewPanel, outline, diagnostics
+  lint) + `scaffoldVscode` ; CI `51557263780` **verte 16/16**.
+
 == Session 154 — 2026-12-24 — SLD-DEV-2 : newDeck/initDeck + starter kits
 
 * 4 kits (basic/workshop/showcase/talk) ; `newDeck`/`initDeck` (propriétés ou

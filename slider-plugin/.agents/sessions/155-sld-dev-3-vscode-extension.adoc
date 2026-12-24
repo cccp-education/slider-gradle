@@ -1,0 +1,61 @@
+= Session 155 — SLD-DEV-3 : extension VS Code (preview, outline, diagnostics)
+:session: 155
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / devloop (P2)
+:us: SLD-DEV-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-DEVLOOP`
+
+== Problème
+
+`scaffoldVscode` ne générait que `tasks.json`, des snippets et une
+recommandation d'extension AsciiDoc : aucune preview intégrée, aucun outline
+des slides, aucun diagnostic de lint dans l'IDE.
+
+== Livré
+
+* Nouveau `slider.scaffold.VscodeExtensionFiles` — extension locale
+  `slider-extension/` :
+  * `package.json` : `slider-deck-tools` 0.0.1, commandes
+    `slider.openPreview`, `slider.refreshOutline`, `slider.runLint`, vue
+    `sliderOutline` (explorer), configuration `slider.devPort` (défaut 8080),
+    activation `onLanguage:asciidoc`/`onView:sliderOutline`.
+  * `extension.js` : preview intégrée (`WebviewPanel` en colonne latérale
+    pointant sur `http://127.0.0.1:<devPort>/`), outline (`TreeDataProvider`
+    parsant les titres `=+` du document AsciiDoc actif avec navigation
+    `revealLine`, rafraîchi à l'édition), diagnostics
+    (`DiagnosticCollection` alimentée par `./gradlew lintDeck` →
+    `build/slider/deck-lint.json` : `code`/`message`/`line`, avertissements par
+    fichier).
+* `VscodeWorkspaceFiles.write` écrit désormais l'extension sous
+  `.vscode/slider-extension/` et `tasksJson()` ajoute `slider: dev`,
+  `slider: lint`, `slider: new deck`.
+* i18n EN/FR/base : description `scaffoldVscode` mise à jour.
+
+== Tests
+
+* `VscodeWorkspaceFilesTest` (2 UT + 1 étendu) : 5 fichiers écrits (3 racine +
+  2 extension), tâches `dev`/`lint`/`new deck`, contrat de l'extension
+  (commandes, vue, diagnostics, rapport JSON).
+* `ProductMaturityTaskTest` : `scaffoldVscode` écrit aussi
+  `.vscode/slider-extension/{package.json,extension.js}`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51557263780`** **VERTE 16/16** (unit, BDD ×7,
+  functional ×3, smoke, coverage, compat ubuntu/macOS/windows). Commit `eb9d635`.
+
+== Suite
+
+* **S-156 — SLD-DEV-4** : watch multi-decks, sélection du deck, partage
+  live/QR — dernière US de `SLD-DEVLOOP`.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (fichiers d'extension générés par
+  `scaffoldVscode`) → **candidat train** (aucune publication en session,
+  GBL-017 D12).

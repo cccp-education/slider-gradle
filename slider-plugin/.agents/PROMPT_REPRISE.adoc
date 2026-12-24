@@ -1,4 +1,22 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 155 — SLD-DEV-3 : extension VS Code — preview, outline, diagnostics (2026-12-24)
+
+* `VscodeExtensionFiles` : extension locale `slider-extension/` (`package.json`
+  + `extension.js` : `slider.openPreview` WebviewPanel sur `sliderDev`,
+  `sliderOutline` TreeDataProvider des titres `=+` avec navigation, `slider.runLint`
+  → `DiagnosticCollection` depuis `build/slider/deck-lint.json`, config
+  `slider.devPort`).
+* `VscodeWorkspaceFiles` écrit les 5 fichiers + tâches `slider: dev`/`lint`/
+  `new deck` ; i18n `scaffoldVscode` mis à jour.
+* Tests : `VscodeWorkspaceFilesTest` (+1, étendu), `ProductMaturityTaskTest`
+  (assertions extension) ; compiles + ktlint + validatePlugins VERTS ; CI
+  `Full Tests` **`51557263780` VERTE 16/16** ; commit `eb9d635`.
+* Rapport `.agents/sessions/155-sld-dev-3-vscode-extension.adoc`.
+* **Prochaine session : S-156 — SLD-DEV-4** (watch multi-decks, sélection du
+  deck, partage live/QR — dernière US `SLD-DEVLOOP`).
+* Surface consommateur modifiée ? **oui** → candidat train ; aucune publication
+  en session.
+
 == Session 154 — SLD-DEV-2 : `newDeck`/`initDeck` + galerie de starter kits (2026-12-24)
 
 * Domaine `slider.scaffold` : `DeckStarterKitCatalog` (4 kits : basic, workshop,

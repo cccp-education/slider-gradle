@@ -30,6 +30,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   showcase, talk) and `listDeckTemplates` gallery; interactive on a console or
   driven by `-PdeckName`/`-PdeckTemplate`/`-PdeckTitle`/`-PdeckAuthor`/
   `-PdeckLanguage`/`-PdeckForce`.
+- `scaffoldVscode` now also writes a local `slider-extension` VS Code extension
+  (integrated preview of `sliderDev`, slide outline tree view, lint diagnostics
+  from `build/slider/deck-lint.json`) and tasks for `sliderDev`/`lintDeck`/`newDeck`.
 - Real Chromium coverage in CI: 3 Playwright browser suites + generated LTR/RTL
   fixtures (`ci/playwright-fixtures.sh`), behavioural speaker-view test (`S`),
   real PDF/PNG export assertions and WCAG contrast wired to the strict audit gate.

@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 155 (2026-12-24) — SLD-DEV-3 : extension VS Code ✅ TERMINÉ (US 3/4 P2 DEVLOOP)
+
+* Extension locale `slider-extension` : preview intégrée (sliderDev), outline
+  des slides, diagnostics lint ; `scaffoldVscode` + tâches ; CI `51557263780`
+  **verte 16/16**.
+* Rapport `.agents/sessions/155-sld-dev-3-vscode-extension.adoc`.
+
 == Session 154 (2026-12-24) — SLD-DEV-2 : newDeck/initDeck + starter kits ✅ TERMINÉ (US 2/4 P2 DEVLOOP)
 
 * 4 starter kits (basic/workshop/showcase/talk) + création `newDeck`/`initDeck`

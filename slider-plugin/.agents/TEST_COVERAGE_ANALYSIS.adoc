@@ -1,5 +1,10 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 155_ : `VscodeWorkspaceFilesTest` (+1 UT + assertion étendue :
+5 fichiers, tâches dev/lint/new deck, contrat extension), `ProductMaturityTaskTest`
+(assertions extension). CI `Full Tests` **`51557263780`** **verte 16/16**
+(dont macOS). EPIC `SLD-DEVLOOP` 3/4.
+
 _Statut session 154_ : `DeckStarterKitCatalogTest` (3 UT), `DeckAuthoringTaskTest`
 (4 UT : propriétés + alias, refus/force/template inconnu, prompts interactifs
 par seam, erreur sans nom + galerie). CI `Full Tests` **`51555461614`**
