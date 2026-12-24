@@ -108,7 +108,8 @@ et réalignement des anciens `README*.adoc.txt` sur `0.0.28`.
   rédigé), export racine 487 exports.
 * Docs : Asciidoctor 0 warning ; `git diff --check` propre ; zéro secret
   ajouté.
-* CI : à déclencher sur le commit poussé (Local = Build, Tests = CI).
+* CI `Full Tests` run `51593345496` (commit `403d879`) : **15/16 jobs verts** (unit, 7 BDD, 3 functional, smoke, coverage, compat Windows/Ubuntu) ; `Compat · macOS` en file infra.
+* Local = Build, Tests = CI.
 
 == Défauts corrigés
 

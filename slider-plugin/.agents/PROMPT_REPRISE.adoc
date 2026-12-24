@@ -19,7 +19,7 @@
   réécrits `0.0.28` (tâches actuelles, DSL, secrets, deploy, export, lint, dev,
   extension, IA opt-in, CC+IP, zéro `password`, zéro `asciidoctor-gradle`).
 * Local = Build : compiles ×3 + ktlint + validatePlugins + publishToMavenLocal
-  VERTS ; Asciidoctor 0 warning ; zéro secret.
+  VERTS ; Asciidoctor 0 warning ; zéro secret. CI `Full Tests` `51593345496` **15/16 verts** (compat macOS en file infra).
 * Rapport `.agents/sessions/169-sliderdev-reseau-export-racine-readme-legacy.adoc`.
 * **Surface consommateur modifiée ? oui** → candidat train `0.0.29`.
 
