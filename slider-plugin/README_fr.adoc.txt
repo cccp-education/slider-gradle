@@ -1,628 +1,159 @@
-= Plugin Slider — Guide Développeur
+= slider-plugin — Référence AsciiDoc héritée (développeur)
 :toc: left
 :toclevels: 3
 :source-highlighter: rouge
 :icons: font
 :lang: fr
-:hardbreaks-option:
-:plugin-version: 0.0.6
+:plugin-version: 0.0.28
 
 ++++
 <p align="right">
-  <a href="README.adoc">
-    <img src="../.github/workflows/readmes/images/lang-en-blue.svg" alt="English" width="64"/>
-  </a>
+  <a href="README.adoc.txt"><img src="../.github/workflows/readmes/images/lang-en.svg" alt="English" width="64"/></a>
 </p>
 ++++
 
-image:https://img.shields.io/badge/Kotlin-2.x-7F52FF?logo=kotlin[Kotlin]
-image:https://img.shields.io/badge/Gradle-9.x-02303A?logo=gradle[Gradle]
+image:https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin[Kotlin]
+image:https://img.shields.io/badge/Gradle-9.9.4-02303A?logo=gradle[Gradle]
 image:https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk[Java]
 image:https://img.shields.io/badge/License-Apache%202.0-blue.svg[License]
 
+NOTE: Référence AsciiDoc développeur héritée, alignée sur `{plugin-version}`.
+La documentation canonique est `README.md` (internes) et `docs-site/`
+(utilisateurs).
+
 == Description
 
-`education.cccp.slider` est un plugin Gradle qui encapsule l'intégralité du cycle de vie de génération de présentations *AsciidoctorJ Reveal.js*.
-Il expose un DSL minimal au consommateur et gère en interne toute la configuration des dépôts, dépendances et tâches.
-Il intègre un pipeline RAG (Retrieval-Augmented Generation) à deux étapes pour la génération automatisée de decks AsciiDoc/Reveal.js via plusieurs fournisseurs LLM.
-
-== Version actuel : {plugin-version}
+`education.cccp.slider` (groupe `education.cccp`, id `education.cccp.slider`)
+compile des decks AsciiDoc en HTML Reveal.js via le moteur `asciidoc-kernel`
+embarqué (N1), avec 22 langues (N0 `i18n-contracts` `LanguageCatalog`), lint,
+export professionnel, hub riche, déploiement multi-cible, boucle de dev locale
+et pipeline RAG/LLM optionnel résolu via `codebase-gradle` (N1
+`LlmBuildService`, BYOK). Version actuelle : `{plugin-version}` (Central +
+Portal, tag `v{plugin-version}`, train workspace `0.0.260`).
 
 == Prérequis
 
-* JDK 25 (testé avec Eclipse Temurin 25.0.2), support 23+
-* Gradle 9.4.0+
-* Docker (pour le container pgvector utilisé par le pipeline RAG)
-* Node.js / npx (pour la tâche `serveSlides`)
+* JDK 25 (toolchain ; garde runtime Java 23+).
+* Gradle 9.9.4 (wrapper 9.9.4).
+* Node/Playwright opt-in (`com.github.node-gradle.node`).
+* Docker uniquement pour le pipeline RAG pgvector optionnel.
 
-== Structure du projet
+[IMPORTANT]
+====
+Les consommateurs Gradle 9.9.4 doivent forcer `kotlin-stdlib:2.5.0` et
+`org.jetbrains:annotations:26.0.2-1` dans `buildscript` (documenté dans le
+README racine / quickstart docs-site).
+====
+
+== Structure des modules
 
 [source]
 ----
 slider-plugin/
-├── slider/
-│   ├── src/
-│   │   ├── main/kotlin/com/cheroliv/slider/
-│   │   │   ├── SliderPlugin.kt         # Point d'entrée — orchestrateur pur
-│   │   │   ├── SliderManager.kt        # Toute la logique — nested objects
-│   │   │   └── models.kt               # Modèles de données (DeckContext, SlidesConfiguration, Git…)
-│   │   ├── main/kotlin/com/cheroliv/slider/ai/
-│   │   │   ├── AssistantManager.kt     # Fournisseurs LLM + PromptManager
-│   │   │   ├── RagManager.kt           # Store pgvector + indexation incrémentale
-│   │   │   ├── PgVectorService.kt      # BuildService Gradle — cycle de vie Docker
-│   │   │   ├── RagTask.kt              # Classe de base abstraite des tâches RAG
-│   │   │   └── RagTasks.kt             # ReindexRagTask, ProposeDeckContextTask, GenerateDeckTask
-│   │   ├── test/kotlin/                # Tests unitaires + Cucumber
-│   │   └── functionalTest/kotlin/      # Tests fonctionnels GradleTestKit
-│   └── build.gradle.kts                # Script de build du plugin
-├── gradle/
-│   ├── libs.versions.toml              # Catalogue de dépendances
-│   └── wrapper/                        # Gradle Wrapper
-├── settings.gradle.kts
-├── README.adoc                          # Version anglaise
-└── README_fr.adoc                       # Ce fichier
+├── build.gradle.kts               # définition plugin, publication, tests, Kover
+├── settings.gradle.kts            # nmcp, catalogue ws par canal (0.0.260)
+├── gradle/libs.versions.toml      # catalogue local (version dérivée de ws)
+└── src/
+    ├── main/kotlin/slider/
+    │   ├── SliderPlugin.kt        # orchestrateur fin (aucun scaffold, pas d'afterEvaluate)
+    │   ├── Slides.kt              # constantes de noms de tâches
+    │   ├── ai/                    # pont LlmBuildService, tâches RAG, AiOptIn
+    │   ├── config/                # loader YAML fail-fast + résolveur de cascade
+    │   ├── content/               # modèle de contenu + layout/overflow
+    │   ├── dev/                   # sliderDev : serveur HTTP, SSE, watcher, partage/QR
+    │   ├── export/                # exportDeck : HTML/PDF/PNG/PPTX/handout/single/ZIP + rapport
+    │   ├── extension/             # DSL SliderExtension (export{}, ai{}, deploy*, dashboard, ...)
+    │   ├── i18n/                  # messages UI (LanguageCatalog N0)
+    │   ├── lint/                  # lintDeck/validateDeck + warnings Asciidoctor + rapport JSON
+    │   ├── pipeline/              # graphe koog DeckPipelineGraph
+    │   ├── playwright/            # tâches Node/Playwright opt-in (withId)
+    │   ├── prerequisite/          # garde runtime Java
+    │   ├── repository/            # deploySlides : tokens env, JGit pages, netlify/cloudflare/s3, rapport, gardes
+    │   ├── revealjs/              # RenderRevealJsTask (cacheable/stamps), GenerateDashboardTask (hub riche), audit, smoke
+    │   ├── scaffold/              # initSlides, newDeck/initDeck starter kits, scaffoldVscode + extension locale
+    │   ├── theme/                 # listThemes + contrat @theme
+    │   ├── translate/             # traducteur legacy (déprécié)
+    │   ├── translation/           # pipeline de traduction des decks + maintenance variantes
+    │   └── wiring/                # wiring optionnel (non appliqué par défaut)
+    ├── test/                      # JUnit5 + Cucumber (features/steps) + unitaire
+    └── functionalTest/            # tests fonctionnels GradleTestKit
 ----
 
-=== Architecture interne
-
-image::images/fr/diag-plantuml-md5-3b0343a07def68f0045b6332de5c508c.png[]
-
-== Décisions techniques clés
-
-=== Rendu Reveal.js — moteur `asciidoc-kernel` embarqué
-Depuis la migration `SLD-ASCIIDOCTORJ`, `asciidoctorRevealJs` est une tâche
-slider (`RenderRevealJsTask`) qui appelle le port engine-neutre
-`RevealJsRenderer` de `asciidoc-kernel`. Le moteur par défaut est AsciidoctorJ ;
-le converter `asciidoctor-revealjs` 5.2.0 et le runtime Reveal.js 5.2.1 sont
-embarqués dans l'artefact du noyau (MIT). Aucun `asciidoctor-gradle`, aucun
-grolifant et aucune installation de gem Ruby ne sont nécessaires : Isolated
-Projects et le Configuration Cache sont activés. `-Prevealjs.engine=kmp`
-active le moteur expérimental asciidoc-kmp (syntax highlighting, TOC, icons et
-docinfo sont désactivés et signalés comme dégradation déclarée).
-
-=== Aucun dépôt à configurer côté consommateur
-Le plugin déclare les dépôts dont il a besoin (Gradle Plugin Portal + Maven
-Central) et applique `node-gradle` pour `NpxTask`. Le consommateur n'a besoin ni
-de `repo.gradle.org` dans `pluginManagement`, ni d'un dépôt Ivy `rubygems`.
-
-=== PgVectorService — BuildService Gradle + docker-java
-
-Le container pgvector est géré par `PgVectorService`, un `BuildService` Gradle à durée de vie
-build-scoped. Il est lancé explicitement dans `start()` depuis l'action de tâche, jamais lors
-de la phase de configuration.
-
-Les tâches RAG déclarent la dépendance via `@ServiceReference` (Gradle 7.4+) — la seule
-annotation qui garantit que Gradle maintient le service vivant pour toute la durée de la tâche.
-
-[source,kotlin]
-----
-// RagTask.kt — @ServiceReference garantit le cycle de vie
-abstract class RagTask : DefaultTask() {
-    @get:ServiceReference
-    abstract val pgVectorService: Property<PgVectorService>
-
-    protected fun service(): PgVectorService =
-        pgVectorService.get().also { it.start() }
-}
-----
-
-Le port hôte est assigné dynamiquement (binding `0:5432`) pour éviter toute collision
-avec un PostgreSQL existant. Le service est stoppé automatiquement par Gradle à la fin du build.
-
-=== SSL pgvector — `sslmode=disable`
-
-Le driver JDBC PostgreSQL tente une négociation SSL par défaut, ce qui provoque une
-`EOFException` contre un container Docker sans SSL configuré. `RagManager.buildStore()`
-crée un `PGSimpleDataSource` avec `setSsl(false)` / `setSslMode("disable")` (héritées de
-`BaseDataSource`) et l'injecte via le constructeur protégé de `PgVectorEmbeddingStore`.
-
-=== `--no-daemon` obligatoire pour les tâches RAG
-
-Le daemon Gradle réutilise le process JVM entre les builds, empêchant le rechargement
-de la lib native ONNX `libtokenizers.so` et provoquant une `UnsatisfiedLinkError` au
-second build. Toutes les tâches RAG doivent être lancées avec `--no-daemon`, ou le projet
-doit déclarer `org.gradle.daemon=false` dans `gradle.properties`.
-
-=== Scaffold — `deck.properties` supprimé
-
-`deck.properties` a été supprimé. La complétion de `slides/` est désormais vérifiée
-par scan direct des fichiers `*-deck.adoc` dans `slides/misc/`. La fonction
-`isSlidesConfigComplete` est une pure fonction Kotlin testable sans GradleTestKit.
-
-[source,kotlin]
-----
-private fun isSlidesConfigComplete(miscDir: File): Boolean {
-    if (!miscDir.resolve("index.html").exists()) return false
-    return miscDir.listFiles { f ->
-        f.isFile && f.name.endsWith("-deck.adoc")
-    }?.isNotEmpty() ?: false
-}
-----
-
-=== Convention de nommage des decks
-
-[cols="1,2,2"]
-|===
-| Fichier | Pattern | Exemple
-
-| Contexte de génération
-| `<slug>-deck-context.yml`
-| `kotlin-coroutines-deck-context.yml`
-
-| Deck AsciiDoc généré
-| `<slug>_<lang>-deck.adoc`
-| `kotlin-coroutines_fr-deck.adoc`
-|===
-
-La langue dans `outputFile` est le code ISO 639-1 du champ `language` du `DeckContext`.
-
-== SliderPlugin.apply() — Orchestration
-
-[source,kotlin]
-----
-override fun apply(project: Project) {
-    with(project) {
-        checkJavaVersion()
-        scaffoldSlidesIfAbsent()
-        scaffoldSlidesContextIfAbsent()
-        scaffoldDeckContextIfAbsent()
-        configureRepositories()
-        applyPlugins()
-        configureExtensions()
-        registerTasks()
-        afterEvaluate { createChatTasks() }  // enregistre toutes les tâches IA
-    }
-}
-----
-
-`createChatTasks()` est défini dans `AssistantManager` et enregistre :
-- `PgVectorService` via `gradle.sharedServices.registerIfAbsent()`
-- `collectRagIndex`, `generateDeckContext`, `generateDeck` (tâches RAG typées)
-- les tâches smoke-test `helloOllama*`, `helloGemini*`, `helloMistral*`, `helloHuggingFace*`
-
-== Modèle de données
-
-=== SlidesConfiguration
-
-[source,kotlin]
-----
-data class AiConfiguration(
-    val gemini: List<String> = emptyList(),
-    val mistral: List<String> = emptyList(),
-    val huggingface: List<String> = emptyList(),
-)
-
-data class SlidesConfiguration(
-    val srcPath: String? = null,
-    val pushSlides: GitPushConfiguration? = null,
-    val ai: AiConfiguration? = null,
-)
-----
-
-=== DeckContext
-
-[source,kotlin]
-----
-enum class PageNotesStyle { MINIMAL, DETAILED, EXERCISES_ONLY }
-
-data class NotesConfiguration(
-    val speakerNotes: Boolean = true,  // génère [NOTE.speaker] sur chaque slide
-    val pageNotes: Boolean = true,     // génère [.notes] sur chaque slide
-    val pageNotesStyle: PageNotesStyle = PageNotesStyle.DETAILED,
-)
-
-data class SlideHint(
-    val title: String,
-    val speakerHint: String? = null,   // intention formateur — guide [NOTE.speaker]
-    val pageNotesHint: String? = null, // intention pédagogique — guide [.notes]
-)
-
-data class DeckContext(
-    val subject: String,
-    val audience: String,
-    val duration: Int,
-    val language: String = "fr",      // code ISO 639-1
-    val outputFile: String,            // pattern : <slug>_<lang>-deck.adoc
-    val author: AuthorContext,
-    val revealjs: RevealJsContext = RevealJsContext(),
-    val notes: NotesConfiguration = NotesConfiguration(),
-    val slides: List<SlideHint> = emptyList(),
-)
-----
-
-== Build & Publication
-
-=== Publier en local (pour les tests)
-
-[source,bash]
-----
-./gradlew publishToMavenLocal
-----
-
-=== Lancer les tests
-
-[source,bash]
-----
-# Tests unitaires
-./gradlew test
-
-# Tests fonctionnels (GradleTestKit)
-./gradlew functionalTest
-
-# Tests BDD Cucumber
-./gradlew check
-----
-
-=== Publier sur le Gradle Plugin Portal
-
-[source,bash]
-----
-./gradlew publishPlugins
-----
-Nécessite `gradle.publish.key` et `gradle.publish.secret` dans `~/.gradle/gradle.properties`.
-
-== DSL du plugin
-
-[source,kotlin]
-----
-slider {
-    // Chemin vers le fichier de configuration YAML (obligatoire)
-    configPath = file("slides-context.yml").absolutePath
-}
-----
-
-== Tâches enregistrées
-
-[cols="1,1,2"]
-|===
-| Tâche | Groupe | Description
-
-| `asciidoctorRevealJs`
-| generate
-| Compile les sources `.adoc` en présentation HTML Reveal.js
-
-| `asciidoctor`
-| generate
-| Conversion Asciidoctor standard (dépend de `asciidoctorRevealJs`)
-
-| `cleanSlidesBuild`
-| build
-| Supprime les artefacts de présentation générés
-
-| `generateDashboard`
-| generate
-| Génère le dashboard `index.html` et `slides.json`
-
-| `serveSlides`
-| info
-| Sert les slides via npx + paquet serve (affiche le lien dans la console)
-
-| `deploySlides`
-| deploy
-| Déploie les slides vers le dépôt Git distant
-
-| `generateCapsule`
-| generate
-| _(TODO)_ Génération de capsules vidéo depuis les slides
-
-| `collectRagIndex`
-| collect
-| Vide et reconstruit intégralement l'index pgvector
-
-| `generateDeckContext`
-| generate
-| Propose un `*-deck-context.yml` via RAG + LLM (étape 1/2)
-
-| `generateDeck`
-| generate
-| Génère un deck AsciiDoc/Reveal.js complet depuis un `*-deck-context.yml` (étape 2/2)
-
-| `helloOllama*`
-| slider-ai
-| Smoke tests Ollama (un par modèle du catalogue)
-
-| `helloGemini*`
-| slider-ai
-| Smoke tests Gemini
-
-| `helloMistral*`
-| slider-ai
-| Smoke tests Mistral AI
-
-| `helloHuggingFace*`
-| slider-ai
-| Smoke tests HuggingFace
-
-| `reportTests`
-| verify
-| Lance les vérifications et ouvre le rapport dans Firefox
-
-| `reportFunctionalTests`
-| verify
-| Lance les vérifications fonctionnelles et ouvre le rapport
-|===
-
-== Intégration IA — Pipeline RAG
-
-`AssistantManager.createChatTasks()` est appelé dans `afterEvaluate` et enregistre
-l'ensemble des tâches IA. Le pipeline RAG repose sur trois composants :
-
-* `PgVectorService` — `BuildService` Gradle gérant le cycle de vie Docker via `docker-java`
-* `RagManager` — indexation incrémentale par SHA-256, recherche par similarité cosinus
-* `AssistantManager` — résolution du modèle, construction des prompts, appel LLM
-
-=== Cycle de vie du pipeline RAG
-image::images/fr/diag-plantuml-md5-a8dbd87942fd1adefb8fd31826696dbf.png[]
-
-=== Fournisseurs supportés
-
-[cols="1,1,1"]
-|===
-| Fournisseur | Module LangChain4j | Clé dans slides-context.yml
-
-| Ollama (local)
-| `langchain4j-ollama`
-| — (aucune clé requise)
-
-| Google Gemini
-| `langchain4j-google-ai-gemini`
-| `ai.gemini[0]`
-
-| Mistral AI
-| `langchain4j-mistral-ai`
-| `ai.mistral[0]`
-
-| HuggingFace (via router OpenAI)
-| `langchain4j-open-ai`
-| `ai.huggingface[0]`
-|===
-
-=== Tâches RAG — usage
-
-[source,bash]
-----
-# Reconstruire l'index (après ajout/suppression de sources)
-./gradlew collectRagIndex --no-daemon
-
-# Proposer un contexte de deck (étape 1/2)
-./gradlew generateDeckContext \
-  -Psubject="Kotlin inline functions and reification" \
-  -Planguage=fr \
-  -Pai.provider=gemini \
-  --no-daemon
-
-# Générer le deck (étape 2/2)
-./gradlew generateDeck \
-  -Pdeck.context=slides/misc/kotlin-inline-functions-and-reification-deck-context.yml \
-  -Pai.provider=gemini \
-  --no-daemon
-----
-
-Propriétés disponibles pour `generateDeckContext` :
-
-[cols="1,1,2"]
-|===
-| Propriété | Défaut | Description
-
-| `-Psubject`
-| _(obligatoire)_
-| Sujet de la présentation
-
-| `-Planguage`
-| `fr`
-| Code ISO 639-1 — détermine `<lang>` dans `outputFile`
-
-| `-Pai.provider`
-| `ollama`
-| Fournisseur LLM
-
-| `-Pauthor.name`
-| `git config user.name`
-| Nom de l'auteur (fallback : git config)
-
-| `-Pauthor.email`
-| `git config user.email`
-| Email de l'auteur (fallback : git config)
-
-| `-Poutput`
-| `slides/misc/<slug>-deck-context.yml`
-| Chemin de sortie personnalisé
-|===
-
-=== Stratégie de prompt
-
-`PromptManager` (objet interne de `AssistantManager`) gère deux prompts :
-
-* `contextSystemPrompt` + `contextUserMessage` — étape 1 : propose un `DeckContext` JSON
-* `deckSystemPrompt` + `deckUserMessage` — étape 2 : génère le deck AsciiDoc complet
-
-Règles clés appliquées dans `deckSystemPrompt` :
-
-* Maximum 5 points par slide avec `[%step]`, 7 sans
-* Maximum 10 lignes de code par bloc `[source,...]`
-* Jamais liste à puces et bloc de code sur la même slide
-* `[NOTE.speaker]` et `[.notes]` contrôlés par `NotesConfiguration`
-* `SlideHint` guide le contenu par slide sans remplacer la génération LLM
-
-=== Modèles disponibles par fournisseur
-
-[cols="1,2"]
-|===
-| Fournisseur | Modèles (catalogue)
-
-| Ollama
-| `smollm:135m`, `llama3.2:3b-instruct-q8_0`, `smollm:135m-instruct-v0.2-q8_0`, `gemma3:1b-it-fp16`
-
-| Gemini
-| `gemini-2.5-flash`
-
-| Mistral
-| `mistral-small-latest`, `open-mistral-nemo`
-
-| HuggingFace
-| `meta-llama/Llama-3.1-8B-Instruct:sambanova`, `Qwen/Qwen3.5-35B-A3B:novita`
-|===
-
-== Scaffold — Initialisation automatique
-
-=== `scaffoldSlidesIfAbsent()`
-
-Vérifie si le projet consommateur possède un dossier `slides/` complet. Si ce n'est pas le cas,
-extrait le `slides.zip` embarqué dans le classpath du plugin.
-
-Un dossier `slides/` est considéré complet quand `slides/misc/` contient :
-
-* `index.html` — dashboard des présentations
-* au moins un fichier `*-deck.adoc`
-
-NOTE: `deck.properties` a été supprimé — les decks sont découverts par scan direct.
-
-Le zip embarqué doit être placé à `slider/src/main/resources/slides.zip`.
-Les entrées du zip doivent utiliser des chemins relatifs commençant par `slides/` :
-
-[source]
-----
-slides/
-└── misc/
-    ├── example-deck.adoc
-    └── index.html
-----
-
-=== `scaffoldSlidesContextIfAbsent()`
-
-Si `slides-context.yml` est absent, génère automatiquement une instance `SlidesConfiguration`
-par défaut sérialisée via `yamlMapper` — pas de YAML écrit en dur.
-
-=== `scaffoldDeckContextIfAbsent()`
-
-Si `slides/misc/example-deck-context.yml` est absent, génère un template `DeckContext`
-prêt à l'emploi via `yamlMapper`.
-
-Les trois fonctions sont des no-ops si la ressource existe déjà — le contenu existant du consommateur n'est jamais écrasé.
+== Contrats clés
+
+* **Aucun effet de bord dans `apply`** : pas de scaffold, pas d'`afterEvaluate` ;
+  tâches enregistrées paresseusement ; Configuration Cache + Isolated Projects
+  déclarés compatibles.
+* **Cascade** : CLI / `gradle.properties` > DSL > YAML > défaut ; YAML fail-fast
+  quand un chemin est configuré (absent/malformé/champ inconnu).
+* **Secrets env-only** : `DeployToken` (`GITHUB_TOKEN`, repli `GH_TOKEN`) ;
+  autres cibles `NETLIFY_AUTH_TOKEN`, `CLOUDFLARE_API_TOKEN`,
+  `AWS_SECRET_ACCESS_KEY` (ou `slider.deploy.tokenEnv`) ; aucun `password` dans
+  le YAML ; `deploySlides` fail-loud ; rédaction des secrets.
+* **Tâches typées cacheables** : `GenerateDashboardTask` (hub riche),
+  `RenderRevealJsTask` (`@CacheableTask`, stamps SHA-256 par deck dans
+  `build/slider/render-stamps`) ; `cleanBuild` hors chemin nominal.
+* **DSL typé** : `slider { export { formats; printTheme } }` et
+  `slider { ai { enabled; provider } }` (surcharges `Action`) ; `exportDeck`
+  passe après `generateDashboard` quand le hub est activé.
+* **Export** : `html,pdf,png,pptx,handout,single,zip`, `export-report.{txt,json}`
+  déterministe ; format inconnu → échec explicite.
+* **Deploy** : `pages`/`netlify`/`cloudflare`/`s3`, `preview/<branch>`,
+  `dryRun`, rapport déterministe `deploy-report.{txt,json}`, garde d'id sûr
+  (validée même en dry-run). Multi-cible fonctionne sans fichier YAML.
+* **Lint** : `lintDeck` consultatif / `validateDeck` strict ; rapport JSON lu
+  par l'extension VS Code locale ; opt-in `check` via `-Pslider.lintCheck=true`.
+* **Hub riche** : scan récursif excluant les fragments `_` ; métadonnées
+  (titre/description/langue/date/tags/vignette), regroupement variantes,
+  recherche tags/langue + tri, `feed.xml`, `lang-<code>.html`, `print.css`.
+* **Boucle de dev** : `sliderDev` (SSE, page de sélection excluant les sidecars
+  du hub, lien/QR via ZXing), `newDeck`/`initDeck` (4 starter kits),
+  `scaffoldVscode` (5 fichiers dont l'extension locale `slider-extension`).
+* **IA/RAG** : strictement opt-in (`slider.ai=false` défaut), résolution des
+  fournisseurs via `codebase-gradle`, trace de citations RAG déterministe,
+  prompts golden.
+* **Version dérivée** de `ws.versions.slider.plugin` + garde
+  `SliderVersionAlignmentTest`.
 
 == Dépendances
 
-=== Dépendances runtime principales
+Dépendances runtime clés : `education.cccp:asciidoc-kernel` `0.1.7` (renderer
+engine-neutre avec converter + runtime Reveal.js 5.2.1 embarqués),
+`com.microsoft.playwright:playwright` `1.52.0`, `com.google.zxing:core`
+`3.5.3`, JGit `7.8.0`, Jackson `2.21.2`, Arrow `2.3.0`, langchain4j `1.22.0`,
+koog `1.3.0`, docker-java `3.7.0`, testcontainers `1.21.4` ; pile de test
+JUnit5 + AssertJ `3.27.7` + Mockito Kotlin `6.2.3` + Cucumber `7.34.3`.
 
-[cols="1,1"]
-|===
-| Dépendance | Rôle
+== Build, tests, publication
 
-| `education.cccp:asciidoc-kernel`
-| Rendu Reveal.js engine-neutre (converter + runtime embarqués)
-
-| `com.github.node-gradle:gradle-node-plugin:7.1.0`
-| Intégration Node.js / npx
-
-| `org.eclipse.jgit`
-| Opérations Git pour la publication des slides
-
-| `com.fasterxml.jackson` (yaml + kotlin)
-| Parsing de la configuration YAML
-
-| `io.arrow-kt:arrow-core`
-| Utilitaires de programmation fonctionnelle
-
-| `dev.langchain4j:langchain4j-google-ai-gemini`
-| Intégration LLM Gemini
-
-| `dev.langchain4j:langchain4j-mistral-ai`
-| Intégration Mistral AI
-
-| `dev.langchain4j:langchain4j-open-ai`
-| HuggingFace via router OpenAI-compatible
-
-| `dev.langchain4j:langchain4j-ollama`
-| Intégration modèles Ollama locaux
-
-| `dev.langchain4j:langchain4j-pgvector`
-| Store d'embeddings pgvector
-
-| `dev.langchain4j:langchain4j-embeddings-all-minilm-l6-v2`
-| Modèle d'embedding ONNX in-process (dim=384)
-
-| `com.github.docker-java:docker-java-core`
-| Gestion Docker pour PgVectorService
-
-| `com.github.docker-java:docker-java-transport-httpclient5`
-| Transport HTTP pour docker-java
-
-| `org.postgresql:postgresql`
-| Driver JDBC PostgreSQL
-
-| `org.jetbrains.kotlinx:kotlinx-coroutines-core`
-| Bridge coroutine pour le streaming asynchrone
-|===
-
-== Prérequis consommateur
-
-La configuration consommateur est minimale — le plugin gère en interne toute la configuration des dépôts et dépendances.
-
-=== settings.gradle.kts
-[source,kotlin]
+[source,bash]
 ----
-pluginManagement.repositories {
-    mavenLocal() // dev mode uniquement
-    gradlePluginPortal()
-}
-rootProject.name = "votre-projet"
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins
+./gradlew publishToMavenLocal
+./gradlew publishAggregationToCentralPortal --no-daemon   # Maven Central (nmcp)
+./gradlew publishPlugins                                  # Gradle Plugin Portal
 ----
 
-=== build.gradle.kts
-[source,kotlin]
-----
-plugins { alias(libs.plugins.slider) }
+Local = Build, Tests = CI. `.github/workflows/full-tests.yml` (manuel
+`workflow_dispatch`) exécute : unit, matrice compat
+(Linux/macOS/Windows × JDK 25), 7 shards BDD, 3 shards fonctionnels, smoke
+livrable, gate de couverture ; Chromium réel préparé par
+`ci/playwright-fixtures.sh`.
 
-slider {
-    configPath = "slides-context.yml"
-        .run(::file)
-        .absolutePath
-}
-----
+== Compatibilité
 
-=== gradle/libs.versions.toml
-[source,toml,subs="attributes+"]
-----
-[versions]
-slider = "{plugin-version}"
+Configuration Cache et Isolated Projects déclarés compatibles (`true`). Le
+rendu tourne en processus via `asciidoc-kernel` (aucun JRuby, aucun
+`asciidoctor-gradle`) ; `-Prevealjs.engine=kmp` est le moteur expérimental
+opt-in.
 
-[plugins]
-slider = { id = "education.cccp.slider", version.ref = "slider" }
-----
+== Limites
 
-=== gradle.properties (recommandé)
-[source,properties]
-----
-# Obligatoire pour les tâches RAG — évite UnsatisfiedLinkError sur libtokenizers.so
-org.gradle.daemon=false
-----
-
-== Compatibilité des fonctionnalités Gradle
-
-La tâche de rendu n'exécute plus JRuby hors processus : `RenderRevealJsTask`
-appelle le renderer `asciidoc-kernel` en processus, donc le Configuration Cache
-et Isolated Projects sont supportés. Le plugin déclare :
-
-[source,kotlin]
-----
-gradlePlugin {
-    plugins {
-        create("slider") {
-            compatibility {
-                features {
-                    configurationCache = true
-                    isolatedProjects = true
-                }
-            }
-        }
-    }
-}
-----
-
-== Roadmap
-* DSL étendu — thème, transition, répertoire source configurables.
-* Tests Cucumber couvrant le scaffold, `generateDeckContext` et `generateDeck`.
-* `generateCapsule` — génération de capsules vidéo depuis les slides.
+* PDF/PNG/handout PDF dépendent de la version de Chromium installée.
+* `single` conserve les feuilles de style CDN externes comme liens.
+* `exportDeck` n'est volontairement pas caché.
+* Tout delta suivant exige `0.0.29`.
 
 == Licence
-Ce projet est sous licence Apache 2.0 – voir le fichier `LICENCE`.
+
+Apache License 2.0 — voir `../LICENCE`.

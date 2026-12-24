@@ -24,6 +24,8 @@ class SlideMetadataRichTest {
         )
         dir.resolve("sub").mkdirs()
         dir.resolve("sub/nested.adoc").writeText("= Nested Deck\n")
+        dir.resolve("_partial.adoc").writeText("include fragment\n")
+        dir.resolve("sub/_fragment.adoc").writeText("include fragment\n")
         dir.resolve("ignore.txt").writeText("ignored")
 
         val metas = SlideMetadataScanner.scan(dir)

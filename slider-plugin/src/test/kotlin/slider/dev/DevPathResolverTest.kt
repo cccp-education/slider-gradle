@@ -44,6 +44,9 @@ class DevPathResolverTest {
         root.resolve("b.html").writeText("b")
         root.resolve("a.html").writeText("a")
         root.resolve("style.css").writeText("css")
+        root.resolve("index.html").writeText("hub")
+        root.resolve("lang-en.html").writeText("hub en")
+        root.resolve("lang-ar.html").writeText("hub ar")
 
         assertThat(DevPathResolver.listDecks(root)).containsExactly("a", "b")
         assertThat(DevPathResolver.resolveDeck(root, "b")).isEqualTo(root.resolve("b.html").canonicalFile)

@@ -1,4 +1,28 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 169 — Points optionnels : sliderDev navigateur, réseau, export racine, README legacy (2026-12-24)
+
+* `sliderDev` dogfoodé en **Chromium réel** (CDP) : index + deck + QR SVG +
+  **live reload SSE observé** (marqueur JS effacé, 4→5 slides) ; captures
+  `slider-dev-*.png`.
+* **F6 corrigé** : la page dev listait `index` + `lang-*.html` comme decks →
+  `DevPathResolver.listDecks` filtré + test ; 7 decks après fix.
+* Réseau réel : credentials Netlify/Cloudflare/S3 absents (env + CLIs) →
+  déploiement réussi bloqué ; test réel Netlify avec token factice → HTTP 401
+  rédigé, rapport `success:false` écrit (token non fuité).
+* `exportDeck` racine (81 decks) : 1er run bloqué par le `slides-context.yml`
+  gitignoré local (champ legacy `password`, F7 action pilote, non lu/modifié) ;
+  contournement `-Pmanaged_config_path=/tmp/...` ; **F8 corrigé** :
+  `SlideMetadataScanner` comptait les fragments `_b.adoc`/`_c.adoc` (83→81
+  présentations) + test ; export **487 exports** en 1m47s (81 × pdf/png/pptx/
+  handout/single/zip + html, 93 Mo).
+* Legacy `README*.adoc.txt` (8 fichiers EN/FR, variantes truth/plantuml)
+  réécrits `0.0.28` (tâches actuelles, DSL, secrets, deploy, export, lint, dev,
+  extension, IA opt-in, CC+IP, zéro `password`, zéro `asciidoctor-gradle`).
+* Local = Build : compiles ×3 + ktlint + validatePlugins + publishToMavenLocal
+  VERTS ; Asciidoctor 0 warning ; zéro secret.
+* Rapport `.agents/sessions/169-sliderdev-reseau-export-racine-readme-legacy.adoc`.
+* **Surface consommateur modifiée ? oui** → candidat train `0.0.29`.
+
 == Session 168 — Dogfooding réel (cibles/export/extension) + alignement docs/traductions (2026-12-24)
 
 * Consommateur transitoire `/tmp/opencode/slider-dogfood` (plugin `0.0.28`) :

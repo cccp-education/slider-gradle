@@ -170,7 +170,10 @@ object SlideMetadataScanner {
         if (!dir.exists() || !dir.isDirectory) return emptyList()
         return dir
             .walkTopDown()
-            .filter { file -> file.isFile && file.extension == "adoc" }
+            // Leading-underscore files are AsciiDoc include fragments/partials,
+            // not standalone decks: they have no rendered HTML and would produce
+            // dead hub cards.
+            .filter { file -> file.isFile && file.extension == "adoc" && !file.name.startsWith("_") }
             .map { file -> metadata(dir, file) }
             .sortedBy { it.name }
             .toList()

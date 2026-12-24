@@ -1,0 +1,127 @@
+= Session 169 — Points optionnels : sliderDev navigateur, déploiement réseau, export racine, README legacy
+:session: 169
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: dogfooding / fixes / documentation
+
+== Origine
+
+Demande pilote : « attaque le point 4 optionnels restants » —
+`sliderDev` (SSE/QR) dans un vrai navigateur, déploiements réseau réels
+Netlify/Cloudflare/S3, `exportDeck` sur les 81 decks du consommateur racine,
+et réalignement des anciens `README*.adoc.txt` sur `0.0.28`.
+
+== 1. sliderDev dans un vrai navigateur (Chromium + CDP)
+
+* Serveur `sliderDev` lancé sur le consommateur `/tmp/opencode/slider-dogfood`
+  (port 18080, 7 decks + hub actif).
+* **HTTP** : `/` 200 `text/html` (`Cache-Control: no-store`), `/?deck=<deck>`
+  sert le deck avec `.reveal` et script SSE injecté
+  (`slider-dev-live-reload`), `/__slider_dev/qr.svg?deck=...` 200
+  `image/svg+xml` (SVG 1024×1024).
+* **SSE** : flux `/__slider_dev/events` (`: connected` puis `data: reload`
+  après modification d'un deck ; log `sliderDev: reload (theme-ocean-demo.adoc)`).
+* **Navigateur réel** (Chromium 1169 headless + CDP via Node, script
+  `/tmp/opencode/cdp-dogfood.mjs`) :
+  * page index : titre `Slider Dev`, liens decks, QR `<img src="/__slider_dev/qr.svg">`,
+    script live reload présent, capture `slider-dev-index.png` (42 Ko) ;
+  * page deck : `.reveal` présent, 4 slides, live reload présent ;
+  * modification du `.adoc` → **reload réel** observé : marqueur JS effacé
+    (`marker: reloaded`), 4 → 5 slides, texte `Browser Reload Probe` rendu ;
+    captures `slider-dev-deck.png` (36 Ko) et `slider-dev-deck-reloaded.png`.
+* **Défaut F6 révélé et corrigé** : la page dev listait les sidecars du hub
+  (`index`, `lang-en`, `lang-fr`, `lang-ar`) comme des decks (11 liens au lieu
+  de 7) quand `dashboard=true`. → `DevPathResolver.listDecks` exclut
+  `index.html` et `lang-<code>.html` ; test `DevPathResolverTest` étendu ;
+  vérifié après rebuild : 7 liens de decks uniquement.
+
+== 2. Déploiements réseau réels Netlify / Cloudflare / S3
+
+* **Credentials absents** dans la session : `NETLIFY_AUTH_TOKEN`,
+  `CLOUDFLARE_API_TOKEN`, `AWS_SECRET_ACCESS_KEY`, `AWS_ACCESS_KEY_ID`,
+  `GITHUB_TOKEN`, `GH_TOKEN` non définis ; aucun fichier de credentials
+  (`~/.aws/credentials`, `~/.config/netlify`, `~/.netrc`, `~/.cloudflared`,
+  `~/.wrangler`) ; CLIs `netlify`, `wrangler`, `aws` non installés.
+  → Les déploiements **réussis** réels sont bloqués par les credentials
+  (décision pilote requise pour les fournir).
+* **Test réseau réel du client Netlify** (chemin d'échec, sans secret réel) :
+  `NETLIFY_AUTH_TOKEN=dummy-secret-token-123 ./gradlew deploySlides
+  -Pslider.deploy.target=netlify -Pslider.deploy.targetId=dogfood-nonexistent`
+  → appel réel `api.netlify.com` : `HTTP 401 Access Denied`, échec
+  `GradleException`, **token non fuité (0 occurrence)**, rapport
+  `build/slider/deploy-report.json` écrit (`success:false`, `dryRun:false`,
+  `files:58`). Le transport HTTP, le ZIP et la rédaction sont donc prouvés sur
+  le réseau réel ; Cloudflare/S3 restent couverts par les tests loopback
+  (CLIs absents).
+
+== 3. exportDeck sur le consommateur racine (81 decks)
+
+* **Premier run bloqué (F7)** : le `slides-context.yml` local **gitignoré** du
+  consommateur racine contient encore le champ legacy `password` (interdit
+  depuis S-132) → fail-fast `Unrecognized field "password"`. La CI n'est pas
+  affectée (le YAML gitignoré est absent du runner). Le fichier n'a **pas été
+  lu ni modifié** (règle gitignoré) ; contournement par configuration neutre
+  `-Pmanaged_config_path=/tmp/opencode/root-slides-context.yml`
+  (`srcPath: docs/asciidocRevealJs`). Action pilote : migrer le YAML local
+  (retirer `password`, utiliser `GITHUB_TOKEN`).
+* **Deuxième run** : `generateDashboard` annonce **83** présentations →
+  **défaut F8** : `SlideMetadataScanner` (scan récursif) compte les fragments
+  d'include `slides/misc/subdir/_b.adoc` et `_c.adoc` (convention `_`) comme
+  decks, avec des cartes/liens morts (`subdir/_b.html` jamais rendu). →
+  `SlideMetadataScanner.scan` exclut les fichiers préfixés `_` ; test
+  `SlideMetadataRichTest` étendu ; `generateDashboard` → **81 présentations**,
+  `slides.json` 81, zéro `subdir/_b` dans `index.html`.
+* **Export complet** : `./gradlew exportDeck
+  -Pmanaged_config_path=/tmp/opencode/root-slides-context.yml --no-daemon` →
+  **487 exports** en 1m47s (93 Mo) : `html` 1, et **81** chacun de `pdf`,
+  `png`, `pptx`, `handout` (HTML+PDF = 162 fichiers), `single`, `zip` ;
+  rapport déterministe `export-report.{txt,json}`. Spot-checks :
+  `pptx/*.pptx` = `Microsoft PowerPoint 2007+`, `pdf/*.pdf` = `PDF 1.4`
+  multi-pages, 81 ZIP/PPTX/PDF/handout/single.
+
+== 4. README*.adoc.txt legacy alignés 0.0.28
+
+8 fichiers réécrits (EN/FR × racine + plugin, variantes `_truth` et
+`_plantuml` alignées sur la référence correspondante) :
+
+* `:plugin-version: 0.0.28`, Gradle 9.9.4, groupe/id `education.cccp.slider` ;
+* en-tête « legacy AsciiDoc reference » renvoyant vers les docs canoniques
+  (`README.md` + `docs-site/`) ;
+* workaround Gradle 9.9.4 (`kotlin-stdlib:2.5.0`, `annotations:26.0.2-1`),
+  cascade de configuration complète, secrets env-only (plus de `password`),
+  initialisation explicite `initSlides`/`newDeck` ;
+* tâches actuelles (dev loop, lint, export 7 formats, hub riche, deploy
+  multi-cible, traduction, IA opt-in), limites, compatibilité CC+IP,
+  publication Central/Portal/train `0.0.260` ;
+* anciennes mentions fausses supprimées (`0.0.6`, `com.cheroliv`,
+  `publishSlides`, `generateSlides`, `dashSlidesBuild`, `asciidocCapsule`,
+  `asciidoctor-gradle`/JRuby bloquant CC, `OUT_OF_PROCESS`, scaffolding auto).
+* Rendu Asciidoctor : 0 ERROR/WARNING (hors avertissement d'environnement
+  `rouge` indisponible).
+
+== Preuves
+
+* Local = Build : `compileKotlin` + `compileTestKotlin` +
+  `compileFunctionalTestKotlin` + `ktlintCheck` + `validatePlugins` VERTS ;
+  `publishToMavenLocal` VERT (deux fois, avant/après F6 et F8).
+* Dogfooding : Chromium réel (index/deck/reload/QR), Netlify API réelle (401
+  rédigé), export racine 487 exports.
+* Docs : Asciidoctor 0 warning ; `git diff --check` propre ; zéro secret
+  ajouté.
+* CI : à déclencher sur le commit poussé (Local = Build, Tests = CI).
+
+== Défauts corrigés
+
+* **F6** — `sliderDev` listait `index` + `lang-*.html` comme decks quand le
+  hub est actif → `DevPathResolver.listDecks` filtré + test.
+* **F8** — Le hub incluait les fragments `_*.adoc` (liens morts) →
+  `SlideMetadataScanner` filtré + test.
+* **F7** (action pilote, pas de code) — YAML local gitignoré du consommateur
+  racine à migrer (champ `password` legacy).
+
+== Reste
+
+* Credentials Netlify/Cloudflare/S3 (ou CLIs `wrangler`/`aws`) pour des
+  déploiements réussis réels ; migration du `slides-context.yml` local racine.
+* Surface consommateur modifiée (F6/F8 : comportement dev/hub) → candidat train
+  `0.0.29` (aucune publication en session).

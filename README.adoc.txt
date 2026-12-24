@@ -1,137 +1,60 @@
-= Gradle Slider Project
+= slider-gradle — Legacy AsciiDoc Consumer Reference
 :toc: left
 :toclevels: 3
 :source-highlighter: rouge
 :icons: font
 :lang: en
-:hardbreaks-option:
-:plugin-version: 0.0.6
+:plugin-version: 0.0.28
 
 ++++
 <p align="right">
-  <a href="README_fr.adoc">
-    <img src=".github/workflows/readmes/images/lang-fr-red.svg" alt="Français" width="64"/>
-  </a>
+  <a href="README_fr.adoc.txt"><img src=".github/workflows/readmes/images/lang-fr-red.svg" alt="Français" width="64"/></a>
 </p>
 ++++
 
-image:https://img.shields.io/badge/Kotlin-2.x-7F52FF?logo=kotlin[Kotlin]
-image:https://img.shields.io/badge/Gradle-9.x-02303A?logo=gradle[Gradle]
+image:https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin[Kotlin]
+image:https://img.shields.io/badge/Gradle-9.9.4-02303A?logo=gradle[Gradle]
 image:https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk[Java]
 image:https://img.shields.io/badge/License-Apache%202.0-blue.svg[License]
 
+NOTE: Legacy AsciiDoc reference, aligned on plugin `{plugin-version}`. The
+canonical documentation is `README.md` (consumer guide) and
+`slider-plugin/docs-site/` (user documentation).
+
 == Description
-This project demonstrates the use of the **com.cheroliv.slider** plugin with **Gradle 9.4.0** and **Java 25** to create interactive presentations using *AsciidoctorJ Reveal.js*.
 
-All slide generation logic is fully encapsulated in the `slider-plugin/`, keeping the consumer build script minimal.
-
-AI-assisted generation relies on a two-step RAG pipeline:
-`proposeDeckContext` prepares a pedagogical context file reviewed by the author,
-`generateDeck` produces the final AsciiDoc deck enriched by project examples.
-
-=== Use Cases
-
-[plantuml]
-----
-@startuml
-left to right direction
-
-actor "Developer" as Dev
-actor "AI Provider\n(Ollama, Gemini, Mistral, HF)" as AI
-actor "pgvector\n(Docker)" as PG
-actor "Git Repository" as Git
-
-rectangle "Gradle Slider Plugin" {
-  Dev --> (Initialize slides project)
-  Dev --> (Propose a deck context)
-  Dev --> (Generate a deck)
-  Dev --> (Reindex RAG store)
-  Dev --> (Compile slides)
-  Dev --> (Serve slides locally)
-  Dev --> (Publish slides)
-
-  (Propose a deck context) --> PG
-  (Propose a deck context) --> AI
-  (Generate a deck) --> PG
-  (Generate a deck) --> AI
-  (Reindex RAG store) --> PG
-  (Publish slides) --> Git
-}
-@enduml
-----
-
-=== Global Flow Overview
-
-[plantuml]
-----
-@startuml
-start
-:Gradle starts;
-:Plugin applied;
-:Slides project initialization;
-
-if (proposeDeckContext ?) then (yes)
-  :PgVectorService starts Docker;
-  :RAG — retrieve relevant chunks;
-  :LLM — propose DeckContext JSON;
-  :Write <slug>-deck-context.yml;
-  :PgVectorService stopped;
-endif
-
-note right
-  Human review
-  of deck-context.yml
-end note
-
-if (generateDeck ?) then (yes)
-  :PgVectorService starts Docker;
-  :RAG — AsciiDoc syntax examples;
-  :LLM — generate full AsciiDoc;
-  :Write <slug>_<lang>-deck.adoc;
-  :PgVectorService stopped;
-endif
-
-if (build slides ?) then (yes)
-  :Asciidoctor RevealJS;
-endif
-
-if (serve ?) then (yes)
-  :npx serve;
-endif
-
-if (publish ?) then (yes)
-  :Git push;
-endif
-stop
-@enduml
-----
+`education.cccp.slider` compiles AsciiDoc sources into Reveal.js HTML
+presentations through a reproducible Gradle pipeline: embedded
+`asciidoc-kernel` renderer (converter + Reveal.js 5.2.1 runtime, no Ruby gem,
+no JRuby), incremental per-deck rendering, 22 languages (RTL `ar`/`ur`/`fa`),
+author lint, professional export, rich hub, multi-target deployment, local dev
+loop (`sliderDev`, starter kits, local VS Code extension) and an optional RAG +
+LLM authoring pipeline (strictly opt-in, BYOK via `codebase-gradle`).
 
 == Current version: {plugin-version}
 
+* Group `education.cccp`, plugin id `education.cccp.slider`.
+* Published to Maven Central + Gradle Plugin Portal (tag `v{plugin-version}`,
+  workspace train `0.0.260`).
+
 == Prerequisites
-* JDK 25 (tested with Eclipse Temurin 25.0.2), 23+ supported
-* Gradle Wrapper (version 9.4.0 included)
-* Docker (for the pgvector container used by the RAG pipeline)
-* Node.js / npx (for the `serveSlides` task)
-* Internet connection (to download Reveal.js dependencies)
+
+* JDK 25 (toolchain; runtime guard requires Java 23+).
+* Gradle 9.9.4+ (wrapper recommended).
+* Node.js / npx only for opt-in Playwright/preview tasks
+  (`com.github.node-gradle.node`).
+* Chromium via Playwright only for PDF/PNG/handout export.
+* Docker only for the optional pgvector RAG pipeline.
+* No internet required for rendering assets (embedded in `asciidoc-kernel`).
+
+[IMPORTANT]
+====
+Gradle 9.9.4 pins `org.jetbrains:annotations` `strictly 13.0` while the plugin
+classpath pulls `26.0.2-1`. Add the consumer `buildscript` force block shown
+below (same workaround as `bakery-gradle`).
+====
 
 == Minimal Consumer Configuration
-
-=== settings.gradle.kts
-[source,kotlin]
-----
-pluginManagement.repositories.gradlePluginPortal()
-
-rootProject.name = "slider-gradle"
-----
-
-=== build.gradle.kts
-[source,kotlin]
-----
-plugins { alias(libs.plugins.slider) }
-
-slider { configPath = file("slides-context.yml").absolutePath }
-----
 
 === gradle/libs.versions.toml
 [source,toml,subs="attributes+"]
@@ -140,781 +63,210 @@ slider { configPath = file("slides-context.yml").absolutePath }
 slider = "{plugin-version}"
 
 [plugins]
-slider = { id = "com.cheroliv.slider", version.ref = "slider" }
+slider = { id = "education.cccp.slider", version.ref = "slider" }
 ----
 
-== Project Structure
-
-[source]
-----
-.
-├── build.gradle.kts          # Main Gradle configuration (consumer)
-├── settings.gradle.kts       # pluginManagement configuration
-├── gradle/
-│   ├── libs.versions.toml    # Dependency catalog
-│   └── wrapper/              # Gradle Wrapper 9.4.0
-├── slides/
-│   └── misc/                 # AsciiDoc presentation sources
-│       ├── *_<lang>-deck.adoc          # Generated decks (e.g. kotlin-intro_fr-deck.adoc)
-│       ├── *-deck-context.yml          # AI generation contexts (no language code)
-│       ├── index.html                  # Presentation dashboard
-│       └── images/                     # Image resources
-├── slides-context.yml        # Git push config + AI API keys
-├── slider-plugin/            # Gradle plugin (plugin source)
-├── README.adoc               # This file
-└── README_fr.adoc            # French version
-----
-
-=== Global Architecture
-
-[plantuml]
-----
-@startuml
-
-package "Consumer Gradle Project" {
-  [build.gradle.kts]
-  [slides-context.yml]
-  [slides/]
-}
-
-package "Slider Gradle Plugin" {
-  [SliderPlugin]
-  [SliderExtension]
-  [SlidesInitializer]
-  [AssistantManager]
-  [RagManager]
-  [PgVectorService]
-  [SlidesBuilder]
-  [SlidesPublisher]
-  [SlidesServer]
-}
-
-package "External Systems" {
-  [AsciidoctorJ Reveal.js]
-  [Node npx serve]
-  [Git]
-  [pgvector\n(Docker)]
-  [AI Providers\n(Ollama / Gemini / Mistral / HF)]
-}
-
-[build.gradle.kts] --> [SliderPlugin]
-[SliderPlugin] --> [SliderExtension]
-[SliderPlugin] --> [SlidesInitializer]
-[SliderPlugin] --> [AssistantManager]
-[SliderPlugin] --> [SlidesBuilder]
-[SliderPlugin] --> [SlidesPublisher]
-[SliderPlugin] --> [SlidesServer]
-[AssistantManager] --> [RagManager]
-[AssistantManager] --> [PgVectorService]
-[RagManager] --> [pgvector\n(Docker)]
-[PgVectorService] --> [pgvector\n(Docker)]
-[AssistantManager] --> [AI Providers\n(Ollama / Gemini / Mistral / HF)]
-[SlidesBuilder] --> [AsciidoctorJ Reveal.js]
-[SlidesServer] --> [Node npx serve]
-[SlidesPublisher] --> [Git]
-@enduml
-----
-
-=== Gradle Execution Cycle
-
-[plantuml]
-----
-@startuml
-actor Developer
-
-participant "Gradle" as Gradle
-participant "SliderPlugin"
-participant "SlidesInitializer"
-participant "PgVectorService\n(BuildService)"
-participant "RagManager"
-participant "AssistantManager"
-participant "Tasks"
-
-Developer -> Gradle : ./gradlew <task>
-Gradle -> SliderPlugin : apply()
-SliderPlugin -> SlidesInitializer : checkStructure()
-SlidesInitializer --> SliderPlugin : structure OK / resources generated
-SliderPlugin -> Tasks : register tasks
-Gradle -> Tasks : execute task
-
-opt RAG task (proposeDeckContext / generateDeck / reindexRag)
-  Tasks -> PgVectorService : start()
-  PgVectorService --> Tasks : assigned port
-  Tasks -> RagManager : retrieve() / reindex()
-  RagManager -> Tasks : RAG chunks
-  Tasks -> AssistantManager : resolveModel(provider)
-  AssistantManager --> Tasks : ChatModel
-  Tasks --> Gradle : result
-  Gradle -> PgVectorService : close()
-end
-@enduml
-----
-
-== Automatic Initialization (first use)
-
-On the first execution of any Gradle task, the plugin checks whether the `slides/` folder,
-the `slides-context.yml` file and `slides/misc/example-deck-context.yml` are present and complete.
-
-[plantuml]
-----
-@startuml
-start
-:Gradle task execution;
-
-if (slides/ exists ?) then (yes)
-  if (*-deck.adoc present ?) then (yes)
-    :continue;
-  else (no)
-    :extract slides template;
-  endif
-else (no)
-  :extract slides.zip from classpath;
-endif
-
-if (slides-context.yml exists ?) then (yes)
-  :load configuration;
-else (no)
-  :generate default SlidesConfiguration;
-endif
-
-if (example-deck-context.yml exists ?) then (yes)
-  :continue;
-else (no)
-  :generate deck-context template;
-endif
-stop
-@enduml
-----
-
-=== Initializing slides/
-
-A `slides/` folder is considered **complete** if `slides/misc/` contains:
-
-* `index.html` — presentation dashboard
-* at least one `*-deck.adoc` source file
-
-If any of these conditions is not met, the plugin automatically extracts a default `slides/`
-folder from the zip bundled in its classpath.
-
-NOTE: `deck.properties` has been removed — decks are discovered by scanning `*-deck.adoc`
-files directly in `slides/misc/`, in line with the `<slug>_<lang>-deck.adoc` convention.
-
-=== Initializing slides-context.yml
-
-If `slides-context.yml` is missing, the plugin automatically generates one from the
-typed `SlidesConfiguration` model. This file contains the Git push configuration and
-AI provider API keys:
-
-[source,yaml]
-----
-srcPath: docs/asciidocRevealJs
-pushSlides:
-  from: build/docs/asciidocRevealJs
-  to: build/slides-repo
-  branch: main
-  message: deploy slides
-  repo:
-    name: slides
-    repository: https://github.com/your-org/your-slides-repo.git
-    credentials:
-      username: your-username
-      password: your-token
-ai:
-  gemini:
-    - your-gemini-api-key
-  mistral:
-    - your-mistral-api-key
-  huggingface:
-    - your-huggingface-api-key
-----
-
-NOTE: `slides-context.yml` contains sensitive credentials — add it to `.gitignore`.
-
-=== Initializing example-deck-context.yml
-
-If `slides/misc/example-deck-context.yml` is missing, the plugin generates a ready-to-use template:
-
-[source,yaml]
-----
-subject: "Your presentation subject"
-audience: "Your target audience"
-duration: 45
-language: "en"
-outputFile: "example_en-deck.adoc"
-author:
-  name: "Your Name"
-  email: "your.email@example.com"
-revealjs:
-  theme: "sky"
-  slideNumber: "c/t"
-  width: 1408
-  height: 792
-notes:
-  speakerNotes: true
-  pageNotes: true
-  pageNotesStyle: "DETAILED"
-slides:
-  - title: "Agenda"
-    speakerHint: "Present the outline in 2 minutes, ask what the audience already knows."
-    pageNotesHint: "List prerequisites and suggested readings."
-----
-
-NOTE: If all three resources already exist, the plugin never modifies existing content.
-
-== Plugin DSL Configuration
-
+=== settings.gradle.kts
 [source,kotlin]
 ----
+pluginManagement.repositories {
+    mavenLocal()
+    mavenCentral()
+    gradlePluginPortal()
+}
+rootProject.name = "my-presentations"
+----
+
+=== build.gradle.kts
+[source,kotlin]
+----
+buildscript {
+    configurations.all {
+        resolutionStrategy {
+            force("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
+            force("org.jetbrains:annotations:26.0.2-1")
+        }
+    }
+}
+
+plugins { alias(libs.plugins.slider) }
+
 slider {
-    // Path to the YAML configuration file (required)
-    configPath = file("slides-context.yml").absolutePath
+    configPath = file("slides-context.yml").absolutePath // optional
+    language = "en"
+    supportedLanguages = "en,fr,ar"
+    dashboard = false                       // hub opt-in
+    export {
+        formats.set(listOf("html", "pdf", "png", "pptx", "handout", "single", "zip"))
+        printTheme.set("print")             // print | high-contrast
+    }
+    ai {
+        enabled.set(false)                  // AI/RAG strictly opt-in
+        provider.set("ollama")
+    }
 }
 ----
 
-== Slider Tasks
+== Configuration Cascade
 
-=== Build
+Precedence: CLI / `gradle.properties` > DSL `slider {}` > YAML > default.
+The plugin writes **no file** during `apply`, has no `afterEvaluate` and
+registers tasks lazily (Configuration Cache + Isolated Projects supported).
 
-`asciidoctorRevealJs`::
-Compiles `.adoc` sources into an HTML Reveal.js presentation.
-Slides are generated in `build/docs/asciidocRevealJs/`.
+[cols="2,2,2", options="header"]
+|===
+| DSL / CLI | Property (`-P`) | Default
 
-[source,bash]
-----
-./gradlew asciidoctorRevealJs
-----
+| `configPath` | `managed_config_path` | unset (neutral config; default `srcPath` `docs/asciidocRevealJs`)
+| `language` | `language` | `en`
+| `supportedLanguages` | `supportedLanguages` | 22 catalogue languages
+| `dashboard` | `slider.dashboard` (legacy `deck.dashboard`) | `false`
+| `deployRepo/Branch/Username` | `slider.deploy.repo/.branch/.username` | YAML `pushSlides`
+| `endpointUrl` | `slider.endpointUrl` | empty (neutral)
+| `export.formats` / `export.printTheme` | `deck.exportFormats` / `deck.printTheme` | 7 formats / `print`
+| `ai.enabled` / `ai.provider` | `slider.ai` / `ai.provider` | `false` / `ollama`
+| — | `slider.deploy.target` (`pages`,`netlify`,`cloudflare`,`s3`) + `targetId`, `baseUrl`, `prefix`, `tokenEnv`, `preview`, `dryRun` | `pages`
+| — | `slider.dev.port`, `slider.dev.host` | `8080`, `127.0.0.1`
+| — | `slider.lintCheck` | `false`
+| `reportTasks` | `slider.reportTasks` | `false`
+|===
 
-`asciidoctor`::
-Runs standard Asciidoctor conversion (depends on `asciidoctorRevealJs`).
+A configured YAML path that is missing or malformed fails explicitly
+(fail-fast). An unset `configPath` uses the neutral configuration.
 
-`cleanSlidesBuild`::
-Deletes generated presentation artifacts from the `build` directory.
+== Security
 
-[source,bash]
-----
-./gradlew cleanSlidesBuild
-----
+* Tokens are **environment-only**: `GITHUB_TOKEN` / `GH_TOKEN` (pages);
+  `NETLIFY_AUTH_TOKEN`, `CLOUDFLARE_API_TOKEN`, `AWS_SECRET_ACCESS_KEY`
+  (or `slider.deploy.tokenEnv`) for multi-target clients.
+* The YAML **no longer accepts a `password`** field; never commit a token.
+* `deploySlides` is fail-loud (`GradleException` on any failure); secrets are
+  redacted from error messages.
 
-`dashSlidesBuild`::
-Generates `index.html` and `slides.json` listing all available presentations.
+== Initialization
 
-=== Serve
-
-`serveSlides`::
-Serves slides via the *serve* package run by **npx**.
-Ideal for quick local preview.
-
-[source,bash]
-----
-./gradlew serveSlides
-----
-
-=== Capsule
-
-`asciidocCapsule`::
-_(TODO)_ — Video capsule generation from slides. Currently logs a placeholder message.
+The plugin never scaffolds during `apply`. Explicit tasks:
 
 [source,bash]
 ----
-./gradlew asciidocCapsule
+./gradlew initSlides                 # slides/, slides-context.yml, example-deck-context.yml
+./gradlew listDeckTemplates          # basic, workshop, showcase, talk
+./gradlew newDeck -PdeckName="my-talk" -PdeckTemplate=workshop -PdeckTitle="My talk"
 ----
+
+`initSlides` never overwrites existing content. `newDeck`/`initDeck` refuse to
+overwrite without `-PdeckForce=true`; on a console they can prompt for missing
+values.
+
+== Tasks
+
+=== Build / author
+
+* `initSlides` — explicit scaffold.
+* `newDeck` / `initDeck`, `listDeckTemplates` — starter-kit authoring.
+* `asciidoctorRevealJs` — compile `.adoc` → HTML (incremental per deck,
+  `build/slider/render-stamps`).
+* `generateDashboard` — typed/cacheable rich hub (opt-in `dashboard=true`):
+  `index.html`, `slides.json`, `feed.xml`, `lang-<code>.html`, `print.css`.
+* `cleanBuild` — delete generated presentation artifacts (explicit, off the
+  nominal path).
+* `listThemes` — bundled + project themes (`build/slider/themes.json`).
+* `generateRevealUiMessages` — Reveal UI message bundles (22 languages).
+
+=== Dev loop / VS Code
+
+* `sliderDev` — local server + SSE live reload + multi-deck selection page
+  (`/?deck=<name>`) + share link/QR (`/__slider_dev/qr.svg`); port/host via
+  `-Pslider.dev.port`/`-Pslider.dev.host`; watches sources and rebuilds only
+  changed decks.
+* `scaffoldVscode` — `.vscode/tasks.json`, snippets, extensions and the local
+  `slider-extension/` (preview `sliderDev`, slide outline, lint diagnostics).
+* `serveSlides`, `previewDeck`, `installPlaywright`, `visualTest` — opt-in
+  Node/Playwright (`com.github.node-gradle.node`).
+
+=== Validate / lint
+
+* `lintDeck` — advisory author lint (broken includes/images/links/xref,
+  duplicate anchors, Asciidoctor warnings, missing alt text, content budget,
+  WCAG contrast, render audit) → `build/slider/deck-lint.{txt,json}`; strict
+  with `-Pdeck.lintStrict=true`; opt-in `check` with `-Pslider.lintCheck=true`.
+* `validateDeck` — same rules, strict (fails on any finding).
+* `auditDeckRender` — rendered HTML structure/a11y/budget audit
+  (`build/slider/render-audit.txt`); strict with `-Pdeck.renderAuditStrict=true`.
+* `smokeTest` — deliverable smoke (22 languages + RTL) →
+  `build/smoke/report.json`, excluded from `check`.
+
+=== Export
+
+`exportDeck` writes under `build/slider/export/`: `html/`, `pdf/`, `png/`,
+`pptx/` (pure Open XML), `handout/` (print-ready HTML + PDF with speaker
+notes, theme `print`/`high-contrast`), `single/` (self-contained HTML),
+`zip/` (deterministic PNG ZIP), `export-report.txt` and
+`export-report.json` (deterministic). Formats via `-Pdeck.exportFormats`
+(unknown format fails explicitly); cascade CLI > DSL `export {}` > default.
 
 === Deploy
 
-`publishSlides`::
-Deploys generated slides to the remote repository configured in `slides-context.yml`.
+`deploySlides` targets `pages` (JGit push) or `netlify`/`cloudflare`/`s3`
+(zip HTTP / CLI clients), preview branches `preview/<branch>`, dry-run
+(`-Pslider.deploy.dryRun=true`, target id validated even in dry-run),
+deterministic `build/slider/deploy-report.{txt,json}`, safe target-id guard
+and secret redaction. `dashboard=true` includes hub files in the push.
 
-[source,bash]
-----
-./gradlew publishSlides
-----
+=== Translation / variants
 
-==== Deployment Pipeline
+`translateDeck` (22 languages, AI opt-in), `scanDeckDefects` /
+`repairDeckDefects`, `scanDeckRefusals` / `reopenDeckRefusals`,
+`scanIncompleteDecks` / `reopenIncompleteDecks`.
 
-[plantuml]
-----
-@startuml
-actor Developer
+=== AI (strictly opt-in)
 
-participant Gradle
-participant publishSlides
-participant "Local build"
-participant Git
+`reindexRag`, `proposeDeckContext`, `generateDeck`, `generateDeckPipeline`
+(koog graph), providers `ollama` (default), `gemini`, `mistral`,
+`huggingface` via the `codebase-gradle` `LlmBuildService`; RAG citations are
+deterministic (`### source: <source>`). Disabled unless `slider.ai=true` /
+`-Pslider.ai=true`; unknown or missing values fall back to `ollama`.
 
-Developer -> Gradle : ./gradlew publishSlides
-Gradle -> publishSlides
-publishSlides -> "Local build" : collect compiled slides
-publishSlides -> Git : clone remote repository
-publishSlides -> Git : copy slides
-publishSlides -> Git : commit
-publishSlides -> Git : push (force)
-@enduml
-----
+== File Naming Convention
 
-== AI-Assisted Deck Generation (slider-ai)
-
-The plugin integrates a RAG (Retrieval-Augmented Generation) pipeline to generate
-complete AsciiDoc/Reveal.js decks. A pgvector store launched via Docker indexes the
-project's AsciiDoc sources and enriches each LLM call with relevant examples.
-
-Four providers are available: `ollama` (default), `gemini`, `mistral` and `huggingface`.
-Select the provider with `-Pai.provider`.
-
-=== RAG Pipeline Architecture
-
-[plantuml]
-----
-@startuml
-skinparam componentStyle uml2
-
-package "Gradle Slider Plugin" {
-  component "ProposeDeckContextTask" as ProposeTask
-  component "GenerateDeckTask" as GenerateTask
-  component "ReindexRagTask" as ReindexTask
-  component "AssistantManager" as AM
-  component "RagManager" as RM
-  component "PgVectorService\n(BuildService)" as PGS
-  component "PromptManager" as PM
-}
-
-package "Infrastructure" {
-  component "pgvector\n(Docker)" as PG
-  component "AllMiniLmL6V2\n(ONNX in-process)" as Embed
-}
-
-package "LLM Providers" {
-  component "Ollama"
-  component "Gemini"
-  component "Mistral"
-  component "HuggingFace"
-}
-
-component "*-deck-context.yml" as CtxFile
-component "<slug>_<lang>-deck.adoc" as DeckFile
-
-ProposeTask --> PGS : start()
-ProposeTask --> RM : retrieve(subject)
-ProposeTask --> AM : resolveModel(provider)
-ProposeTask --> PM : contextSystemPrompt / contextUserMessage
-ProposeTask --> CtxFile : write
-
-GenerateTask --> PGS : start()
-GenerateTask --> RM : retrieve(AsciiDoc syntax)
-GenerateTask --> AM : resolveModel(provider)
-GenerateTask --> PM : deckSystemPrompt / deckUserMessage
-GenerateTask --> DeckFile : write
-
-ReindexTask --> PGS : start()
-ReindexTask --> RM : reindex()
-
-RM --> Embed : embedAll()
-RM --> PG : search() / addAll() / removeAll()
-PGS --> PG : docker start/stop
-
-AM --> Ollama
-AM --> Gemini
-AM --> Mistral
-AM --> HuggingFace
-@enduml
-----
-
-=== Two-Step Generation Pipeline
-
-[plantuml]
-----
-@startuml
-actor Developer
-
-participant "Gradle\n(proposeDeckContext)" as Propose
-participant "PgVectorService" as PGS
-participant "RagManager" as RAG
-participant "LLM Provider" as LLM
-collections "*-deck-context.yml" as CtxFile
-
-participant "Gradle\n(generateDeck)" as Generate
-collections "<slug>_<lang>-deck.adoc" as DeckFile
-
-== Step 1: proposeDeckContext ==
-
-Developer -> Propose : ./gradlew proposeDeckContext\n  -Psubject="..." -Planguage=en\n  -Pai.provider=gemini --no-daemon
-Propose -> PGS : start()
-activate PGS
-Propose -> RAG : retrieve(subject)
-RAG --> Propose : RAG chunks
-Propose -> LLM : contextSystemPrompt + userMessage
-LLM --> Propose : DeckContext JSON
-Propose -> CtxFile : write <slug>-deck-context.yml
-Propose -> PGS : close() [end of build]
-deactivate PGS
-
-note over Developer : Review deck-context.yml
-
-== Step 2: generateDeck ==
-
-Developer -> Generate : ./gradlew generateDeck\n  -Pdeck.context=slides/misc/<slug>-deck-context.yml\n  -Pai.provider=gemini --no-daemon
-Generate -> PGS : start()
-activate PGS
-Generate -> RAG : retrieve("AsciiDoc Reveal.js syntax <subject>")
-RAG --> Generate : AsciiDoc syntax examples
-Generate -> LLM : deckSystemPrompt + userMessage
-LLM --> Generate : AsciiDoc content
-Generate -> DeckFile : write <slug>_en-deck.adoc
-Generate -> PGS : close() [end of build]
-deactivate PGS
-@enduml
-----
-
-=== Available AI Tasks
-
-==== reindexRag
-
-Drops and fully rebuilds the pgvector index from project sources.
-Run after adding or deleting source files.
-
-[source,bash]
-----
-./gradlew reindexRag --no-daemon
-----
-
-==== proposeDeckContext
-
-Proposes a `*-deck-context.yml` for a given subject, enriched by RAG context.
-Author is resolved automatically from `git config user.name` / `git config user.email`.
-
-[source,bash]
-----
-# Default provider: ollama (local)
-./gradlew proposeDeckContext \
-  -Psubject="Kotlin Coroutines" \
-  -Planguage=en \
-  --no-daemon
-
-# Gemini
-./gradlew proposeDeckContext \
-  -Psubject="Kotlin inline functions and reification" \
-  -Planguage=fr \
-  -Pai.provider=gemini \
-  --no-daemon
-
-# Override author
-./gradlew proposeDeckContext \
-  -Psubject="Spring Boot 3" \
-  -Planguage=en \
-  -Pai.provider=mistral \
-  -Pauthor.name="cheroliv" \
-  -Pauthor.email="cheroliv@example.com" \
-  --no-daemon
-----
-
-Output file: `slides/misc/<slug>-deck-context.yml`.
-Review and adjust before running `generateDeck`.
-
-==== generateDeck
-
-Reads a validated `*-deck-context.yml` and generates the complete AsciiDoc deck,
-enriched with AsciiDoc syntax examples retrieved from the RAG store.
-
-[source,bash]
-----
-# Gemini
-./gradlew generateDeck \
-  -Pdeck.context=slides/misc/kotlin-inline-functions-and-reification-deck-context.yml \
-  -Pai.provider=gemini \
-  --no-daemon
-
-# Mistral AI
-./gradlew generateDeck \
-  -Pdeck.context=slides/misc/kotlin-coroutines-deck-context.yml \
-  -Pai.provider=mistral \
-  --no-daemon
-----
-
-Output file: `slides/misc/<slug>_<lang>-deck.adoc`
-where `<lang>` is the ISO 639-1 code from the `language` field in deck-context.yml.
-
-NOTE: Always use `--no-daemon` for RAG tasks. The Gradle daemon reuses the JVM process
-between builds, preventing native ONNX library reload (libtokenizers.so) and causing
-an `UnsatisfiedLinkError` on the second build.
-
-=== File Naming Convention
-
-[cols="1,2,2"]
 |===
 | File | Pattern | Example
 
-| Generation context
-| `<slug>-deck-context.yml`
-| `kotlin-inline-functions-and-reification-deck-context.yml`
-
-| Generated AsciiDoc deck
-| `<slug>_<lang>-deck.adoc`
-| `kotlin-inline-functions-and-reification_fr-deck.adoc`
-
-| Compiled HTML deck
-| `<slug>_<lang>-deck.html`
-| `kotlin-inline-functions-and-reification_fr-deck.html`
+| Generation context | `<slug>-deck-context.yml` | `kotlin-inline-functions-deck-context.yml`
+| Generated deck | `<slug>_<lang>-deck.adoc` | `kotlin-inline-functions_en-deck.adoc`
+| Compiled HTML | `<slug>_<lang>-deck.html` | `kotlin-inline-functions_en-deck.html`
 |===
 
-The `<slug>` is derived from the subject in kebab-case (accents normalized, special characters replaced by `-`).
-The `<lang>` is the ISO 639-1 code passed via `-Planguage` (e.g. `fr`, `en`, `de`).
+== Build & Publication
 
-=== Provider Selection
-
-[cols="1,2,2"]
-|===
-| `-Pai.provider` | Default model | API key in slides-context.yml
-
-| `ollama` _(default)_
-| `smollm:135m` (local)
-| _none — local inference_
-
-| `gemini`
-| `gemini-2.5-flash`
-| `ai.gemini[0]`
-
-| `mistral`
-| `mistral-small-latest`
-| `ai.mistral[0]`
-
-| `huggingface`
-| `Llama-3.1-8B-Instruct:sambanova`
-| `ai.huggingface[0]`
-|===
-
-If `-Pai.provider` is absent or set to an unknown value, the task falls back to `ollama` and logs a warning.
-
-=== deck-context.yml Format
-
-[source,yaml]
-----
-subject: "Kotlin inline functions and reification"
-audience: "intermediate Kotlin developers"
-duration: 60
-language: "en"
-outputFile: "kotlin-inline-functions-and-reification_en-deck.adoc"
-author:
-  name: "cheroliv"
-  email: "cheroliv@example.com"
-revealjs:
-  theme: "sky"
-  slideNumber: "c/t"
-  width: 1408
-  height: 792
-notes:
-  speakerNotes: true    # generates [NOTE.speaker] on every slide
-  pageNotes: true       # generates [.notes] on every slide
-  pageNotesStyle: "DETAILED"  # MINIMAL | DETAILED | EXERCISES_ONLY
-slides:
-  - title: "Why inline?"
-    speakerHint: "Start from the JVM cost of lambdas — object allocation on each call."
-    pageNotesHint: "JMH benchmarks: inline vs non-inline on a 100k-element collection."
-  - title: "reified: access the type at runtime"
-    speakerHint: "Show the type-erasure error, then the reified solution."
-    pageNotesHint: "Exercise: re-implement a typed version of Gson.fromJson() using reified."
-----
-
-`slides` is optional — if empty, the LLM decides the slide structure freely.
-
-=== Notes Styles
-
-[cols="1,2"]
-|===
-| Style | Content generated in [.notes]
-
-| `MINIMAL`
-| One reference line only
-
-| `DETAILED`
-| Deep content + references + exercises
-
-| `EXERCISES_ONLY`
-| Practical exercises only
-|===
-
-=== Typical Workflows
-
-.Full pipeline: propose → review → generate → compile → serve
 [source,bash]
 ----
-# Step 1 — propose the context
-./gradlew proposeDeckContext \
-  -Psubject="Kotlin inline functions and reification" \
-  -Planguage=en \
-  -Pai.provider=gemini \
-  --no-daemon
-
-# → review slides/misc/kotlin-inline-functions-and-reification-deck-context.yml
-
-# Step 2 — generate the deck
-./gradlew generateDeck \
-  -Pdeck.context=slides/misc/kotlin-inline-functions-and-reification-deck-context.yml \
-  -Pai.provider=gemini \
-  --no-daemon
-
-# Step 3 — compile and serve
-./gradlew asciidoctorRevealJs serveSlides
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin
+./gradlew ktlintCheck validatePlugins          # Local = Build
+./gradlew publishToMavenLocal
+./gradlew publishAggregationToCentralPortal    # Maven Central
+./gradlew publishPlugins                       # Gradle Plugin Portal
 ----
 
-.Build and preview locally
-[source,bash]
-----
-./gradlew serveSlides
-----
+Publication channel: `-Pchannel=central` (default, Central + Portal from the
+same tag/commit); `jitpack` is the legacy opt-in projection.
 
-.Clean and rebuild
-[source,bash]
-----
-./gradlew cleanSlidesBuild asciidoctorRevealJs
-----
+== Compatibility
 
-.Publish to remote repository
-[source,bash]
-----
-./gradlew asciidoctorRevealJs publishSlides
-----
+* Configuration Cache and Isolated Projects declared compatible (`true`).
+* Rendering runs in-process via `asciidoc-kernel` (no JRuby, no
+  `asciidoctor-gradle`); `-Prevealjs.engine=kmp` opts into the experimental
+  asciidoc-kmp engine with declared degradations.
+* Node/Playwright are opt-in; no repositories imposed on consumers.
 
-== Advanced Architecture
+== Roadmap / Limitations
 
-=== C4 View — Plugin Context
-
-[plantuml]
-----
-@startuml
-actor Developer
-
-rectangle "Developer Environment" {
-  rectangle "Gradle Build System" {
-    component "Slider Gradle Plugin"
-  }
-}
-
-rectangle "Slider Internal Components" {
-  component "Slides Initializer"
-  component "AssistantManager"
-  component "RagManager"
-  component "PgVectorService"
-  component "Slides Builder"
-  component "Slides Publisher"
-}
-
-rectangle "RAG Pipeline" {
-  component "AllMiniLmL6V2\n(ONNX in-process)"
-  component "pgvector\n(Docker)"
-  component "PromptManager"
-}
-
-rectangle "External Systems" {
-  component "LLM Providers\n(Ollama / Gemini / HF / Mistral)"
-  component "Reveal.js / Asciidoctor"
-  component "Git Repository"
-}
-
-Developer --> "Gradle Build System"
-"Gradle Build System" --> "Slider Gradle Plugin"
-
-"Slider Gradle Plugin" --> "Slides Initializer"
-"Slider Gradle Plugin" --> "AssistantManager"
-"Slider Gradle Plugin" --> "Slides Builder"
-"Slider Gradle Plugin" --> "Slides Publisher"
-
-"AssistantManager" --> "RagManager"
-"AssistantManager" --> "PgVectorService"
-"AssistantManager" --> "PromptManager"
-"AssistantManager" --> "LLM Providers\n(Ollama / Gemini / HF / Mistral)"
-
-"RagManager" --> "AllMiniLmL6V2\n(ONNX in-process)"
-"RagManager" --> "pgvector\n(Docker)"
-"PgVectorService" --> "pgvector\n(Docker)"
-
-"Slides Builder" --> "Reveal.js / Asciidoctor"
-"Slides Publisher" --> "Git Repository"
-@enduml
-----
-
-=== Hexagonal Architecture (Ports & Adapters)
-
-The plugin follows a hexagonal architecture that separates business logic,
-external interfaces and infrastructure technologies.
-This design guarantees LLM provider independence and high testability.
-
-[plantuml]
-----
-@startuml
-skinparam componentStyle rectangle
-
-package "Domain Core" {
-  component "Deck Generation Logic"
-  component "RAG Retrieval"
-  component "Presentation Context\n(DeckContext)"
-}
-
-package "Application Layer" {
-  component "AssistantManager"
-  component "RagManager"
-  component "SlidesInitializer"
-  component "SlidesPublisher"
-}
-
-package "Ports" {
-  interface "LLM Port"
-  interface "Embedding Store Port"
-  interface "Docker Service Port"
-  interface "Slides Renderer Port"
-  interface "Git Repository Port"
-}
-
-package "Adapters" {
-  component "Ollama Adapter"
-  component "Gemini Adapter"
-  component "Mistral Adapter"
-  component "HuggingFace Adapter"
-  component "PgVectorEmbeddingStore"
-  component "PgVectorService\n(docker-java)"
-  component "RevealJS Adapter"
-  component "Git Adapter"
-  component "Gradle Task Adapter\n(RagTask)"
-}
-
-"AssistantManager" --> "LLM Port"
-"RagManager" --> "Embedding Store Port"
-"RagManager" --> "Docker Service Port"
-"SlidesPublisher" --> "Git Repository Port"
-"SlidesInitializer" --> "Slides Renderer Port"
-
-"LLM Port" --> "Ollama Adapter"
-"LLM Port" --> "Gemini Adapter"
-"LLM Port" --> "Mistral Adapter"
-"LLM Port" --> "HuggingFace Adapter"
-
-"Embedding Store Port" --> "PgVectorEmbeddingStore"
-"Docker Service Port" --> "PgVectorService\n(docker-java)"
-"Slides Renderer Port" --> "RevealJS Adapter"
-"Git Repository Port" --> "Git Adapter"
-
-"Gradle Task Adapter\n(RagTask)" --> "AssistantManager"
-"Gradle Task Adapter\n(RagTask)" --> "RagManager"
-"Gradle Task Adapter\n(RagTask)" --> "SlidesInitializer"
-@enduml
-----
-
-This architecture delivers:
-
-* independence from LLM providers
-* swappable RAG store (pgvector today, any backend tomorrow)
-* ability to replace Reveal.js with another rendering engine
-* high testability through dependency injection
-* complete decoupling between Gradle and business logic
-
-== Roadmap
-* Configuration Cache support — blocked on `asciidoctor-gradle` `5.x` stable release.
-* Cucumber tests for deck generation and the RAG pipeline.
-* Support for additional Reveal.js themes.
-* Extended DSL configuration (theme, transition, source dir).
-* Real-time incremental indexing when editing sources.
-
-NOTE: The plugin explicitly declares `configurationCache = false` on the Gradle Plugin Portal.
-Do not enable the Gradle Configuration Cache with this plugin — the `asciidoctorRevealJs` task
-runs `OUT_OF_PROCESS` via JRuby and is not compatible in its current state.
+* PDF/PNG/handout PDF depend on the installed Chromium version.
+* `single` inlines local assets; external CDN stylesheets remain links.
+* `exportDeck` is not cached by design (browser-dependent outputs).
+* RAG tasks may need `--no-daemon` on a cold ONNX native library.
+* Any further delta requires `0.0.29`.
 
 == License
-This project is licensed under Apache‑2.0 — see the `LICENSE` file.
+
+Apache License 2.0 — see `LICENCE`.

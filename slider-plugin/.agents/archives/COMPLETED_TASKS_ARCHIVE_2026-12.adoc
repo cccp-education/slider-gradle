@@ -1,5 +1,12 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 169 — 2026-12-24 — Points optionnels : sliderDev navigateur, réseau, export racine, README legacy
+
+* sliderDev en Chromium réel (index/deck/QR/live reload SSE), F6 corrigé ;
+  F8 corrigé (fragments `_` exclus du hub) ; export racine 487 exports ;
+  réseau réel Netlify 401 rédigé (credentials S3/CF absents) ; 8 README legacy
+  réécrits 0.0.28.
+
 == Session 168 — 2026-12-24 — Dogfooding réel (cibles/export/extension) + alignement docs/traductions
 
 * Dogfooding consommateur réel : export 7 formats, 4 cibles de déploiement

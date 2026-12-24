@@ -3,6 +3,18 @@
 All notable changes to `slider-gradle` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- `sliderDev` landing page no longer lists hub sidecars (`index.html`,
+  `lang-<code>.html`) as decks when `dashboard=true`
+  (`DevPathResolver.listDecks`, S-169).
+- The presentations hub no longer includes leading-underscore AsciiDoc include
+  fragments (`_*.adoc`) as dead deck cards (`SlideMetadataScanner`, S-169).
+- Legacy `README*.adoc.txt` references (EN/FR, truth/plantuml variants)
+  rewritten for `0.0.28`.
+
 ## [0.0.28] — 2026-12-24 — harden + devloop + export + hub + deploy + ai-optin
 
 ### Added

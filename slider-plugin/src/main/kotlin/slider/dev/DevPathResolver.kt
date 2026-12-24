@@ -33,7 +33,12 @@ object DevPathResolver {
             .orEmpty()
             .sortedBy { it.name }
             .map { it.nameWithoutExtension }
+            // Hub sidecars (`index.html`, `lang-<code>.html`) are not decks.
+            .filterNot { it == HUB_INDEX || LANG_PAGE.matches(it) }
     }
+
+    private const val HUB_INDEX = "index"
+    private val LANG_PAGE = Regex("^lang-[a-z]{2}(?:-[A-Za-z0-9]+)?$")
 
     fun resolveDeck(
         root: File,
