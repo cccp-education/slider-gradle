@@ -120,9 +120,17 @@ et réalignement des anciens `README*.adoc.txt` sur `0.0.28`.
 * **F7** (action pilote, pas de code) — YAML local gitignoré du consommateur
   racine à migrer (champ `password` legacy).
 
+== Suivi — F7 résolu (2026-12-24)
+
+* Le `slides-context.yml` local gitignoré du consommateur racine a été migré
+  (retrait du champ legacy `password`, backup temporaire supprimé) : la
+  configuration se charge (`generateDashboard` 81 présentations) et
+  `deploySlides -Pslider.deploy.dryRun=true` réussit (rapport `pages`, 153
+  fichiers, aucun push).
+
 == Reste
 
 * Credentials Netlify/Cloudflare/S3 (ou CLIs `wrangler`/`aws`) pour des
-  déploiements réussis réels ; migration du `slides-context.yml` local racine.
+  déploiements réussis réels.
 * Surface consommateur modifiée (F6/F8 : comportement dev/hub) → candidat train
   `0.0.29` (aucune publication en session).

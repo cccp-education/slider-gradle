@@ -1,4 +1,10 @@
 = PROMPT_REPRISE — Slider Gradle
+== Suivi S-169 — F7 résolu (2026-12-24)
+
+* `slides-context.yml` local racine migré (champ `password` retiré) :
+  `generateDashboard` 81 présentations + `deploySlides -Pslider.deploy.dryRun=true`
+  OK (rapport `pages`, 153 fichiers).
+
 == Session 170 — Release `slider-plugin 0.0.29` + train `0.0.262` (2026-12-24)
 
 * Feu vert pilote explicite. `slider-plugin 0.0.29` : bump `0.0.29` + override
