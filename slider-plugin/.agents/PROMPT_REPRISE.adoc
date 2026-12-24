@@ -1,4 +1,19 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 170 — Release `slider-plugin 0.0.29` + train `0.0.262` (2026-12-24)
+
+* Feu vert pilote explicite. `slider-plugin 0.0.29` : bump `0.0.29` + override
+  `slider.releaseVersion`, tag `v0.0.29` (`e458b8d`), Central bundle
+  `0130e84d-f603-4f7b-89ae-fb5a3cbd39ca` + Portal, propagation 200.
+* Train MEMPHIS `0.0.262` : `workspaceBump` (`slider-plugin 0.0.29`,
+  `workspace-bom 0.0.262`), tag `v0.0.262` (`bcf7b31`), Central bundle
+  `9db6671f-e097-4aa2-aae2-c229a2232cd5`, locks `4d3aa03`, gardes tags 28/28
+  + identité 18 repos + provenance 28 + propagation 252 200.
+* Re-pin racine/plugin `workspace-catalog 0.0.262` + `slider 0.0.29`
+  (`65eb2d6`) ; CI `Test` `51617575934` VERTE ; MEMPHIS guards `51617549394`.
+* Rapport `.agents/sessions/170-release-0.0.29-train-0.0.262.adoc`.
+* **Prochain delta `0.0.30`** ; aucun EPIC ouvert. Reste : credentials
+  Netlify/Cloudflare/S3, migration du YAML local racine, activation Pages docs.
+
 == Session 169 — Points optionnels : sliderDev navigateur, réseau, export racine, README legacy (2026-12-24)
 
 * `sliderDev` dogfoodé en **Chromium réel** (CDP) : index + deck + QR SVG +

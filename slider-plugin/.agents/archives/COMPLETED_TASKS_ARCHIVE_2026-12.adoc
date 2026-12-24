@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 170 — 2026-12-24 — Release `slider-plugin 0.0.29` + train `0.0.262`
+
+* Central bundle `0130e84d` + Portal, tag `v0.0.29` ; BOM/catalogue `0.0.262`
+  (bundle `9db6671f`), locks `4d3aa03`, gardes 28/28 + 18 repos + 252 200 ;
+  re-pin `workspace-catalog 0.0.262` (`65eb2d6`), CI `Test` `51617575934` verte.
+
 == Session 169 — 2026-12-24 — Points optionnels : sliderDev navigateur, réseau, export racine, README legacy
 
 * sliderDev en Chromium réel (index/deck/QR/live reload SSE), F6 corrigé ;

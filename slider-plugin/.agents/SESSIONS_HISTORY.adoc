@@ -1,5 +1,16 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 170 (2026-12-24) — Release `slider-plugin 0.0.29` + train `0.0.262` ✅ TERMINÉ
+
+* `slider-plugin 0.0.29` : bump + tag `v0.0.29` (`e458b8d`), Central bundle
+  `0130e84d-f603-4f7b-89ae-fb5a3cbd39ca` + Portal, propagation 200.
+* MEMPHIS train `0.0.262` : `workspaceBump` (`bcf7b31`, tag `v0.0.262`),
+  Central bundle `9db6671f-e097-4aa2-aae2-c229a2232cd5`, locks `4d3aa03`,
+  gardes vertes ; CI guards `51617549394`.
+* Re-pin `workspace-catalog 0.0.262` + `slider 0.0.29` (`65eb2d6`), CI `Test`
+  `51617575934` VERTE.
+* Rapport `.agents/sessions/170-release-0.0.29-train-0.0.262.adoc`.
+
 == Session 169 (2026-12-24) — Points optionnels : sliderDev navigateur, réseau, export racine, README legacy ✅ TERMINÉ
 
 * `sliderDev` en Chromium réel (CDP) : index/deck rendus, QR SVG 200,

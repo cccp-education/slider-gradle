@@ -1,0 +1,55 @@
+= Session 170 — Release `slider-plugin 0.0.29` + train `0.0.262`
+:session: 170
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: release / train / clôture
+
+== Origine
+
+Feu vert pilote explicite : « je te donne le feu vert et enchaine » (après
+proposition de train `0.0.29` — surface consommateur modifiée par S-168/S-169).
+
+== Livré (slider-gradle)
+
+* Bump release `slider-plugin 0.0.29` : `CHANGELOG.md` (`0.0.29` : DSL block
+  `export{}`/`ai{}`, `exportDeck`/hub, deploy sans YAML, `dryRun` guard,
+  filtres `sliderDev`/hub, docs), `gradle/libs.versions.toml` local `0.0.28 →
+  0.0.29`, override `slider.releaseVersion=0.0.29` (temporaire) — commit
+  `e458b8d`, tag annoté **`v0.0.29`** (`43caa24…`) poussé.
+* **Maven Central** : nmcp bundle **`0130e84d-f603-4f7b-89ae-fb5a3cbd39ca`**
+  (AUTOMATIC) ; **Gradle Plugin Portal** : `publishPlugins` VERT.
+* Propagation repo1 200 : `slider-plugin-0.0.29.pom`, `.jar`, `.module`,
+  `.sha256`/`.asc` et marker `education.cccp.slider.gradle.plugin-0.0.29.pom`.
+* **Re-pin** : `slider-plugin/settings.gradle.kts` `workspace-catalog 0.0.260 →
+  0.0.262` ; racine `gradle/libs.versions.toml` `slider 0.0.28 → 0.0.29` ;
+  override retiré — commit `65eb2d6` ; compiles/ktlint/validatePlugins VERTS ;
+  CI `Test` **`51617575934` VERTE**.
+
+== Livré (MEMPHIS `workspace-bom`)
+
+* `workspaceBump` (`slider-plugin 0.0.28→0.0.29`, `workspace-bom
+  0.0.261→0.0.262`, pending) — commit `bcf7b31`, tag annoté **`v0.0.262`**
+  poussé.
+* Publication Central BOM + catalogue `0.0.262` (bundle
+  **`9db6671f-e097-4aa2-aae2-c229a2232cd5`**, AUTOMATIC), propagation 200.
+* Train plan `release/release.lock.yml` (`train: 0.0.262`, slider ref
+  `e458b8d`, 28 artefacts), `sources.lock.yml` commités (`4d3aa03`).
+* Gardes vertes : `verifyVersionPinned` OK, `verifyTrainLockMatchesTags` 28/28,
+  `verifyTagCommitIdentity` 18 repos, `verifySourceManifest` 28,
+  `verifySourceRefsPinned` 28, `awaitPropagation` 28 × 9 fichiers = 252 200.
+* CI guards `runAllTests` (scope `guards`) run **`51617549394`** — voir rapport
+  MEMPHIS `.agents/sessions/453-train-0.0.262-slider-0.0.29.adoc`.
+
+== Preuves
+
+* Local = Build : compiles ×3 + ktlint + validatePlugins + publishToMavenLocal
+  VERT (signé, clé CCCP `CBE2926CD46D8E8B`), zéro secret.
+* HTTP 200 : slider `0.0.29` (POM/JAR/module/marker/sha256/asc), BOM/catalogue
+  `0.0.262` (POM/module/toml/POM sha256).
+* CI : slider `Test` `51617575934` VERTE ; MEMPHIS guards `51617549394`.
+
+== Reste
+
+* Credentials Netlify/Cloudflare/S3 (déploiements réussis réels) ;
+  migration du `slides-context.yml` local racine (champ legacy `password`) ;
+  activation Pages docs-site (admin requis).
