@@ -22,12 +22,7 @@ object DashboardHtmlRenderer {
                 """<p class="empty">No presentation found. Add <code>.adoc</code> files under <code>slides/misc/</code> to get started.</p>"""
             } else {
                 sorted.joinToString("\n") { slide ->
-                    val name = escapeHtml(slide.name)
-                    val href = escapeAttr(slide.filename)
-                    """      <a class="card" href="$href" data-name="${escapeAttr(slide.name.lowercase())}">
-        <span class="card-title">$name</span>
-        <span class="card-open">Open &rarr;</span>
-      </a>"""
+                    card(slide)
                 }
             }
         return buildString {
@@ -57,6 +52,11 @@ object DashboardHtmlRenderer {
                 .card:hover { transform:translateY(-3px); border-color:var(--accent); }
                 .card-title { font-weight:700; word-break:break-word; }
                 .card-open { color:var(--accent); font-size:.9rem; }
+                .card-thumb { width:100%; height:auto; border-radius:8px; border:1px solid var(--border); }
+                .card-desc { color:var(--muted); font-size:.9rem; }
+                .card-info { display:flex; gap:.5rem; flex-wrap:wrap; color:var(--muted); font-size:.8rem; }
+                .card-tags { display:flex; gap:.35rem; flex-wrap:wrap; }
+                .card-tag { font-size:.75rem; padding:.15rem .45rem; border-radius:999px; border:1px solid var(--border); color:var(--accent); }
                 .empty { grid-column:1 / -1; color:var(--muted); }
                 .hidden { display:none; }
                 """.trimIndent().prependIndent("    "),
@@ -120,7 +120,7 @@ object DashboardHtmlRenderer {
                 input.addEventListener('input', () => {
                   const query = input.value.trim().toLowerCase();
                   cards.forEach((card) => {
-                    const match = card.dataset.name.includes(query);
+                    const match = (card.dataset.search || card.dataset.name).includes(query);
                     card.classList.toggle('hidden', !match);
                   });
                 });
@@ -129,6 +129,46 @@ object DashboardHtmlRenderer {
             appendLine("  </script>")
             appendLine("</body>")
             appendLine("</html>")
+        }
+    }
+
+    private fun card(slide: SlideMetadata): String {
+        val name = escapeHtml(slide.name)
+        val title = escapeHtml(slide.title.ifBlank { slide.name })
+        val href = escapeAttr(slide.filename)
+        val search = escapeAttr((listOf(slide.name, slide.title, slide.description) + slide.tags).joinToString(" ").lowercase())
+        val thumbnail =
+            if (slide.thumbnail.isNotBlank()) {
+                """        <img class="card-thumb" src="${escapeAttr(slide.thumbnail)}" alt="$title"><br>"""
+            } else {
+                ""
+            }
+        val description =
+            if (slide.description.isNotBlank()) {
+                """        <span class="card-desc">${escapeHtml(slide.description)}</span>"""
+            } else {
+                ""
+            }
+        val meta =
+            listOfNotNull(
+                slide.language.takeIf { it.isNotBlank() }?.let { "<span class=\"card-meta\">${escapeHtml(it)}</span>" },
+                slide.date.takeIf { it.isNotBlank() }?.let { "<span class=\"card-meta\">${escapeHtml(it)}</span>" },
+            ).joinToString(" ")
+        val tags =
+            if (slide.tags.isNotEmpty()) {
+                slide.tags.joinToString(" ") { tag -> """<span class="card-tag">${escapeHtml(tag)}</span>""" }
+            } else {
+                ""
+            }
+        return buildString {
+            appendLine("""      <a class="card" href="$href" data-name="${escapeAttr(slide.name.lowercase())}" data-search="$search">""")
+            if (thumbnail.isNotEmpty()) appendLine(thumbnail)
+            appendLine("        <span class=\"card-title\">$title</span>")
+            if (description.isNotBlank()) appendLine(description)
+            if (meta.isNotBlank()) appendLine("        <span class=\"card-info\">$meta</span>")
+            if (tags.isNotBlank()) appendLine("        <span class=\"card-tags\">$tags</span>")
+            appendLine("""        <span class="card-open">Open &rarr;</span>""")
+            append("      </a>")
         }
     }
 

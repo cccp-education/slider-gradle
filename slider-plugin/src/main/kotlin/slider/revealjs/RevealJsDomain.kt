@@ -137,6 +137,12 @@ data class SlideSourceDir(
 data class SlideMetadata(
     val name: String,
     val filename: String,
+    val title: String = "",
+    val description: String = "",
+    val language: String = "",
+    val date: String = "",
+    val tags: List<String> = emptyList(),
+    val thumbnail: String = "",
 ) {
     init {
         require(name.isNotBlank()) { "name must not be blank" }
@@ -152,22 +158,68 @@ data class SlideMetadata(
  * not exist or contains no `.adoc` files.
  */
 object SlideMetadataScanner {
+    private val ATTRIBUTE = Regex("""^:([A-Za-z0-9_-]+):\s*(.*)$""")
+
     /**
-     * Scans [dir] and returns the sorted slide metadata list.
+     * Recursively scans [dir] and returns the sorted slide metadata list with
+     * rich metadata parsed from the AsciiDoc header attributes (`:description:`,
+     * `:lang:`, `:tags:`, `:date:`, `:thumbnail:`) and the document title.
      */
     fun scan(dir: File): List<SlideMetadata> {
         if (!dir.exists() || !dir.isDirectory) return emptyList()
         return dir
-            .listFiles { file ->
-                file.isFile && file.extension == "adoc"
-            }?.sortedBy { it.name }
-            ?.map { file ->
-                SlideMetadata(
-                    name = file.nameWithoutExtension,
-                    filename = "${file.nameWithoutExtension}.html",
-                )
-            }
-            ?: emptyList()
+            .walkTopDown()
+            .filter { file -> file.isFile && file.extension == "adoc" }
+            .map { file -> metadata(dir, file) }
+            .sortedBy { it.name }
+            .toList()
+    }
+
+    private fun metadata(
+        root: File,
+        file: File,
+    ): SlideMetadata {
+        val relative = file.relativeTo(root).invariantSeparatorsPath
+        val name = relative.removeSuffix(".adoc")
+        val lines = file.readLines()
+        val title =
+            lines
+                .firstOrNull { line -> line.startsWith("= ") && !line.startsWith("== ") }
+                ?.removePrefix("= ")
+                ?.trim()
+                .orEmpty()
+        val attributes =
+            lines
+                .mapNotNull { line -> ATTRIBUTE.matchEntire(line.trim()) }
+                .associate { match -> match.groupValues[1].lowercase() to match.groupValues[2].trim() }
+        val tags =
+            attributes["tags"]
+                ?.split(',', ';')
+                ?.map { tag -> tag.trim() }
+                ?.filter { tag -> tag.isNotEmpty() }
+                .orEmpty()
+        val thumbnail =
+            attributes["thumbnail"]?.takeIf { it.isNotBlank() }
+                ?: findThumbnail(root, file)
+        return SlideMetadata(
+            name = name,
+            filename = "$name.html",
+            title = title,
+            description = attributes["description"].orEmpty(),
+            language = attributes["lang"] ?: attributes["language"].orEmpty(),
+            date = attributes["date"].orEmpty(),
+            tags = tags,
+            thumbnail = thumbnail,
+        )
+    }
+
+    private fun findThumbnail(
+        root: File,
+        file: File,
+    ): String {
+        val base = file.nameWithoutExtension
+        val candidates = listOf("images/$base.png", "images/$base.jpg", "images/$base.svg", "$base-thumb.png")
+        return candidates.firstOrNull { candidate -> root.resolve(candidate).isFile }.orEmpty()
     }
 }
 
@@ -194,6 +246,16 @@ object DashboardJsonSerializer {
                 append("\"filename\": \"")
                 append(escape(slide.filename))
                 append("\"")
+                appendOptional("title", slide.title)
+                appendOptional("description", slide.description)
+                appendOptional("language", slide.language)
+                appendOptional("date", slide.date)
+                if (slide.tags.isNotEmpty()) {
+                    append(", \"tags\": [")
+                    append(slide.tags.joinToString(", ") { tag -> "\"${escape(tag)}\"" })
+                    append("]")
+                }
+                appendOptional("thumbnail", slide.thumbnail)
                 append("}")
                 if (index < slides.size - 1) append(",")
                 appendLine()
@@ -202,7 +264,18 @@ object DashboardJsonSerializer {
         }
     }
 
-    private fun escape(value: String): String = value.replace("\\", "\\\\").replace("\"", "\\\"")
+    private fun StringBuilder.appendOptional(
+        key: String,
+        value: String,
+    ) {
+        if (value.isNotBlank()) append(", \"$key\": \"${escape(value)}\"")
+    }
+
+    private fun escape(value: String): String =
+        value
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+            .replace("\n", "\\n")
 }
 
 /**
