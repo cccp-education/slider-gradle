@@ -61,11 +61,17 @@ object DeckExportRunner {
                 backend.exportPdf(deck.htmlFile, pdf)
                 lines += "OK pdf ${deck.deckName}"
             }
-            if (plan.include(DeckExportFormat.PNG)) {
+            val pngRequired = plan.include(DeckExportFormat.PNG) || plan.include(DeckExportFormat.ZIP)
+            if (pngRequired) {
                 val pngDir = plan.pngDir(deck)
                 pngDir.mkdirs()
                 backend.exportPng(deck.htmlFile, pngDir)
-                lines += "OK png ${deck.deckName}"
+                if (plan.include(DeckExportFormat.PNG)) lines += "OK png ${deck.deckName}"
+            }
+            if (plan.include(DeckExportFormat.ZIP)) {
+                val zipFile = plan.pngZipFile(deck)
+                DeckPngZip.zip(plan.pngDir(deck), zipFile)
+                lines += "OK zip ${deck.deckName}"
             }
             if (plan.include(DeckExportFormat.PPTX)) {
                 val pptx = plan.pptxFile(deck)
@@ -92,6 +98,12 @@ object DeckExportRunner {
                 handoutPdf.parentFile.mkdirs()
                 backend.exportDocumentPdf(handoutHtml, handoutPdf)
                 lines += "OK handout ${deck.deckName}"
+            }
+            if (plan.include(DeckExportFormat.SINGLE)) {
+                val single = plan.singleHtmlFile(deck)
+                single.parentFile.mkdirs()
+                single.writeText(HtmlSingleFileInliner.inline(deck.htmlFile, plan.htmlRoot))
+                lines += "OK single ${deck.deckName}"
             }
         }
         return DeckExportReport(lines)

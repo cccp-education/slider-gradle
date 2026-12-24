@@ -17,26 +17,37 @@ import java.io.File
 
 class DeckExportPlannerTest {
     @Test
-    fun `default formats are html pdf png pptx handout`() {
+    fun `default formats are html pdf png pptx handout single zip`() {
         assertThat(DeckExportFormat.parse("")).containsExactly(
             DeckExportFormat.HTML,
             DeckExportFormat.PDF,
             DeckExportFormat.PNG,
             DeckExportFormat.PPTX,
             DeckExportFormat.HANDOUT,
+            DeckExportFormat.SINGLE,
+            DeckExportFormat.ZIP,
         )
     }
 
     @Test
     fun `parse formats trims lowercases deduplicates`() {
-        assertThat(DeckExportFormat.parse(" HTML, pdf ,html , pptx , handout "))
-            .containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PPTX, DeckExportFormat.HANDOUT)
+        assertThat(DeckExportFormat.parse(" HTML, pdf ,html , pptx , handout , single , zip "))
+            .containsExactly(
+                DeckExportFormat.HTML,
+                DeckExportFormat.PDF,
+                DeckExportFormat.PPTX,
+                DeckExportFormat.HANDOUT,
+                DeckExportFormat.SINGLE,
+                DeckExportFormat.ZIP,
+            )
     }
 
     @Test
     fun `parse rejects unknown format with actionable message`() {
         val error = assertThrows<IllegalStateException> { DeckExportFormat.parse("html,keynote") }
-        assertThat(error).hasMessageContaining("keynote").hasMessageContaining("html, pdf, png, pptx, handout")
+        assertThat(error)
+            .hasMessageContaining("keynote")
+            .hasMessageContaining("html, pdf, png, pptx, handout, single, zip")
     }
 
     @Test
@@ -109,6 +120,8 @@ class DeckExportRunnerTest {
                         DeckExportFormat.PNG,
                         DeckExportFormat.PPTX,
                         DeckExportFormat.HANDOUT,
+                        DeckExportFormat.SINGLE,
+                        DeckExportFormat.ZIP,
                     ),
             )
         val backend = RecordingBackend()
@@ -119,18 +132,22 @@ class DeckExportRunnerTest {
         assertThat(out.resolve("html/assets/theme.css")).exists()
         assertThat(out.resolve("pdf/deck.pdf")).exists()
         assertThat(out.resolve("png/deck/slide-001.png")).exists()
+        assertThat(out.resolve("zip/deck.zip")).exists()
         assertThat(out.resolve("pptx/deck.pptx")).exists()
         assertThat(out.resolve("handout/deck.html")).exists()
         assertThat(out.resolve("handout/deck.pdf")).exists()
+        assertThat(out.resolve("single/deck.html")).exists()
         assertThat(backend.pdfs).containsExactly("deck.pdf", "deck.pdf")
         assertThat(backend.pngs).containsExactly("deck")
-        assertThat(report.exportedCount).isEqualTo(5)
+        assertThat(report.exportedCount).isEqualTo(7)
         assertThat(report.render())
             .contains("OK html")
             .contains("OK pdf deck")
             .contains("OK png deck")
             .contains("OK pptx deck")
             .contains("OK handout deck")
+            .contains("OK single deck")
+            .contains("OK zip deck")
     }
 
     @Test

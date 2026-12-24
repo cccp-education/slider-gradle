@@ -13,10 +13,12 @@ enum class DeckExportFormat(
     PNG("png"),
     PPTX("pptx"),
     HANDOUT("handout"),
+    SINGLE("single"),
+    ZIP("zip"),
     ;
 
     companion object {
-        val DEFAULT: List<DeckExportFormat> = listOf(HTML, PDF, PNG, PPTX, HANDOUT)
+        val DEFAULT: List<DeckExportFormat> = listOf(HTML, PDF, PNG, PPTX, HANDOUT, SINGLE, ZIP)
 
         fun parse(raw: String): List<DeckExportFormat> {
             val tokens = raw.split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
@@ -26,7 +28,7 @@ enum class DeckExportFormat(
                     entries.firstOrNull { it.id == token }
                         ?: error(
                             "Unsupported deck export format '$token' " +
-                                "(supported: html, pdf, png, pptx, handout)",
+                                "(supported: html, pdf, png, pptx, handout, single, zip)",
                         )
                 }
             return parsed.distinct()
@@ -59,6 +61,10 @@ data class DeckExportPlan(
     fun handoutHtmlFile(deck: DeckExportTarget): File = File(outputDir, "handout/${deck.deckName}.html")
 
     fun handoutFile(deck: DeckExportTarget): File = File(outputDir, "handout/${deck.deckName}.pdf")
+
+    fun singleHtmlFile(deck: DeckExportTarget): File = File(outputDir, "single/${deck.deckName}.html")
+
+    fun pngZipFile(deck: DeckExportTarget): File = File(outputDir, "zip/${deck.deckName}.zip")
 }
 
 /**
