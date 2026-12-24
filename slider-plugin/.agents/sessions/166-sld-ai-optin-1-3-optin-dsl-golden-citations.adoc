@@ -45,8 +45,10 @@ n'avaient ni golden test ni trace de citations dédiée documentée.
 
 == Preuves CI
 
-* CI `Full Tests` run **`51567077836`** (clôture groupée S-161..S-164) — rapport
-  de clôture ci-dessous. Commit `aa3de8f` (CI de clôture : run suivant).
+* CI `Full Tests` run **`51569485027`** : unit + BDD ×7 + functional ×3 +
+  smoke + **coverage gate verts** (macOS en file runner infra) ; fix garde
+  `proposeDeckContext` sujet-avant-opt-in commit `5d91361`. Commits `aa3de8f` +
+  `5d91361`.
 
 == Suite
 

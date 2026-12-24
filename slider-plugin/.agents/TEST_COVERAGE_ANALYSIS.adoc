@@ -6,9 +6,10 @@ _Statut sessions 161→166_ : `SlideMetadataRichTest` (4+1 UT), `HubDeckGrouperT
 exclus), `DeployTargetTest` (7 UT : parse/gardes/preview/ZIP déterministe/dispatcher/
 Netlify loopback 200+401 rédigé/Cloudflare+S3 commandes et échec rédigé),
 `PublishTaskRegistrarTest` (+1 dry-run netlify + preview), `AiOptInTest` (3 UT),
-`PromptGoldenTest` (1 UT hashes prompts). CI `Full Tests` **`51567077836`**
-(tests verts, coverage en cours) + run suivant sur `aa3de8f`. **EPICS
-`SLD-HUB-PORTAL`, `SLD-DEPLOY-PRO`, `SLD-AI-OPTIN` TERMINÉS.**
+`PromptGoldenTest` (1 UT hashes prompts). CI `Full Tests` **`51569485027`**
+(unit + BDD ×7 + functional ×3 + smoke + **coverage gate verts** sur le code
+final `5d91361` ; macOS en file runner infra). **EPICS `SLD-HUB-PORTAL`,
+`SLD-DEPLOY-PRO`, `SLD-AI-OPTIN` TERMINÉS.**
 
 _Statut session 159_ : `HtmlSingleFileInlinerTest` (2 UT : inline CSS/JS/img +
 CSS url data URI, externe préservé, ZIP PNG déterministe), planner/runner
