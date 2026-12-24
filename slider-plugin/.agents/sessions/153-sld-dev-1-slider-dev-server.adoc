@@ -1,0 +1,73 @@
+= Session 153 — SLD-DEV-1 : `sliderDev` — serveur local, rebuild ciblé, hot reload
+:session: 153
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / devloop (P2)
+:us: SLD-DEV-1
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-DEVLOOP`
+
+== Problème
+
+Aucune boucle de développement locale : `previewDeck`/`serveSlides` exigeaient
+le plugin Node (`npx serve`) et un rebuild manuel, sans détection des sources
+ni rechargement navigateur. Objectif P2 : `sliderDev` — serveur local + rebuild
+ciblé + hot reload navigateur.
+
+== Livré
+
+* Nouveau domaine `slider.dev` :
+  * `DevLiveReload` — snippet `<script id="slider-dev-live-reload">` (SSE
+    `EventSource('/__slider_dev/events')`, `location.reload()` sur `reload`),
+    injection avant `</body>` (insensible à la casse), idempotent, repli en
+    fin de document si pas de `</body>`.
+  * `DevPathResolver` — résolution sûre des fichiers servis (racine → `index.html`
+    ou premier `.html`, rejet de traversal par canonicalisation, fichiers
+    absents → null) + `DevContentType` (html/css/js/json/images/fonts/audio/vidéo).
+  * `DevSourceWatcher` — snapshot SHA-256 des `.adoc` directs + détection pure
+    des decks modifiés/ajoutés/supprimés.
+  * `DevServer` (interface) + `SliderDevServer` — `HttpServer` JDK local
+    (`127.0.0.1`, port configurable), sert les fichiers (HTML avec script
+    injecté, `Cache-Control: no-store`), endpoint SSE `/__slider_dev/events`
+    avec hub de listeners et `broadcastReload()`, 405 hors GET/HEAD, 404.
+  * `SliderDevTask` + `DevTaskRegistrar` — tâche `sliderDev` (groupe `info`,
+    `dependsOn(asciidoctorRevealJs)`), rendu initial via
+    `RevealJsDeckPipeline` (stamps incrémentaux par deck), boucle de watch
+    (intervalle 500 ms, port `-Pslider.dev.port` défaut 8080) : à chaque
+    changement détecté → re-rendu (seuls les decks modifiés sont rendus grâce
+    aux stamps) → `broadcastReload()` SSE ; arrêt propre Ctrl+C (`InterruptedException`).
+* Câblage `SliderTasks.registerTasks` ; i18n `task.sliderDev.description`
+  (base/en/fr) + catalogue `TaskDescriptionsI18nCatalogTest` étendu.
+
+== Tests
+
+* `DevLiveReloadTest` (2 UT) : injection avant `</body>` + idempotence, ajout
+  sans `</body>`.
+* `DevPathResolverTest` (3 UT) : index/premier html/assets imbriqués, traversal
+  et absents rejetés, types de contenu.
+* `DevSourceWatcherTest` (2 UT) : modification/ajout/suppression, racine absente.
+* `SliderDevServerTest` (1 UT, vrai `HttpServer` port 0, `HttpClient` JDK) :
+  HTML injecté, CSS servi + content-type, 404, 405.
+* `SliderDevTaskTest` (3 UT) : enregistrement (`info`, dépendance
+  `asciidoctorRevealJs`), `serveWith` → rendu initial + render ciblé + 1 reload
+  SSE au changement de source (seam renderer/serveur), échec rendu initial.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51553513001`** : **15/16 jobs verts** (unit, BDD ×7,
+  functional ×3, smoke, coverage, compat ubuntu/windows) ; `Compat ·
+  macos-latest` reste en file runner (infra, même incident S-150/S-152).
+  Commit `56d7b61`.
+
+== Suite
+
+* **S-154 — SLD-DEV-2** : `initDeck`/`newDeck` interactif + galerie de
+  templates/starter kits.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (nouvelle tâche `sliderDev`) →
+  **candidat train** (aucune publication en session, GBL-017 D12).

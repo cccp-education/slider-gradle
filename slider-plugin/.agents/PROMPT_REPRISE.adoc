@@ -1,4 +1,22 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 153 — SLD-DEV-1 : `sliderDev` serveur local + rebuild ciblé + hot reload (2026-12-24)
+
+* Domaine `slider.dev` : `DevLiveReload` (SSE `/__slider_dev/events`, script
+  injecté avant `</body>`), `DevPathResolver`/`DevContentType` (résolution sûre,
+  no-store), `DevSourceWatcher` (snapshot SHA-256 + decks changés),
+  `SliderDevServer` (`HttpServer` JDK, SSE, broadcast reload), `SliderDevTask` +
+  `DevTaskRegistrar` (`sliderDev`, dépend de `asciidoctorRevealJs`, watch 500 ms,
+  port `-Pslider.dev.port` défaut 8080, stamps incrémentaux par deck).
+* Tests : 5 fichiers (11 UT : reload, routes, watcher, serveur HTTP réel, task
+  avec seams renderer/serveur) ; i18n `sliderDev` ; compiles + ktlint +
+  validatePlugins VERTS ; CI `Full Tests` `51553513001` (15/16 verts, macOS en
+  file infra) ; commit `56d7b61`.
+* Rapport `.agents/sessions/153-sld-dev-1-slider-dev-server.adoc`.
+* **Prochaine session : S-154 — SLD-DEV-2** (`initDeck`/`newDeck` interactif +
+  galerie de templates/starter kits — EPIC `SLD-DEVLOOP`).
+* Surface consommateur modifiée ? **oui** (nouvelle tâche `sliderDev`) →
+  candidat train ; aucune publication en session.
+
 == Session 152 — SLD-LINT-3 : rapport JSON + opt-in `check` — EPIC `SLD-LINT-AUTHOR` TERMINÉ (2026-12-24)
 
 * `DeckLintReport.toJson()` (échappement JSON, `line` nullable) ;

@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-24 — S-152 SLD-LINT-3 rapport JSON + opt-in check — EPIC `SLD-LINT-AUTHOR` TERMINÉ 3/3 (CI 51548064064) ; S-151 SLD-LINT-2 a11y/contraste + budget ; S-150 SLD-LINT-1 `lintDeck`/`validateDeck` ; S-130 cadrage EPICs (code review → 10 EPICs, 93 pts, `CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc`) ; S-129 fix speaker view Reveal.js + release 0.0.27 ; S-128 release 0.0.26 ; S-127 sélecteur de thème du hub (light/dark/high-contrast, patron Bakery) ; S-126 hub opt-in (`slider.dashboard` défaut false) + cascade `slider.deploy.*` CLI/`gradle.properties` > DSL > YAML ; `deploySlides` exclut `index.html`/`slides.json` hors hub ; S-125 page d'accueil générée + déploiement réel `pages-content/slides` (81 decks, homepage, backup `backup/pre-s125`) ; S-124 bouclage e2e (thèmes câblés, export Chromium réel, `previewDeck`, docs HTML + workflow Pages) ; S-123 EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-5 : CONTRIBUTING/CoC/SECURITY, templates GitHub, CHANGELOG, doc publishing) ; S-122 vague 1 (docs-site, exportDeck HTML/PDF/PNG, contrat @theme + listThemes, scaffoldVscode, CI `51243737918` verte) ; S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
+:last_update: 2026-12-24 — S-153 SLD-DEV-1 `sliderDev` serveur local + rebuild ciblé + hot reload (CI 51553513001, macOS en file infra) ; S-152 SLD-LINT-3 rapport JSON + opt-in check — EPIC `SLD-LINT-AUTHOR` TERMINÉ 3/3 ; S-151 SLD-LINT-2 ; S-150 SLD-LINT-1 ; S-130 cadrage EPICs (code review → 10 EPICs, 93 pts, `CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc`) ; S-129 fix speaker view Reveal.js + release 0.0.27 ; S-128 release 0.0.26 ; S-127 sélecteur de thème du hub (light/dark/high-contrast, patron Bakery) ; S-126 hub opt-in (`slider.dashboard` défaut false) + cascade `slider.deploy.*` CLI/`gradle.properties` > DSL > YAML ; `deploySlides` exclut `index.html`/`slides.json` hors hub ; S-125 page d'accueil générée + déploiement réel `pages-content/slides` (81 decks, homepage, backup `backup/pre-s125`) ; S-124 bouclage e2e (thèmes câblés, export Chromium réel, `previewDeck`, docs HTML + workflow Pages) ; S-123 EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-5 : CONTRIBUTING/CoC/SECURITY, templates GitHub, CHANGELOG, doc publishing) ; S-122 vague 1 (docs-site, exportDeck HTML/PDF/PNG, contrat @theme + listThemes, scaffoldVscode, CI `51243737918` verte) ; S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -250,7 +250,7 @@ aucune publication dans le cadrage.
 | `SLD-DOCS-CONTINUITY` | P1 | 8 | Vérité documentaire : README/docs-site/traductions/métadonnées/CHANGELOG | ✅ TERMINÉ (S-142..S-145)
 | `SLD-E2E-CI` | P1 | 10 | Preuves réelles en CI : Playwright, speaker view, export, matrice compat | ✅ TERMINÉ (S-146..S-149)
 | `SLD-LINT-AUTHOR` | P1 | 6 | Lint d'auteur : `lintDeck`, a11y/contraste, rapport JSON | ✅ TERMINÉ (S-150..S-152)
-| `SLD-DEVLOOP` | P2 | 13 | Killer DX : `sliderDev` hot reload, `initDeck`, extension VS Code | 🟡 À FAIRE
+| `SLD-DEVLOOP` | P2 | 13 | Killer DX : `sliderDev` hot reload, `initDeck`, extension VS Code | 🟡 EN COURS (1/4 — S-153)
 | `SLD-EXPORT-PRO` | P2 | 10 | Export PPTX, notes/handout PDF, HTML single-file, ZIP PNG | 🟡 À FAIRE
 | `SLD-HUB-PORTAL` | P2 | 8 | Hub riche : récursif, métadonnées, langues/tags, JSON/RSS | 🟡 À FAIRE
 | `SLD-DEPLOY-PRO` | P2 | 9 | Déploiement multi-cible, previews, rollback, tests loopback | 🟡 À FAIRE
@@ -324,13 +324,13 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 | SLD-LINT-3 | Opt-in `check` consommateur + rapport JSON (non bloquant par défaut) | 1 | ✅ TERMINÉ (S-152)
 |===
 
-== 🟡 EPIC SLD-DEVLOOP — boucle de développement (P2) — issu de S-130
+== 🟡 EPIC SLD-DEVLOOP — boucle de développement (P2) — issu de S-130 — 1/4 US (S-153)
 
 [cols="1,4,1,1", options="header"]
 |===
 | US | Livrable | Pts | Statut
 
-| SLD-DEV-1 | `sliderDev` : serveur local + rebuild ciblé + hot reload navigateur (SSE/WebSocket) | 5 | 🟡 À FAIRE
+| SLD-DEV-1 | `sliderDev` : serveur local + rebuild ciblé + hot reload navigateur (SSE/WebSocket) | 5 | ✅ TERMINÉ (S-153)
 | SLD-DEV-2 | `initDeck`/`newDeck` interactif + galerie de templates/starter kits | 3 | 🟡 À FAIRE
 | SLD-DEV-3 | Extension VS Code : preview intégrée, outline, diagnostics | 3 | 🟡 À FAIRE
 | SLD-DEV-4 | Watch multi-decks, sélection du deck, partage live/QR | 2 | 🟡 À FAIRE

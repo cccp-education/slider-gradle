@@ -1,5 +1,11 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 153_ : `DevLiveReloadTest` (2 UT), `DevPathResolverTest` (3 UT),
+`DevSourceWatcherTest` (2 UT), `SliderDevServerTest` (1 UT HTTP réel +
+`HttpClient` JDK), `SliderDevTaskTest` (3 UT avec seams renderer/serveur). CI
+`Full Tests` **`51553513001`** (15/16 verts, macOS en file infra,
+`Coverage gate` verte). EPIC `SLD-DEVLOOP` 1/4.
+
 _Statut session 152_ : `DeckLintReportTest` (2 UT : rapport vide, sérialisation
 JSON avec `line: null` et échappement), `LintDeckTaskTest` (+1 UT : `check`
 dépend de `lintDeck` uniquement avec `slider.lintCheck=true`, assertions JSON).

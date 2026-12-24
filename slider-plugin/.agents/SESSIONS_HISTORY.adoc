@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 153 (2026-12-24) — SLD-DEV-1 : `sliderDev` serveur local + rebuild ciblé + hot reload ✅ TERMINÉ (US 1/4 P2 DEVLOOP)
+
+* Domaine `slider.dev` (SSE, routes sûres, watcher SHA-256, `HttpServer` JDK,
+  task `sliderDev` avec stamps incrémentaux) ; 11 UT ; CI `51553513001`
+  (15/16 verts, macOS en file infra).
+* Rapport `.agents/sessions/153-sld-dev-1-slider-dev-server.adoc`.
+
 == Session 152 (2026-12-24) — SLD-LINT-3 : rapport JSON + opt-in check ✅ TERMINÉ — EPIC `SLD-LINT-AUTHOR` CLOS (3/3)
 
 * `DeckLintReport.toJson()` + `deck-lint.json`/`deck-lint-validate.json` ;

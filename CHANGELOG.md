@@ -23,6 +23,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   WCAG contrast report and rendered-HTML audit findings promoted to findings
   (`build/slider/deck-lint*.txt` and `.json`); opt-in `check` consumer wiring
   via `-Pslider.lintCheck=true` (non-blocking by default).
+- `sliderDev` local dev server: serves rendered decks over HTTP with injected
+  SSE live reload, watches sources and re-renders only changed decks
+  (incremental per-deck stamps, port `-Pslider.dev.port`, default 8080).
 - Real Chromium coverage in CI: 3 Playwright browser suites + generated LTR/RTL
   fixtures (`ci/playwright-fixtures.sh`), behavioural speaker-view test (`S`),
   real PDF/PNG export assertions and WCAG contrast wired to the strict audit gate.

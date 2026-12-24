@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 153 — 2026-12-24 — SLD-DEV-1 : `sliderDev` serveur local + hot reload
+
+* Domaine `slider.dev` (SSE, routes sûres, watcher, `HttpServer` JDK, task
+  `sliderDev` avec rebuild incrémental par deck) ; 11 UT ; CI `51553513001`
+  (15/16 verts, macOS en file infra).
+
 == Session 152 — 2026-12-24 — SLD-LINT-3 : rapport JSON + opt-in check
 
 * `DeckLintReport.toJson()` + rapports JSON ; `-Pslider.lintCheck=true` câble
