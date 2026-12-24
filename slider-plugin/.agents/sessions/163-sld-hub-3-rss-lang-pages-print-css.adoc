@@ -1,0 +1,50 @@
+= Session 163 — SLD-HUB-3 : API JSON/RSS + pages par langue + feuille de style impression
+:session: 163
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / hub (P2)
+:us: SLD-HUB-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-HUB-PORTAL`
+
+== Problème
+
+Le hub n'exposait ni flux RSS, ni pages filtrées par langue, ni feuille de style
+d'impression ; `slides.json` restait la seule API.
+
+== Livré
+
+* `DashboardHubFiles` :
+  * `rss(slides, title)` — RSS 2.0 déterministe (`channel`, `item` triés par
+    groupes/variantes, titre/lien/description/langue/pubDate/categories échappés).
+  * `languagePages(slides)` — une page `lang-<code>.html` par langue (decks
+    filtrés, rendus par `DashboardHtmlRenderer`).
+  * `printCss()` — `@page A4 landscape` + `@media print` (masque toolbar,
+    pagination/`break-inside: avoid` des cartes).
+* `DashboardHtmlRenderer` : `<link rel="stylesheet" href="print.css" media="print">`.
+* `GenerateDashboardTask` : écrit `feed.xml`, `print.css`, `lang-*.html` ; purge
+  les pages de langue obsolètes et supprime les sidecars quand le hub est
+  désactivé.
+
+== Tests
+
+* `DashboardHubFilesTest` (3 UT) : RSS échappé/ordonné, pages par langue filtrées,
+  CSS impression.
+* `RevealJsTaskExecutionTest` étendu : sidecars générés puis supprimés (hub off).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51567077836`** (clôture groupée S-161..S-164) — rapport
+  de clôture ci-dessous. Commit `ad58177`.
+
+== Suite
+
+* **S-164 — SLD-HUB-4** : tests golden + déploiement du hub.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (sidecars hub générés/déployés) →
+  **candidat train** (aucune publication en session, GBL-017 D12).

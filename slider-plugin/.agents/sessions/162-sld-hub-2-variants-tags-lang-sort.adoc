@@ -1,0 +1,50 @@
+= Session 162 — SLD-HUB-2 : regroupement variantes, recherche tags/langue, tri
+:session: 162
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / hub (P2)
+:us: SLD-HUB-2
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-HUB-PORTAL`
+
+== Problème
+
+Le hub affichait les decks en liste plate sans regrouper les variantes
+linguistiques, sans filtre de langue ni tri, et la recherche ne couvrait que
+le nom.
+
+== Livré
+
+* `HubDeckGrouper` — `baseName` (retrait `-deck` + suffixes `_xx` de langue /
+  variante), `group(slides)` → `HubLanguageGroup(baseName, variants)` triés
+  (variantes par langue puis nom, groupes par base), `order(slides)`.
+* `DashboardHtmlRenderer` : ordre groupé déterministe ; attributs
+  `data-base`/`data-language`/`data-title`/`data-date`/`data-search` (nom +
+  titre + description + tags) ; contrôles `lang-filter` (options par langue) et
+  `sort-select` (name/title/date/language) ; JS `applyFilters` (texte + langue)
+  et `applySort` (re-tri DOM déterministe).
+
+== Tests
+
+* `HubDeckGrouperTest` (2 UT) : regroupement variantes `_en`/`_fr`/`ar_en`,
+  ordre groupes/variantes, noms simples.
+* `SlideMetadataRichTest` (+1 UT) : langue dérivée du nom de variante, contrôles
+  et attributs data/langue/tri/recherche dans le HTML.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51566145290`** (clôture groupée S-161/S-162) — rapport
+  de clôture ci-dessous. Commit `57cee8a`.
+
+== Suite
+
+* **S-163 — SLD-HUB-3** : API JSON/RSS + pages par langue + feuille de style
+  impression.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (ordre/attributs des cartes hub) →
+  **candidat train** (aucune publication en session, GBL-017 D12).

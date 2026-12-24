@@ -1,5 +1,32 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 166 — 2026-12-24 — SLD-AI-OPTIN-1..3 : IA/RAG opt-in, DSL BYOK, golden prompts/citations
+
+* `AiOptIn` + `AiDsl` + gardes tasks, citations, golden prompts, README ;
+  **EPIC `SLD-AI-OPTIN` TERMINÉ (3/3)**.
+
+== Session 165 — 2026-12-24 — SLD-DEPLOY-1..4 : déploiement multi-cibles
+
+* Cibles pages/netlify/cloudflare/s3, previews, dry-run, rapport, gardes,
+  tests loopback ; **EPIC `SLD-DEPLOY-PRO` TERMINÉ (4/4)**.
+
+== Session 164 — 2026-12-24 — SLD-HUB-4 : golden + déploiement hub
+
+* Golden SHA-256 index/RSS, sidecars hub déployés/exclus ; **EPIC
+  `SLD-HUB-PORTAL` TERMINÉ (4/4)**.
+
+== Session 163 — 2026-12-24 — SLD-HUB-3 : RSS + pages langue + print css
+
+* `DashboardHubFiles`, sidecars task, lien print.css.
+
+== Session 162 — 2026-12-24 — SLD-HUB-2 : variantes + tags/langue + tri
+
+* `HubDeckGrouper`, cartes data/filtres/tri + fix suffixes.
+
+== Session 161 — 2026-12-24 — SLD-HUB-1 : scan récursif + métadonnées riches
+
+* `SlideMetadata` enrichi, scanner récursif, vignettes, cartes riches.
+
 == Session 160 — 2026-12-24 — SLD-EXPORT-4 : DSL export typé + rapport déterministe
 
 * `ExportDsl` + `ExportConfigResolver` + rapport JSON déterministe ;

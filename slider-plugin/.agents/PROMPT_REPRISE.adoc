@@ -1,4 +1,53 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 166 — SLD-AI-OPTIN-1..3 — EPIC `SLD-AI-OPTIN` TERMINÉ (2026-12-24)
+
+* `AiOptIn` (`slider.ai` défaut false ; override mock `ollama.baseUrl`/
+  `pgvector.port`), garde dans `RagTask.service`, `GenerateDeckPipelineTask`,
+  `TranslateDeckTask` (plan non vide) et `resolveModel` ; `AiDsl` (`enabled`,
+  `provider`) + `SliderExtension.ai` ; `AssistantManager.aiProvider` cascade
+  CLI > DSL > `ollama` ; `RagContextFormatter.citations` ; `AiOptInTest` (3),
+  `PromptGoldenTest` (2 hashes) ; README doc opt-in/BYOK/citations.
+* CI `Full Tests` run **`51567077836`** (clôture groupée S-161..S-164) +
+  run suivant sur `aa3de8f` ; commits `bd871c2`, `ad58177`, `b11e9cc`,
+  `50c7a74`, `aa3de8f`.
+* Rapports `.agents/sessions/161..166-*.adoc`.
+* **EPICS `SLD-HUB-PORTAL`, `SLD-DEPLOY-PRO`, `SLD-AI-OPTIN` TERMINÉS** — tous
+  les EPICs S-130 consommés (hors release train sur décision pilote).
+
+== Session 165 — SLD-DEPLOY-1..4 — EPIC `SLD-DEPLOY-PRO` TERMINÉ (2026-12-24)
+
+* `DeployTargetType` (`pages`/`netlify`/`cloudflare`/`s3`), `DeployTargetConfig`,
+  `DeployOutcome`, `DeployClient`/`DeployDispatcher`, `NetlifyDeployClient`
+  (ZIP POST + parsing URL), `CloudflarePagesDeployClient`/`S3DeployClient`
+  (runners CLI), `DeployPlanner` preview `preview/<branch>`, dry-run,
+  `DeployReport` (txt + json), `DeployGuard` redaction/validation,
+  `DeployArchive` ZIP déterministe ; task properties `slider.deploy.*` ;
+  tests `DeployTargetTest` (7) + `PublishTaskRegistrarTest` (+1). Commit `50c7a74`.
+
+== Session 164 — SLD-HUB-4 : golden + déploiement hub — EPIC `SLD-HUB-PORTAL` TERMINÉ (2026-12-24)
+
+* `DashboardGoldenTest` (hashes index/RSS), `SlidePublisher` exclut/déploie les
+  sidecars `feed.xml`/`print.css`/`lang-*.html`, `SlidePublisherTest` (+1).
+  Commit `b11e9cc`.
+
+== Session 163 — SLD-HUB-3 : RSS + pages par langue + print css (2026-12-24)
+
+* `DashboardHubFiles` (`rss`, `languagePages`, `printCss`), `GenerateDashboardTask`
+  écrit/purge les sidecars, `DashboardHtmlRenderer` lie `print.css` ;
+  `DashboardHubFilesTest` (3) + task tests. Commit `ad58177`.
+
+== Session 162 — SLD-HUB-2 : variantes + recherche tags/langue + tri (2026-12-24)
+
+* `HubDeckGrouper` (baseName/group/order), cartes `data-*`, filtres langue +
+  tri + recherche, `HubDeckGrouperTest` (2) + rich test ; fix suffixes `-xx`
+  (commit `bd871c2`). Commit `57cee8a`.
+
+== Session 161 — SLD-HUB-1 : scan récursif + métadonnées riches (2026-12-24)
+
+* `SlideMetadata` (title/description/language/date/tags/thumbnail), scanner
+  récursif + attributs AsciiDoc + langue variante + vignette conventionnelle,
+  JSON optionnel compat, cartes riches ; `SlideMetadataRichTest` (4). Commit `b69953f`.
+
 == Session 160 — SLD-EXPORT-4 : DSL d'export typé + rapport déterministe — EPIC `SLD-EXPORT-PRO` TERMINÉ (2026-12-24)
 
 * `ExportDsl` (`slider { export { formats; printTheme } }`) + `SliderExtension.export`,

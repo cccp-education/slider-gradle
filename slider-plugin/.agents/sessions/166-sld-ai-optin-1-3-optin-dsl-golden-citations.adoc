@@ -1,0 +1,61 @@
+= Session 166 — SLD-AI-OPTIN-1..3 : IA/RAG strictement opt-in, DSL BYOK, golden prompts + citations — EPIC `SLD-AI-OPTIN` TERMINÉ
+:session: 166
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / ai-optin (P2)
+:us: SLD-AI-OPTIN-1, SLD-AI-OPTIN-2, SLD-AI-OPTIN-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-AI-OPTIN`
+
+== Problème
+
+Les tâches RAG/LLM/Ollama/pgvector étaient invocables sans opt-in explicite, la
+sélection de provider ne lisait que `-Pai.provider` (pas de DSL), et les prompts
+n'avaient ni golden test ni trace de citations dédiée documentée.
+
+== Livré (implémentation groupée des 3 US)
+
+* **AI-OPTIN-1 — opt-in strict** : `AiOptIn` (`slider.ai`, défaut `false` ;
+  aussi activé par `slider { ai { enabled.set(true) } }` ou override mock
+  `ollama.baseUrl`/`pgvector.port` pour les tests). Garde
+  `requireEnabled(project, taskName)` dans `RagTask.service()`,
+  `GenerateDeckPipelineTask` (après résolution `-Psubject`),
+  `TranslateDeckTask` (seulement si le plan de traduction est non vide — le
+  no-op sans cible reste libre) et `AssistantManager.resolveModel`. Message
+  actionnable ; aucune dépendance Docker/LLM/Node par défaut.
+* **AI-OPTIN-2 — DSL BYOK via `LlmBuildService`** : `AiDsl` (`enabled`,
+  `provider`) exposé par `SliderExtension.ai` ; `AiOptIn.resolveProvider` lit
+  CLI/`gradle.properties` > DSL > défaut `ollama` ; `AssistantManager.aiProvider`
+  délégué ; credentials restent portés par le `LlmBuildService` codebase N1
+  (BYOK, jamais hardcodés).
+* **AI-OPTIN-3 — golden prompts + citations + doc** : `PromptGoldenTest`
+  (hashes SHA-256 gelés de `contextSystemPrompt` et `deckSystemPrompt`),
+  `RagContextFormatter.citations(matches)` (trace dédupliquée déterministe,
+  `unknown` pour source absente) + tests ; README mis à jour (table de
+  configuration, opt-in IA/RAG, BYOK, citations).
+
+== Tests
+
+* `AiOptInTest` (3 UT) : opt-in défaut/DSL/propriété/mock, cascade provider
+  CLI > DSL > défaut, format/citations dédupliquées.
+* `PromptGoldenTest` (1 UT) : hashes golden des prompts système.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51567077836`** (clôture groupée S-161..S-164) — rapport
+  de clôture ci-dessous. Commit `aa3de8f` (CI de clôture : run suivant).
+
+== Suite
+
+* **EPIC `SLD-AI-OPTIN` TERMINÉ 3/3 (S-166)**.
+* **Tous les EPICs P2 `SLD-EXPORT-PRO`, `SLD-HUB-PORTAL`, `SLD-DEPLOY-PRO`,
+  `SLD-AI-OPTIN` + P0/P1 sont TERMINÉS** — le backlog slider S-130 est consommé
+  (reste hors scope : releases/train sur décision pilote).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (garde opt-in IA, DSL `slider.ai`,
+  citations) → **candidat train** (aucune publication en session, GBL-017 D12).

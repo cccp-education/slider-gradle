@@ -1,0 +1,51 @@
+= Session 161 — SLD-HUB-1 : scan récursif + métadonnées riches (hub)
+:session: 161
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / hub (P2)
+:us: SLD-HUB-1
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-HUB-PORTAL`
+
+== Problème
+
+Le hub scannait uniquement les `.adoc` directs de `slides/misc` et ne portait
+que `name` + `filename` : pas de récursivité, aucun titre/description/langue/
+tags/date/vignette.
+
+== Livré
+
+* `SlideMetadata` étendu (champs optionnels backward-compat) : `title`,
+  `description`, `language`, `date`, `tags: List<String>`, `thumbnail`.
+* `SlideMetadataScanner.scan` récursif (`walkTopDown`), nom = chemin relatif
+  sans `.adoc`, parse d'en-tête AsciiDoc (`= Titre`, `:description:`, `:lang:`/
+  `:language:`, `:tags:` séparés `,`/`;`, `:date:`, `:thumbnail:`), langue
+  dérivée du nom de variante (`DeckVariantLayout.languageOf`) si absente,
+  vignette conventionnelle `images/<base>.png|jpg|svg` ou `<base>-thumb.png`.
+* `DashboardJsonSerializer` : champs optionnels sérialisés seulement si non
+  vides (compat minimale `{"name","filename"}` préservée), échappement `\n`.
+* `DashboardHtmlRenderer` : cartes riches (vignette, titre, description, langue,
+  date, badges de tags, `data-search` incluant tags/description).
+
+== Tests
+
+* `SlideMetadataRichTest` (4 UT) : scan récursif + métadonnées, vignette
+  conventionnelle, JSON optionnel/échappé, cartes riches + recherche.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51566145290`** (clôture groupée S-161/S-162) — rapport
+  de clôture ci-dessous. Commit `b69953f`.
+
+== Suite
+
+* **S-162 — SLD-HUB-2** : regroupement variantes linguistiques, recherche
+  tags/langue, tri.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (schéma `slides.json` étendu) →
+  **candidat train** (aucune publication en session, GBL-017 D12).

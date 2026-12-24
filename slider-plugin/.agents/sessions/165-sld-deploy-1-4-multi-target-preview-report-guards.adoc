@@ -1,0 +1,67 @@
+= Session 165 — SLD-DEPLOY-1..4 : cibles multi-déploiement, previews, dry-run, rapport, gardes — EPIC `SLD-DEPLOY-PRO` TERMINÉ
+:session: 165
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / deploy (P2)
+:us: SLD-DEPLOY-1, SLD-DEPLOY-2, SLD-DEPLOY-3, SLD-DEPLOY-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-DEPLOY-PRO`
+
+== Problème
+
+Le déploiement se limitait à un force-push Git (Pages) : pas d'abstraction de
+cible (Netlify/Cloudflare/S3), pas de previews par branche, pas de dry-run ni de
+rapport de déploiement, et aucune garde de rédaction des secrets.
+
+== Livré (implémentation groupée des 4 US)
+
+* **DEPLOY-1 — abstraction multi-cibles** : `DeployTargetType` (`pages`,
+  `netlify`, `cloudflare`, `s3`), `DeployTargetConfig`, `DeployOutcome`,
+  `DeployClient`, `DeployDispatcher` ;
+  * `NetlifyDeployClient` — upload ZIP (archive déterministe `DeployArchive`)
+    `POST /sites/{id}/deploys` Bearer, parsing `ssl_url`/`url` (base URL
+    surchargeable pour stub loopback) ;
+  * `CloudflarePagesDeployClient` — `npx wrangler pages deploy <dir>
+    --project-name <id> --branch <branch>` (runner injectable) ;
+  * `S3DeployClient` — `aws s3 sync <dir> s3://<bucket>/<prefix> --delete`
+    (runner injectable) ; Pages conserve le pipeline Git existant.
+* **DEPLOY-2 — previews + dry-run + rapport** : `DeployPlanner.targetBranch`
+  (`preview/<branch>`), propriétés `slider.deploy.target`, `targetId`,
+  `baseUrl`, `preview`, `dryRun`, `tokenEnv`, `prefix` ; `DeployReport`
+  (`render()` texte + `toJson()`), écrit dans `build/slider/deploy-report.txt`
+  et `.json` ; dry-run n'exécute aucun réseau/push et écrit le plan.
+* **DEPLOY-3 — gardes/atomicité/rollback** : `DeployGuard.redact` (rédaction des
+  secrets dans tout message d'échec), `validateTargetId` (nom sûr, rejet
+  traversal), archives ZIP déterministes (timestamps 0), échec explicite avant
+  déploiement si token manquant (`NETLIFY_AUTH_TOKEN`/`CLOUDFLARE_API_TOKEN`/
+  `AWS_SECRET_ACCESS_KEY`, ou `tokenEnv`).
+* **DEPLOY-4 — tests stub loopback** : tests HTTP réels sur `HttpServer` local
+  (upload ZIP, header Authorization/Content-Type, 401 + token rédigé), runners
+  CLI factices (commande + env), dispatcher/dry-run/gardes/rapport.
+
+== Tests
+
+* `DeployTargetTest` (7 UT) : parse, gardes, planner, archive déterministe,
+  rapport JSON, dispatcher dry-run/routage, Netlify loopback 200/401 rédigé,
+  Cloudflare/S3 commandes + échec rédigé.
+* `PublishTaskRegistrarTest` (+1 UT) : dry-run netlify + preview écrit le
+  rapport de déploiement.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51567077836`** (clôture groupée S-161..S-164) — rapport
+  de clôture ci-dessous. Commit `50c7a74`.
+
+== Suite
+
+* **EPIC `SLD-DEPLOY-PRO` TERMINÉ 4/4 (S-165)**.
+* **Dernier EPIC P2 : `SLD-AI-OPTIN`** (S-166).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (nouvelles cibles + propriétés
+  `slider.deploy.*`, rapport JSON) → **candidat train** (aucune publication en
+  session, GBL-017 D12).

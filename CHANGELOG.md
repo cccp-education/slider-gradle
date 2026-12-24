@@ -44,6 +44,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   inlined as data URIs) and deterministic PNG ZIP (`zip`); typed export DSL
   `slider { export { formats; printTheme } }` and deterministic
   `export-report.json` alongside `export-report.txt`.
+- Rich recursive presentations hub: metadata (title/description/language/date/
+  tags/thumbnail), language-variant grouping, tag/language search and sort, RSS
+  feed, per-language pages and `print.css`; golden tests and hub deploy sidecars.
+- Multi-target deployment: `pages`/`netlify`/`cloudflare`/`s3`, preview branches
+  (`preview/<branch>`), dry-run, deterministic deploy report, secret redaction
+  and safe target-id guards.
+- AI/RAG strictly opt-in (`-Pslider.ai=true` or `slider { ai { enabled; provider } }`),
+  BYOK provider selection via `LlmBuildService`, deterministic RAG citation trace
+  and frozen golden prompt hashes.
 - Real Chromium coverage in CI: 3 Playwright browser suites + generated LTR/RTL
   fixtures (`ci/playwright-fixtures.sh`), behavioural speaker-view test (`S`),
   real PDF/PNG export assertions and WCAG contrast wired to the strict audit gate.

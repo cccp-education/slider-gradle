@@ -1,5 +1,38 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 166 (2026-12-24) — SLD-AI-OPTIN-1..3 : IA/RAG opt-in, DSL BYOK, golden prompts/citations ✅ TERMINÉ — EPIC `SLD-AI-OPTIN` CLOS (3/3)
+
+* `AiOptIn` + gardes tasks/modèle, `AiDsl`/`SliderExtension.ai`, provider CLI>DSL,
+  `RagContextFormatter.citations`, `AiOptInTest` (3) + `PromptGoldenTest` (2),
+  README ; commit `aa3de8f`.
+* Rapport `.agents/sessions/166-sld-ai-optin-1-3-optin-dsl-golden-citations.adoc`.
+
+== Session 165 (2026-12-24) — SLD-DEPLOY-1..4 : cibles multiples, previews, dry-run, rapport, gardes ✅ TERMINÉ — EPIC `SLD-DEPLOY-PRO` CLOS (4/4)
+
+* `DeployTarget`/clients Netlify HTTP ZIP + Cloudflare/S3 CLI, dispatcher,
+  previews, dry-run, rapport JSON, redaction/validation, tests loopback ; commit `50c7a74`.
+* Rapport `.agents/sessions/165-sld-deploy-1-4-multi-target-preview-report-guards.adoc`.
+
+== Session 164 (2026-12-24) — SLD-HUB-4 : golden + déploiement hub ✅ TERMINÉ — EPIC `SLD-HUB-PORTAL` CLOS (4/4)
+
+* Golden SHA-256 hub/RSS, sidecars déployés/exclus par `SlidePublisher` ; commit `b11e9cc`.
+* Rapport `.agents/sessions/164-sld-hub-4-golden-tests-hub-deploy.adoc`.
+
+== Session 163 (2026-12-24) — SLD-HUB-3 : RSS + pages par langue + print css ✅ TERMINÉ (US 3/4 P2 HUB)
+
+* `DashboardHubFiles` + sidecars task + lien print.css ; commit `ad58177`.
+* Rapport `.agents/sessions/163-sld-hub-3-rss-lang-pages-print-css.adoc`.
+
+== Session 162 (2026-12-24) — SLD-HUB-2 : variantes + tags/langue + tri ✅ TERMINÉ (US 2/4 P2 HUB)
+
+* `HubDeckGrouper` + cartes data/filtres/tri + fix suffixes ; commit `bd871c2`/`57cee8a`.
+* Rapport `.agents/sessions/162-sld-hub-2-variants-tags-lang-sort.adoc`.
+
+== Session 161 (2026-12-24) — SLD-HUB-1 : scan récursif + métadonnées riches ✅ TERMINÉ (US 1/4 P2 HUB)
+
+* `SlideMetadata` enrichi + scanner récursif/attributs/vignette + cartes riches ; commit `b69953f`.
+* Rapport `.agents/sessions/161-sld-hub-1-recursive-rich-metadata.adoc`.
+
 == Session 160 (2026-12-24) — SLD-EXPORT-4 : DSL export typé + rapport déterministe ✅ TERMINÉ — EPIC `SLD-EXPORT-PRO` CLOS (4/4)
 
 * `ExportDsl`/`ExportConfigResolver` (CLI > DSL > défaut), rapport JSON

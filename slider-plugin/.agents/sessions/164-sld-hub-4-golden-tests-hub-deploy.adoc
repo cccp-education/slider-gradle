@@ -1,0 +1,47 @@
+= Session 164 — SLD-HUB-4 : tests golden + déploiement du hub — EPIC `SLD-HUB-PORTAL` TERMINÉ
+:session: 164
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / hub (P2)
+:us: SLD-HUB-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-HUB-PORTAL`
+
+== Problème
+
+Aucun test golden ne gelait la sortie du hub ; `deploySlides` en mode standalone
+ne retirait que `index.html`/`slides.json` (les sidecars `feed.xml`,
+`print.css`, `lang-*.html` fuitaient) et le déploiement hub n'était pas couvert.
+
+== Livré
+
+* `DashboardGoldenTest` — hashes SHA-256 gelés du hub index et du flux RSS pour
+  un jeu de métadonnées fixe (déterminisme prouvé).
+* `SlidePublisher` : en mode `includeDashboard = false`, suppression aussi de
+  `feed.xml`, `print.css` et `lang-*.html` ; le mode hub déploie tous les
+  sidecars (copiés avec `slidesDir`).
+* `SlidePublisherTest` : test standalone étendu (sidecars absents) + test
+  déploiement hub (index, slides.json, feed, print, page langue présents).
+
+== Tests
+
+* `DashboardGoldenTest` (2 UT golden SHA-256 index + RSS).
+* `SlidePublisherTest` (+1 UT hub déployé, assertions standalone étendues).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51567077836`** (clôture groupée S-161..S-164) — rapport
+  de clôture ci-dessous. Commit `b11e9cc`.
+
+== Suite
+
+* **EPIC `SLD-HUB-PORTAL` TERMINÉ 4/4 (S-161..S-164)**.
+* **Prochain EPIC P2 : `SLD-DEPLOY-PRO`** (S-165).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (exclusion/déploiement des sidecars) →
+  **candidat train** (aucune publication en session, GBL-017 D12).
