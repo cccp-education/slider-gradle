@@ -31,7 +31,12 @@ val publishedSliderVersion =
     ws.versions.slider
         .plugin
         .get()
-version = publishedSliderVersion
+val releaseSliderVersion =
+    providers
+        .gradleProperty("slider.releaseVersion")
+        .orNull
+        ?.takeIf { it.isNotBlank() }
+version = releaseSliderVersion ?: publishedSliderVersion
 
 repositories {
     mavenCentral()
@@ -177,6 +182,7 @@ tasks.withType<Test>().configureEach {
     systemProperty("slider.build.version", version.toString())
     systemProperty("slider.publishedCatalog.version", publishedSliderVersion)
     systemProperty("slider.localCatalog.version", libs.versions.slider.get())
+    systemProperty("slider.release.version", releaseSliderVersion.orEmpty())
     // SLD-E2E-3 — the WCAG contrast report is consumed by the root consumer's
     // strict `auditDeckRender` gate (root `build/slider/contrast-report.json`).
     val contrastReportFile =

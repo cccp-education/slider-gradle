@@ -3,7 +3,7 @@
 All notable changes to `slider-gradle` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — product hardening (P0) & build contract (P1)
+## [0.0.28] — 2026-12-24 — harden + devloop + export + hub + deploy + ai-optin
 
 ### Added
 
