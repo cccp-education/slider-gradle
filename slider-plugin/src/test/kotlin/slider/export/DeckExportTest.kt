@@ -17,20 +17,21 @@ import java.io.File
 
 class DeckExportPlannerTest {
     @Test
-    fun `default formats are html pdf png`() {
-        assertThat(DeckExportFormat.parse("")).containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PNG)
+    fun `default formats are html pdf png pptx`() {
+        assertThat(DeckExportFormat.parse(""))
+            .containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PNG, DeckExportFormat.PPTX)
     }
 
     @Test
     fun `parse formats trims lowercases deduplicates`() {
-        assertThat(DeckExportFormat.parse(" HTML, pdf ,html "))
-            .containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF)
+        assertThat(DeckExportFormat.parse(" HTML, pdf ,html , pptx "))
+            .containsExactly(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PPTX)
     }
 
     @Test
     fun `parse rejects unknown format with actionable message`() {
-        val error = assertThrows<IllegalStateException> { DeckExportFormat.parse("html,pptx") }
-        assertThat(error).hasMessageContaining("pptx").hasMessageContaining("html, pdf, png")
+        val error = assertThrows<IllegalStateException> { DeckExportFormat.parse("html,keynote") }
+        assertThat(error).hasMessageContaining("keynote").hasMessageContaining("html, pdf, png, pptx")
     }
 
     @Test
@@ -96,7 +97,7 @@ class DeckExportRunnerTest {
                 htmlRoot = htmlRoot,
                 sourceRoot = sourceRoot,
                 outputDir = out,
-                formats = listOf(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PNG),
+                formats = listOf(DeckExportFormat.HTML, DeckExportFormat.PDF, DeckExportFormat.PNG, DeckExportFormat.PPTX),
             )
         val backend = RecordingBackend()
 
@@ -106,10 +107,15 @@ class DeckExportRunnerTest {
         assertThat(out.resolve("html/assets/theme.css")).exists()
         assertThat(out.resolve("pdf/deck.pdf")).exists()
         assertThat(out.resolve("png/deck/slide-001.png")).exists()
+        assertThat(out.resolve("pptx/deck.pptx")).exists()
         assertThat(backend.pdfs).containsExactly("deck.pdf")
         assertThat(backend.pngs).containsExactly("deck")
-        assertThat(report.exportedCount).isEqualTo(3)
-        assertThat(report.render()).contains("OK html").contains("OK pdf deck").contains("OK png deck")
+        assertThat(report.exportedCount).isEqualTo(4)
+        assertThat(report.render())
+            .contains("OK html")
+            .contains("OK pdf deck")
+            .contains("OK png deck")
+            .contains("OK pptx deck")
     }
 
     @Test

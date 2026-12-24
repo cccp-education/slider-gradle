@@ -74,7 +74,7 @@ object ExportDeckTaskRegistrar {
             htmlDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             outputDir.set(project.layout.buildDirectory.dir("slider/export"))
-            formats.set(project.providers.gradleProperty("deck.exportFormats").orElse("html,pdf,png"))
+            formats.set(project.providers.gradleProperty("deck.exportFormats").orElse("html,pdf,png,pptx"))
         }
     }
 }

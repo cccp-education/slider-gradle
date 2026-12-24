@@ -54,6 +54,16 @@ object DeckExportRunner {
                 backend.exportPng(deck.htmlFile, pngDir)
                 lines += "OK png ${deck.deckName}"
             }
+            if (plan.include(DeckExportFormat.PPTX)) {
+                val pptx = plan.pptxFile(deck)
+                val source = deck.sourceFile
+                if (source != null && source.isFile) {
+                    PptxExporter.export(source, pptx)
+                } else {
+                    PptxExporter.exportTitle(deck.deckName, pptx)
+                }
+                lines += "OK pptx ${deck.deckName}"
+            }
         }
         return DeckExportReport(lines)
     }

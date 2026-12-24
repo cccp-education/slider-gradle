@@ -11,10 +11,11 @@ enum class DeckExportFormat(
     HTML("html"),
     PDF("pdf"),
     PNG("png"),
+    PPTX("pptx"),
     ;
 
     companion object {
-        val DEFAULT: List<DeckExportFormat> = listOf(HTML, PDF, PNG)
+        val DEFAULT: List<DeckExportFormat> = listOf(HTML, PDF, PNG, PPTX)
 
         fun parse(raw: String): List<DeckExportFormat> {
             val tokens = raw.split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
@@ -22,7 +23,7 @@ enum class DeckExportFormat(
             val parsed =
                 tokens.map { token ->
                     entries.firstOrNull { it.id == token }
-                        ?: error("Unsupported deck export format '$token' (supported: html, pdf, png)")
+                        ?: error("Unsupported deck export format '$token' (supported: html, pdf, png, pptx)")
                 }
             return parsed.distinct()
         }
@@ -32,6 +33,7 @@ enum class DeckExportFormat(
 data class DeckExportTarget(
     val deckName: String,
     val htmlFile: File,
+    val sourceFile: File? = null,
 )
 
 data class DeckExportPlan(
@@ -47,6 +49,8 @@ data class DeckExportPlan(
     fun pdfFile(deck: DeckExportTarget): File = File(outputDir, "pdf/${deck.deckName}.pdf")
 
     fun pngDir(deck: DeckExportTarget): File = File(outputDir, "png/${deck.deckName}")
+
+    fun pptxFile(deck: DeckExportTarget): File = File(outputDir, "pptx/${deck.deckName}.pptx")
 }
 
 /**
@@ -68,7 +72,7 @@ object DeckExportPlanner {
                 .mapNotNull { html ->
                     val name = html.name.removeSuffix(".html")
                     val source = File(sourceRoot, "$name.adoc")
-                    if (source.isFile) DeckExportTarget(name, html) else null
+                    if (source.isFile) DeckExportTarget(name, html, source) else null
                 }
         return DeckExportPlan(
             htmlRoot = htmlRoot,
