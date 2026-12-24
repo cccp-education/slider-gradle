@@ -1,0 +1,63 @@
+= Session 154 — SLD-DEV-2 : `initDeck`/`newDeck` + galerie de starter kits
+:session: 154
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / devloop (P2)
+:us: SLD-DEV-2
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-DEVLOOP`
+
+== Problème
+
+Créer un nouveau deck exigeait de partir de zéro ou d'éditer `example-deck.adoc`
+scaffoldé ; aucune galerie de templates/starter kits ni assistant de création.
+
+== Livré
+
+* Domaine `slider.scaffold` :
+  * `DeckStarterKitCatalog` — 4 kits `basic`, `workshop`, `showcase`, `talk`
+    (`DeckStarterKit`, `StarterSlide`), `find` insensible à la casse, `ids()`,
+    `gallery()`, `render(kit, title, author, language)` produisant un deck
+    AsciiDoc conforme (titre, `:author:` optionnel, `:lang:`, attributs
+    Reveal.js, `[.slide]`, notes d'orateur).
+  * `DeckSlug.slugify` — nom de fichier sûr (`My Awesome Talk!` → `my-awesome-talk`).
+  * `NewDeckTask` — crée `slides/misc/<slug>-deck.adoc` depuis un kit ;
+    propriétés `-PdeckName`, `-PdeckTitle`, `-PdeckTemplate`, `-PdeckAuthor`,
+    `-PdeckLanguage`, `-PdeckForce` ; mode interactif via `System.console()`
+    (seam `prompt` testable) pour name/template/title/author ; refus
+    d'écrasement sans `-PdeckForce=true` ; erreur actionnable avec galerie si
+    template inconnu ou nom absent.
+  * `ListDeckTemplatesTask` — écrit `build/slider/deck-templates.txt` + log.
+  * `DeckAuthoringTaskRegistrar` — tâches `newDeck`, alias `initDeck`,
+    `listDeckTemplates` (groupe `setup`).
+* Câblage `SliderTasks` ; i18n base/en/fr
+  (`task.newDeck.description`, `task.initDeck.description`,
+  `task.listDeckTemplates.description`) ; catalogue i18n étendu.
+
+== Tests
+
+* `DeckStarterKitCatalogTest` (3 UT) : catalogue/galerie/find, rendu complet,
+  slugify.
+* `DeckAuthoringTaskTest` (4 UT) : création par propriétés + alias `initDeck`,
+  refus d'écrasement/force + template inconnu, mode interactif par seam prompt,
+  erreur sans nom + galerie `listDeckTemplates`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51555461614`** : **15/16 jobs verts** (unit, BDD ×7,
+  functional ×3, smoke, coverage, compat ubuntu/windows) ; `Compat ·
+  macos-latest` reste en file runner (infra). Commit `01a9041`.
+
+== Suite
+
+* **S-155 — SLD-DEV-3** : extension VS Code (preview intégrée, outline,
+  diagnostics).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (nouvelles tâches `newDeck`,
+  `initDeck`, `listDeckTemplates`) → **candidat train** (aucune publication en
+  session, GBL-017 D12).

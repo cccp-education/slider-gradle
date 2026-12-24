@@ -26,6 +26,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `sliderDev` local dev server: serves rendered decks over HTTP with injected
   SSE live reload, watches sources and re-renders only changed decks
   (incremental per-deck stamps, port `-Pslider.dev.port`, default 8080).
+- `newDeck`/`initDeck` deck wizard with 4 starter kits (basic, workshop,
+  showcase, talk) and `listDeckTemplates` gallery; interactive on a console or
+  driven by `-PdeckName`/`-PdeckTemplate`/`-PdeckTitle`/`-PdeckAuthor`/
+  `-PdeckLanguage`/`-PdeckForce`.
 - Real Chromium coverage in CI: 3 Playwright browser suites + generated LTR/RTL
   fixtures (`ci/playwright-fixtures.sh`), behavioural speaker-view test (`S`),
   real PDF/PNG export assertions and WCAG contrast wired to the strict audit gate.

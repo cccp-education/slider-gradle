@@ -1,5 +1,11 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 154_ : `DeckStarterKitCatalogTest` (3 UT), `DeckAuthoringTaskTest`
+(4 UT : propriétés + alias, refus/force/template inconnu, prompts interactifs
+par seam, erreur sans nom + galerie). CI `Full Tests` **`51555461614`**
+(15/16 verts, macOS en file infra, `Coverage gate` verte). EPIC `SLD-DEVLOOP`
+2/4.
+
 _Statut session 153_ : `DevLiveReloadTest` (2 UT), `DevPathResolverTest` (3 UT),
 `DevSourceWatcherTest` (2 UT), `SliderDevServerTest` (1 UT HTTP réel +
 `HttpClient` JDK), `SliderDevTaskTest` (3 UT avec seams renderer/serveur). CI

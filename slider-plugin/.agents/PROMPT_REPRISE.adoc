@@ -1,4 +1,22 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 154 — SLD-DEV-2 : `newDeck`/`initDeck` + galerie de starter kits (2026-12-24)
+
+* Domaine `slider.scaffold` : `DeckStarterKitCatalog` (4 kits : basic, workshop,
+  showcase, talk ; `find`/`ids`/`gallery`/`render`), `DeckSlug.slugify`,
+  `NewDeckTask` (`slides/misc/<slug>-deck.adoc`, propriétés `-PdeckName`/
+  `deckTitle`/`deckTemplate`/`deckAuthor`/`deckLanguage`/`deckForce`, mode
+  interactif console via seam `prompt`, refus d'écrasement), `ListDeckTemplatesTask`
+  (`build/slider/deck-templates.txt`), `DeckAuthoringTaskRegistrar` (`newDeck`,
+  alias `initDeck`, `listDeckTemplates`).
+* Tests : `DeckStarterKitCatalogTest` (3 UT), `DeckAuthoringTaskTest` (4 UT) ;
+  i18n EN/FR ; compiles + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  `51555461614` (15/16 verts, macOS en file infra) ; commit `01a9041`.
+* Rapport `.agents/sessions/154-sld-dev-2-new-deck-starter-kits.adoc`.
+* **Prochaine session : S-155 — SLD-DEV-3** (extension VS Code : preview
+  intégrée, outline, diagnostics — EPIC `SLD-DEVLOOP`).
+* Surface consommateur modifiée ? **oui** (3 tâches) → candidat train ; aucune
+  publication en session.
+
 == Session 153 — SLD-DEV-1 : `sliderDev` serveur local + rebuild ciblé + hot reload (2026-12-24)
 
 * Domaine `slider.dev` : `DevLiveReload` (SSE `/__slider_dev/events`, script

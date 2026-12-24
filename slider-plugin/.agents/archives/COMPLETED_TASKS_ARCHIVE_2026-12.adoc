@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 154 — 2026-12-24 — SLD-DEV-2 : newDeck/initDeck + starter kits
+
+* 4 kits (basic/workshop/showcase/talk) ; `newDeck`/`initDeck` (propriétés ou
+  prompts), `listDeckTemplates` ; 7 UT ; CI `51555461614` (15/16 verts).
+
 == Session 153 — 2026-12-24 — SLD-DEV-1 : `sliderDev` serveur local + hot reload
 
 * Domaine `slider.dev` (SSE, routes sûres, watcher, `HttpServer` JDK, task

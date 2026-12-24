@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 154 (2026-12-24) — SLD-DEV-2 : newDeck/initDeck + starter kits ✅ TERMINÉ (US 2/4 P2 DEVLOOP)
+
+* 4 starter kits (basic/workshop/showcase/talk) + création `newDeck`/`initDeck`
+  (propriétés ou prompts console) + galerie `listDeckTemplates` ; 7 UT ;
+  CI `51555461614` (15/16 verts, macOS en file infra).
+* Rapport `.agents/sessions/154-sld-dev-2-new-deck-starter-kits.adoc`.
+
 == Session 153 (2026-12-24) — SLD-DEV-1 : `sliderDev` serveur local + rebuild ciblé + hot reload ✅ TERMINÉ (US 1/4 P2 DEVLOOP)
 
 * Domaine `slider.dev` (SSE, routes sûres, watcher SHA-256, `HttpServer` JDK,
