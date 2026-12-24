@@ -183,6 +183,9 @@ tasks.withType<Test>().configureEach {
             .asFile
             .absolutePath
     systemProperty("slider.contrastReport", contrastReportFile)
+    if (name == "test") {
+        outputs.file(contrastReportFile)
+    }
     // Playwright visual tests load pre-generated HTML fixtures from the root
     // project's asciidoctorRevealJs output (real Gradle home, JRuby gem present).
     // This decouples visual validation from GradleRunner's isolated JRuby (S-023).
