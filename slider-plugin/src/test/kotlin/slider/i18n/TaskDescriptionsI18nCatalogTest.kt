@@ -57,6 +57,9 @@ class TaskDescriptionsI18nCatalogTest {
             "validateDeck",
             "sliderDev",
             "initSlides",
+            "newDeck",
+            "initDeck",
+            "listDeckTemplates",
         ).map { "task.$it.description" }
 
     @ParameterizedTest

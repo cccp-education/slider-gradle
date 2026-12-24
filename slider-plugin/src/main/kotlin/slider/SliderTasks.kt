@@ -22,6 +22,7 @@ object SliderTasks {
             slider.theme.ListThemesTaskRegistrar.register(this)
             slider.scaffold.ScaffoldVscodeTaskRegistrar.register(this)
             slider.scaffold.SliderScaffoldRegistrar.registerInitSlidesTask(this)
+            slider.scaffold.DeckAuthoringTaskRegistrar.register(this)
             if (reportTasksEnabled(this)) {
                 registerReportTestsTask()
                 registerReportFunctionalTestsTask()
