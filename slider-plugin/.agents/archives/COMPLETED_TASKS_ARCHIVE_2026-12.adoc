@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 148 — 2026-12-24 — SLD-E2E-3 : export réel PDF/PNG + contraste au gate
+
+* `ExportDeckPlaywrightTest` réel ; rapport de contraste consommé par l'audit
+  strict dans le job smoke.
+
 == Session 147 — 2026-12-23 — SLD-E2E-2 : test comportemental speaker view
 
 * `S` ouvre le popup speaker view avec les notes d'orateur (Chromium réel).

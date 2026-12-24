@@ -248,7 +248,7 @@ aucune publication dans le cadrage.
 | `SLD-HARDENING` | P0 | 9 | Bugs bloquants : deploy fail-loud, secrets env-only, DSL réel, endpoint-url, config fail-fast | ✅ TERMINÉ (S-131..S-135)
 | `SLD-BUILD-CONTRACT` | P1 | 13 | Architecture Gradle : lazy/typed/cacheable, incrémental, Node opt-in, version dérivée, hygiène | ✅ TERMINÉ (S-136..S-141)
 | `SLD-DOCS-CONTINUITY` | P1 | 8 | Vérité documentaire : README/docs-site/traductions/métadonnées/CHANGELOG | ✅ TERMINÉ (S-142..S-145)
-| `SLD-E2E-CI` | P1 | 10 | Preuves réelles en CI : Playwright, speaker view, export, matrice compat | 🟡 EN COURS (2/4 — S-146/S-147)
+| `SLD-E2E-CI` | P1 | 10 | Preuves réelles en CI : Playwright, speaker view, export, matrice compat | 🟡 EN COURS (3/4 — S-146..S-148)
 | `SLD-LINT-AUTHOR` | P1 | 6 | Lint d'auteur : `lintDeck`, a11y/contraste, rapport JSON | 🟡 À FAIRE
 | `SLD-DEVLOOP` | P2 | 13 | Killer DX : `sliderDev` hot reload, `initDeck`, extension VS Code | 🟡 À FAIRE
 | `SLD-EXPORT-PRO` | P2 | 10 | Export PPTX, notes/handout PDF, HTML single-file, ZIP PNG | 🟡 À FAIRE
@@ -301,7 +301,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 | SLD-DOCS-4 | Métadonnées plugin à jour (22 langues, tags `mistral-ai`, description) + CHANGELOG/release notes | 2 | ✅ TERMINÉ (S-145)
 |===
 
-== 🟡 EPIC SLD-E2E-CI — preuves réelles et compatibilité (P1) — issu de S-130 — 2/4 US (S-146/S-147)
+== 🟡 EPIC SLD-E2E-CI — preuves réelles et compatibilité (P1) — issu de S-130 — 3/4 US (S-146..S-148)
 
 [cols="1,4,1,1", options="header"]
 |===
@@ -309,7 +309,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 
 | SLD-E2E-1 | Playwright/Chromium réel en CI (fixtures générées, 3 suites navigateur actives hors `assumeTrue`) | 3 | ✅ TERMINÉ (S-146)
 | SLD-E2E-2 | Test comportemental speaker view (`touche S` → popup avec notes) + garde `runtime-assets` conservée | 2 | ✅ TERMINÉ (S-147)
-| SLD-E2E-3 | Export réel PDF/PNG en CI (pages/tailles) + contraste WCAG raccordé au gate | 3 | 🟡 À FAIRE
+| SLD-E2E-3 | Export réel PDF/PNG en CI (pages/tailles) + contraste WCAG raccordé au gate | 3 | ✅ TERMINÉ (S-148)
 | SLD-E2E-4 | Matrice compatibilité Gradle/JDK + Linux/macOS/Windows + déclaration `compatibility` | 2 | 🟡 À FAIRE
 |===
 

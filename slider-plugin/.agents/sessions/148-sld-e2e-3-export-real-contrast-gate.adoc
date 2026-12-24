@@ -1,0 +1,51 @@
+= Session 148 — SLD-E2E-3 : export réel PDF/PNG en CI + contraste WCAG raccordé au gate
+:session: 148
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: test / CI (P1)
+:us: SLD-E2E-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-13 du cadrage S-130)
+
+`exportDeck` n'était prouvé qu'avec un backend mocké (DeckExportTest) ; aucun
+export réel PDF/PNG n'était gardé en CI. Le rapport de contraste WCAG écrit par
+`ContentPlaywrightFunctionalTest` atterrissait dans `slider-plugin/build` alors
+que `auditDeckRender` lit `build/slider/contrast-report.json` à la racine : le
+gate strict passait sans jamais vérifier le contraste.
+
+== Livré
+
+* Nouveau `ExportDeckPlaywrightTest` (Chromium réel sur la fixture LTR) :
+  `DeckExportPlanner` + `DeckExportRunner` + `PlaywrightDeckExportBackend` →
+  * HTML copié ;
+  * PDF ≥ 20 Ko, en-tête `%PDF-`, **≥ 4 pages** (`/Type /Page`) ;
+  * PNG : **≥ 4** `slide-NNN.png`, chacun > 5 Ko, **1280×720** (ImageIO).
+* Contraste WCAG raccordé :
+  * `ContentPlaywrightFunctionalTest` écrit désormais le rapport au chemin
+    `slider.contrastReport` (système injecté par Gradle =
+    `../build/slider/contrast-report.json`, racine du dépôt) et ce fichier est
+    déclaré comme **sortie** du task `test` (sauvegarde/restauration cache).
+  * `AuditDeckRenderTask` : en mode `strict`, un rapport de contraste
+    **manquant ou vide** fait échouer l'audit (`Deck render audit failed: WCAG
+    contrast report missing or empty`).
+  * CI `Deliverable smoke` : cache Chromium + `ci/playwright-fixtures.sh` +
+    mesure contrast (`test --tests "slider.ContentPlaywrightFunctionalTest"
+    --rerun-tasks`) avant `smokeTest` puis `auditDeckRender
+    -Pdeck.renderAuditStrict=true` (le rapport existe et est consommé).
+
+== Preuves CI
+
+* Run intermédiaire `51512554008` rouge : garde `SliderCucumberShardCoverageTest`
+  prenait le `--tests` non quoté du job smoke pour un shard fonctionnel
+  (corrigé par `60f9284`, filtre quoté) ; `ExportDeckPlaywrightTest` **PASSED**.
+* Run `51513731841` : unit/coverage verts ; smoke rouge (test `FROM-CACHE` ne
+  restaurait pas le rapport) → corrigé par `51b676b` (`outputs.file` du rapport
+  sur `test` + `--rerun-tasks` dans le job smoke).
+* CI `Full Tests` run **`51514335904`** **VERTE 13/13** (dont `Deliverable smoke`
+  strict avec contraste WCAG).
+
+== Suite
+
+* **SLD-E2E-4** : matrice compatibilité Gradle/JDK + Linux/macOS/Windows +
+  déclaration `compatibility` du plugin.

@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 148 — SLD-E2E-3 : export réel PDF/PNG + contraste WCAG au gate (2026-12-24)
+
+* `ExportDeckPlaywrightTest` (Chromium réel) : PDF pages/taille/header, PNG
+  count/tailles/1280×720.
+* Contraste : `ContentPlaywrightFunctionalTest` écrit `../build/slider/contrast-report.json`
+  (`slider.contrastReport`, déclaré `outputs.file` du `test`), `AuditDeckRenderTask`
+  strict échoue si rapport absent/vide, job smoke mesure le contraste
+  (`--rerun-tasks`) avant `smokeTest` + audit strict.
+* Local = Build : compiles + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  **`51514335904`** verte (13/13) ; commits `4267377`, `60f9284`, `51b676b`.
+* Rapport `.agents/sessions/148-sld-e2e-3-export-real-contrast-gate.adoc`.
+* **Prochaine session : S-149 — SLD-E2E-4** (matrice compatibilité Gradle/JDK
+  + Linux/macOS/Windows + déclaration `compatibility` du plugin).
+
 == Session 147 — SLD-E2E-2 : test comportemental speaker view (2026-12-23)
 
 * `SpeakerViewPlaywrightTest` (Chromium réel) : navigation vers `Introduction`,

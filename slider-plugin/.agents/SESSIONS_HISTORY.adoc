@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 148 (2026-12-24) — SLD-E2E-3 : export réel PDF/PNG + contraste au gate ✅ TERMINÉ (US 3/4 P1 E2E)
+
+* Export Chromium réel vérifié (PDF pages/tailles, PNG 1280×720) ; rapport de
+  contraste raccordé au gate strict `auditDeckRender` dans le job smoke.
+* Rapport `.agents/sessions/148-sld-e2e-3-export-real-contrast-gate.adoc`.
+
 == Session 147 (2026-12-23) — SLD-E2E-2 : speaker view comportemental ✅ TERMINÉ (US 2/4 P1 E2E)
 
 * Test Chromium réel : `S` ouvre le popup speaker view avec la note d'orateur ;
