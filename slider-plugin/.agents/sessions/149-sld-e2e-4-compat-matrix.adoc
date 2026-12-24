@@ -1,0 +1,42 @@
+= Session 149 — SLD-E2E-4 : matrice compatibilité OS × JDK + déclaration `compatibility`
+:session: 149
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: test / CI (P1)
+:us: SLD-E2E-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-13 du cadrage S-130)
+
+Aucune preuve de compatibilité hors Linux ; la compatibilité Plugin Portal
+était héritée implicitement de la convention sans déclaration explicite dans le
+build slider.
+
+== Livré
+
+* `build.gradle.kts` : bloc explicite
+  `gradlePluginConventions { configurationCache = true; isolatedProjects = true }`
+  → les deux plugins déclarent leurs capacités de compatibilité (CC + IP) au
+  Plugin Portal.
+* CI `full-tests.yml` : nouveau job matrice `compat` —
+  **Linux / macOS / Windows × JDK 25** (`fail-fast: false`), compile +
+  `validatePlugins` sur le wrapper Gradle épinglé `9.9.4` (`bash ./gradlew`).
+  Le garde runtime Java 23+ reste couvert par `JavaVersionGuardTest` (le build
+  lui-même exige JDK 25 via les conventions/codebase).
+
+== Preuves CI
+
+* Run intermédiaire `51516910247` : `Compat ubuntu/windows · JDK 23` rouges
+  (`Dependency requires at least JVM runtime version 25` — les plugins de build
+  conventions/codebase exigent JDK 25) ; macOS annulé en cascade. Matrice
+  réalignée sur JDK 25 (le runtime Java 23+ reste testé unitairement).
+* CI `Full Tests` run **`51519158746`** **VERTE 15/15** :
+  `Compat · ubuntu-latest · JDK 25` ✅, `Compat · macos-latest · JDK 25` ✅,
+  `Compat · windows-latest · JDK 25` ✅ + unit/BDD/functional/smoke/coverage.
+
+== EPIC `SLD-E2E-CI` — TERMINÉ 4/4 US
+
+* S-146 Playwright/Chromium réel en CI · S-147 speaker view comportemental ·
+  S-148 export PDF/PNG réel + contraste WCAG au gate · S-149 matrice OS × JDK
+  + déclaration `compatibility`.
+* Prochaine vague P1 : `SLD-LINT-AUTHOR`.

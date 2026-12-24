@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 149 (2026-12-24) — SLD-E2E-4 : compat matrix + compatibility ✅ TERMINÉ — EPIC `SLD-E2E-CI` CLOS (4/4)
+
+* `gradlePluginConventions` CC+IP explicite ; matrice CI Linux/macOS/Windows ×
+  JDK 25 ; CI `51519158746` verte 15/15.
+* Rapport `.agents/sessions/149-sld-e2e-4-compat-matrix.adoc`.
+
 == Session 148 (2026-12-24) — SLD-E2E-3 : export réel PDF/PNG + contraste au gate ✅ TERMINÉ (US 3/4 P1 E2E)
 
 * Export Chromium réel vérifié (PDF pages/tailles, PNG 1280×720) ; rapport de

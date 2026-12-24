@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 149 — 2026-12-24 — SLD-E2E-4 : matrice OS × JDK + compatibility
+
+* Déclaration compatibility CC+IP ; matrice Linux/macOS/Windows × JDK 25 ;
+  **EPIC `SLD-E2E-CI` TERMINÉ (4/4 US)**.
+
 == Session 148 — 2026-12-24 — SLD-E2E-3 : export réel PDF/PNG + contraste au gate
 
 * `ExportDeckPlaywrightTest` réel ; rapport de contraste consommé par l'audit
