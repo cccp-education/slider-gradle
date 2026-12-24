@@ -276,7 +276,7 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 |===
 
 _Preuve S-169_ : Local = Build vert, `publishToMavenLocal`, Chromium réel,
-Netlify 401 rédigé, export racine 487, Asciidoctor 0 warning, zéro secret ; CI `Full Tests` `51593345496` 15/16 verts (compat macOS en file infra).
+Netlify 401 rédigé, export racine 487, Asciidoctor 0 warning, zéro secret ; CI `Full Tests` `51593345496` 16/16 verts.
 Reste : credentials Netlify/Cloudflare/S3 + migration du `slides-context.yml`
 local racine ; candidat train `0.0.29`.
 
