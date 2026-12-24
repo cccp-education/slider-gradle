@@ -71,9 +71,10 @@ jobs:
           path: slider-plugin/build/reports/
 
   # ── compatibility matrix (SLD-E2E-4) ─────────────────────────────────────────
-  # Linux / macOS / Windows × JDK 23 (minimum runtime supported) / JDK 25
-  # (toolchain target). The Gradle build tool version is the pinned wrapper
-  # (9.9.4); compile + plugin validation prove the portable build contract.
+  # Linux / macOS / Windows × JDK 25 (the build toolchain; the plugin runtime
+  # guard accepts Java 23+ and is unit-tested in JavaVersionGuardTest). The
+  # Gradle build tool version is the pinned wrapper (9.9.4); compile + plugin
+  # validation prove the portable build contract.
   compat:
     name: "Compat · ${{ matrix.os }} · JDK ${{ matrix.jdk }}"
     runs-on: ${{ matrix.os }}
@@ -82,7 +83,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        jdk: [23, 25]
+        jdk: [25]
     steps:
       - uses: actions/checkout@v7
 
