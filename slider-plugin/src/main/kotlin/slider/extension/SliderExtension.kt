@@ -58,4 +58,7 @@ open class SliderExtension
 
         /** Typed export configuration (formats + print theme). */
         val export: ExportDsl = objects.newInstance(ExportDsl::class.java)
+
+        /** AI/RAG opt-in configuration (disabled by default). */
+        val ai: AiDsl = objects.newInstance(AiDsl::class.java)
     }

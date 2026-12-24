@@ -66,6 +66,27 @@ abstract class TranslateDeckTask : DefaultTask() {
         val lang = SliderMessages.resolveLanguage(project)
 
         val source = TranslateDeckInputs.resolve(deckContextPath, deckAdocPath, targetLanguagesRaw, lang)
+        val plan = DeckTranslationPlan.from(TranslationRequest(source.sourceDeck, source.targetLanguages))
+        if (plan.tasks.isEmpty()) {
+            val noOpAdapter =
+                object : LanguageModelAdapter {
+                    override fun translate(
+                        deckContext: slider.DeckContext,
+                        adocContent: String,
+                        sourceLanguage: String,
+                        targetLanguage: String,
+                    ): String? = null
+                }
+            TranslateDeckRunner.run(
+                source = source,
+                adapter = noOpAdapter,
+                lang = lang,
+                log = logger::lifecycle,
+                logError = logger::error,
+            )
+            return
+        }
+        slider.ai.AiOptIn.requireEnabled(project, TASK_TRANSLATE_DECK)
         val provider = project.aiProvider
         val model = project.resolveModel(provider, llmService)
         val adapter = OllamaLanguageModelAdapter(model)

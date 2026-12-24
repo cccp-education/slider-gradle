@@ -71,6 +71,7 @@ abstract class GenerateDeckPipelineTask : DefaultTask() {
                 gitName = gitName,
                 gitEmail = gitEmail,
             )
+        slider.ai.AiOptIn.requireEnabled(project, "generateDeckPipeline")
         val provider = project.aiProvider
 
         println("🎨 [pipeline] generateDeckPipeline — provider: $provider — subject: \"${inputs.subject}\" — lang: ${inputs.language}")

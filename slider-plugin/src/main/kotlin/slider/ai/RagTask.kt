@@ -43,5 +43,8 @@ abstract class RagTask : DefaultTask() {
      * Starts the container on first call (idempotent), then returns the live
      * [PgVectorService] instance. Safe to call multiple times in a task action.
      */
-    protected fun service(): PgVectorService = pgVectorService.get().also { it.start() }
+    protected fun service(): PgVectorService {
+        AiOptIn.requireEnabled(project, name)
+        return pgVectorService.get().also { it.start() }
+    }
 }

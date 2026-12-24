@@ -133,6 +133,11 @@ with `slider { dashboard = true }`, `-Pslider.dashboard=true` or
 | `deployUsername` | `slider.deploy.username` (legacy `deck.deployUsername`) | YAML `pushSlides.repo.credentials.username` |
 | `endpointUrl` | `slider.endpointUrl` | empty (neutral; no brand URL) |
 | report tasks | `slider.reportTasks` | `false` (Firefox tasks are opt-in) |
+| `export { formats; printTheme }` | `deck.exportFormats`, `deck.printTheme` | `html,pdf,png,pptx,handout,single,zip`; `print` |
+| `ai { enabled; provider }` | `slider.ai`, `ai.provider` | `false` (AI/RAG strictly opt-in); `ollama` |
+| lint in `check` | `slider.lintCheck` | `false` (opt-in, advisory by default) |
+| deploy target | `slider.deploy.target`, `slider.deploy.targetId`, `slider.deploy.preview`, `slider.deploy.dryRun` | `pages` |
+| dev server | `slider.dev.port`, `slider.dev.host` | `8080`, `127.0.0.1` |
 
 ## Secrets and deployment
 
@@ -248,8 +253,13 @@ GITHUB_TOKEN=... ./gradlew deploySlides
 | `mistral` | `mistral-small-latest` | `slides-context.yml` → `ai.mistral[0]` |
 | `huggingface` | `Llama-3.1-8B-Instruct:sambanova` | `slides-context.yml` → `ai.huggingface[0]` |
 
-Unknown or missing values fall back to `ollama`. Providers resolve through the
-`codebase-gradle` `LlmBuildService` (BYOK).
+AI/RAG/Ollama/pgvector are **strictly opt-in** (no Docker/llm/model work by
+default): enable with `-Pslider.ai=true` or the typed DSL
+`slider { ai { enabled.set(true); provider.set("gemini") } }`. Unknown or
+missing values fall back to `ollama`. Providers resolve through the
+`codebase-gradle` `LlmBuildService` (BYOK, credentials from environment/pool —
+never hardcoded). RAG matches carry deterministic citation markers
+(`### source: <source>`, deduplicated trace via `RagContextFormatter.citations`).
 
 ## File naming convention
 

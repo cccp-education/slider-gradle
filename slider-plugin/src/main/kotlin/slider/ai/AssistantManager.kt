@@ -9,7 +9,6 @@ import org.gradle.api.Project
 import org.gradle.api.provider.Provider
 import org.gradle.api.services.BuildServiceSpec
 import slider.DeckContext
-import slider.ai.AssistantManager.PROP_AI_PROVIDER
 import slider.ai.AssistantManager.PROVIDER_OLLAMA
 import slider.i18n.SliderMessages
 
@@ -43,9 +42,9 @@ object AssistantManager {
     const val PROVIDER_MISTRAL = "mistral"
     const val PROVIDER_HUGGINGFACE = "huggingface"
 
-    /** Reads `-Pai.provider`, defaulting to `"ollama"` when absent or blank. */
+    /** Reads `-Pai.provider` > DSL `slider { ai { provider } }`, defaulting to `"ollama"`. */
     val Project.aiProvider: String
-        get() = AiProviderName.normalize(findProperty(PROP_AI_PROVIDER) as? String)
+        get() = AiOptIn.resolveProvider(this)
 
     // =========================================================================
     // Local model catalog (legacy — used by deprecated TranslatorManager)
@@ -105,6 +104,7 @@ object AssistantManager {
         provider: String,
         serviceProvider: Provider<LlmBuildService>,
     ): ChatModel {
+        AiOptIn.requireEnabled(this, "resolveModel")
         val mockOllamaUrl = findProperty("ollama.baseUrl") as? String
         if (provider == PROVIDER_OLLAMA && mockOllamaUrl != null) {
             return createOllamaChatModel(findProperty("ollama.modelName") as? String ?: "smollm:135m")

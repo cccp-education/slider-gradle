@@ -11,4 +11,13 @@ object RagContextFormatter {
         matches.joinToString(separator = SEPARATOR) { (source, text) ->
             "### source: ${source ?: "unknown"}\n$text"
         }
+
+    /**
+     * Deterministic citation trace of the retrieved sources: distinct non-blank
+     * sources in match order, or `unknown` for anonymous matches.
+     */
+    fun citations(matches: List<Pair<String?, String>>): List<String> =
+        matches
+            .map { (source, _) -> source?.takeIf { it.isNotBlank() } ?: "unknown" }
+            .distinct()
 }
