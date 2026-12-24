@@ -11,11 +11,11 @@ data class HubLanguageGroup(
  * language then name.
  */
 object HubDeckGrouper {
-    private val LANGUAGE_SUFFIX = Regex("(?:_[a-z]{2})+$")
-    private val DECK_SUFFIX = Regex("-deck$")
+    private val LANGUAGE_SUFFIX = Regex("(?:[-_][a-z]{2})+$")
 
     fun baseName(slide: SlideMetadata): String {
-        val withoutDeck = DECK_SUFFIX.replace(slide.name, "")
+        if (!slide.name.endsWith("-deck")) return slide.name
+        val withoutDeck = slide.name.removeSuffix("-deck")
         val withoutLanguage = LANGUAGE_SUFFIX.replace(withoutDeck, "")
         return withoutLanguage.ifBlank { slide.name }
     }
