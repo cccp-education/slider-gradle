@@ -1,5 +1,6 @@
 package slider.revealjs
 
+import slider.translation.variant.DeckVariantLayout
 import java.io.File
 
 /**
@@ -206,7 +207,10 @@ object SlideMetadataScanner {
             filename = "$name.html",
             title = title,
             description = attributes["description"].orEmpty(),
-            language = attributes["lang"] ?: attributes["language"].orEmpty(),
+            language =
+                attributes["lang"]
+                    ?: attributes["language"]
+                    ?: DeckVariantLayout.languageOf("$name.html").orEmpty(),
             date = attributes["date"].orEmpty(),
             tags = tags,
             thumbnail = thumbnail,

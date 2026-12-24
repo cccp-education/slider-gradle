@@ -15,8 +15,18 @@ object DashboardHtmlRenderer {
         slides: List<SlideMetadata>,
         title: String = "Presentations",
     ): String {
-        val sorted = slides.sortedBy { it.name }
+        val sorted = HubDeckGrouper.order(slides)
         val safeTitle = escapeHtml(title)
+        val languages =
+            sorted
+                .map { it.language }
+                .filter { it.isNotBlank() }
+                .distinct()
+                .sorted()
+        val languageOptions =
+            languages.joinToString("\n") { language ->
+                """        <option value="${escapeAttr(language)}">${escapeHtml(language)}</option>"""
+            }
         val cards =
             if (sorted.isEmpty()) {
                 """<p class="empty">No presentation found. Add <code>.adoc</code> files under <code>slides/misc/</code> to get started.</p>"""
@@ -75,6 +85,18 @@ object DashboardHtmlRenderer {
             appendLine("""        <option value="dark">Dark</option>""")
             appendLine("""        <option value="high-contrast">High contrast</option>""")
             appendLine("""      </select>""")
+            appendLine("""      <label class="theme-label" for="lang-filter">Language</label>""")
+            appendLine("""      <select id="lang-filter" aria-label="Filter by language">""")
+            appendLine("""        <option value="">All</option>""")
+            appendLine(languageOptions)
+            appendLine("""      </select>""")
+            appendLine("""      <label class="theme-label" for="sort-select">Sort</label>""")
+            appendLine("""      <select id="sort-select" aria-label="Sort presentations">""")
+            appendLine("""        <option value="name">Name</option>""")
+            appendLine("""        <option value="title">Title</option>""")
+            appendLine("""        <option value="date">Date</option>""")
+            appendLine("""        <option value="language">Language</option>""")
+            appendLine("""      </select>""")
             appendLine("""    </div>""")
             appendLine("  </header>")
             appendLine("  <main id=\"grid\">")
@@ -116,14 +138,32 @@ object DashboardHtmlRenderer {
                 });
 
                 const input = document.getElementById('filter');
-                const cards = Array.from(document.querySelectorAll('.card'));
-                input.addEventListener('input', () => {
+                const langFilter = document.getElementById('lang-filter');
+                const sortSelect = document.getElementById('sort-select');
+                const grid = document.getElementById('grid');
+                function applyFilters() {
                   const query = input.value.trim().toLowerCase();
-                  cards.forEach((card) => {
-                    const match = (card.dataset.search || card.dataset.name).includes(query);
-                    card.classList.toggle('hidden', !match);
+                  const language = langFilter ? langFilter.value : '';
+                  Array.from(document.querySelectorAll('.card')).forEach((card) => {
+                    const matchQuery = (card.dataset.search || card.dataset.name).includes(query);
+                    const matchLanguage = !language || card.dataset.language === language;
+                    card.classList.toggle('hidden', !(matchQuery && matchLanguage));
                   });
-                });
+                }
+                function applySort() {
+                  const key = sortSelect ? sortSelect.value : 'name';
+                  const cards = Array.from(grid.querySelectorAll('.card'));
+                  cards.sort((a, b) => {
+                    if (key === 'date') return (b.dataset.date || '').localeCompare(a.dataset.date || '') || a.dataset.name.localeCompare(b.dataset.name);
+                    if (key === 'language') return (a.dataset.language || '').localeCompare(b.dataset.language || '') || a.dataset.name.localeCompare(b.dataset.name);
+                    if (key === 'title') return (a.dataset.title || a.dataset.name).localeCompare(b.dataset.title || b.dataset.name);
+                    return a.dataset.name.localeCompare(b.dataset.name);
+                  });
+                  cards.forEach((card) => grid.appendChild(card));
+                }
+                input.addEventListener('input', applyFilters);
+                langFilter?.addEventListener('change', applyFilters);
+                sortSelect?.addEventListener('change', applySort);
                 """.trimIndent().prependIndent("    "),
             )
             appendLine("  </script>")
@@ -160,8 +200,14 @@ object DashboardHtmlRenderer {
             } else {
                 ""
             }
+        val base = escapeAttr(HubDeckGrouper.baseName(slide))
+        val sortTitle = escapeAttr(slide.title.ifBlank { slide.name }.lowercase())
         return buildString {
-            appendLine("""      <a class="card" href="$href" data-name="${escapeAttr(slide.name.lowercase())}" data-search="$search">""")
+            appendLine(
+                """      <a class="card" href="$href" data-name="${escapeAttr(slide.name.lowercase())}" """ +
+                    """data-base="$base" data-language="${escapeAttr(slide.language)}" """ +
+                    """data-title="$sortTitle" data-date="${escapeAttr(slide.date)}" data-search="$search">""",
+            )
             if (thumbnail.isNotEmpty()) appendLine(thumbnail)
             appendLine("        <span class=\"card-title\">$title</span>")
             if (description.isNotBlank()) appendLine(description)

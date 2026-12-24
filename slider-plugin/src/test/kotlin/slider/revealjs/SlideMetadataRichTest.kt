@@ -110,5 +110,35 @@ class SlideMetadataRichTest {
             .contains("gradle")
             .contains("slides")
             .contains("data-search=\"demo demo &lt;deck&gt; summary &amp; more gradle slides\"")
+            .contains("data-language=\"fr\"")
+            .contains("data-base=\"demo\"")
+            .contains("id=\"lang-filter\"")
+            .contains("<option value=\"fr\">fr</option>")
+            .contains("id=\"sort-select\"")
+            .contains("value=\"title\"")
+            .contains("value=\"date\"")
+            .contains("value=\"language\"")
+            .contains("applyFilters")
+            .contains("applySort")
+    }
+
+    @Test
+    fun `scanner derives language from variant filename when no attribute exists`(
+        @TempDir dir: File,
+    ) {
+        dir.resolve("talk_en-deck.adoc").writeText("= Talk\n")
+        dir.resolve("talk_fr-deck.adoc").writeText("= Talk FR\n")
+
+        val metas = SlideMetadataScanner.scan(dir)
+        assertThat(metas.associate { it.name to it.language })
+            .containsEntry("talk_en-deck", "en")
+            .containsEntry("talk_fr-deck", "fr")
+        val variants =
+            HubDeckGrouper
+                .group(metas)
+                .single()
+                .variants
+                .map { it.name }
+        assertThat(variants).containsExactly("talk_en-deck", "talk_fr-deck")
     }
 }
