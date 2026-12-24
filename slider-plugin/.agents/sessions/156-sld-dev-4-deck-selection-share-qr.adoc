@@ -1,0 +1,60 @@
+= Session 156 — SLD-DEV-4 : sélection du deck, page dev, partage live/QR — EPIC `SLD-DEVLOOP` TERMINÉ
+:session: 156
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / devloop (P2)
+:us: SLD-DEV-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-DEVLOOP`
+
+== Problème
+
+Le serveur `sliderDev` ne servait que `index.html` ou le premier HTML rendu, sans
+page d'accueil multi-decks, sans sélection explicite ni lien/QR de partage live.
+
+== Livré
+
+* `DevShareLink` — URL live `http://host:port/?deck=<encodé>` + QR SVG
+  déterministe (ZXing core `com.google.zxing:core:3.5.3`, `QRCodeWriter` →
+  `<rect>` SVG, zéro dépendance javase).
+* `DevIndexPage` — page d'accueil dev générée (liste triée des decks, deck
+  sélectionné en gras, lien live, QR `/__slider_dev/qr.svg`, échappement HTML).
+* `DevPathResolver` — `listDecks(root)` et `resolveDeck(root, deck)` (validation
+  du nom, rejet traversal/absent).
+* `SliderDevServer` — hôte configurable (bind + URL), `/` sert la page dev (ou un
+  deck via `?deck=`), `/__slider_dev/qr.svg` sert le QR SVG, `/` 404 si deck
+  sélectionné introuvable ; script live-reload injecté sur la page dev.
+* `SliderDevTask` — propriété `host` (`-Pslider.dev.host`, défaut `127.0.0.1`),
+  `serverFactory` étendu `(root, port, host)` ; le multi-deck watch reste assuré
+  par `DevSourceWatcher` sur toutes les sources.
+* Catalogue local : `zxing = "3.5.3"`, `zxing-core` ; `build.gradle.kts`
+  `implementation(libs.zxing.core)` ; i18n `sliderDev` mis à jour.
+
+== Tests
+
+* `DevShareLinkTest` (2 UT) : URL avec/sans deck + encodage, QR SVG déterministe.
+* `DevIndexPageTest` (2 UT) : liste + sélection active + lien/QR, échappement
+  et galerie vide.
+* `DevPathResolverTest` (+1 UT) : `listDecks`/`resolveDeck` + traversal/absent.
+* `SliderDevServerTest` (étendu, serveur HTTP réel) : page dev, sélection
+  `/?deck=deck`, QR SVG `image/svg+xml`, deck sélectionné absent → 404.
+* `SliderDevTaskTest` : seam `(root, port, host)` aligné.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51559306406`** **VERTE 16/16** (unit, BDD ×7,
+  functional ×3, smoke, coverage, compat ubuntu/macOS/windows). Commit `6857a08`.
+
+== Suite
+
+* **EPIC `SLD-DEVLOOP` TERMINÉ 4/4 (S-153..S-156)**.
+* **Prochaine US : S-157 — SLD-EXPORT-1** (EPIC P2 `SLD-EXPORT-PRO` : export
+  PPTX).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (serveur dev + dépendance ZXing) →
+  **candidat train** (aucune publication en session, GBL-017 D12).

@@ -1,5 +1,10 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 156_ : `DevShareLinkTest` (2 UT), `DevIndexPageTest` (2 UT),
+`DevPathResolverTest` (+1 UT), `SliderDevServerTest` étendu (page dev, sélection
+`?deck=`, QR SVG, 404), `SliderDevTaskTest` seam hôte. CI `Full Tests`
+**`51559306406`** **verte 16/16**. **EPIC `SLD-DEVLOOP` TERMINÉ 4/4.**
+
 _Statut session 155_ : `VscodeWorkspaceFilesTest` (+1 UT + assertion étendue :
 5 fichiers, tâches dev/lint/new deck, contrat extension), `ProductMaturityTaskTest`
 (assertions extension). CI `Full Tests` **`51557263780`** **verte 16/16**

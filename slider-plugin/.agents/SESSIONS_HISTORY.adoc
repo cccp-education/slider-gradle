@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 156 (2026-12-24) — SLD-DEV-4 : sélection deck + partage live/QR ✅ TERMINÉ — EPIC `SLD-DEVLOOP` CLOS (4/4)
+
+* `DevShareLink`/`DevIndexPage`/`DevPathResolver`/`SliderDevServer` (page dev,
+  `?deck=`, QR SVG ZXing) + hôte configurable ; tests 6 UT ; CI `51559306406`
+  **verte 16/16**.
+* Rapport `.agents/sessions/156-sld-dev-4-deck-selection-share-qr.adoc`.
+
 == Session 155 (2026-12-24) — SLD-DEV-3 : extension VS Code ✅ TERMINÉ (US 3/4 P2 DEVLOOP)
 
 * Extension locale `slider-extension` : preview intégrée (sliderDev), outline

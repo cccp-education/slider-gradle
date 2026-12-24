@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 156 — 2026-12-24 — SLD-DEV-4 : sélection deck + partage live/QR
+
+* Page dev multi-decks, sélection `?deck=`, partage live + QR SVG (ZXing),
+  hôte configurable ; **EPIC `SLD-DEVLOOP` TERMINÉ (4/4)** ; CI `51559306406`
+  **verte 16/16**.
+
 == Session 155 — 2026-12-24 — SLD-DEV-3 : extension VS Code
 
 * Extension locale `slider-extension` (preview WebviewPanel, outline, diagnostics

@@ -1,4 +1,22 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 156 — SLD-DEV-4 : sélection deck, page dev, partage live/QR — EPIC `SLD-DEVLOOP` TERMINÉ (2026-12-24)
+
+* `DevShareLink` (URL live + QR SVG via ZXing core 3.5.3), `DevIndexPage`
+  (galerie multi-decks, sélection, lien/QR), `DevPathResolver.listDecks`/
+  `resolveDeck`, `SliderDevServer` (`/` page dev ou `?deck=`, `/__slider_dev/qr.svg`,
+  hôte configurable), `SliderDevTask.host` (`-Pslider.dev.host`, défaut
+  127.0.0.1), dépendance `zxing-core` ; i18n.
+* Tests : `DevShareLinkTest` (2), `DevIndexPageTest` (2), `DevPathResolverTest`
+  (+1), `SliderDevServerTest` étendu (HTTP réel), `SliderDevTaskTest` seam ;
+  compiles + ktlint + validatePlugins VERTS ; CI `Full Tests` **`51559306406`
+  VERTE 16/16** ; commit `6857a08`.
+* Rapport `.agents/sessions/156-sld-dev-4-deck-selection-share-qr.adoc`.
+* **EPIC `SLD-DEVLOOP` TERMINÉ 4/4 (S-153..S-156)**.
+* **Prochaine session : S-157 — SLD-EXPORT-1** (export PPTX — EPIC P2
+  `SLD-EXPORT-PRO`).
+* Surface consommateur modifiée ? **oui** → candidat train ; aucune publication
+  en session.
+
 == Session 155 — SLD-DEV-3 : extension VS Code — preview, outline, diagnostics (2026-12-24)
 
 * `VscodeExtensionFiles` : extension locale `slider-extension/` (`package.json`
