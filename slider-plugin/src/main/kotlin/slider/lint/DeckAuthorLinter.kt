@@ -32,6 +32,30 @@ data class DeckLintReport(
         if (findings.isEmpty()) return "$header\n"
         return (listOf(header) + findings.map { it.render() }).joinToString("\n", postfix = "\n")
     }
+
+    fun toJson(): String {
+        val entries =
+            findings.joinToString(",") { finding ->
+                val line = finding.line?.toString() ?: "null"
+                "{\"code\":\"${finding.code.name}\",\"deck\":\"${escapeJson(finding.deck)}\"," +
+                    "\"line\":$line,\"message\":\"${escapeJson(finding.message)}\"}"
+            }
+        return "{\"findingCount\":${findings.size},\"findings\":[$entries]}"
+    }
+
+    private fun escapeJson(value: String): String =
+        buildString {
+            value.forEach { char ->
+                when (char) {
+                    '\\' -> append("\\\\")
+                    '"' -> append("\\\"")
+                    '\n' -> append("\\n")
+                    '\r' -> append("\\r")
+                    '\t' -> append("\\t")
+                    else -> append(char)
+                }
+            }
+        }
 }
 
 /**

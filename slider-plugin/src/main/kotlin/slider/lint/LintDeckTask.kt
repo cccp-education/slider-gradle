@@ -17,6 +17,7 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.kotlin.dsl.register
 import org.gradle.work.DisableCachingByDefault
+import slider.config.PluginConfigurationResolver
 import slider.i18n.SliderMessages
 import slider.revealjs.RevealJsTaskRegistrar
 
@@ -26,7 +27,7 @@ import slider.revealjs.RevealJsTaskRegistrar
  * accessibility (image alt text), content budget ([slider.revealjs.DeckContentBudget])
  * and — when available — rendered-HTML audit ([slider.revealjs.DeckRenderAudit])
  * and WCAG contrast ([slider.revealjs.ContrastReport]) findings, written to
- * `build/slider/deck-lint.txt`.
+ * `build/slider/deck-lint.txt` and `build/slider/deck-lint.json`.
  */
 @DisableCachingByDefault(because = "Lint resolves include graphs and Asciidoctor diagnostics not fully captured as declared inputs.")
 abstract class LintDeckTask : DefaultTask() {
@@ -39,6 +40,9 @@ abstract class LintDeckTask : DefaultTask() {
 
     @get:OutputFile
     abstract val reportFile: RegularFileProperty
+
+    @get:OutputFile
+    abstract val jsonReportFile: RegularFileProperty
 
     @get:InputFiles
     @get:Optional
@@ -73,6 +77,9 @@ abstract class LintDeckTask : DefaultTask() {
         val file = reportFile.get().asFile
         file.parentFile.mkdirs()
         file.writeText(report.render())
+        val jsonFile = jsonReportFile.get().asFile
+        jsonFile.parentFile.mkdirs()
+        jsonFile.writeText(report.toJson() + "\n")
         logger.lifecycle("lintDeck: ${decks.size} deck(s), ${findings.size} finding(s) -> ${file.absolutePath}")
         if (findings.isNotEmpty() && strict.get()) {
             throw GradleException("Deck lint failed with ${findings.size} finding(s):\n${report.render()}")
@@ -92,9 +99,33 @@ object LintDeckTaskRegistrar {
                 .orNull
                 ?.toBooleanStrictOrNull()
                 ?: false
-        registerTask(project, TASK_LINT_DECK, strictProperty, "task.lintDeck.description", "slider/deck-lint.txt")
-        registerTask(project, TASK_VALIDATE_DECK, true, "task.validateDeck.description", "slider/deck-lint-validate.txt")
+        registerTask(
+            project,
+            TASK_LINT_DECK,
+            strictProperty,
+            "task.lintDeck.description",
+            "slider/deck-lint.txt",
+            "slider/deck-lint.json",
+        )
+        registerTask(
+            project,
+            TASK_VALIDATE_DECK,
+            true,
+            "task.validateDeck.description",
+            "slider/deck-lint-validate.txt",
+            "slider/deck-lint-validate.json",
+        )
+        if (lintCheckEnabled(project)) {
+            project.tasks.matching { it.name == "check" }.configureEach { task ->
+                task.dependsOn(TASK_LINT_DECK)
+            }
+        }
     }
+
+    internal fun lintCheckEnabled(project: Project): Boolean =
+        PluginConfigurationResolver.parseBoolean(
+            project.findProperty(PluginConfigurationResolver.LINT_CHECK_PROPERTY)?.toString(),
+        ) == true
 
     private fun registerTask(
         project: Project,
@@ -102,6 +133,7 @@ object LintDeckTaskRegistrar {
         strictValue: Boolean,
         descriptionKey: String,
         reportPath: String,
+        jsonReportPath: String,
     ) {
         project.tasks.register<LintDeckTask>(name) {
             val lang = SliderMessages.resolveLanguage(project)
@@ -110,6 +142,7 @@ object LintDeckTaskRegistrar {
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             strict.set(strictValue)
             reportFile.set(project.layout.buildDirectory.file(reportPath))
+            jsonReportFile.set(project.layout.buildDirectory.file(jsonReportPath))
             renderedHtmlFiles.from(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             contrastReportFiles.from(project.layout.buildDirectory.file("slider/contrast-report.json"))
             mustRunAfter(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)

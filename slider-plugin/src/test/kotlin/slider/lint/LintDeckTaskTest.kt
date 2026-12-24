@@ -8,6 +8,7 @@ import org.gradle.api.internal.TaskInternal
 import org.gradle.testfixtures.ProjectBuilder
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import slider.config.PluginConfigurationResolver
 import java.io.File
 
 class LintDeckTaskTest {
@@ -28,6 +29,9 @@ class LintDeckTaskTest {
         val report = dir.resolve("build/slider/deck-lint.txt")
         assertThat(report).exists()
         assertThat(report.readText()).contains("BROKEN_IMAGE").contains("missing.png")
+        val jsonReport = dir.resolve("build/slider/deck-lint.json")
+        assertThat(jsonReport).exists()
+        assertThat(jsonReport.readText()).contains("\"code\":\"BROKEN_IMAGE\"")
 
         assertThatThrownBy { executeActions(project.tasks.getByName("validateDeck")) }
             .isInstanceOf(GradleException::class.java)
@@ -46,6 +50,25 @@ class LintDeckTaskTest {
         executeActions(project.tasks.getByName("validateDeck"))
 
         assertThat(dir.resolve("build/slider/deck-lint-validate.txt").readText()).contains("0 finding(s)")
+        assertThat(dir.resolve("build/slider/deck-lint-validate.json").readText())
+            .isEqualTo("{\"findingCount\":0,\"findings\":[]}\n")
+    }
+
+    @Test
+    fun `check depends on lintDeck only when slider lintCheck is enabled`(
+        @TempDir dir: File,
+    ) {
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        val check = project.tasks.register("check").get()
+        LintDeckTaskRegistrar.register(project)
+        assertThat(check.taskDependencies.getDependencies(check).map { it.name }).doesNotContain("lintDeck")
+
+        val optInDir = dir.resolve("opt-in").apply { mkdirs() }
+        val optInProject = ProjectBuilder.builder().withProjectDir(optInDir).build()
+        optInProject.extensions.extraProperties.set(PluginConfigurationResolver.LINT_CHECK_PROPERTY, "true")
+        LintDeckTaskRegistrar.register(optInProject)
+        val optInCheck = optInProject.tasks.register("check").get()
+        assertThat(optInCheck.taskDependencies.getDependencies(optInCheck).map { it.name }).contains("lintDeck")
     }
 
     @Test
@@ -73,5 +96,8 @@ class LintDeckTaskTest {
             .contains("MISSING_IMAGE_ALT")
             .contains("CONTRAST")
             .contains("RENDER_AUDIT")
+        assertThat(dir.resolve("build/slider/deck-lint.json").readText())
+            .contains("\"findingCount\"")
+            .contains("\"code\":\"RENDER_AUDIT\"")
     }
 }
