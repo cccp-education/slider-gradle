@@ -1,0 +1,48 @@
+= Session 167 — Release slider-plugin 0.0.28 + train 0.0.260
+:session: 167
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: release / train / clôture
+
+== Livré
+
+* `slider-plugin 0.0.28` : delta P0/P1/P2 complet (SLD-HARDENING 5/5,
+  SLD-BUILD-CONTRACT 6/6, SLD-DOCS-CONTINUITY 4/4, SLD-E2E-CI 4/4,
+  SLD-LINT-AUTHOR 3/3, SLD-DEVLOOP 4/4, SLD-EXPORT-PRO 4/4,
+  SLD-HUB-PORTAL 4/4, SLD-DEPLOY-PRO 4/4, SLD-AI-OPTIN 3/3 — S-131→S-166).
+* Release override explicite `slider.releaseVersion` (utilisé pour publier
+  0.0.28 tant que le catalogue publié déclarait encore 0.0.27), puis re-pin
+  `workspace-catalog 0.0.259 → 0.0.260` et version dérivée `0.0.28` (commit
+  `15b731d`), overrides retirés.
+* Bump release commit `89ab135`, tag annoté **`v0.0.28`** poussé.
+* **Maven Central** : nmcp bundle **`5107bc12-6c6c-48ed-9958-b28a32078916`**
+  (AUTOMATIC) ; **Gradle Plugin Portal** : `publishPlugins` VERT
+  (`PLUGIN COMPATIBILITY OK : 2 plugin declaration(s)`).
+* Propagation repo1 200 : `slider-plugin-0.0.28.pom` (attendu ~8 min).
+* **Train MEMPHIS `0.0.260`** : `workspaceBump` (`slider-plugin 0.0.27→0.0.28`,
+  `workspace-bom 0.0.259→0.0.260`, pending), commit `0c31771`, tag `v0.0.260` ;
+  Central BOM + catalogue `0.0.260` (bundle
+  `b841dbc1-1879-48db-b18d-5a69e6c8c666`, AUTOMATIC), propagation 200 ;
+  `release/release.lock.yml` (28 artefacts, slider ref `89ab135`), `sources.lock.yml`
+  commités (`6d33097`, `b85cd73`).
+* Gardes : `verifyVersionPinned` OK, `verifyTrainLockMatchesTags` 28/28,
+  `verifyTagCommitIdentity` 18 repos, `verifySourceManifest`,
+  `verifySourceRefsPinned`, `awaitPropagation` 28 × 9 fichiers = 252 200.
+
+== Preuves
+
+* Local = Build : compiles + ktlint + validatePlugins VERTS ;
+  `publishToMavenLocal` VERT (clé CCCP `CBE2926CD46D8E8B`).
+* CI code `Full Tests` `51569485027` (unit/BDD/functional/smoke/coverage verts)
+  sur le code embarqué ; CI guards workspace-bom `51575898226` (scope guards).
+* HTTP 200 : `slider-plugin-0.0.28.pom`, `workspace-bom-0.0.260.pom`,
+  `workspace-catalog-0.0.260.toml`.
+
+== Consommateurs
+
+* Racine `slider-gradle` re-pinnée `slider = 0.0.28` (+ `slider-plugin`
+  `workspace-catalog 0.0.260`) — commit `15b731d`.
+
+== Reste
+
+* Aucun EPIC S-130 ouvert ; tout nouveau delta exige `0.0.29`.

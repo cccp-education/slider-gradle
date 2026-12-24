@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 167 — 2026-12-24 — Release `slider-plugin 0.0.28` + train `0.0.260`
+
+* Central (bundle `5107bc12`) + Portal, tag `v0.0.28` ; BOM/catalogue `0.0.260`
+  (bundle `b841dbc1`), locks, gardes tags 28/28 + identité 18 repos +
+  propagation 252 200 ; re-pin `workspace-catalog 0.0.260`.
+
 == Session 166 — 2026-12-24 — SLD-AI-OPTIN-1..3 : IA/RAG opt-in, DSL BYOK, golden prompts/citations
 
 * `AiOptIn` + `AiDsl` + gardes tasks, citations, golden prompts, README ;

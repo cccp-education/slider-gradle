@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 167 — Release `slider-plugin 0.0.28` + train `0.0.260` (2026-12-24)
+
+* Release override `slider.releaseVersion` + bump local `0.0.28`, commit
+  `89ab135`, tag `v0.0.28` ; Central bundle `5107bc12-6c6c-48ed-9958-b28a32078916`
+  + Portal `publishPlugins` VERT ; propagation repo1 200.
+* Train MEMPHIS `0.0.260` : `workspaceBump` (`slider-plugin 0.0.28`,
+  `workspace-bom 0.0.260`), Central bundle `b841dbc1-1879-48db-b18d-5a69e6c8c666`,
+  lock `release/release.lock.yml` (slider ref `89ab135`), `sources.lock.yml`,
+  gardes tags 28/28, identité 18 repos, provenance, propagation 252 200.
+* Re-pin racine + plugin `workspace-catalog 0.0.260`, slider `0.0.28`
+  (`15b731d`) ; CI guards workspace-bom `51575898226`.
+* Rapport `.agents/sessions/167-release-0.0.28-train-0.0.260.adoc`.
+* **Aucun EPIC S-130 ouvert** ; prochain delta `0.0.29`.
+
 == Session 166 — SLD-AI-OPTIN-1..3 — EPIC `SLD-AI-OPTIN` TERMINÉ (2026-12-24)
 
 * `AiOptIn` (`slider.ai` défaut false ; override mock `ollama.baseUrl`/
