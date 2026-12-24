@@ -1,4 +1,22 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 152 — SLD-LINT-3 : rapport JSON + opt-in `check` — EPIC `SLD-LINT-AUTHOR` TERMINÉ (2026-12-24)
+
+* `DeckLintReport.toJson()` (échappement JSON, `line` nullable) ;
+  `LintDeckTask.jsonReportFile` → `build/slider/deck-lint.json` /
+  `deck-lint-validate.json`.
+* Opt-in `check` consommateur : `-Pslider.lintCheck=true` câble `check` →
+  `lintDeck` (consultatif donc non bloquant ; `-Pdeck.lintStrict=true` seul
+  chemin strict) ; `PluginConfigurationResolver.LINT_CHECK_PROPERTY`.
+* Tests : `DeckLintReportTest` (2 UT) + `LintDeckTaskTest` (+1 UT + assertions
+  JSON) ; compiles + ktlint + validatePlugins VERTS ; CI `Full Tests`
+  `51548064064` 15/16 verts, macOS préempté/relancé ; commit `7e01bf7`.
+* Rapport `.agents/sessions/152-sld-lint-3-json-check-optin.adoc`.
+* **EPIC `SLD-LINT-AUTHOR` TERMINÉ 3/3 (S-150..S-152)**.
+* **Prochaine session : S-153 — SLD-DEV-1** (`sliderDev` : serveur local +
+  rebuild ciblé + hot reload navigateur — EPIC P2 `SLD-DEVLOOP`).
+* Surface consommateur modifiée ? **oui** → candidat train ; aucune publication
+  en session.
+
 == Session 151 — SLD-LINT-2 : lint a11y/contraste + budget (2026-12-24)
 
 * Domaine `slider.lint.DeckA11yLinter` : `lintSource` (réutilise

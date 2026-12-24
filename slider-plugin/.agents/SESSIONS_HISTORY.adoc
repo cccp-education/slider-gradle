@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 152 (2026-12-24) — SLD-LINT-3 : rapport JSON + opt-in check ✅ TERMINÉ — EPIC `SLD-LINT-AUTHOR` CLOS (3/3)
+
+* `DeckLintReport.toJson()` + `deck-lint.json`/`deck-lint-validate.json` ;
+  `-Pslider.lintCheck=true` câble `check` → `lintDeck` consultatif ; 3 UT
+  ajoutés ; CI `51548064064` (15/16 verts, macOS relancé).
+* Rapport `.agents/sessions/152-sld-lint-3-json-check-optin.adoc`.
+
 == Session 151 (2026-12-24) — SLD-LINT-2 : a11y / contraste / budget ✅ TERMINÉ (US 2/3 P1 LINT)
 
 * `DeckA11yLinter` (alt text images, budget de contenu réutilisant

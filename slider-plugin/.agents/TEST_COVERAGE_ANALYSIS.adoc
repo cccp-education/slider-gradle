@@ -1,5 +1,11 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 152_ : `DeckLintReportTest` (2 UT : rapport vide, sérialisation
+JSON avec `line: null` et échappement), `LintDeckTaskTest` (+1 UT : `check`
+dépend de `lintDeck` uniquement avec `slider.lintCheck=true`, assertions JSON).
+CI `Full Tests` **`51548064064`** (15/16 verts, macOS préempté/relancé).
+**EPIC `SLD-LINT-AUTHOR` TERMINÉ 3/3.**
+
 _Statut session 151_ : `DeckA11yLinterTest` (5 UT : budget de contenu via
 `DeckContentBudget`, alt text manquant vs décrit/literal ignoré, contraste via
 `ContrastReport` + rapport invalide/absent, audit rendu réutilisant

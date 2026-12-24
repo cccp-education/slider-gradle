@@ -1,0 +1,59 @@
+= Session 152 — SLD-LINT-3 : rapport JSON + opt-in `check` consommateur — EPIC `SLD-LINT-AUTHOR` TERMINÉ
+:session: 152
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / lint (P1)
+:us: SLD-LINT-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème
+
+Le lint d'auteur (`lintDeck`/`validateDeck`) ne produisait qu'un rapport texte et
+n'était jamais raccordé au cycle `check` d'un consommateur. Dernière US de
+`SLD-LINT-AUTHOR` : rapport JSON exploitable par outillage + opt-in consommateur
+non bloquant par défaut.
+
+== Livré
+
+* `DeckLintReport.toJson()` — JSON déterministe sans dépendance supplémentaire
+  (`findingCount`, `findings[]` avec `code`/`deck`/`line`/`message`, échappement
+  `\`, `"`, `\n`, `\r`, `\t`, `line` nullable).
+* `LintDeckTask` : nouvel `@OutputFile jsonReportFile` — `lintDeck` écrit
+  `build/slider/deck-lint.txt` + `build/slider/deck-lint.json`, `validateDeck`
+  écrit `build/slider/deck-lint-validate.txt` + `.json`.
+* Opt-in `check` consommateur : `-Pslider.lintCheck=true` (ou
+  `gradle.properties`) câble `check` → `lintDeck` (consultatif par défaut,
+  donc non bloquant ; `-Pdeck.lintStrict=true` reste le seul chemin strict).
+  `PluginConfigurationResolver.LINT_CHECK_PROPERTY = "slider.lintCheck"`.
+* i18n EN/FR/base : descriptions `lintDeck`/`validateDeck` mises à jour (JSON +
+  opt-in check).
+
+== Tests
+
+* `DeckLintReportTest` (2 UT) : rapport vide, sérialisation avec `line: null`
+  et échappement des chaînes.
+* `LintDeckTaskTest` (+1 UT + assertions JSON) : fichiers JSON écrits par
+  `lintDeck`/`validateDeck`, agrégat complet en JSON, `check` ne dépend de
+  `lintDeck` que si `slider.lintCheck=true` (câblage tardif inclus).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51548064064`** : **15/16 jobs verts** (unit, BDD ×7,
+  functional ×3, smoke, coverage, compat ubuntu/windows) ; seul `Compat ·
+  macos-latest` préempté/relancé (infra runner macOS, même incident que S-150).
+  Commit `7e01bf7`.
+
+== Suite
+
+* **EPIC `SLD-LINT-AUTHOR` TERMINÉ 3/3 (S-150..S-152)**.
+* **Prochaine US : S-153 — SLD-DEV-1** (`sliderDev` : serveur local + rebuild
+  ciblé + hot reload navigateur, EPIC P2 `SLD-DEVLOOP`).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (nouvel output JSON + câblage opt-in
+  `check`) → **candidat train** (aucune publication en session, GBL-017 D12).
