@@ -46,7 +46,7 @@ proposition de train `0.0.29` — surface consommateur modifiée par S-168/S-169
   VERT (signé, clé CCCP `CBE2926CD46D8E8B`), zéro secret.
 * HTTP 200 : slider `0.0.29` (POM/JAR/module/marker/sha256/asc), BOM/catalogue
   `0.0.262` (POM/module/toml/POM sha256).
-* CI : slider `Test` `51617575934` VERTE ; MEMPHIS guards `51617549394`.
+* CI : slider `Test` `51617575934` VERTE ; MEMPHIS guards `51617549394` VERTE.
 
 == Reste
 
