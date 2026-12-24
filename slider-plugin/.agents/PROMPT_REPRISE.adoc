@@ -1,4 +1,27 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 168 — Dogfooding réel (cibles/export/extension) + alignement docs/traductions (2026-12-24)
+
+* Consommateur transitoire `/tmp/opencode/slider-dogfood` (plugin `0.0.28`) :
+  `exportDeck` 7 formats (43 exports, PPTX PowerPoint 2007+, PDF/handout/PNG
+  ZIP/single + `export-report.json`), `deploySlides` `pages`/`netlify`/
+  `cloudflare`/`s3` dry-run+preview (rapport, gardes token/cible/targetId),
+  `scaffoldVscode` 5 fichiers + extension locale JS valide (`node --check`),
+  `lintDeck`/`validateDeck` JSON, `newDeck`/`listDeckTemplates`,
+  `check --dry-run -Pslider.lintCheck=true`.
+* **5 défauts corrigés** : F1 workaround Gradle 9.9.4 documenté
+  (`kotlin-stdlib:2.5.0`, `annotations:26.0.2-1`) ; F2 DSL `slider { export {} }`
+  / `ai {}` compilable (`Action` overloads + 2 tests) ; F3 `exportDeck`
+  `mustRunAfter(generateDashboard)` (+ TestKit hub) ; F4 `deploySlides`
+  multi-cible sans YAML (config neutre) ; F5 `dryRun` valide le `targetId`.
+* Docs : `docs-site/` 11 pages alignées + nouveau `deploy.adoc` +
+  `index.html` régénéré (0 warning) ; `README.md` + `slider-plugin/README.md`
+  + 18 traductions réécrits `rev 0.0.28` ; `CHANGELOG.md` complété.
+* Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ;
+  `publishToMavenLocal` VERT ; zéro secret. CI du commit poussé à valider.
+* Rapport `.agents/sessions/168-dogfooding-reel-docs-traductions.adoc`.
+* **Surface consommateur modifiée ? oui** → candidat train `0.0.29`
+  (aucune publication en session).
+
 == Session 167 — Release `slider-plugin 0.0.28` + train `0.0.260` (2026-12-24)
 
 * Release override `slider.releaseVersion` + bump local `0.0.28`, commit

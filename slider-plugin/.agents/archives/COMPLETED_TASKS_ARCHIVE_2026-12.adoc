@@ -1,5 +1,14 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 168 — 2026-12-24 — Dogfooding réel (cibles/export/extension) + alignement docs/traductions
+
+* Dogfooding consommateur réel : export 7 formats, 4 cibles de déploiement
+  dry-run/preview, extension VS Code locale, lint JSON + newDeck.
+* 5 correctifs (workaround Gradle 9.9.4 documenté, DSL `export{}`/`ai{}`,
+  `exportDeck`/hub, deploy sans YAML, validation dry-run) + tests.
+* Docs-site (nouveau `deploy.adoc`, `index.html`), README + 18 traductions
+  `rev 0.0.28`, CHANGELOG.
+
 == Session 167 — 2026-12-24 — Release `slider-plugin 0.0.28` + train `0.0.260`
 
 * Central (bundle `5107bc12`) + Portal, tag `v0.0.28` ; BOM/catalogue `0.0.260`

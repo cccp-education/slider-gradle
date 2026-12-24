@@ -5,16 +5,39 @@
 * JDK 25 (toolchain Gradle)
 * Gradle 9.9.4 (wrapper recommandé)
 * Node.js / npx uniquement pour les tâches Playwright/preview (opt-in)
-* Pour `exportDeck` en PDF/PNG : Chromium installé pour Playwright
+* Pour `exportDeck` en PDF/PNG/handout-notes : Chromium installé pour Playwright
   (`./gradlew installPlaywright` avec le plugin Node opt-in, ou
   `npx playwright install chromium`)
+
+[IMPORTANT]
+====
+Sur Gradle 9.9.4, le classpath de build du plugin tire `org.jetbrains:annotations`
+26.0.2-1 alors que le Kotlin embarqué par Gradle épingle `strictly 13.0`.
+Ajoutez le bloc `buildscript` suivant à votre `build.gradle.kts` (identique aux
+builds consommateurs de `bakery-gradle`) :
+
+[source,kotlin]
+----
+buildscript {
+    configurations.all {
+        resolutionStrategy {
+            force("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
+            force("org.jetbrains:annotations:26.0.2-1")
+        }
+    }
+}
+----
+
+Sans ce bloc, la résolution échoue avec
+`Cannot find a version of 'org.jetbrains:annotations' that satisfies the version constraints`.
+====
 
 == 2. Appliquer le plugin
 
 [source,kotlin]
 ----
 plugins {
-    id("education.cccp.slider") version "0.0.27"
+    id("education.cccp.slider") version "0.0.28"
     // Node/Playwright opt-in (décommentez pour serveSlides / previewDeck /
     // installPlaywright / visualTest) :
     // id("com.github.node-gradle.node")
@@ -43,15 +66,35 @@ slider {
     supportedLanguages = "fr,en,ar"
     dashboard = false            // hub opt-in (défaut false)
     endpointUrl = ""             // défaut neutre
+    export {
+        formats.set(listOf("html", "pdf", "png", "pptx", "handout", "single", "zip"))
+        printTheme.set("print")  // print | high-contrast
+    }
+    ai {
+        enabled.set(false)       // IA/RAG strictement opt-in (défaut false)
+        provider.set("ollama")   // ollama | gemini | mistral | huggingface
+    }
 }
 ----
 
-Cascade : CLI / `gradle.properties` > DSL > YAML > défaut. Un YAML configuré
-mais absent ou malformé échoue explicitement (fail-fast).
+Cascade : CLI / `gradle.properties` > DSL > YAML > défaut. Un YAML **configuré**
+mais absent ou malformé échoue explicitement (fail-fast) ; un `configPath`
+vide reste toléré (configuration neutre, `srcPath` par défaut
+`docs/asciidocRevealJs`).
 
 == 3. Écrire un deck
 
-Créez `slides/misc/mon-deck.adoc` :
+Créez `slides/misc/mon-deck.adoc` (ou utilisez un starter kit) :
+
+[source,bash]
+----
+./gradlew listDeckTemplates                 # galerie (basic, workshop, showcase, talk)
+./gradlew newDeck -PdeckName="mon-sujet" -PdeckTemplate=workshop \
+  -PdeckTitle="Mon sujet" -PdeckAuthor="Votre Nom" -PdeckLanguage=fr
+# alias : initDeck (même tâche, mode interactif sur console si -PdeckName absent)
+----
+
+Exemple minimal :
 
 [source,asciidoc]
 ----
@@ -74,28 +117,32 @@ Notes d'orateur invisibles pendant la présentation.
 [source,bash]
 ----
 ./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs (incrémental par deck)
-./gradlew previewDeck             # rend puis sert le HTML (plugin Node opt-in requis)
-./gradlew serveSlides             # sert le HTML déjà rendu (plugin Node opt-in requis)
+./gradlew sliderDev                # serveur local + hot reload SSE + page de sélection (port 8080)
+./gradlew previewDeck              # rend puis sert le HTML (plugin Node opt-in requis)
+./gradlew serveSlides              # sert le HTML déjà rendu (plugin Node opt-in requis)
 ----
 
-Mode « watch » : dans un second terminal, relancez la compilation en continu :
-
-[source,bash]
-----
-./gradlew asciidoctorRevealJs --continuous
-----
+`sliderDev` sert aussi le partage live et un QR code SVG
+(`/__slider_dev/qr.svg`) ; port/hôte configurables via `-Pslider.dev.port`
+(défaut `8080`) et `-Pslider.dev.host` (défaut `127.0.0.1`).
 
 == 5. Vérifier la qualité
 
 [source,bash]
 ----
+./gradlew lintDeck                 # consultatif, rapport build/slider/deck-lint.{txt,json}
+./gradlew validateDeck             # strict : échoue sur tout finding
 ./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
 ./gradlew smokeTest
 ----
 
-`auditDeckRender` vérifie structure, titres, notes, RTL, langue et budget
-typographique. `smokeTest` produit un livrable réduit et écrit
-`build/smoke/report.json`.
+`lintDeck` détecte includes/images/liens/xref cassés, ancres dupliquées,
+warnings Asciidoctor, alt d'image manquant, budget de contenu, contraste WCAG
+et audit de rendu. `auditDeckRender` vérifie structure, titres, notes, RTL,
+langue et budget typographique. `smokeTest` produit un livrable réduit
+(22 langues + RTL) et écrit `build/smoke/report.json`.
+
+Câbler le lint consultatif dans `check` (opt-in) : `-Pslider.lintCheck=true`.
 
 == 6. Exporter
 
@@ -104,8 +151,25 @@ typographique. `smokeTest` produit un livrable réduit et écrit
 ./gradlew exportDeck
 ----
 
-Sorties : `build/slider/export/html/`, `pdf/`, `png/` et
-`export-report.txt`. Voir <<export.adoc#, Export>>.
+Sorties sous `build/slider/export/` : `html/`, `pdf/`, `png/`, `pptx/`,
+`handout/` (HTML + PDF avec notes d'orateur), `single/` (HTML autonome), `zip/`
+(ZIP PNG déterministe), plus `export-report.txt` et `export-report.json`.
+Voir <<export.adoc#, Export>>.
+
+== 7. Déployer
+
+[source,bash]
+----
+# GitHub Pages (token env-only GITHUB_TOKEN / GH_TOKEN)
+./gradlew deploySlides
+
+# Multi-cible (netlify | cloudflare | s3) — aperçu sans effet de bord
+./gradlew deploySlides -Pslider.deploy.target=netlify \
+  -Pslider.deploy.targetId=mon-site -Pslider.deploy.preview=true \
+  -Pslider.deploy.dryRun=true
+----
+
+Voir <<deploy.adoc#, Déployer>>.
 
 == Démo publique
 

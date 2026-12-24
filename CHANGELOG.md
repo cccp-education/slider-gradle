@@ -61,7 +61,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Docs published as CI artifact `slider-docs-site` (+ optional GitHub Pages
   when `DOCS_PAGES_ENABLED=true`), public demo link
   `https://pages-content.github.io/slides/`.
-- README (consumer + plugin) and 18 translations rewritten for `0.0.27`.
+- README (consumer + plugin) and 18 translations aligned on `0.0.28`
+  (documented Gradle 9.9.4 consumer `buildscript` force, new tasks/features,
+  docs-site updated with export/deploy/deploy targets/VS Code extension/lint).
 
 ### Changed
 
@@ -92,6 +94,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   configuration actions.
 - `SlidesConfigLoader` fail-fast: blank path, missing file or malformed YAML
   fails explicitly with path and cause.
+- Documented `slider { export { } }` and `slider { ai { } }` block DSL now
+  compile (`SliderExtension.export(Action)` / `ai(Action)` overloads).
+- `exportDeck` no longer trips Gradle validation when the hub is enabled
+  (`mustRunAfter(generateDashboard)`).
+- `deploySlides` multi-target (`netlify`/`cloudflare`/`s3`) works without a
+  YAML configuration file (neutral config, default `srcPath`); a configured but
+  invalid path stays fail-fast.
+- `DeployDispatcher` validates the target id even in `dryRun`.
 
 ## [0.0.27] — 2026-12-23
 

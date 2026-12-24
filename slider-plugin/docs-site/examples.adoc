@@ -23,8 +23,21 @@ dogfooding racine (`./gradlew asciidoctorRevealJs`).
 ----
 ./gradlew asciidoctorRevealJs
 ./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
-./gradlew serveSlides
+./gradlew lintDeck
+./gradlew exportDeck
+./gradlew sliderDev            # servir le hub localement (hot reload + QR)
 ----
+
+== Créer un exemple
+
+[source,bash]
+----
+./gradlew listDeckTemplates
+./gradlew newDeck -PdeckName="mon-exemple" -PdeckTemplate=showcase -PdeckTitle="Mon exemple"
+./gradlew asciidoctorRevealJs
+----
+
+Quatre starter kits sont fournis : `basic`, `workshop`, `showcase`, `talk`.
 
 == Thèmes d'exemple
 

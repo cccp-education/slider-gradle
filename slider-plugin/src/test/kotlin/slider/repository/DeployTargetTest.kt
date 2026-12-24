@@ -104,6 +104,9 @@ class DeployTargetTest {
         val dry = dispatcher.dispatch(config, dir, "secret")
         assertThat(dry).isInstanceOf(DeployOutcome.Success::class.java)
         assertThat(client.calls).isZero()
+        assertThatThrownBy { dispatcher.dispatch(config.copy(targetId = ""), dir, "secret") }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessageContaining("non-blank target id")
 
         val real = dispatcher.dispatch(config.copy(dryRun = false), dir, "secret")
         assertThat(real).isEqualTo(DeployOutcome.Success("https://ok", "deployed"))

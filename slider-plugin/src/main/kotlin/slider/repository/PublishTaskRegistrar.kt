@@ -7,6 +7,7 @@ import org.gradle.kotlin.dsl.register
 import slider.SliderConfig
 import slider.Slides.RevealJsSlides.TASK_ASCIIDOCTOR_REVEALJS
 import slider.Slides.RevealJsSlides.TASK_PUBLISH_SLIDES
+import slider.SlidesConfiguration
 import slider.config.PluginConfigurationResolver
 import slider.extension.SliderExtension
 import slider.i18n.SliderMessages
@@ -75,7 +76,16 @@ object PublishTaskRegistrar {
                 logger.info("Task description :\n\t${task.description}")
             }
             doLast {
-                val conf = SliderConfig.readSlidesConfigurationFile { configPath }
+                // The YAML file is optional: a configured-but-missing/invalid
+                // file stays fail-fast, while an unconfigured path falls back
+                // to the neutral configuration (default srcPath) so multi-target
+                // deploys driven by `slider.deploy.*` work without a YAML file.
+                val conf =
+                    if (configPath.isBlank()) {
+                        SlidesConfiguration()
+                    } else {
+                        SliderConfig.readSlidesConfigurationFile { configPath }
+                    }
                 val pushConf = conf.pushSlides
                 val targetType = DeployTargetType.parse(targetValue)
                 val slidesDir = File(buildDir, conf.srcPath ?: "docs/asciidocRevealJs")

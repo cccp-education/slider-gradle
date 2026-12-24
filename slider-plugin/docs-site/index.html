@@ -451,28 +451,39 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_4_rendre_et_prévisualiser">4. Rendre et prévisualiser</a></li>
 <li><a href="#_5_vérifier_la_qualité">5. Vérifier la qualité</a></li>
 <li><a href="#_6_exporter">6. Exporter</a></li>
+<li><a href="#_7_déployer">7. Déployer</a></li>
 <li><a href="#_démo_publique">Démo publique</a></li>
 </ul>
 </li>
 <li><a href="#dashboard">Page d&#8217;accueil des présentations</a>
 <ul class="sectlevel2">
 <li><a href="#_activation_cascade_de_configuration">Activation (cascade de configuration)</a></li>
+<li><a href="#_contenu_du_hub">Contenu du hub</a></li>
 <li><a href="#_cible_de_déploiement">Cible de déploiement</a></li>
 </ul>
 </li>
 <li><a href="#tasks">Référence des tâches</a>
 <ul class="sectlevel2">
-<li><a href="#_génération">Génération</a></li>
+<li><a href="#_génération_et_auteur">Génération et auteur</a></li>
 <li><a href="#_traduction_et_variantes">Traduction et variantes</a></li>
-<li><a href="#_vérification">Vérification</a></li>
-<li><a href="#_publication_et_dx">Publication et DX</a></li>
+<li><a href="#_vérification_et_lint">Vérification et lint</a></li>
+<li><a href="#_développement_dx">Développement (DX)</a></li>
+<li><a href="#_publication_et_déploiement">Publication et déploiement</a></li>
 <li><a href="#_configuration_cascade">Configuration (cascade)</a></li>
 </ul>
 </li>
-<li><a href="#export">Export HTML / PDF / PNG</a>
+<li><a href="#export">Export professionnel</a>
 <ul class="sectlevel2">
+<li><a href="#_formats_et_défauts">Formats et défauts</a></li>
 <li><a href="#_prérequis_navigateur">Prérequis navigateur</a></li>
 <li><a href="#_limites_connues">Limites connues</a></li>
+</ul>
+</li>
+<li><a href="#deploy">Déployer les présentations</a>
+<ul class="sectlevel2">
+<li><a href="#_cible_multi_plateforme">Cible multi-plateforme</a></li>
+<li><a href="#_rapport_et_gardes">Rapport et gardes</a></li>
+<li><a href="#_cible_git_github_pages">Cible Git / GitHub Pages</a></li>
 </ul>
 </li>
 <li><a href="#themes">Thèmes et contrat <code>@theme</code></a>
@@ -481,22 +492,25 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_thème_consommateur">Thème consommateur</a></li>
 <li><a href="#_convention">Convention</a></li>
 <li><a href="#_catalogue">Catalogue</a></li>
+<li><a href="#_thèmes_dimpression_handout">Thèmes d&#8217;impression (handout)</a></li>
 </ul>
 </li>
 <li><a href="#examples">Galerie d&#8217;exemples</a>
 <ul class="sectlevel2">
 <li><a href="#_lancer_la_galerie">Lancer la galerie</a></li>
+<li><a href="#_créer_un_exemple">Créer un exemple</a></li>
 <li><a href="#_thèmes_dexemple">Thèmes d&#8217;exemple</a></li>
 </ul>
 </li>
-<li><a href="#i18n-accessibility">i18n et accessibilité</a>
+<li><a href="#i18n-accessibility">i18n, accessibilité et lint</a>
 <ul class="sectlevel2">
 <li><a href="#_langues">Langues</a></li>
+<li><a href="#_lint_dauteur">Lint d&#8217;auteur</a></li>
 <li><a href="#_audit_de_rendu">Audit de rendu</a></li>
 <li><a href="#_limites_déclarées">Limites déclarées</a></li>
 </ul>
 </li>
-<li><a href="#vscode">VS Code</a>
+<li><a href="#vscode">VS Code et extension locale</a>
 <ul class="sectlevel2">
 <li><a href="#_générer_la_configuration_workspace">Générer la configuration workspace</a></li>
 <li><a href="#_boucle_de_travail">Boucle de travail</a></li>
@@ -519,8 +533,10 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="paragraph">
 <p><code>slider</code> transforme des sources AsciiDoc en présentations Reveal.js
 autonomes, avec un pipeline Gradle reproductible, 22 langues (RTL inclus),
-audit de rendu, export PDF/PNG, génération assistée par LLM/RAG et passation
-vers les boroughs <code>document</code> (handout) et <code>capsule</code> (vidéo).</p>
+audit de rendu, lint d&#8217;auteur, export professionnel (HTML/PDF/PNG/PPTX/handout/
+single-file/ZIP), hub de présentations riche, déploiement multi-cible, boucle de
+développement locale (<code>sliderDev</code>, starter kits, extension VS Code) et
+génération assistée par LLM/RAG strictement optionnelle.</p>
 </div>
 <div class="paragraph">
 <p>Démo publique (hub déployé) : <a href="https://pages-content.github.io/slides/" class="bare">https://pages-content.github.io/slides/</a></p>
@@ -548,7 +564,10 @@ activation de Pages par un admin).</p>
 <p><a href="#tasks">Référence des tâches</a></p>
 </li>
 <li>
-<p><a href="#export">Exporter HTML / PDF / PNG</a></p>
+<p><a href="#export">Exporter (HTML, PDF, PNG, PPTX, handout, single-file, ZIP)</a></p>
+</li>
+<li>
+<p><a href="#deploy">Déployer (multi-cible, previews, dry-run)</a></p>
 </li>
 <li>
 <p><a href="#themes">Thèmes et contrat <code>@theme</code></a></p>
@@ -557,10 +576,10 @@ activation de Pages par un admin).</p>
 <p><a href="#examples">Galerie d&#8217;exemples</a></p>
 </li>
 <li>
-<p><a href="#i18n-accessibility">i18n et accessibilité</a></p>
+<p><a href="#i18n-accessibility">i18n, accessibilité et lint</a></p>
 </li>
 <li>
-<p><a href="#vscode">VS Code</a></p>
+<p><a href="#vscode">VS Code et extension locale</a></p>
 </li>
 </ol>
 </div>
@@ -583,11 +602,44 @@ activation de Pages par un admin).</p>
 <p>Node.js / npx uniquement pour les tâches Playwright/preview (opt-in)</p>
 </li>
 <li>
-<p>Pour <code>exportDeck</code> en PDF/PNG : Chromium installé pour Playwright
+<p>Pour <code>exportDeck</code> en PDF/PNG/handout-notes : Chromium installé pour Playwright
 (<code>./gradlew installPlaywright</code> avec le plugin Node opt-in, ou
 <code>npx playwright install chromium</code>)</p>
 </li>
 </ul>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Sur Gradle 9.9.4, le classpath de build du plugin tire <code>org.jetbrains:annotations</code>
+26.0.2-1 alors que le Kotlin embarqué par Gradle épingle <code>strictly 13.0</code>.
+Ajoutez le bloc <code>buildscript</code> suivant à votre <code>build.gradle.kts</code> (identique aux
+builds consommateurs de <code>bakery-gradle</code>) :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-kotlin" data-lang="kotlin">buildscript {
+    configurations.all {
+        resolutionStrategy {
+            force("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
+            force("org.jetbrains:annotations:26.0.2-1")
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Sans ce bloc, la résolution échoue avec
+<code>Cannot find a version of 'org.jetbrains:annotations' that satisfies the version constraints</code>.</p>
+</div>
+</td>
+</tr>
+</table>
 </div>
 </div>
 <div class="sect2">
@@ -595,7 +647,7 @@ activation de Pages par un admin).</p>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-kotlin" data-lang="kotlin">plugins {
-    id("education.cccp.slider") version "0.0.27"
+    id("education.cccp.slider") version "0.0.28"
     // Node/Playwright opt-in (décommentez pour serveSlides / previewDeck /
     // installPlaywright / visualTest) :
     // id("com.github.node-gradle.node")
@@ -627,18 +679,39 @@ le contenu existant.</p>
     supportedLanguages = "fr,en,ar"
     dashboard = false            // hub opt-in (défaut false)
     endpointUrl = ""             // défaut neutre
+    export {
+        formats.set(listOf("html", "pdf", "png", "pptx", "handout", "single", "zip"))
+        printTheme.set("print")  // print | high-contrast
+    }
+    ai {
+        enabled.set(false)       // IA/RAG strictement opt-in (défaut false)
+        provider.set("ollama")   // ollama | gemini | mistral | huggingface
+    }
 }</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Cascade : CLI / <code>gradle.properties</code> &gt; DSL &gt; YAML &gt; défaut. Un YAML configuré
-mais absent ou malformé échoue explicitement (fail-fast).</p>
+<p>Cascade : CLI / <code>gradle.properties</code> &gt; DSL &gt; YAML &gt; défaut. Un YAML <strong>configuré</strong>
+mais absent ou malformé échoue explicitement (fail-fast) ; un <code>configPath</code>
+vide reste toléré (configuration neutre, <code>srcPath</code> par défaut
+<code>docs/asciidocRevealJs</code>).</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_3_écrire_un_deck">3. Écrire un deck</h3>
 <div class="paragraph">
-<p>Créez <code>slides/misc/mon-deck.adoc</code> :</p>
+<p>Créez <code>slides/misc/mon-deck.adoc</code> (ou utilisez un starter kit) :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew listDeckTemplates                 # galerie (basic, workshop, showcase, talk)
+./gradlew newDeck -PdeckName="mon-sujet" -PdeckTemplate=workshop \
+  -PdeckTitle="Mon sujet" -PdeckAuthor="Votre Nom" -PdeckLanguage=fr
+# alias : initDeck (même tâche, mode interactif sur console si -PdeckName absent)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Exemple minimal :</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -662,31 +735,36 @@ Notes d'orateur invisibles pendant la présentation.
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew asciidoctorRevealJs      # génère build/docs/asciidocRevealJs (incrémental par deck)
-./gradlew previewDeck             # rend puis sert le HTML (plugin Node opt-in requis)
-./gradlew serveSlides             # sert le HTML déjà rendu (plugin Node opt-in requis)</code></pre>
+./gradlew sliderDev                # serveur local + hot reload SSE + page de sélection (port 8080)
+./gradlew previewDeck              # rend puis sert le HTML (plugin Node opt-in requis)
+./gradlew serveSlides              # sert le HTML déjà rendu (plugin Node opt-in requis)</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Mode « watch » : dans un second terminal, relancez la compilation en continu :</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew asciidoctorRevealJs --continuous</code></pre>
-</div>
+<p><code>sliderDev</code> sert aussi le partage live et un QR code SVG
+(<code>/__slider_dev/qr.svg</code>) ; port/hôte configurables via <code>-Pslider.dev.port</code>
+(défaut <code>8080</code>) et <code>-Pslider.dev.host</code> (défaut <code>127.0.0.1</code>).</p>
 </div>
 </div>
 <div class="sect2">
 <h3 id="_5_vérifier_la_qualité">5. Vérifier la qualité</h3>
 <div class="listingblock">
 <div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
+<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew lintDeck                 # consultatif, rapport build/slider/deck-lint.{txt,json}
+./gradlew validateDeck             # strict : échoue sur tout finding
+./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
 ./gradlew smokeTest</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p><code>auditDeckRender</code> vérifie structure, titres, notes, RTL, langue et budget
-typographique. <code>smokeTest</code> produit un livrable réduit et écrit
-<code>build/smoke/report.json</code>.</p>
+<p><code>lintDeck</code> détecte includes/images/liens/xref cassés, ancres dupliquées,
+warnings Asciidoctor, alt d&#8217;image manquant, budget de contenu, contraste WCAG
+et audit de rendu. <code>auditDeckRender</code> vérifie structure, titres, notes, RTL,
+langue et budget typographique. <code>smokeTest</code> produit un livrable réduit
+(22 langues + RTL) et écrit <code>build/smoke/report.json</code>.</p>
+</div>
+<div class="paragraph">
+<p>Câbler le lint consultatif dans <code>check</code> (opt-in) : <code>-Pslider.lintCheck=true</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -697,8 +775,27 @@ typographique. <code>smokeTest</code> produit un livrable réduit et écrit
 </div>
 </div>
 <div class="paragraph">
-<p>Sorties : <code>build/slider/export/html/</code>, <code>pdf/</code>, <code>png/</code> et
-<code>export-report.txt</code>. Voir <a href="#">Export</a>.</p>
+<p>Sorties sous <code>build/slider/export/</code> : <code>html/</code>, <code>pdf/</code>, <code>png/</code>, <code>pptx/</code>,
+<code>handout/</code> (HTML + PDF avec notes d&#8217;orateur), <code>single/</code> (HTML autonome), <code>zip/</code>
+(ZIP PNG déterministe), plus <code>export-report.txt</code> et <code>export-report.json</code>.
+Voir <a href="#">Export</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_7_déployer">7. Déployer</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash"># GitHub Pages (token env-only GITHUB_TOKEN / GH_TOKEN)
+./gradlew deploySlides
+
+# Multi-cible (netlify | cloudflare | s3) — aperçu sans effet de bord
+./gradlew deploySlides -Pslider.deploy.target=netlify \
+  -Pslider.deploy.targetId=mon-site -Pslider.deploy.preview=true \
+  -Pslider.deploy.dryRun=true</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Voir <a href="#">Déployer</a>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -743,24 +840,44 @@ dashboard: true</code></pre>
 <div class="paragraph">
 <p>Quand <code>slider.dashboard</code> est <code>false</code> (défaut), <code>generateDashboard</code> ne produit
 ni <code>index.html</code> ni <code>slides.json</code> (les fichiers périmés sont supprimés), et
-<code>deploySlides</code> exclut ces deux fichiers du dépôt cible.</p>
+<code>deploySlides</code> exclut ces fichiers du dépôt cible.</p>
 </div>
+</div>
+<div class="sect2">
+<h3 id="_contenu_du_hub">Contenu du hub</h3>
 <div class="paragraph">
-<p>Quand il est <code>true</code>, le plugin génère :</p>
+<p>Quand il est <code>true</code>, <code>generateDashboard</code> (tâche typée <code>@CacheableTask</code>) scanne
+récursivement <code>slides/misc/</code> et génère dans <code>build/docs/asciidocRevealJs/</code> :</p>
 </div>
 <div class="ulist">
 <ul>
 <li>
-<p><code>build/docs/asciidocRevealJs/slides.json</code> (métadonnées des decks) ;</p>
+<p><code>slides.json</code> — métadonnées des decks : titre, description, langue, date,
+tags, vignette ;</p>
 </li>
 <li>
-<p><code>build/docs/asciidocRevealJs/index.html</code> — page autonome (CSS/JS embarqués,
-zéro CDN) : une carte par deck avec lien direct, compteur, filtre de
-recherche, état vide, échappement HTML et <strong>sélecteur de thème</strong> <code>light</code> /
-<code>dark</code> / <code>high-contrast</code> (préférence persistée dans <code>localStorage</code> sous
-<code>preferred-theme</code>, repli sur <code>prefers-color-scheme</code>, patron Bakery).</p>
+<p><code>index.html</code> — page autonome (CSS/JS embarqués, zéro CDN) : cartes riches
+(titre, description, langue, tags, vignette), regroupement des variantes
+linguistiques (<code>&lt;base&gt;_&lt;lang&gt;-deck</code>), filtres langue + recherche par tags,
+tri, compteur, état vide, échappement HTML, <strong>sélecteur de thème</strong> <code>light</code> /
+<code>dark</code> / <code>high-contrast</code> (préférence <code>localStorage</code> <code>preferred-theme</code>, repli
+<code>prefers-color-scheme</code>) et lien vers <code>print.css</code> ;</p>
+</li>
+<li>
+<p><code>feed.xml</code> — flux RSS 2.0 des présentations ;</p>
+</li>
+<li>
+<p><code>lang-&lt;code&gt;.html</code> — pages par langue (une par langue présente) ;</p>
+</li>
+<li>
+<p><code>print.css</code> — feuille de style d&#8217;impression du hub.</p>
 </li>
 </ul>
+</div>
+<div class="paragraph">
+<p>Les métadonnées proviennent des attributs AsciiDoc du deck (<code>:description:</code>,
+<code>:lang:</code>, <code>:date:</code>, <code>:tags:</code>, etc.) ; la langue est aussi déduite du suffixe
+<code>_&lt;lang&gt;-deck</code> et une vignette conventionnelle est détectée si présente.</p>
 </div>
 <div class="paragraph">
 <p>Template personnalisé : <code>-Pdeck.dashboardTemplate=my-dashboard.html</code>.</p>
@@ -769,9 +886,9 @@ recherche, état vide, échappement HTML et <strong>sélecteur de thème</strong
 <div class="sect2">
 <h3 id="_cible_de_déploiement">Cible de déploiement</h3>
 <div class="paragraph">
-<p>La cible n&#8217;est pas codée en dur par défaut : le scaffold pose des valeurs
-d&#8217;exemple et chaque projet choisit sa cible par CLI, <code>gradle.properties</code> ou
-DSL :</p>
+<p>La cible n&#8217;est pas codée en dur par défaut : chaque projet choisit sa cible
+par CLI, <code>gradle.properties</code> ou DSL. Cible Git/Pages : voir <a href="#">Déployer</a> ; le hub enrichi (<code>index.html</code>, <code>slides.json</code>, <code>feed.xml</code>,
+<code>lang-*.html</code>, <code>print.css</code>) est déployé comme sidecars lorsque <code>dashboard=true</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -783,27 +900,12 @@ DSL :</p>
 }</code></pre>
 </div>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="highlight"><code class="language-bash" data-lang="bash"># Équivalent CLI
-./gradlew deploySlides \
-  -Pslider.dashboard=true \
-  -Pslider.deploy.repo=https://github.com/pages-content/slides.git \
-  -Pslider.deploy.branch=main \
-  -Pslider.deploy.username=cheroliv</code></pre>
-</div>
-</div>
 <div class="paragraph">
 <p>Les clés legacy <code>deck.deployRepo</code>, <code>deck.deployBranch</code>, <code>deck.deployUsername</code>,
 <code>deck.dashboard</code> restent acceptées. Le token est lu <strong>uniquement</strong> dans
 l&#8217;environnement : <code>GITHUB_TOKEN</code>, repli <code>GH_TOKEN</code> (jamais journalisé, jamais
 lu dans le YAML). Un token absent ou blanc fait échouer <code>deploySlides</code>
 explicitement.</p>
-</div>
-<div class="paragraph">
-<p><code>deploySlides</code> pousse l&#8217;arbre rendu complet (HTML, <code>slides.json</code>, <code>index.html</code>,
-<code>reveal.js/</code>, <code>images/</code>, thèmes) vers la branche cible ; en mode sans hub,
-<code>index.html</code> et <code>slides.json</code> sont exclus du commit.</p>
 </div>
 </div>
 </div>
@@ -812,7 +914,7 @@ explicitement.</p>
 <h2 id="tasks">Référence des tâches</h2>
 <div class="sectionbody">
 <div class="sect2">
-<h3 id="_génération">Génération</h3>
+<h3 id="_génération_et_auteur">Génération et auteur</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 33.3333%;">
@@ -831,6 +933,19 @@ explicitement.</p>
   <code>example-deck-context.yml</code> (jamais exécuté à <code>apply</code>).</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>newDeck</code> / <code>initDeck</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Crée <code>slides/misc/&lt;slug&gt;-deck.adoc</code> depuis un starter
+  kit (<code>basic</code>, <code>workshop</code>, <code>showcase</code>, <code>talk</code>). Propriétés <code>-PdeckName</code>,
+  <code>-PdeckTitle</code>, <code>-PdeckTemplate</code>, <code>-PdeckAuthor</code>, <code>-PdeckLanguage</code>,
+  <code>-PdeckForce</code> ; interactif sur console si <code>-PdeckName</code> est absent ; refuse
+  l&#8217;écrasement sans <code>-PdeckForce=true</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>listDeckTemplates</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Écrit la galerie des starter kits dans
+  <code>build/slider/deck-templates.txt</code>.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>asciidoctorRevealJs</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Rend <code>slides/misc/*.adoc</code> en HTML Reveal.js dans
   <code>build/docs/asciidocRevealJs</code> (converter et runtime Reveal.js embarqués,
@@ -838,9 +953,10 @@ explicitement.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>generateDashboard</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tâche typée cacheable : écrit <code>slides.json</code> et génère
-  <code>index.html</code> si <code>dashboard=true</code> (opt-in, défaut <code>false</code>) ; template
-  personnalisé via <code>-Pdeck.dashboardTemplate=&lt;fichier&gt;</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tâche typée cacheable : écrit <code>slides.json</code>, <code>index.html</code>
+  et les sidecars du hub (<code>feed.xml</code>, <code>lang-&lt;xx&gt;.html</code>, <code>print.css</code>) si
+  <code>dashboard=true</code> (opt-in, défaut <code>false</code>) ; template personnalisé via
+  <code>-Pdeck.dashboardTemplate=&lt;fichier&gt;</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>cleanBuild</code></p></td>
@@ -849,7 +965,7 @@ explicitement.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>generateDeck</code> / <code>generateDeckPipeline</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Génération de contenu assistée
-  LLM/RAG (selon le contexte de deck et les providers configurés).</p></td>
+  LLM/RAG (strictement opt-in <code>slider.ai</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>proposeDeckContext</code></p></td>
@@ -861,7 +977,9 @@ explicitement.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>exportDeck</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Exporte HTML/PDF/PNG vers <code>build/slider/export</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exporte HTML, PDF, PNG, PPTX, handout (HTML + PDF notes
+  d&#8217;orateur), HTML single-file et ZIP PNG dans <code>build/slider/export</code> ; rapport
+  déterministe <code>export-report.{txt,json}</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>listThemes</code></p></td>
@@ -892,7 +1010,7 @@ explicitement.</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>translateDeck</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Traduit un deck vers les langues cibles du catalogue
-  (22 langues, RTL inclus).</p></td>
+  (22 langues, RTL inclus) — opt-in IA (<code>slider.ai</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanDeckDefects</code> / <code>repairDeckDefects</code></p></td>
@@ -913,7 +1031,7 @@ explicitement.</p>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_vérification">Vérification</h3>
+<h3 id="_vérification_et_lint">Vérification et lint</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 33.3333%;">
@@ -926,6 +1044,19 @@ explicitement.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>lintDeck</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lint d&#8217;auteur consultatif : includes/images/liens/xref cassés,
+  ancres dupliquées, warnings Asciidoctor, <code>MISSING_IMAGE_ALT</code>, budget de
+  contenu, contraste WCAG et audit de rendu ; rapports
+  <code>build/slider/deck-lint.txt</code> et <code>deck-lint.json</code>. Strict avec
+  <code>-Pdeck.lintStrict=true</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>validateDeck</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Même règles que <code>lintDeck</code>, strict par défaut : échoue le
+  build sur tout finding (<code>deck-lint-validate.{txt,json}</code>).</p></td>
+</tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>auditDeckRender</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Audite les HTML rendus (conteneurs, slides, titres, notes,
@@ -934,23 +1065,19 @@ explicitement.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>smokeTest</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Smoke de livrable (hors <code>check</code>) : rend un deck réduit et écrit
-  <code>build/smoke/report.json</code>.</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>listThemes</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Catalogue les thèmes (<code>slides/themes/*.css</code> + <code>talaria</code>) dans
-  <code>build/slider/themes.json</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Smoke de livrable (hors <code>check</code>) : rend des decks réduits en
+  22 langues + variante RTL et écrit <code>build/smoke/report.json</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>visualTest</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tests visuels Playwright (nécessite <code>installPlaywright</code>).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tests visuels Playwright (nécessite <code>installPlaywright</code>,
+  plugin Node opt-in).</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="sect2">
-<h3 id="_publication_et_dx">Publication et DX</h3>
+<h3 id="_développement_dx">Développement (DX)</h3>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
 <col style="width: 33.3333%;">
@@ -964,8 +1091,18 @@ explicitement.</p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>deploySlides</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Déploie les slides vers le dépôt Git configuré. Token <strong>env-only</strong> (<code>GITHUB_TOKEN</code> puis <code>GH_TOKEN</code>) ; échec bruyant (<code>GradleException</code>) sur toute erreur ; aucun <code>password</code> dans le YAML.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sliderDev</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Serveur local + rebuild ciblé + hot reload SSE (port
+  <code>-Pslider.dev.port</code> défaut <code>8080</code>, hôte <code>-Pslider.dev.host</code> défaut
+  <code>127.0.0.1</code>) ; page d&#8217;accueil multi-decks (<code>/?deck=&lt;nom&gt;</code>) et lien de partage
+  live + QR SVG (<code>/__slider_dev/qr.svg</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scaffoldVscode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Génère <code>.vscode/tasks.json</code>, <code>slider.code-snippets</code>,
+  <code>extensions.json</code> et l&#8217;extension locale <code>slider-extension/</code> (preview
+  <code>sliderDev</code>, outline des titres, diagnostics lint depuis
+  <code>build/slider/deck-lint.json</code>).</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>serveSlides</code></p></td>
@@ -980,10 +1117,6 @@ explicitement.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Installe Chromium pour Playwright — opt-in Node.</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scaffoldVscode</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Génère <code>.vscode/tasks.json</code>, snippets et extensions.</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>reportTests</code> / <code>reportFunctionalTests</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Ouvre les rapports HTML dans Firefox — opt-in <code>-Pslider.reportTasks=true</code>.</p></td>
 </tr>
@@ -991,28 +1124,142 @@ explicitement.</p>
 </table>
 </div>
 <div class="sect2">
+<h3 id="_publication_et_déploiement">Publication et déploiement</h3>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Tâche</th>
+<th class="tableblock halign-left valign-top">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>deploySlides</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Déploie vers <code>pages</code> (Git) ou une cible multi-plateforme
+  <code>netlify</code>/<code>cloudflare</code>/<code>s3</code> ; aperçu par branche <code>preview/&lt;branche&gt;</code>,
+  <code>dryRun</code>, rapport <code>build/slider/deploy-report.{txt,json}</code>, gardes
+  d&#8217;identifiant sûr et rédaction des secrets. Tokens <strong>env-only</strong> ; échoue
+  bruyamment (<code>GradleException</code>) sur toute erreur.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
 <h3 id="_configuration_cascade">Configuration (cascade)</h3>
 <div class="paragraph">
-<p>CLI / <code>gradle.properties</code> &gt; DSL <code>slider {}</code> &gt; YAML &gt; défaut :
-<code>managed_config_path</code> (ou <code>slider { configPath }</code>), <code>language</code>,
-<code>supportedLanguages</code>, <code>slider.dashboard</code> (legacy <code>deck.dashboard</code>, défaut
-<code>false</code>), <code>slider.deploy.repo|branch|username</code> (legacy <code>deck.deploy*</code>),
-<code>slider.endpointUrl</code> (défaut vide neutre), <code>slider.reportTasks</code>.</p>
+<p>CLI / <code>gradle.properties</code> &gt; DSL <code>slider {}</code> &gt; YAML &gt; défaut :</p>
 </div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Option DSL / CLI</th>
+<th class="tableblock halign-left valign-top">Propriété <code>-P</code></th>
+<th class="tableblock halign-left valign-top">Défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>configPath</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>managed_config_path</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">vide (YAML non requis ; un chemin configuré mais absent/invalide échoue)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>language</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>language</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>en</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>supportedLanguages</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>supportedLanguages</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22 langues du catalogue N0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>dashboard</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.dashboard</code> (legacy <code>deck.dashboard</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>deployRepo</code> / <code>deployBranch</code> / <code>deployUsername</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.deploy.repo</code> / <code>.branch</code> / <code>.username</code> (legacy <code>deck.deploy*</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">YAML <code>pushSlides</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>endpointUrl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.endpointUrl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">vide (neutre)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>export.formats</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>deck.exportFormats</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>html,pdf,png,pptx,handout,single,zip</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>export.printTheme</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>deck.printTheme</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>print</code> (<code>print</code> | <code>high-contrast</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ai.enabled</code> / <code>ai.provider</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.ai</code> / <code>ai.provider</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code> / <code>ollama</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.deploy.target</code> (<code>pages</code> | <code>netlify</code> | <code>cloudflare</code> | <code>s3</code>)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pages</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.deploy.targetId</code>, <code>.baseUrl</code>, <code>.prefix</code>, <code>.tokenEnv</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">vide</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.deploy.preview</code>, <code>.dryRun</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.dev.port</code>, <code>slider.dev.host</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>8080</code>, <code>127.0.0.1</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.lintCheck</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code> (lint consultatif non câblé à <code>check</code>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>reportTasks</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>slider.reportTasks</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="export">Export HTML / PDF / PNG</h2>
+<h2 id="export">Export professionnel</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p><code>exportDeck</code> unifie les sorties :</p>
+<p><code>exportDeck</code> produit les livrables d&#8217;une présentation dans
+<code>build/slider/export/</code> :</p>
 </div>
 <div class="listingblock">
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew exportDeck
-./gradlew exportDeck -Pdeck.exportFormats=html
-./gradlew exportDeck -Pdeck.exportFormats=pdf,png</code></pre>
+./gradlew exportDeck -Pdeck.exportFormats=html,pptx,handout
+./gradlew exportDeck -Pdeck.exportFormats=html,pdf,png,single,zip
+./gradlew exportDeck -Pdeck.printTheme=high-contrast</code></pre>
 </div>
 </div>
 <table class="tableblock frame-all grid-all stretch">
@@ -1028,28 +1275,78 @@ explicitement.</p>
 </thead>
 <tbody>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build/slider/export/html/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Copie complète du rendu (HTML + assets).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>html/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Copie complète du rendu (HTML + assets + sidecars hub éventuels).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build/slider/export/pdf/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Un PDF par deck (<code>&lt;deck&gt;.pdf</code>), mise en page
-  <code>?print-pdf</code> de Reveal.js.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pdf/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un PDF par deck (<code>&lt;deck&gt;.pdf</code>) via Chromium (mise en page
+  <code>?print-pdf</code> de Reveal.js).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build/slider/export/png/</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Un dossier par deck avec <code>slide-001.png</code>, etc.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>png/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un dossier par deck avec <code>slide-001.png</code>, etc. (Chromium).</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>build/slider/export/export-report.txt</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Lignes <code>OK html/pdf/png …</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pptx/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Un fichier Open XML par deck (<code>&lt;deck&gt;.pptx</code>) : slide de titre<br>
+  une slide par titre <code>==</code>, listes à puces, échappement XML, timestamps
+  déterministes — généré en pur Kotlin (sans LibreOffice).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>handout/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;deck&gt;.html</code> imprimable (titre + slides + notes d&#8217;orateur) et
+  <code>&lt;deck&gt;.pdf</code> correspondant, thème d&#8217;impression <code>print</code> ou <code>high-contrast</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>single/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;deck&gt;.html</code> autonome : CSS, JS et images locales inlinés en
+  data URI (les ressources externes, ex. police Font Awesome CDN, sont
+  préservées).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>zip/</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;deck&gt;.zip</code> déterministe contenant les PNG du deck.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>export-report.txt</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lignes <code>OK &lt;format&gt; &lt;deck&gt;</code> (déterministe).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>export-report.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Même rapport en JSON (<code>exportedCount</code>, <code>entries</code>).</p></td>
 </tr>
 </tbody>
 </table>
 <div class="sect2">
+<h3 id="_formats_et_défauts">Formats et défauts</h3>
+<div class="paragraph">
+<p>Formats supportés : <code>html</code>, <code>pdf</code>, <code>png</code>, <code>pptx</code>, <code>handout</code>, <code>single</code>, <code>zip</code>.
+Défaut : les 7 formats. Un format inconnu échoue avec un message explicite
+(<code>DeckExportFormat.parse</code>).</p>
+</div>
+<div class="paragraph">
+<p>Le DSL typé remplace la ligne de commande :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-kotlin" data-lang="kotlin">slider {
+    export {
+        formats.set(listOf("html", "pptx", "handout", "single"))
+        printTheme.set("high-contrast")
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Cascade : <code>-Pdeck.exportFormats</code> / <code>-Pdeck.printTheme</code> &gt; DSL <code>slider { export { } }</code>
+&gt; défaut.</p>
+</div>
+</div>
+<div class="sect2">
 <h3 id="_prérequis_navigateur">Prérequis navigateur</h3>
 <div class="paragraph">
-<p>PDF et PNG sont produits par Chromium via Playwright :</p>
+<p>PDF, PNG et le PDF du handout sont produits par Chromium via Playwright :</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1057,8 +1354,7 @@ explicitement.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Sans navigateur, demandez seulement <code>html</code> ou installez Chromium. Un format
-inconnu échoue avec un message explicite (<code>html, pdf, png</code>).</p>
+<p><code>pptx</code>, <code>single</code> et <code>html</code> ne demandent aucun navigateur.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1073,7 +1369,168 @@ inconnu échoue avec un message explicite (<code>html, pdf, png</code>).</p>
 de servir un export obsolète après mise à jour du navigateur.</p>
 </li>
 <li>
-<p>Aucun exporter PPTX n&#8217;est fourni par slider à ce jour (hors périmètre vague 1).</p>
+<p><code>single</code> inline les ressources locales ; les feuilles de style externes
+(CDN) restent des liens.</p>
+</li>
+<li>
+<p><code>handout</code> produit une page A4 paysage avec sauts de page par slide ; le
+thème <code>high-contrast</code> force noir sur blanc et des bordures épaisses.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="deploy">Déployer les présentations</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>deploySlides</code> publie le rendu (<code>build/docs/asciidocRevealJs</code>) vers la cible
+configurée. Deux modes coexistent : la cible historique <strong>Git / GitHub Pages</strong>
+(<code>pages</code>) et les cibles multi-plateformes <strong>Netlify</strong>, <strong>Cloudflare Pages</strong> et
+<strong>S3</strong>.</p>
+</div>
+<div class="sect2">
+<h3 id="_cible_multi_plateforme">Cible multi-plateforme</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash"># Aperçu sans effet de bord (valide la configuration, n'appelle aucune API)
+./gradlew deploySlides -Pslider.deploy.target=netlify \
+  -Pslider.deploy.targetId=mon-site -Pslider.deploy.dryRun=true
+
+# Branche d'aperçu preview/&lt;branche&gt;
+./gradlew deploySlides -Pslider.deploy.target=cloudflare \
+  -Pslider.deploy.targetId=mon-projet -Pslider.deploy.preview=true \
+  -Pslider.deploy.branch=main
+
+# S3 (préfixe optionnel)
+./gradlew deploySlides -Pslider.deploy.target=s3 \
+  -Pslider.deploy.targetId=mon-bucket -Pslider.deploy.prefix=slides</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Cible</th>
+<th class="tableblock halign-left valign-top">Client</th>
+<th class="tableblock halign-left valign-top">Prérequis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>pages</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JGit force-push vers le dépôt/branche configurés</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>GITHUB_TOKEN</code> puis <code>GH_TOKEN</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>netlify</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NetlifyDeployClient</code> (ZIP HTTP de l&#8217;arbre rendu)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>NETLIFY_AUTH_TOKEN</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cloudflare</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>npx wrangler pages deploy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CLOUDFLARE_API_TOKEN</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>s3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>aws s3 sync --delete</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AWS_SECRET_ACCESS_KEY</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Propriétés : <code>slider.deploy.target</code>, <code>slider.deploy.targetId</code>,
+<code>slider.deploy.baseUrl</code> (Netlify, surcharge API), <code>slider.deploy.prefix</code>
+(S3), <code>slider.deploy.tokenEnv</code> (nom de variable d&#8217;environnement dédiée),
+<code>slider.deploy.branch</code>, <code>slider.deploy.preview</code>, <code>slider.deploy.dryRun</code>.</p>
+</div>
+<div class="paragraph">
+<p>Le YAML <code>slides-context.yml</code> n&#8217;est <strong>pas requis</strong> pour ces cibles : sans
+<code>configPath</code> configuré, le plugin utilise la configuration neutre et le
+répertoire rendu par défaut. Un <code>configPath</code> configuré mais absent ou invalide
+reste fail-fast.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_rapport_et_gardes">Rapport et gardes</h3>
+<div class="paragraph">
+<p>Chaque <code>deploySlides</code> (cible multi-plateforme ou pages après push) écrit :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>build/slider/deploy-report.txt</code> — ligne unique
+<code>deploy: target=… branch=… dryRun=… success=… files=… url=… message=…</code> ;</p>
+</li>
+<li>
+<p><code>build/slider/deploy-report.json</code> — même contenu structuré.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Gardes :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>targetId</code> obligatoire et sûr pour <code>netlify</code>/<code>cloudflare</code>/<code>s3</code> (refus des
+chemins de traversée <code>..</code>, des chemins absolus) — <strong>validé aussi en
+<code>dryRun</code></strong> ;</p>
+</li>
+<li>
+<p>secrets rédigés (<code><strong>*</strong></code>) dans les messages d&#8217;échec ;</p>
+</li>
+<li>
+<p>cible inconnue → échec explicite listant <code>pages, netlify, cloudflare, s3</code> ;</p>
+</li>
+<li>
+<p>token absent (hors <code>dryRun</code>) → <code>GradleException</code> nommant la variable
+d&#8217;environnement attendue.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_cible_git_github_pages">Cible Git / GitHub Pages</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-kotlin" data-lang="kotlin">slider {
+    dashboard.set(true)
+    deployRepo.set("https://github.com/pages-content/slides.git")
+    deployBranch.set("main")
+    deployUsername.set("cheroliv")
+}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">GITHUB_TOKEN=... ./gradlew deploySlides</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Le token est lu <strong>uniquement</strong> dans l&#8217;environnement (<code>GITHUB_TOKEN</code>, repli
+<code>GH_TOKEN</code>) ; aucun <code>password</code> dans le YAML ; un token absent ou blanc fait
+échouer <code>deploySlides</code>.</p>
+</li>
+<li>
+<p><code>deploySlides</code> est <strong>fail-loud</strong> : toute erreur de publication lève une
+<code>GradleException</code>.</p>
+</li>
+<li>
+<p><code>dashboard=true</code> inclut <code>index.html</code>, <code>slides.json</code> et les sidecars du hub
+dans le commit ; sinon ils sont exclus.</p>
+</li>
+<li>
+<p><code>-Pslider.deploy.preview=true</code> pousse sur <code>preview/&lt;branche&gt;</code> ;
+<code>-Pslider.deploy.dryRun=true</code> écrit le rapport sans push.</p>
 </li>
 </ul>
 </div>
@@ -1149,6 +1606,15 @@ identifiant est vide, contient un espace ou n&#8217;est pas en minuscules.</p>
 <p>Exemples fournis : <code>slides/themes/ocean.css</code>, <code>slides/themes/paper.css</code>.</p>
 </div>
 </div>
+<div class="sect2">
+<h3 id="_thèmes_dimpression_handout">Thèmes d&#8217;impression (handout)</h3>
+<div class="paragraph">
+<p>Le format <code>handout</code> de <code>exportDeck</code> sélectionne un thème d&#8217;impression via
+<code>-Pdeck.printTheme</code> (ou le DSL <code>slider { export { printTheme } }</code>) :
+<code>print</code> (défaut, gris doux) ou <code>high-contrast</code> (noir sur blanc, bordures
+épaisses). Voir <a href="#">Export</a>.</p>
+</div>
+</div>
 </div>
 </div>
 <div class="sect1">
@@ -1201,8 +1667,23 @@ dogfooding racine (<code>./gradlew asciidoctorRevealJs</code>).</p>
 <div class="content">
 <pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew asciidoctorRevealJs
 ./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
-./gradlew serveSlides</code></pre>
+./gradlew lintDeck
+./gradlew exportDeck
+./gradlew sliderDev            # servir le hub localement (hot reload + QR)</code></pre>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_créer_un_exemple">Créer un exemple</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew listDeckTemplates
+./gradlew newDeck -PdeckName="mon-exemple" -PdeckTemplate=showcase -PdeckTitle="Mon exemple"
+./gradlew asciidoctorRevealJs</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Quatre starter kits sont fournis : <code>basic</code>, <code>workshop</code>, <code>showcase</code>, <code>talk</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1224,14 +1705,15 @@ dogfooding racine (<code>./gradlew asciidoctorRevealJs</code>).</p>
 </div>
 </div>
 <div class="sect1">
-<h2 id="i18n-accessibility">i18n et accessibilité</h2>
+<h2 id="i18n-accessibility">i18n, accessibilité et lint</h2>
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="_langues">Langues</h3>
 <div class="paragraph">
 <p>Le catalogue N0 <code>i18n-contracts</code> fournit 22 langues, dont les langues RTL
-<code>ar</code>, <code>ur</code> et <code>fa</code>. <code>translateDeck</code> produit les variantes locales et
-<code>DeckVariantLayout</code> normalise le nommage <code>_&lt;lang&gt;-deck.adoc</code>.</p>
+<code>ar</code>, <code>ur</code> et <code>fa</code>. <code>translateDeck</code> produit les variantes locales (IA
+strictement opt-in <code>slider.ai</code>) et <code>DeckVariantLayout</code> normalise le nommage
+<code>_&lt;lang&gt;-deck.adoc</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -1239,6 +1721,46 @@ dogfooding racine (<code>./gradlew asciidoctorRevealJs</code>).</p>
 ./gradlew scanDeckDefects
 ./gradlew repairDeckDefects</code></pre>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_lint_dauteur">Lint d&#8217;auteur</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">./gradlew lintDeck                  # consultatif
+./gradlew lintDeck -Pdeck.lintStrict=true
+./gradlew validateDeck              # strict (échoue sur tout finding)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>lintDeck</code> et <code>validateDeck</code> écrient <code>build/slider/deck-lint.txt</code> et
+<code>build/slider/deck-lint.json</code> (<code>findingCount</code>, <code>findings[]</code> avec <code>code</code>,
+<code>deck</code>, <code>line</code>, <code>message</code>). Règles couvertes :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>includes, images, liens et xref cassés ; ancres dupliquées ;</p>
+</li>
+<li>
+<p>warnings Asciidoctor (<code>ASCIIDOCTOR_WARNING</code>) ;</p>
+</li>
+<li>
+<p>accessibilité : <code>MISSING_IMAGE_ALT</code>, contraste WCAG AA 4.5 (<code>CONTRAST</code>) ;</p>
+</li>
+<li>
+<p>budget de contenu : <code>CODE_LINE_TOO_LONG</code>, <code>CODE_BLOCK_TOO_TALL</code>,
+<code>SLIDE_CONTENT_TOO_DENSE</code> ;</p>
+</li>
+<li>
+<p>audit de rendu (<code>RENDER_AUDIT</code>) quand le HTML rendu est présent.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Opt-in <code>check</code> : <code>-Pslider.lintCheck=true</code> câble <code>check</code> → <code>lintDeck</code>
+(consultatif, non bloquant ; le chemin strict reste <code>validateDeck</code> ou
+<code>-Pdeck.lintStrict=true</code>).</p>
 </div>
 </div>
 <div class="sect2">
@@ -1298,7 +1820,7 @@ contrat de rendu mais n&#8217;ont pas les mêmes capacités (voir
 </div>
 </div>
 <div class="sect1">
-<h2 id="vscode">VS Code</h2>
+<h2 id="vscode">VS Code et extension locale</h2>
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="_générer_la_configuration_workspace">Générer la configuration workspace</h3>
@@ -1308,7 +1830,8 @@ contrat de rendu mais n&#8217;ont pas les mêmes capacités (voir
 </div>
 </div>
 <div class="paragraph">
-<p>Fichiers créés à la racine du projet consommateur :</p>
+<p>Fichiers créés à la racine du projet consommateur (la tâche est idempotente,
+elle réécrit les fichiers à chaque appel) :</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1324,8 +1847,8 @@ contrat de rendu mais n&#8217;ont pas les mêmes capacités (voir
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>.vscode/tasks.json</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Tâches <code>slider: render</code>, <code>serve</code>, <code>audit</code>, <code>export</code>,
-  <code>translate</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Tâches <code>slider: render</code>, <code>preview</code>, <code>serve</code>, <code>audit</code>,
+  <code>export</code>, <code>translate</code>, <code>dev</code>, <code>lint</code>, <code>new deck</code>.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>.vscode/slider.code-snippets</code></p></td>
@@ -1336,8 +1859,27 @@ contrat de rendu mais n&#8217;ont pas les mêmes capacités (voir
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>.vscode/extensions.json</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Recommandation de l&#8217;extension AsciiDoc.</p></td>
 </tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.vscode/slider-extension/package.json</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manifeste de l&#8217;extension locale
+  <code>Slider Deck Tools</code> (<code>slider.openPreview</code>, <code>slider.refreshOutline</code>,
+  <code>slider.runLint</code>, vue <code>sliderOutline</code>, config <code>slider.devPort</code>).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>.vscode/slider-extension/extension.js</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Implémentation de l&#8217;extension
+  (WebviewPanel de preview sur <code>sliderDev</code>, <code>TreeDataProvider</code> des titres <code>=+</code>,
+  diagnostics lint depuis <code>build/slider/deck-lint.json</code>).</p></td>
+</tr>
 </tbody>
 </table>
+<div class="paragraph">
+<p>L&#8217;extension est <strong>locale au projet</strong> (pas publiée sur le Marketplace) :
+elle est chargée via « Install from VSIX » après empaquetage ou en ouvrant le
+dossier dans une fenêtre de développement d&#8217;extension. <code>package.json</code> et
+<code>extension.js</code> sont du JSON/JavaScript valides (vérifiables avec
+<code>node --check .vscode/slider-extension/extension.js</code>).</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_boucle_de_travail">Boucle de travail</h3>
@@ -1347,11 +1889,18 @@ contrat de rendu mais n&#8217;ont pas les mêmes capacités (voir
 <p>Ouvrir le dossier dans VS Code.</p>
 </li>
 <li>
-<p>Lancer <code>slider: render</code> ou <code>slider: serve</code>.</p>
+<p>Lancer <code>slider: dev</code> (<code>./gradlew sliderDev</code>) — serveur local avec hot reload
+SSE, page de sélection multi-decks et QR de partage.</p>
 </li>
 <li>
-<p>Éditer le <code>.adoc</code> ; pour le suivi continu, lancer dans un terminal :
-<code>./gradlew asciidoctorRevealJs --continuous</code>.</p>
+<p>Depuis l&#8217;extension : <code>Slider: Open Preview</code> ouvre le rendu dans un
+WebviewPanel ; la vue <code>Slider Outline</code> liste les titres <code>=+</code> et permet la
+navigation.</p>
+</li>
+<li>
+<p><code>Slider: Run Lint</code> lance <code>./gradlew lintDeck</code> et alimente la
+<code>DiagnosticCollection</code> depuis <code>build/slider/deck-lint.json</code>
+(<code>code</code>, <code>message</code>, <code>line</code>).</p>
 </li>
 <li>
 <p>Avant commit : <code>slider: audit</code> puis <code>slider: export</code>.</p>
@@ -1359,8 +1908,7 @@ contrat de rendu mais n&#8217;ont pas les mêmes capacités (voir
 </ol>
 </div>
 <div class="paragraph">
-<p>La commande <code>scaffoldVscode</code> est idempotente : elle réécrit les trois fichiers
-de configuration à chaque appel.</p>
+<p>Pour un suivi continu sans serveur : <code>./gradlew asciidoctorRevealJs --continuous</code>.</p>
 </div>
 </div>
 </div>
@@ -1402,7 +1950,14 @@ dès que Pages est activé sur le dépôt (mode « GitHub Actions »).</p>
 <p>quickstart et référence des tâches ;</p>
 </li>
 <li>
-<p>export unifié HTML/PDF/PNG ;</p>
+<p>hub de présentations riche (<code>index.html</code>, <code>slides.json</code>, RSS, pages par
+langue, <code>print.css</code>) ;</p>
+</li>
+<li>
+<p>export professionnel (HTML, PDF, PNG, PPTX, handout, single-file, ZIP) ;</p>
+</li>
+<li>
+<p>déploiement multi-cible (pages, Netlify, Cloudflare Pages, S3) ;</p>
 </li>
 <li>
 <p>contrat <code>@theme</code> et catalogue <code>listThemes</code> ;</p>
@@ -1411,7 +1966,10 @@ dès que Pages est activé sur le dépôt (mode « GitHub Actions »).</p>
 <p>galerie d&#8217;exemples et thèmes <code>ocean</code> / <code>paper</code> ;</p>
 </li>
 <li>
-<p>i18n/a11y et configuration VS Code.</p>
+<p>i18n, accessibilité et lint d&#8217;auteur ;</p>
+</li>
+<li>
+<p>configuration VS Code et extension locale <code>slider-extension</code>.</p>
 </li>
 </ul>
 </div>
@@ -1429,7 +1987,7 @@ rendu Asciidoctor propre.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-23 19:26:32 +0100
+Last updated 2026-12-24 12:55:44 +0100
 </div>
 </div>
 </body>

@@ -1,6 +1,6 @@
 = BACKLOG — slider-gradle
 :toc:
-:last_update: 2026-12-24 — S-167 **release `slider-plugin 0.0.28` + train `0.0.260`** : Central `5107bc12` + Portal, tag `v0.0.28`, BOM/catalogue `0.0.260` (`b841dbc1`), locks `6d33097`/`b85cd73`, gardes 28/28 + 18 repos + 252 200, re-pin `workspace-catalog 0.0.260` (`15b731d`). Tous les EPICs S-130 sont TERMINÉS ; prochain delta `0.0.29`. (code review → 10 EPICs, 93 pts, `CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc`) ; S-129 fix speaker view Reveal.js + release 0.0.27 ; S-128 release 0.0.26 ; S-127 sélecteur de thème du hub (light/dark/high-contrast, patron Bakery) ; S-126 hub opt-in (`slider.dashboard` défaut false) + cascade `slider.deploy.*` CLI/`gradle.properties` > DSL > YAML ; `deploySlides` exclut `index.html`/`slides.json` hors hub ; S-125 page d'accueil générée + déploiement réel `pages-content/slides` (81 decks, homepage, backup `backup/pre-s125`) ; S-124 bouclage e2e (thèmes câblés, export Chromium réel, `previewDeck`, docs HTML + workflow Pages) ; S-123 EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-5 : CONTRIBUTING/CoC/SECURITY, templates GitHub, CHANGELOG, doc publishing) ; S-122 vague 1 (docs-site, exportDeck HTML/PDF/PNG, contrat @theme + listThemes, scaffoldVscode, CI `51243737918` verte) ; S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
+:last_update: 2026-12-24 — S-168 **dogfooding réel (cibles/export/extension) + alignement docs/traductions** : consommateur `0.0.28` (export 7 formats 43 exports, 4 cibles de déploiement dry-run/preview + gardes, extension VS Code locale + `node --check`, lint JSON + newDeck) ; 5 correctifs (workaround Gradle 9.9.4 documenté, DSL `export{}`/`ai{}` + tests, `exportDeck`/hub TestKit, deploy sans YAML + test, `dryRun` valide `targetId` + test) ; docs-site aligné (nouveau `deploy.adoc`, `index.html` 0 warning), README + 18 traductions `rev 0.0.28`, CHANGELOG ; surface consommateur modifiée → candidat train `0.0.29` ; CI du commit poussé à valider. `:last_update:` précédent : S-167 **release `slider-plugin 0.0.28` + train `0.0.260`** : Central `5107bc12` + Portal, tag `v0.0.28`, BOM/catalogue `0.0.260` (`b841dbc1`), locks `6d33097`/`b85cd73`, gardes 28/28 + 18 repos + 252 200, re-pin `workspace-catalog 0.0.260` (`15b731d`). Tous les EPICs S-130 sont TERMINÉS ; prochain delta `0.0.29`. (code review → 10 EPICs, 93 pts, `CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc`) ; S-129 fix speaker view Reveal.js + release 0.0.27 ; S-128 release 0.0.26 ; S-127 sélecteur de thème du hub (light/dark/high-contrast, patron Bakery) ; S-126 hub opt-in (`slider.dashboard` défaut false) + cascade `slider.deploy.*` CLI/`gradle.properties` > DSL > YAML ; `deploySlides` exclut `index.html`/`slides.json` hors hub ; S-125 page d'accueil générée + déploiement réel `pages-content/slides` (81 decks, homepage, backup `backup/pre-s125`) ; S-124 bouclage e2e (thèmes câblés, export Chromium réel, `previewDeck`, docs HTML + workflow Pages) ; S-123 EPIC `SLD-PRODUCT-MATURITY` TERMINÉ (PM-5 : CONTRIBUTING/CoC/SECURITY, templates GitHub, CHANGELOG, doc publishing) ; S-122 vague 1 (docs-site, exportDeck HTML/PDF/PNG, contrat @theme + listThemes, scaffoldVscode, CI `51243737918` verte) ; S-103 cadrage ; S-104 US-1 ; S-105 US-2 ; S-106 US-4 partiel ; S-107 US-5 partiel ; S-108 réconciliation GBL-035 ; S-109 capacités renderer ; S-110 smoke RTL ; S-111 release 0.0.25 + train 0.0.257, EPIC SLD-MATURITY TERMINÉ ; S-112 smoke CI 22 langues + coverage gate mesurée (53,29 %), EPIC SLD-COVERAGE ouvert ; S-113 SLD-COVERAGE-1 (slider/ai 30,33 %, global 58,04 %) ; S-114 SLD-COVERAGE-2 (variant 71,35 %, translation 73,94 %, global 62,71 %) ; S-115 SLD-COVERAGE-3 (revealjs 56,22 %, pipeline 72,04 %, global 65,53 %) ; S-116 SLD-COVERAGE-4 (wiring 95,65 %, playwright 98,24 %, scaffold 91,40 %, global 70,43 %) ; S-117 SLD-COVERAGE-5 (global 85,35 %, gate 85,0, contraste Playwright, EPIC TERMINÉ) ; S-118 SLD-RENDER-FIT (cadrage général slides, global 85,51 %) ; S-119 SLD-RENDER-FIT-4 (budget pondéré en pixels, max code dérivé 16, global 85,53 %) ; S-120 audit RTL/notes/dashboard + EPIC SLD-LEGACY-DECKS (57 findings legacy, global 85,61 %) ; S-121 SLD-LEGACY-DECKS-1/2/3 TERMINÉ (budget `===`, decks historiques conformes, audit root 80 decks / 0 finding, étape CI stricte).
 
 == ✅ Exception Isolated Projects (grolifant5 / asciidoctor) — RÉSOLUE (S-091)
 
@@ -234,7 +234,7 @@ _Preuve S-121_ : `./gradlew auditDeckRender` → 80 decks, **0 finding** ;
 dans le job `Deliverable smoke` ; CI `Full Tests` **`51129837893`** verte
 (13/13 jobs, commit `c3b360b`).
 
-== 🟡 Portefeuille S-130 — maturité professionnelle (issu de la code review)
+== ✅ Portefeuille S-130 — maturité professionnelle (issu de la code review) — TERMINÉ
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130,
 2026-12-23). Code review de `slider-plugin 0.0.27` : 15 constats C-1→C-15,
@@ -261,6 +261,25 @@ aucune publication dans le cadrage.
 _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 `E2E-CI`, `LINT-AUTHOR`) → P2 (`DEVLOOP`, `EXPORT-PRO`, `HUB-PORTAL`,
 `DEPLOY-PRO`, `AI-OPTIN`).
+
+== ✅ Session 168 — Dogfooding réel (cibles/export/extension) + alignement docs/traductions — TERMINÉ
+
+[cols="1,4,1,1", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| SLD-DOGFOOD-1 | Dogfooding réel `exportDeck` 7 formats + `printTheme` + rapport JSON (43 exports, PPTX/PDF/handout/single/ZIP) | 2 | ✅ TERMINÉ (S-168)
+| SLD-DOGFOOD-2 | Dogfooding `deploySlides` 4 cibles dry-run+preview + gardes token/cible/targetId | 2 | ✅ TERMINÉ (S-168)
+| SLD-DOGFOOD-3 | Dogfooding extension VS Code locale (`scaffoldVscode`, 5 fichiers, `node --check`) + `lintDeck`/`validateDeck` JSON + `newDeck`/`listDeckTemplates` | 2 | ✅ TERMINÉ (S-168)
+| SLD-DOGFOOD-4 | Correctifs F1→F5 (workaround Gradle 9.9.4 documenté, DSL `export{}`/`ai{}` `Action` + 2 tests, `exportDeck` `mustRunAfter(generateDashboard)` + TestKit, deploy sans YAML + test, `dryRun` valide `targetId` + test) | 3 | ✅ TERMINÉ (S-168)
+| SLD-DOCS-5 | Alignement docs/traductions `0.0.28` : docs-site 11 pages + `deploy.adoc` + `index.html`, README + README plugin + 18 traductions, CHANGELOG | 3 | ✅ TERMINÉ (S-168)
+|===
+
+_Preuve S-168_ : Local = Build (compiles ×3 + ktlint + validatePlugins +
+`publishToMavenLocal` VERTS), dogfooding consommateur `/tmp`, Asciidoctor 0
+warning, zéro secret ; CI du commit poussé à valider ; rapport
+`.agents/sessions/168-dogfooding-reel-docs-traductions.adoc`. Surface
+consommateur modifiée → candidat train `0.0.29`.
 
 == ✅ EPIC SLD-HARDENING — fiabilité & sécurité (P0) — TERMINÉ (S-131..S-135)
 

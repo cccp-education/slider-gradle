@@ -1,40 +1,75 @@
-= Export HTML / PDF / PNG
+= Export professionnel
 
-`exportDeck` unifie les sorties :
+`exportDeck` produit les livrables d'une présentation dans
+`build/slider/export/` :
 
 [source,bash]
 ----
 ./gradlew exportDeck
-./gradlew exportDeck -Pdeck.exportFormats=html
-./gradlew exportDeck -Pdeck.exportFormats=pdf,png
+./gradlew exportDeck -Pdeck.exportFormats=html,pptx,handout
+./gradlew exportDeck -Pdeck.exportFormats=html,pdf,png,single,zip
+./gradlew exportDeck -Pdeck.printTheme=high-contrast
 ----
 
 [cols="1,3", options="header"]
 |===
 | Dossier | Contenu
 
-| `build/slider/export/html/` | Copie complète du rendu (HTML + assets).
-| `build/slider/export/pdf/` | Un PDF par deck (`<deck>.pdf`), mise en page
-  `?print-pdf` de Reveal.js.
-| `build/slider/export/png/` | Un dossier par deck avec `slide-001.png`, etc.
-| `build/slider/export/export-report.txt` | Lignes `OK html/pdf/png …`.
+| `html/` | Copie complète du rendu (HTML + assets + sidecars hub éventuels).
+| `pdf/` | Un PDF par deck (`<deck>.pdf`) via Chromium (mise en page
+  `?print-pdf` de Reveal.js).
+| `png/` | Un dossier par deck avec `slide-001.png`, etc. (Chromium).
+| `pptx/` | Un fichier Open XML par deck (`<deck>.pptx`) : slide de titre +
+  une slide par titre `==`, listes à puces, échappement XML, timestamps
+  déterministes — généré en pur Kotlin (sans LibreOffice).
+| `handout/` | `<deck>.html` imprimable (titre + slides + notes d'orateur) et
+  `<deck>.pdf` correspondant, thème d'impression `print` ou `high-contrast`.
+| `single/` | `<deck>.html` autonome : CSS, JS et images locales inlinés en
+  data URI (les ressources externes, ex. police Font Awesome CDN, sont
+  préservées).
+| `zip/` | `<deck>.zip` déterministe contenant les PNG du deck.
+| `export-report.txt` | Lignes `OK <format> <deck>` (déterministe).
+| `export-report.json` | Même rapport en JSON (`exportedCount`, `entries`).
 |===
+
+== Formats et défauts
+
+Formats supportés : `html`, `pdf`, `png`, `pptx`, `handout`, `single`, `zip`.
+Défaut : les 7 formats. Un format inconnu échoue avec un message explicite
+(`DeckExportFormat.parse`).
+
+Le DSL typé remplace la ligne de commande :
+
+[source,kotlin]
+----
+slider {
+    export {
+        formats.set(listOf("html", "pptx", "handout", "single"))
+        printTheme.set("high-contrast")
+    }
+}
+----
+
+Cascade : `-Pdeck.exportFormats` / `-Pdeck.printTheme` > DSL `slider { export { } }`
+> défaut.
 
 == Prérequis navigateur
 
-PDF et PNG sont produits par Chromium via Playwright :
+PDF, PNG et le PDF du handout sont produits par Chromium via Playwright :
 
 [source,bash]
 ----
 ./gradlew installPlaywright
 ----
 
-Sans navigateur, demandez seulement `html` ou installez Chromium. Un format
-inconnu échoue avec un message explicite (`html, pdf, png`).
+`pptx`, `single` et `html` ne demandent aucun navigateur.
 
 == Limites connues
 
 * Les formats PDF/PNG dépendent de la version de Chromium installée.
 * `exportDeck` n'est pas mis en cache (`DisableCachingByDefault`) pour éviter
   de servir un export obsolète après mise à jour du navigateur.
-* Aucun exporter PPTX n'est fourni par slider à ce jour (hors périmètre vague 1).
+* `single` inline les ressources locales ; les feuilles de style externes
+  (CDN) restent des liens.
+* `handout` produit une page A4 paysage avec sauts de page par slide ; le
+  thème `high-contrast` force noir sur blanc et des bordures épaisses.

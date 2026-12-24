@@ -28,24 +28,37 @@ dashboard: true
 
 Quand `slider.dashboard` est `false` (défaut), `generateDashboard` ne produit
 ni `index.html` ni `slides.json` (les fichiers périmés sont supprimés), et
-`deploySlides` exclut ces deux fichiers du dépôt cible.
+`deploySlides` exclut ces fichiers du dépôt cible.
 
-Quand il est `true`, le plugin génère :
+== Contenu du hub
 
-* `build/docs/asciidocRevealJs/slides.json` (métadonnées des decks) ;
-* `build/docs/asciidocRevealJs/index.html` — page autonome (CSS/JS embarqués,
-  zéro CDN) : une carte par deck avec lien direct, compteur, filtre de
-  recherche, état vide, échappement HTML et **sélecteur de thème** `light` /
-  `dark` / `high-contrast` (préférence persistée dans `localStorage` sous
-  `preferred-theme`, repli sur `prefers-color-scheme`, patron Bakery).
+Quand il est `true`, `generateDashboard` (tâche typée `@CacheableTask`) scanne
+récursivement `slides/misc/` et génère dans `build/docs/asciidocRevealJs/` :
+
+* `slides.json` — métadonnées des decks : titre, description, langue, date,
+  tags, vignette ;
+* `index.html` — page autonome (CSS/JS embarqués, zéro CDN) : cartes riches
+  (titre, description, langue, tags, vignette), regroupement des variantes
+  linguistiques (`<base>_<lang>-deck`), filtres langue + recherche par tags,
+  tri, compteur, état vide, échappement HTML, **sélecteur de thème** `light` /
+  `dark` / `high-contrast` (préférence `localStorage` `preferred-theme`, repli
+  `prefers-color-scheme`) et lien vers `print.css` ;
+* `feed.xml` — flux RSS 2.0 des présentations ;
+* `lang-<code>.html` — pages par langue (une par langue présente) ;
+* `print.css` — feuille de style d'impression du hub.
+
+Les métadonnées proviennent des attributs AsciiDoc du deck (`:description:`,
+`:lang:`, `:date:`, `:tags:`, etc.) ; la langue est aussi déduite du suffixe
+`_<lang>-deck` et une vignette conventionnelle est détectée si présente.
 
 Template personnalisé : `-Pdeck.dashboardTemplate=my-dashboard.html`.
 
 == Cible de déploiement
 
-La cible n'est pas codée en dur par défaut : le scaffold pose des valeurs
-d'exemple et chaque projet choisit sa cible par CLI, `gradle.properties` ou
-DSL :
+La cible n'est pas codée en dur par défaut : chaque projet choisit sa cible
+par CLI, `gradle.properties` ou DSL. Cible Git/Pages : voir <<deploy.adoc#,
+Déployer>> ; le hub enrichi (`index.html`, `slides.json`, `feed.xml`,
+`lang-*.html`, `print.css`) est déployé comme sidecars lorsque `dashboard=true`.
 
 [source,kotlin]
 ----
@@ -57,22 +70,8 @@ slider {
 }
 ----
 
-[source,bash]
-----
-# Équivalent CLI
-./gradlew deploySlides \
-  -Pslider.dashboard=true \
-  -Pslider.deploy.repo=https://github.com/pages-content/slides.git \
-  -Pslider.deploy.branch=main \
-  -Pslider.deploy.username=cheroliv
-----
-
 Les clés legacy `deck.deployRepo`, `deck.deployBranch`, `deck.deployUsername`,
 `deck.dashboard` restent acceptées. Le token est lu **uniquement** dans
 l'environnement : `GITHUB_TOKEN`, repli `GH_TOKEN` (jamais journalisé, jamais
 lu dans le YAML). Un token absent ou blanc fait échouer `deploySlides`
 explicitement.
-
-`deploySlides` pousse l'arbre rendu complet (HTML, `slides.json`, `index.html`,
-`reveal.js/`, `images/`, thèmes) vers la branche cible ; en mode sans hub,
-`index.html` et `slides.json` sont exclus du commit.

@@ -1,10 +1,11 @@
-= i18n et accessibilité
+= i18n, accessibilité et lint
 
 == Langues
 
 Le catalogue N0 `i18n-contracts` fournit 22 langues, dont les langues RTL
-`ar`, `ur` et `fa`. `translateDeck` produit les variantes locales et
-`DeckVariantLayout` normalise le nommage `_<lang>-deck.adoc`.
+`ar`, `ur` et `fa`. `translateDeck` produit les variantes locales (IA
+strictement opt-in `slider.ai`) et `DeckVariantLayout` normalise le nommage
+`_<lang>-deck.adoc`.
 
 [source,bash]
 ----
@@ -12,6 +13,30 @@ Le catalogue N0 `i18n-contracts` fournit 22 langues, dont les langues RTL
 ./gradlew scanDeckDefects
 ./gradlew repairDeckDefects
 ----
+
+== Lint d'auteur
+
+[source,bash]
+----
+./gradlew lintDeck                  # consultatif
+./gradlew lintDeck -Pdeck.lintStrict=true
+./gradlew validateDeck              # strict (échoue sur tout finding)
+----
+
+`lintDeck` et `validateDeck` écrient `build/slider/deck-lint.txt` et
+`build/slider/deck-lint.json` (`findingCount`, `findings[]` avec `code`,
+`deck`, `line`, `message`). Règles couvertes :
+
+* includes, images, liens et xref cassés ; ancres dupliquées ;
+* warnings Asciidoctor (`ASCIIDOCTOR_WARNING`) ;
+* accessibilité : `MISSING_IMAGE_ALT`, contraste WCAG AA 4.5 (`CONTRAST`) ;
+* budget de contenu : `CODE_LINE_TOO_LONG`, `CODE_BLOCK_TOO_TALL`,
+  `SLIDE_CONTENT_TOO_DENSE` ;
+* audit de rendu (`RENDER_AUDIT`) quand le HTML rendu est présent.
+
+Opt-in `check` : `-Pslider.lintCheck=true` câble `check` → `lintDeck`
+(consultatif, non bloquant ; le chemin strict reste `validateDeck` ou
+`-Pdeck.lintStrict=true`).
 
 == Audit de rendu
 

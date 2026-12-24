@@ -76,6 +76,11 @@ object ExportDeckTaskRegistrar {
             group = SliderMessages.get("task.group.generate", lang)
             description = SliderMessages.get("task.exportDeck.description", lang)
             dependsOn(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)
+            // `generateDashboard` is a finalizer of asciidoctorRevealJs and also
+            // writes into the rendered output directory (hub HTML/sidecars);
+            // ordering it before export keeps Gradle's implicit-dependency check
+            // green when the hub is enabled.
+            mustRunAfter(RevealJsTaskRegistrar.TASK_DASHBOARD_SLIDES_BUILD)
             htmlDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             outputDir.set(project.layout.buildDirectory.dir("slider/export"))

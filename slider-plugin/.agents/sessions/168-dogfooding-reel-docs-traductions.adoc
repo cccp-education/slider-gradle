@@ -1,0 +1,120 @@
+= Session 168 — Dogfooding réel (cibles, export, extension) + alignement docs/traductions
+:session: 168
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: dogfooding / fixes / documentation
+
+== Origine
+
+Demande pilote : « reprenons le travail sur slider — les prochains gains de
+maturité sont le dogfooding réel des nouvelles cibles/export/extension et
+l'alignement docs/traductions ». Tous les EPICs `SLD-PRODUCT-READINESS`
+(S-130) sont clos ; le delta 0.0.28 est publié. Cette session éprouve les
+nouveautés P2 dans un consommateur réel et aligne la documentation et les
+traductions sur `0.0.28`.
+
+== Dogfooding réel (consommateur transitoire `/tmp/opencode/slider-dogfood`)
+
+Consommateur `build.gradle.kts` avec `education.cccp.slider` `0.0.28`
+(mavenLocal après correctifs + Central), 6 decks réels copiés de
+`slides/misc` (`bakery-gh-pages_{en,fr}`, `capsule-feed-demo-en` +
+variantes `fr`/`ar`, `theme-ocean-demo`) + 1 deck `newDeck`.
+
+* **Export** (`exportDeck`, 7 formats `html,pdf,png,pptx,handout,single,zip`,
+  `printTheme=high-contrast`) : **37 exports** (6 decks) puis **43** avec le
+  deck `newDeck` — 1 html + 6 formats × decks.
+  * `pptx/` : Open XML valide (`file` : Microsoft PowerPoint 2007+, 35 entrées
+    ZIP, diapositives `slide1..N.xml`) ;
+  * `pdf/` : PDF 1.4 multi-pages (Chromium réel) ;
+  * `handout/` : HTML + PDF (thème `high-contrast`, noir sur blanc) ;
+  * `png/` + `zip/` : `slide-001.png…` et ZIP déterministe (13/5/4 PNG selon
+    le deck) ;
+  * `single/` : HTML ~200 Ko avec CSS/JS/images locaux inlinés (liens externes
+    Font Awesome CDN préservés — conforme à la doc) ;
+  * `export-report.txt` / `export-report.json` (`exportedCount`, `entries`)
+    valides (`jq`).
+* **Cibles de déploiement** (`deploySlides`) : `pages`/`netlify`/`cloudflare`/
+  `s3` en `dryRun` + `preview` → `deploy-report.json`
+  (`target`, `branch=preview/main`, `dryRun=true`, `success=true`,
+  `files=57`/`58`) ; gardes : token absent → `GradleException` nommant
+  `CLOUDFLARE_API_TOKEN` ; cible `ftp` → erreur listant les 4 cibles ;
+  `targetId` vide ou `../evil` → refus **même en dry-run**.
+* **Extension VS Code** : `scaffoldVscode` écrit 5 fichiers
+  (`tasks.json` 9 tâches dont `slider: dev|preview|serve|audit|export|translate|new deck`,
+  `slider.code-snippets`, `extensions.json`, `slider-extension/package.json`,
+  `slider-extension/extension.js`) ; JSON valides (`node -e JSON.parse`),
+  `node --check extension.js` OK.
+* **Lint + authoring** : `lintDeck` (6 decks, 0 finding) ; deck cassé injecté
+  → 2 findings JSON (`BROKEN_INCLUDE`, `ASCIIDOCTOR_WARNING` avec
+  `deck/code/line/message`, consommables par l'extension) ; `validateDeck`
+  strict échoue ; `newDeck -PdeckTemplate=workshop` crée le deck ;
+  `listDeckTemplates` liste 4 kits ; `./gradlew check --dry-run -Pslider.lintCheck=true`
+  planifie `:lintDeck`.
+
+=== Défauts révélés par le dogfooding et corrigés
+
+* **F1 — Consommateur fresh sur Gradle 9.9.4** : résolution impossible
+  (`org.jetbrains:annotations strictly 13.0` vs 26.0.2-1). Le contournement
+  existait dans le build racine mais n'était pas documenté. → Documenté
+  (quickstart, README racine § Quick Start 0 + Troubleshooting, plugin
+  README, 18 traductions).
+* **F2 — DSL documenté non compilable** : `slider { export { } }` et
+  `slider { ai { } }` ne compilaient pas (`val ExportDsl`/`AiDsl` sans
+  surcharge `Action`). → `SliderExtension.export(Action<ExportDsl>)` +
+  `ai(Action<AiDsl>)` ; tests `SliderExtensionDslTest` (unit) +
+  `SliderDslFunctionalTest` (TestKit, script consommateur réel).
+* **F3 — `exportDeck` cassé si hub activé** : `generateDashboard` (finalizer
+  d'`asciidoctorRevealJs`) écrit dans le répertoire rendu → validation Gradle
+  « implicit dependency ». → `mustRunAfter(generateDashboard)` ; test
+  `ExportDeckFunctionalTest` (TestKit, `dashboard=true`, `exportFormats=html,single`).
+* **F4 — déploiement multi-cible impossible sans YAML** : `deploySlides`
+  échouait sur `configPath` vide. → configuration neutre (`SlidesConfiguration()`)
+  quand `configPath` est vide ; un chemin configuré mais absent/invalide reste
+  fail-fast ; test `deploySlides multi-target works without a YAML configuration file`.
+* **F5 — `dryRun` ne validait pas la cible** : `targetId` vide/traversée
+  passait. → `DeployGuard.validateTargetId` appelé avant le court-circuit
+  dry-run ; assertion ajoutée à `DeployTargetTest`.
+
+== Alignement docs / traductions
+
+* `slider-plugin/docs-site/` : `quickstart` (0.0.28, workaround Gradle 9.9.4,
+  DSL `export{}`/`ai{}`, `newDeck`/`sliderDev`/`lintDeck`/`validateDeck`, export
+  7 formats, déploiement), `tasks` (toutes les nouvelles tâches + table de
+  cascade complète), `export` (7 formats, PPTX/handout/single/ZIP, rapport
+  JSON, limite CDN), **nouveau `deploy.adoc`** (multi-cible, previews,
+  dry-run, rapport, gardes, pages), `dashboard` (hub riche : métadonnées,
+  variantes, tags/langue/tri, RSS, pages langue, `print.css`), `vscode`
+  (extension locale 5 fichiers, preview/outline/diagnostics), `i18n-accessibility`
+  (lint d'auteur, JSON, opt-in `check`), `publishing`, `themes` (thèmes
+  d'impression), `examples` (starter kits, `sliderDev`, lint/export),
+  `index` (+ section déploiement). `index.html` régénéré via Asciidoctor
+  (0 ERROR/WARNING).
+* `README.md` (consommateur) : `0.0.28`, workaround Gradle 9.9.4, DSL
+  `export{}`/`ai{}`, table de configuration complétée, section sécurité
+  multi-cible, table des tâches (newDeck/initDeck/listDeckTemplates/sliderDev/
+  lintDeck/validateDeck + export 7 formats), workflows, troubleshooting.
+* `slider-plugin/README.md` : `0.0.28`, catalogue `0.0.260`, layout des modules
+  (`dev`, `lint`, `export`, starters, multi-cible), contrats clés, dépendances
+  ZXing, CI (matrice compat + Chromium réel), statut EPIC (S-130 tous clos,
+  prochain delta `0.0.29`).
+* 9 traductions consommateur (`README.consommateurs/`) + 9 traductions plugin
+  (`README.plugin/`) réécrites en `rev 0.0.28` (nouvelles tâches/features,
+  workaround Gradle 9.9.4, cibles de déploiement).
+* `CHANGELOG.md` : section `0.0.28` complétée (doc 0.0.28 + 5 correctifs).
+
+== Preuves
+
+* Local = Build : `compileKotlin` + `compileTestKotlin` +
+  `compileFunctionalTestKotlin` + `ktlintCheck` + `validatePlugins` VERTS ;
+  `publishToMavenLocal` VERT (utilisé par le consommateur de dogfooding).
+* Dogfooding : 43 exports, cibles multi-cible dry-run + gardes, extension
+  validée (`node --check`), lint JSON, `newDeck`, `check --dry-run`.
+* Documentation : `ruby3.2 asciidoctor` 0 ERROR/WARNING ; `index.html` régénéré.
+* Zéro secret ajouté (`git diff` scanné) ; `git diff --check` propre.
+* CI : à déclencher sur le commit poussé (Local = Build, Tests = CI).
+
+== Reste
+
+* CI du commit poussé (full-tests) à valider ; delta suivant `0.0.29` si
+  changement de surface consommateur (surface modifiée : oui — surcharges DSL,
+  comportement deploy/export).

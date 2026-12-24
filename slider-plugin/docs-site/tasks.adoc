@@ -1,6 +1,6 @@
 = Référence des tâches
 
-== Génération
+== Génération et auteur
 
 [cols="2,4", options="header"]
 |===
@@ -8,18 +8,28 @@
 
 | `initSlides` | Scaffold explicite de `slides/`, `slides-context.yml` et
   `example-deck-context.yml` (jamais exécuté à `apply`).
+| `newDeck` / `initDeck` | Crée `slides/misc/<slug>-deck.adoc` depuis un starter
+  kit (`basic`, `workshop`, `showcase`, `talk`). Propriétés `-PdeckName`,
+  `-PdeckTitle`, `-PdeckTemplate`, `-PdeckAuthor`, `-PdeckLanguage`,
+  `-PdeckForce` ; interactif sur console si `-PdeckName` est absent ; refuse
+  l'écrasement sans `-PdeckForce=true`.
+| `listDeckTemplates` | Écrit la galerie des starter kits dans
+  `build/slider/deck-templates.txt`.
 | `asciidoctorRevealJs` | Rend `slides/misc/*.adoc` en HTML Reveal.js dans
   `build/docs/asciidocRevealJs` (converter et runtime Reveal.js embarqués,
   **incrémental par deck** ; ne dépend plus de `cleanBuild`).
-| `generateDashboard` | Tâche typée cacheable : écrit `slides.json` et génère
-  `index.html` si `dashboard=true` (opt-in, défaut `false`) ; template
-  personnalisé via `-Pdeck.dashboardTemplate=<fichier>`.
+| `generateDashboard` | Tâche typée cacheable : écrit `slides.json`, `index.html`
+  et les sidecars du hub (`feed.xml`, `lang-<xx>.html`, `print.css`) si
+  `dashboard=true` (opt-in, défaut `false`) ; template personnalisé via
+  `-Pdeck.dashboardTemplate=<fichier>`.
 | `cleanBuild` | Supprime les artefacts de présentation générés (tâche explicite, hors chemin nominal).
 | `generateDeck` / `generateDeckPipeline` | Génération de contenu assistée
-  LLM/RAG (selon le contexte de deck et les providers configurés).
+  LLM/RAG (strictement opt-in `slider.ai`).
 | `proposeDeckContext` | Propose un `deck-context.yml` depuis un sujet.
 | `reindexRag` | Reconstruit l'index d'embeddings RAG.
-| `exportDeck` | Exporte HTML/PDF/PNG vers `build/slider/export`.
+| `exportDeck` | Exporte HTML, PDF, PNG, PPTX, handout (HTML + PDF notes
+  d'orateur), HTML single-file et ZIP PNG dans `build/slider/export` ; rapport
+  déterministe `export-report.{txt,json}`.
 | `listThemes` | Catalogue les thèmes (`slides/themes/*.css` + `talaria`) dans
   `build/slider/themes.json`.
 | `generateRevealUiMessages` | Génère les `messages_<lang>.js` Reveal.js (sous-ensemble via `supportedLanguages`).
@@ -32,7 +42,7 @@
 | Tâche | Rôle
 
 | `translateDeck` | Traduit un deck vers les langues cibles du catalogue
-  (22 langues, RTL inclus).
+  (22 langues, RTL inclus) — opt-in IA (`slider.ai`).
 | `scanDeckDefects` / `repairDeckDefects` | Détecte/répare les défauts
   déterministes des variantes (titre, direction RTL/LTR).
 | `scanDeckRefusals` / `reopenDeckRefusals` | Détecte et met en quarantaine les
@@ -41,40 +51,82 @@
   quarantaine les variantes incomplètes (`.incomplete`).
 |===
 
-== Vérification
+== Vérification et lint
 
 [cols="2,4", options="header"]
 |===
 | Tâche | Rôle
 
+| `lintDeck` | Lint d'auteur consultatif : includes/images/liens/xref cassés,
+  ancres dupliquées, warnings Asciidoctor, `MISSING_IMAGE_ALT`, budget de
+  contenu, contraste WCAG et audit de rendu ; rapports
+  `build/slider/deck-lint.txt` et `deck-lint.json`. Strict avec
+  `-Pdeck.lintStrict=true`.
+| `validateDeck` | Même règles que `lintDeck`, strict par défaut : échoue le
+  build sur tout finding (`deck-lint-validate.{txt,json}`).
 | `auditDeckRender` | Audite les HTML rendus (conteneurs, slides, titres, notes,
   RTL, langue) + budget de contenu ; rapport `build/slider/render-audit.txt`.
   Strict avec `-Pdeck.renderAuditStrict=true`.
-| `smokeTest` | Smoke de livrable (hors `check`) : rend un deck réduit et écrit
-  `build/smoke/report.json`.
-| `listThemes` | Catalogue les thèmes (`slides/themes/*.css` + `talaria`) dans
-  `build/slider/themes.json`.
-| `visualTest` | Tests visuels Playwright (nécessite `installPlaywright`).
+| `smokeTest` | Smoke de livrable (hors `check`) : rend des decks réduits en
+  22 langues + variante RTL et écrit `build/smoke/report.json`.
+| `visualTest` | Tests visuels Playwright (nécessite `installPlaywright`,
+  plugin Node opt-in).
 |===
 
-== Publication et DX
+== Développement (DX)
 
 [cols="2,4", options="header"]
 |===
 | Tâche | Rôle
 
-| `deploySlides` | Déploie les slides vers le dépôt Git configuré. Token **env-only** (`GITHUB_TOKEN` puis `GH_TOKEN`) ; échec bruyant (`GradleException`) sur toute erreur ; aucun `password` dans le YAML.
+| `sliderDev` | Serveur local + rebuild ciblé + hot reload SSE (port
+  `-Pslider.dev.port` défaut `8080`, hôte `-Pslider.dev.host` défaut
+  `127.0.0.1`) ; page d'accueil multi-decks (`/?deck=<nom>`) et lien de partage
+  live + QR SVG (`/__slider_dev/qr.svg`).
+| `scaffoldVscode` | Génère `.vscode/tasks.json`, `slider.code-snippets`,
+  `extensions.json` et l'extension locale `slider-extension/` (preview
+  `sliderDev`, outline des titres, diagnostics lint depuis
+  `build/slider/deck-lint.json`).
 | `serveSlides` | Sert le rendu localement via `npx serve` — **opt-in** : appliquer `com.github.node-gradle.node`.
 | `previewDeck` | Rend puis sert (`serveSlides`) — même opt-in Node ; watch via `asciidoctorRevealJs --continuous`.
 | `installPlaywright` | Installe Chromium pour Playwright — opt-in Node.
-| `scaffoldVscode` | Génère `.vscode/tasks.json`, snippets et extensions.
 | `reportTests` / `reportFunctionalTests` | Ouvre les rapports HTML dans Firefox — opt-in `-Pslider.reportTasks=true`.
+|===
+
+== Publication et déploiement
+
+[cols="2,4", options="header"]
+|===
+| Tâche | Rôle
+
+| `deploySlides` | Déploie vers `pages` (Git) ou une cible multi-plateforme
+  `netlify`/`cloudflare`/`s3` ; aperçu par branche `preview/<branche>`,
+  `dryRun`, rapport `build/slider/deploy-report.{txt,json}`, gardes
+  d'identifiant sûr et rédaction des secrets. Tokens **env-only** ; échoue
+  bruyamment (`GradleException`) sur toute erreur.
 |===
 
 == Configuration (cascade)
 
 CLI / `gradle.properties` > DSL `slider {}` > YAML > défaut :
-`managed_config_path` (ou `slider { configPath }`), `language`,
-`supportedLanguages`, `slider.dashboard` (legacy `deck.dashboard`, défaut
-`false`), `slider.deploy.repo|branch|username` (legacy `deck.deploy*`),
-`slider.endpointUrl` (défaut vide neutre), `slider.reportTasks`.
+
+[cols="2,2,3", options="header"]
+|===
+| Option DSL / CLI | Propriété `-P` | Défaut
+
+| `configPath` | `managed_config_path` | vide (YAML non requis ; un chemin configuré mais absent/invalide échoue)
+| `language` | `language` | `en`
+| `supportedLanguages` | `supportedLanguages` | 22 langues du catalogue N0
+| `dashboard` | `slider.dashboard` (legacy `deck.dashboard`) | `false`
+| `deployRepo` / `deployBranch` / `deployUsername` | `slider.deploy.repo` / `.branch` / `.username` (legacy `deck.deploy*`) | YAML `pushSlides`
+| `endpointUrl` | `slider.endpointUrl` | vide (neutre)
+| `export.formats` | `deck.exportFormats` | `html,pdf,png,pptx,handout,single,zip`
+| `export.printTheme` | `deck.printTheme` | `print` (`print` \| `high-contrast`)
+| `ai.enabled` / `ai.provider` | `slider.ai` / `ai.provider` | `false` / `ollama`
+| — | `slider.deploy.target` (`pages` \| `netlify` \| `cloudflare` \| `s3`) | `pages`
+| — | `slider.deploy.targetId`, `.baseUrl`, `.prefix`, `.tokenEnv` | vide
+| — | `slider.deploy.preview`, `.dryRun` | `false`
+| — | `slider.dev.port`, `slider.dev.host` | `8080`, `127.0.0.1`
+| — | `slider.lintCheck` | `false` (lint consultatif non câblé à `check`)
+| `reportTasks` | `slider.reportTasks` | `false`
+|===

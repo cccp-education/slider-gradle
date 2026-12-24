@@ -1,0 +1,89 @@
+= Déployer les présentations
+
+`deploySlides` publie le rendu (`build/docs/asciidocRevealJs`) vers la cible
+configurée. Deux modes coexistent : la cible historique **Git / GitHub Pages**
+(`pages`) et les cibles multi-plateformes **Netlify**, **Cloudflare Pages** et
+**S3**.
+
+== Cible multi-plateforme
+
+[source,bash]
+----
+# Aperçu sans effet de bord (valide la configuration, n'appelle aucune API)
+./gradlew deploySlides -Pslider.deploy.target=netlify \
+  -Pslider.deploy.targetId=mon-site -Pslider.deploy.dryRun=true
+
+# Branche d'aperçu preview/<branche>
+./gradlew deploySlides -Pslider.deploy.target=cloudflare \
+  -Pslider.deploy.targetId=mon-projet -Pslider.deploy.preview=true \
+  -Pslider.deploy.branch=main
+
+# S3 (préfixe optionnel)
+./gradlew deploySlides -Pslider.deploy.target=s3 \
+  -Pslider.deploy.targetId=mon-bucket -Pslider.deploy.prefix=slides
+----
+
+[cols="1,2,3", options="header"]
+|===
+| Cible | Client | Prérequis
+
+| `pages` | JGit force-push vers le dépôt/branche configurés | `GITHUB_TOKEN` puis `GH_TOKEN`
+| `netlify` | `NetlifyDeployClient` (ZIP HTTP de l'arbre rendu) | `NETLIFY_AUTH_TOKEN`
+| `cloudflare` | `npx wrangler pages deploy` | `CLOUDFLARE_API_TOKEN`
+| `s3` | `aws s3 sync --delete` | `AWS_SECRET_ACCESS_KEY`
+|===
+
+Propriétés : `slider.deploy.target`, `slider.deploy.targetId`,
+`slider.deploy.baseUrl` (Netlify, surcharge API), `slider.deploy.prefix`
+(S3), `slider.deploy.tokenEnv` (nom de variable d'environnement dédiée),
+`slider.deploy.branch`, `slider.deploy.preview`, `slider.deploy.dryRun`.
+
+Le YAML `slides-context.yml` n'est **pas requis** pour ces cibles : sans
+`configPath` configuré, le plugin utilise la configuration neutre et le
+répertoire rendu par défaut. Un `configPath` configuré mais absent ou invalide
+reste fail-fast.
+
+== Rapport et gardes
+
+Chaque `deploySlides` (cible multi-plateforme ou pages après push) écrit :
+
+* `build/slider/deploy-report.txt` — ligne unique
+  `deploy: target=… branch=… dryRun=… success=… files=… url=… message=…` ;
+* `build/slider/deploy-report.json` — même contenu structuré.
+
+Gardes :
+
+* `targetId` obligatoire et sûr pour `netlify`/`cloudflare`/`s3` (refus des
+  chemins de traversée `..`, des chemins absolus) — **validé aussi en
+  `dryRun`** ;
+* secrets rédigés (`***`) dans les messages d'échec ;
+* cible inconnue → échec explicite listant `pages, netlify, cloudflare, s3` ;
+* token absent (hors `dryRun`) → `GradleException` nommant la variable
+  d'environnement attendue.
+
+== Cible Git / GitHub Pages
+
+[source,kotlin]
+----
+slider {
+    dashboard.set(true)
+    deployRepo.set("https://github.com/pages-content/slides.git")
+    deployBranch.set("main")
+    deployUsername.set("cheroliv")
+}
+----
+
+[source,bash]
+----
+GITHUB_TOKEN=... ./gradlew deploySlides
+----
+
+* Le token est lu **uniquement** dans l'environnement (`GITHUB_TOKEN`, repli
+  `GH_TOKEN`) ; aucun `password` dans le YAML ; un token absent ou blanc fait
+  échouer `deploySlides`.
+* `deploySlides` est **fail-loud** : toute erreur de publication lève une
+  `GradleException`.
+* `dashboard=true` inclut `index.html`, `slides.json` et les sidecars du hub
+  dans le commit ; sinon ils sont exclus.
+* `-Pslider.deploy.preview=true` pousse sur `preview/<branche>` ;
+  `-Pslider.deploy.dryRun=true` écrit le rapport sans push.

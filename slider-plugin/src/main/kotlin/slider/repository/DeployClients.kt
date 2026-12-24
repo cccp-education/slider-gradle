@@ -173,6 +173,9 @@ class DeployDispatcher(
         payloadDir: File,
         token: String,
     ): DeployOutcome {
+        // Guard configuration even on dry-run: a preview is meant to validate
+        // the target settings before any real deployment attempt.
+        DeployGuard.validateTargetId(config.type, config.targetId)
         if (config.dryRun) {
             val branch = DeployPlanner.resolveBranch(config)
             return DeployOutcome.Success("", "dry-run target=${config.type.id} branch=$branch")

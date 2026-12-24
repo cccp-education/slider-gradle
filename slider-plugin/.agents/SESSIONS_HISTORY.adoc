@@ -1,5 +1,24 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 168 (2026-12-24) — Dogfooding réel (cibles/export/extension) + alignement docs/traductions ✅ TERMINÉ
+
+* Consommateur `/tmp/opencode/slider-dogfood` (plugin `0.0.28`) : `exportDeck`
+  7 formats (43 exports), `deploySlides` 4 cibles dry-run+preview + gardes,
+  `scaffoldVscode` 5 fichiers + extension locale (`node --check`),
+  `lintDeck`/`validateDeck` JSON, `newDeck`/`listDeckTemplates`, `check
+  --dry-run -Pslider.lintCheck=true`.
+* 5 défauts corrigés : workaround Gradle 9.9.4 documenté, DSL
+  `export{}`/`ai{}` compilable (`Action`), `exportDeck` après
+  `generateDashboard`, `deploySlides` sans YAML, `dryRun` valide `targetId` ;
+  tests unitaires + TestKit ajoutés.
+* Docs : `docs-site/` 11 pages + nouveau `deploy.adoc`, `index.html`
+  régénéré (0 warning) ; README + README plugin + 18 traductions `rev 0.0.28` ;
+  CHANGELOG complété.
+* Local = Build vert (compiles ×3, ktlint, validatePlugins,
+  publishToMavenLocal), zéro secret ; surface consommateur modifiée → candidat
+  train `0.0.29`.
+* Rapport `.agents/sessions/168-dogfooding-reel-docs-traductions.adoc`.
+
 == Session 167 (2026-12-24) — Release `slider-plugin 0.0.28` + train `0.0.260` ✅ TERMINÉ
 
 * Bump/tag `v0.0.28` (`89ab135`), Central bundle

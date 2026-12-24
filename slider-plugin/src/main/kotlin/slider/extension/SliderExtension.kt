@@ -1,5 +1,6 @@
 package slider.extension
 
+import org.gradle.api.Action
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.Property
 import javax.inject.Inject
@@ -61,4 +62,14 @@ open class SliderExtension
 
         /** AI/RAG opt-in configuration (disabled by default). */
         val ai: AiDsl = objects.newInstance(AiDsl::class.java)
+
+        /** Block DSL: `slider { export { formats.set(...); printTheme.set(...) } }`. */
+        fun export(configure: Action<ExportDsl>) {
+            configure.execute(export)
+        }
+
+        /** Block DSL: `slider { ai { enabled.set(true); provider.set("gemini") } }`. */
+        fun ai(configure: Action<AiDsl>) {
+            configure.execute(ai)
+        }
     }

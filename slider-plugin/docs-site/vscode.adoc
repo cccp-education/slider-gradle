@@ -1,4 +1,4 @@
-= VS Code
+= VS Code et extension locale
 
 == Générer la configuration workspace
 
@@ -7,26 +7,43 @@
 ./gradlew scaffoldVscode
 ----
 
-Fichiers créés à la racine du projet consommateur :
+Fichiers créés à la racine du projet consommateur (la tâche est idempotente,
+elle réécrit les fichiers à chaque appel) :
 
 [cols="1,3", options="header"]
 |===
 | Fichier | Contenu
 
-| `.vscode/tasks.json` | Tâches `slider: render`, `serve`, `audit`, `export`,
-  `translate`.
+| `.vscode/tasks.json` | Tâches `slider: render`, `preview`, `serve`, `audit`,
+  `export`, `translate`, `dev`, `lint`, `new deck`.
 | `.vscode/slider.code-snippets` | Snippets `slide`, `speakernotes`,
   `codeblock`.
 | `.vscode/extensions.json` | Recommandation de l'extension AsciiDoc.
+| `.vscode/slider-extension/package.json` | Manifeste de l'extension locale
+  `Slider Deck Tools` (`slider.openPreview`, `slider.refreshOutline`,
+  `slider.runLint`, vue `sliderOutline`, config `slider.devPort`).
+| `.vscode/slider-extension/extension.js` | Implémentation de l'extension
+  (WebviewPanel de preview sur `sliderDev`, `TreeDataProvider` des titres `=+`,
+  diagnostics lint depuis `build/slider/deck-lint.json`).
 |===
+
+L'extension est **locale au projet** (pas publiée sur le Marketplace) :
+elle est chargée via « Install from VSIX » après empaquetage ou en ouvrant le
+dossier dans une fenêtre de développement d'extension. `package.json` et
+`extension.js` sont du JSON/JavaScript valides (vérifiables avec
+`node --check .vscode/slider-extension/extension.js`).
 
 == Boucle de travail
 
 1. Ouvrir le dossier dans VS Code.
-2. Lancer `slider: render` ou `slider: serve`.
-3. Éditer le `.adoc` ; pour le suivi continu, lancer dans un terminal :
-   `./gradlew asciidoctorRevealJs --continuous`.
-4. Avant commit : `slider: audit` puis `slider: export`.
+2. Lancer `slider: dev` (`./gradlew sliderDev`) — serveur local avec hot reload
+   SSE, page de sélection multi-decks et QR de partage.
+3. Depuis l'extension : `Slider: Open Preview` ouvre le rendu dans un
+   WebviewPanel ; la vue `Slider Outline` liste les titres `=+` et permet la
+   navigation.
+4. `Slider: Run Lint` lance `./gradlew lintDeck` et alimente la
+   `DiagnosticCollection` depuis `build/slider/deck-lint.json`
+   (`code`, `message`, `line`).
+5. Avant commit : `slider: audit` puis `slider: export`.
 
-La commande `scaffoldVscode` est idempotente : elle réécrit les trois fichiers
-de configuration à chaque appel.
+Pour un suivi continu sans serveur : `./gradlew asciidoctorRevealJs --continuous`.

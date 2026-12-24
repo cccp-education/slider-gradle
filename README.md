@@ -8,7 +8,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/slider-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/slider-gradle/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/cccp-education/slider-gradle?label=License)](../LICENCE)
 
-- **Version**: `0.0.27` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
+- **Version**: `0.0.28` · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.slider`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Rendering**: `asciidoc-kernel` `0.1.7` (embedded `asciidoctor-revealjs` 5.2.0 converter + Reveal.js 5.2.1 runtime)
 - **LLM socle**: `codebase-gradle` `0.0.19` (plugin id `education.cccp.codebase`)
@@ -47,9 +47,10 @@ Pages deployment activates when `DOCS_PAGES_ENABLED=true` is set on the repo
 after an admin enables Pages):
 
 - [Quickstart](slider-plugin/docs-site/quickstart.adoc)
-- [Presentations home page](slider-plugin/docs-site/dashboard.adoc)
+- [Presentations hub](slider-plugin/docs-site/dashboard.adoc)
 - [Task reference](slider-plugin/docs-site/tasks.adoc)
-- [Unified export HTML/PDF/PNG](slider-plugin/docs-site/export.adoc)
+- [Professional export (HTML/PDF/PNG/PPTX/handout/single/zip)](slider-plugin/docs-site/export.adoc)
+- [Deploy (multi-target, previews, dry-run)](slider-plugin/docs-site/deploy.adoc)
 - [Themes and `@theme` contract](slider-plugin/docs-site/themes.adoc)
 - [Examples gallery](slider-plugin/docs-site/examples.adoc)
 - [i18n and accessibility](slider-plugin/docs-site/i18n-accessibility.adoc)
@@ -66,11 +67,28 @@ after an admin enables Pages):
 
 ## Quick Start
 
+### 0. Gradle 9.9.4 buildscript note
+
+The plugin classpath pulls `org.jetbrains:annotations` 26.0.2-1 while Gradle's
+embedded Kotlin pins it `strictly 13.0`. Add this block to your consumer
+`build.gradle.kts` (same workaround as `bakery-gradle` root builds):
+
+```kotlin
+buildscript {
+    configurations.all {
+        resolutionStrategy {
+            force("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
+            force("org.jetbrains:annotations:26.0.2-1")
+        }
+    }
+}
+```
+
 ### 1. Apply the plugin
 
 ```kotlin
 plugins {
-    id("education.cccp.slider") version "0.0.27"
+    id("education.cccp.slider") version "0.0.28"
 }
 ```
 
@@ -86,11 +104,22 @@ slider {
     deployBranch = "gh-pages"
     deployUsername = "<user>"
     endpointUrl = "https://example.org/slides/"
+    export {
+        formats.set(listOf("html", "pdf", "png", "pptx", "handout", "single", "zip"))
+        printTheme.set("print") // print | high-contrast
+    }
+    ai {
+        enabled.set(false)       // AI/RAG strictly opt-in
+        provider.set("ollama")   // ollama | gemini | mistral | huggingface
+    }
 }
 ```
 
 Configuration cascade for every option: **CLI / `gradle.properties` > DSL > YAML
-> default**. The plugin applies **no side effects** at configuration time.
+> default**. The plugin applies **no side effects** at configuration time. A
+configured YAML path that is missing or malformed fails explicitly; an unset
+`configPath` falls back to the neutral configuration (default `srcPath`
+`docs/asciidocRevealJs`).
 
 ### 3. Scaffold (explicit task)
 
@@ -117,8 +146,30 @@ modified deck is re-rendered.
 
 `generateDashboard` is disabled by default (standalone decks only). Enable it
 with `slider { dashboard = true }`, `-Pslider.dashboard=true` or
-`dashboard: true` in `slides-context.yml` to generate `index.html` and
-`slides.json` in the output directory.
+`dashboard: true` in `slides-context.yml` to generate the rich hub in the
+output directory: `index.html` (recursive scan, rich cards with
+title/description/language/tags, language-variant grouping, tag search/sort,
+theme selector), `slides.json`, `feed.xml` (RSS 2.0), `lang-<code>.html` pages
+and `print.css`.
+
+### 6. Export
+
+```bash
+./gradlew exportDeck
+```
+
+Writes `html/`, `pdf/`, `png/`, `pptx/`, `handout/` (print-ready HTML + PDF
+with speaker notes), `single/` (self-contained HTML), `zip/` (deterministic
+PNG ZIP) and `export-report.{txt,json}` under `build/slider/export/`. Formats
+via `-Pdeck.exportFormats`, print theme via `-Pdeck.printTheme=print|high-contrast`.
+
+### 7. Deploy
+
+`deploySlides` supports `pages` (Git/GitHub Pages) and multi-target
+`netlify`/`cloudflare`/`s3` clients, preview branches (`preview/<branch>`),
+`-Pslider.deploy.dryRun=true`, deterministic `deploy-report.{txt,json}` and
+target-id/secret guards (tokens env-only). See
+[docs-site/deploy.adoc](slider-plugin/docs-site/deploy.adoc).
 
 ## Configuration properties (DSL + CLI)
 
@@ -136,18 +187,26 @@ with `slider { dashboard = true }`, `-Pslider.dashboard=true` or
 | `export { formats; printTheme }` | `deck.exportFormats`, `deck.printTheme` | `html,pdf,png,pptx,handout,single,zip`; `print` |
 | `ai { enabled; provider }` | `slider.ai`, `ai.provider` | `false` (AI/RAG strictly opt-in); `ollama` |
 | lint in `check` | `slider.lintCheck` | `false` (opt-in, advisory by default) |
-| deploy target | `slider.deploy.target`, `slider.deploy.targetId`, `slider.deploy.preview`, `slider.deploy.dryRun` | `pages` |
+| deploy target | `slider.deploy.target`, `slider.deploy.targetId`, `slider.deploy.baseUrl`, `slider.deploy.prefix`, `slider.deploy.tokenEnv`, `slider.deploy.preview`, `slider.deploy.dryRun` | `pages` |
 | dev server | `slider.dev.port`, `slider.dev.host` | `8080`, `127.0.0.1` |
 
 ## Secrets and deployment
 
 - Deployment tokens are **environment-only**: `GITHUB_TOKEN` (fallback
-  `GH_TOKEN`). A missing/blank token fails `deploySlides` explicitly.
+  `GH_TOKEN`) for `pages`; `NETLIFY_AUTH_TOKEN`, `CLOUDFLARE_API_TOKEN`,
+  `AWS_SECRET_ACCESS_KEY` (or `slider.deploy.tokenEnv`) for the multi-target
+  clients. A missing/blank token fails `deploySlides` explicitly.
 - `RepositoryCredentials` only carries `username`; the YAML **no longer accepts
   a `password`** field — never commit a token.
 - `deploySlides` is **fail-loud**: any publish failure raises a `GradleException`.
-- YAML configuration is **fail-fast**: a blank path, missing file or malformed
-  YAML fails explicitly with the path and cause.
+- Targets: `pages` (Git/GitHub Pages), `netlify`, `cloudflare`, `s3`. Previews
+  push to `preview/<branch>`; `-Pslider.deploy.dryRun=true` writes the report
+  without side effects and validates the target id.
+- Each deploy writes `build/slider/deploy-report.txt` and `deploy-report.json`;
+  secrets are redacted from failure messages.
+- YAML configuration is **fail-fast** when a path is configured: a missing file
+  or malformed YAML fails explicitly with the path and cause. Without a
+  `configPath`, deploy uses the neutral configuration (default `srcPath`).
 
 ## Node / Playwright (opt-in)
 
@@ -167,17 +226,22 @@ apply(plugin = "com.github.node-gradle.node")
 | Task | Group | Description |
 |------|-------|-------------|
 | `initSlides`              | setup    | Scaffold `slides/`, `slides-context.yml` and `example-deck-context.yml` explicitly. |
+| `newDeck` / `initDeck`    | setup    | Create `slides/misc/<slug>-deck.adoc` from a starter kit (`basic`, `workshop`, `showcase`, `talk`); `-PdeckName`, `-PdeckTitle`, `-PdeckTemplate`, `-PdeckAuthor`, `-PdeckLanguage`, `-PdeckForce`; interactive on a console. |
+| `listDeckTemplates`       | setup    | List starter kits → `build/slider/deck-templates.txt`. |
 | `asciidoctorRevealJs`     | generate | Compile AsciiDoc sources into Reveal.js HTML via `asciidoc-kernel` (incremental per deck; `cleanBuild` is not in the nominal path). |
 | `cleanBuild`              | build    | Delete generated presentation artifacts (`slides.json`, `images/`, `.html`). |
-| `generateDashboard`       | generate | Typed/cacheable task writing `index.html` + `slides.json` (opt-in; see `dashboard`). |
+| `generateDashboard`       | generate | Typed/cacheable task writing the rich hub (`index.html`, `slides.json`, `feed.xml`, `lang-*.html`, `print.css`; opt-in; see `dashboard`). |
+| `sliderDev`               | info     | Local dev server with incremental rebuild, SSE live reload, multi-deck selection page (`/?deck=<name>`), live share link + SVG QR (`-Pslider.dev.port` default `8080`, `-Pslider.dev.host` default `127.0.0.1`). |
 | `serveSlides`             | info     | Serve the generated slides via `npx serve` (Node plugin opt-in). |
 | `previewDeck`             | info     | Render then serve slides locally (Node plugin opt-in). |
-| `deploySlides`            | deploy   | Publish slides to the configured Git remote (env token, fail-loud). |
+| `deploySlides`            | deploy   | Publish slides to `pages` (Git) or `netlify`/`cloudflare`/`s3`; previews `preview/<branch>`, `dryRun`, deterministic report, fail-loud (env token). |
 | `installPlaywright`       | setup    | Install Playwright Chromium (Node plugin opt-in). |
 | `visualTest`              | slider   | Run Playwright visual snapshot tests (Node plugin opt-in). |
-| `exportDeck`              | generate | Export HTML/PDF/PNG to `build/slider/export` (`-Pdeck.exportFormats=html,pdf,png`). |
+| `exportDeck`              | generate | Export `html,pdf,png,pptx,handout,single,zip` to `build/slider/export` (`-Pdeck.exportFormats`; `-Pdeck.printTheme=print\|high-contrast`); deterministic `export-report.{txt,json}`. |
 | `listThemes`              | info     | List bundled + project themes (`build/slider/themes.json`). |
-| `scaffoldVscode`          | setup    | Generate `.vscode` workspace configuration. |
+| `scaffoldVscode`          | setup    | Generate `.vscode` workspace configuration (tasks, snippets, extensions) and the local `slider-extension/` (preview `sliderDev`, slide outline, lint diagnostics). |
+| `lintDeck`                | verify   | Advisory author lint (broken includes/images/links/xref, duplicate anchors, Asciidoctor warnings, alt text, budget, contrast, render audit) → `build/slider/deck-lint.{txt,json}`; strict with `-Pdeck.lintStrict=true`; opt-in `check` via `-Pslider.lintCheck=true`. |
+| `validateDeck`            | verify   | Same rules as `lintDeck`, strict (fails on any finding) → `build/slider/deck-lint-validate.{txt,json}`. |
 | `auditDeckRender`         | verify   | Audit rendered HTML a11y/structure/budget → `build/slider/render-audit.txt`. |
 | `smokeTest`               | verify   | Deliverable smoke (22 languages + RTL) → `build/smoke/report.json` (excluded from `check`). |
 | `generateRevealUiMessages`| slider   | Generate Reveal.js UI message bundles (subset via `supportedLanguages`). |
@@ -223,14 +287,27 @@ slides:
 # First-time scaffold
 ./gradlew initSlides
 
+# Create a deck from a starter kit
+./gradlew listDeckTemplates
+./gradlew newDeck -PdeckName="my-talk" -PdeckTemplate=workshop -PdeckTitle="My talk"
+
+# Local dev loop (serve + hot reload + share QR)
+./gradlew sliderDev
+
 # Local preview (requires the Node plugin opt-in)
 ./gradlew previewDeck
 
 # Compile all decks (incremental per deck)
 ./gradlew asciidoctorRevealJs
 
-# Audit rendered decks (strict)
+# Lint and audit rendered decks
+./gradlew lintDeck
+./gradlew validateDeck
 ./gradlew auditDeckRender -Pdeck.renderAuditStrict=true
+
+# Export all formats (or a subset)
+./gradlew exportDeck
+./gradlew exportDeck -Pdeck.exportFormats=html,pptx,handout -Pdeck.printTheme=high-contrast
 
 # Full AI pipeline — propose → review → generate → compile
 ./gradlew proposeDeckContext -Psubject="Kotlin inline functions" -Planguage=en --no-daemon
@@ -239,6 +316,10 @@ slides:
 
 # Publish (token from GITHUB_TOKEN / GH_TOKEN)
 GITHUB_TOKEN=... ./gradlew deploySlides
+
+# Multi-target preview (dry-run, no side effect)
+./gradlew deploySlides -Pslider.deploy.target=netlify \
+  -Pslider.deploy.targetId=my-site -Pslider.deploy.preview=true -Pslider.deploy.dryRun=true
 ```
 
 > RAG tasks may need `--no-daemon` to avoid native ONNX reload issues
@@ -300,7 +381,9 @@ the ISO 639-1 code (default `en`).
 | Symptom | Fix |
 |---------|-----|
 | `Slides configuration file not found: …` | create the file, fix `configPath`, or run `./gradlew initSlides` |
+| `Cannot find a version of 'org.jetbrains:annotations'` on Gradle 9.9.4 | add the `buildscript` force block from Quick Start §0 (`kotlin-stdlib` 2.5.0, `annotations` 26.0.2-1) |
 | `missing deployment token` | export `GITHUB_TOKEN` (or `GH_TOKEN`); never put a token in YAML |
+| `Deploy target '…' requires a non-blank target id` | pass `-Pslider.deploy.targetId=<name>` (validated even in `dryRun`) |
 | `serveSlides` / `visualTest` task absent | apply `com.github.node-gradle.node` (Node opt-in) |
 | `UnsatisfiedLinkError: libtokenizers.so` on second RAG run | run RAG tasks with `--no-daemon` |
 | `Java heap space` | `export GRADLE_OPTS="-Xmx2g"` |

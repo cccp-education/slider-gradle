@@ -46,3 +46,10 @@ fichier consommateur du même nom.
 identifiant est vide, contient un espace ou n'est pas en minuscules.
 
 Exemples fournis : `slides/themes/ocean.css`, `slides/themes/paper.css`.
+
+== Thèmes d'impression (handout)
+
+Le format `handout` de `exportDeck` sélectionne un thème d'impression via
+`-Pdeck.printTheme` (ou le DSL `slider { export { printTheme } }`) :
+`print` (défaut, gris doux) ou `high-contrast` (noir sur blanc, bordures
+épaisses). Voir <<export.adoc#, Export>>.

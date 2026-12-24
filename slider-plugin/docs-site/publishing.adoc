@@ -24,10 +24,14 @@ dès que Pages est activé sur le dépôt (mode « GitHub Actions »).
 La page d'accueil du site est `index.adoc`. Les sections incluses couvrent :
 
 * quickstart et référence des tâches ;
-* export unifié HTML/PDF/PNG ;
+* hub de présentations riche (`index.html`, `slides.json`, RSS, pages par
+  langue, `print.css`) ;
+* export professionnel (HTML, PDF, PNG, PPTX, handout, single-file, ZIP) ;
+* déploiement multi-cible (pages, Netlify, Cloudflare Pages, S3) ;
 * contrat `@theme` et catalogue `listThemes` ;
 * galerie d'exemples et thèmes `ocean` / `paper` ;
-* i18n/a11y et configuration VS Code.
+* i18n, accessibilité et lint d'auteur ;
+* configuration VS Code et extension locale `slider-extension`.
 
 == Contribuer à la documentation
 
