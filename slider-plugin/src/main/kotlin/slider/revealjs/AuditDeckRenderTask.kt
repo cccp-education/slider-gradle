@@ -47,6 +47,12 @@ abstract class AuditDeckRenderTask : DefaultTask() {
     fun audit() {
         val contrastFile = contrastReportFiles.files.firstOrNull()
         val contrast = if (contrastFile != null && contrastFile.isFile) ContrastReport.parse(contrastFile.readText()) else emptyList()
+        if (strict.get() && contrast.isEmpty()) {
+            throw GradleException(
+                "Deck render audit failed: WCAG contrast report missing or empty — " +
+                    "run ContentPlaywrightFunctionalTest (ci/playwright-fixtures.sh)",
+            )
+        }
         val run = DeckRenderAuditRunner.run(htmlDir.get().asFile, sourceDir.get().asFile, contrast)
         val file = reportFile.get().asFile
         file.parentFile.mkdirs()

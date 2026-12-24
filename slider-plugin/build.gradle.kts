@@ -175,6 +175,14 @@ tasks.withType<Test>().configureEach {
     systemProperty("slider.build.version", version.toString())
     systemProperty("slider.publishedCatalog.version", publishedSliderVersion)
     systemProperty("slider.localCatalog.version", libs.versions.slider.get())
+    // SLD-E2E-3 — the WCAG contrast report is consumed by the root consumer's
+    // strict `auditDeckRender` gate (root `build/slider/contrast-report.json`).
+    val contrastReportFile =
+        layout.projectDirectory
+            .file("../build/slider/contrast-report.json")
+            .asFile
+            .absolutePath
+    systemProperty("slider.contrastReport", contrastReportFile)
     // Playwright visual tests load pre-generated HTML fixtures from the root
     // project's asciidoctorRevealJs output (real Gradle home, JRuby gem present).
     // This decouples visual validation from GradleRunner's isolated JRuby (S-023).

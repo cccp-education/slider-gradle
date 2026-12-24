@@ -220,15 +220,28 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      # `smokeTest` is registered by the slider plugin on its consumer build: the
-      # root project is the dogfooding consumer (`education.cccp.slider`). Publish
-      # the current plugin to mavenLocal (no signing in plain CI — SigningPolicy)
-      # so the root resolves the source under test from `mavenLocal()` first.
-      - name: Publish plugin to mavenLocal
-        run: ./gradlew publishToMavenLocal --no-daemon --console=plain
+      # SLD-E2E-1/3 — cache Chromium, publish the plugin to mavenLocal and
+      # generate the LTR + RTL fixtures (the script also publishes the plugin).
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('slider-plugin/gradle/libs.versions.toml') }}
+
+      - name: Prepare Playwright fixtures
+        run: ci/playwright-fixtures.sh
+        env:
+          CI: "true"
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
+
+      # SLD-E2E-3 — measure WCAG contrast in a real browser and write the report
+      # consumed by the strict root audit gate.
+      - name: Measure WCAG contrast (Playwright)
+        run: ./gradlew test --tests slider.ContentPlaywrightFunctionalTest --no-daemon --console=plain
         working-directory: slider-plugin
         env:
           CI: "true"
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
 
       - name: Run deliverable smoke (root consumer)
         run: ./gradlew smokeTest --no-daemon --console=plain
@@ -237,6 +250,7 @@ jobs:
 
       # SLD-LEGACY-DECKS-3 — the root render audit must stay at 0 finding:
       # every deck in slides/misc conforms to the calibrated slide budget.
+      # SLD-E2E-3 — strict mode also requires the non-empty WCAG contrast report.
       - name: Run deck render audit (root consumer)
         run: ./gradlew auditDeckRender -Pdeck.renderAuditStrict=true --no-daemon --console=plain
         env:

@@ -70,7 +70,11 @@ class ContentPlaywrightFunctionalTest {
                 .`as`("Content render assertions should all pass. Failures: ${(result as? ContentAssertionResult.Failed)?.failures ?: "none"}")
                 .isInstanceOf(ContentAssertionResult.Passed::class.java)
 
-            val reportFile = File("build/slider/contrast-report.json")
+            val reportFile =
+                File(
+                    System.getProperty("slider.contrastReport")
+                        ?: "build/slider/contrast-report.json",
+                )
             reportFile.parentFile.mkdirs()
             reportFile.writeText(
                 ContrastReport.toJson(
