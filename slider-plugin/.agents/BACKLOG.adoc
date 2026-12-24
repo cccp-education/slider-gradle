@@ -277,7 +277,8 @@ _Ordre_ : P0 (`SLD-HARDENING`) → P1 (`BUILD-CONTRACT`, `DOCS-CONTINUITY`,
 
 _Preuve S-168_ : Local = Build (compiles ×3 + ktlint + validatePlugins +
 `publishToMavenLocal` VERTS), dogfooding consommateur `/tmp`, Asciidoctor 0
-warning, zéro secret ; CI du commit poussé à valider ; rapport
+warning, zéro secret ; CI `Full Tests` `51581508853` 15/16 verts (compat macOS
+en file infra, shards corrigés `840dcbc`) ; rapport
 `.agents/sessions/168-dogfooding-reel-docs-traductions.adoc`. Surface
 consommateur modifiée → candidat train `0.0.29`.
 

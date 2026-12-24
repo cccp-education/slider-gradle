@@ -17,7 +17,13 @@
   `index.html` régénéré (0 warning) ; `README.md` + `slider-plugin/README.md`
   + 18 traductions réécrits `rev 0.0.28` ; `CHANGELOG.md` complété.
 * Local = Build : compiles ×3 + ktlint + validatePlugins VERTS ;
-  `publishToMavenLocal` VERT ; zéro secret. CI du commit poussé à valider.
+  `publishToMavenLocal` VERT ; zéro secret.
+* CI `Full Tests` run **`51581508853`** (commit `840dcbc`) : **15/16 verts**
+  (unit + 7 BDD + 3 functional + smoke + coverage + compat Windows/Ubuntu) ;
+  `Compat · macOS` en file infra (précédent S-154/S-158). Premier run
+  `51580568452` rouge unité → `SliderCucumberShardCoverageTest` a exigé
+  l'inscription des 2 nouveaux tests fonctionnels dans les shards (commit
+  `840dcbc`).
 * Rapport `.agents/sessions/168-dogfooding-reel-docs-traductions.adoc`.
 * **Surface consommateur modifiée ? oui** → candidat train `0.0.29`
   (aucune publication en session).

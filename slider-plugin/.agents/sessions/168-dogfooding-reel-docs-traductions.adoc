@@ -111,10 +111,20 @@ variantes `fr`/`ar`, `theme-ocean-demo`) + 1 deck `newDeck`.
   validée (`node --check`), lint JSON, `newDeck`, `check --dry-run`.
 * Documentation : `ruby3.2 asciidoctor` 0 ERROR/WARNING ; `index.html` régénéré.
 * Zéro secret ajouté (`git diff` scanné) ; `git diff --check` propre.
-* CI : à déclencher sur le commit poussé (Local = Build, Tests = CI).
+* **CI `Full Tests`** (déclenchement manuel) :
+  * run `51580568452` (commit `6cf0e68`) : **unité rouge** — le garde
+    `SliderCucumberShardCoverageTest` a attrapé les 2 nouveaux tests
+    fonctionnels non inscrits dans la matrice de shards ; 15 autres jobs verts.
+  * correctif `840dcbc` : `SliderDslFunctionalTest` → shard
+    `wiring+i18n`, `ExportDeckFunctionalTest` → shard `core`.
+  * run **`51581508853`** (commit `840dcbc`) : **15/16 jobs verts** (Unit +
+    7 BDD + 3 functional + smoke + coverage + compat Windows/Ubuntu) —
+    seul `Compat · macOS` reste **en file infra** (pool macOS), précédent
+    documenté S-154/S-158.
 
 == Reste
 
-* CI du commit poussé (full-tests) à valider ; delta suivant `0.0.29` si
-  changement de surface consommateur (surface modifiée : oui — surcharges DSL,
-  comportement deploy/export).
+* `Compat · macOS` du run `51581508853` en file infra (non bloquant pour le
+  code — même pattern que S-149/S-154/S-158).
+* Delta suivant `0.0.29` si changement de surface consommateur (surface
+  modifiée : oui — surcharges DSL `export`/`ai`, comportement deploy/export).

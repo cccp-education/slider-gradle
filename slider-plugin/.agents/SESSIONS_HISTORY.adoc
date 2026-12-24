@@ -15,8 +15,9 @@
   régénéré (0 warning) ; README + README plugin + 18 traductions `rev 0.0.28` ;
   CHANGELOG complété.
 * Local = Build vert (compiles ×3, ktlint, validatePlugins,
-  publishToMavenLocal), zéro secret ; surface consommateur modifiée → candidat
-  train `0.0.29`.
+  publishToMavenLocal), zéro secret ; CI `Full Tests` `51581508853` 15/16
+  verts (compat macOS en file infra, précédent S-154/S-158) ; surface
+  consommateur modifiée → candidat train `0.0.29`.
 * Rapport `.agents/sessions/168-dogfooding-reel-docs-traductions.adoc`.
 
 == Session 167 (2026-12-24) — Release `slider-plugin 0.0.28` + train `0.0.260` ✅ TERMINÉ
