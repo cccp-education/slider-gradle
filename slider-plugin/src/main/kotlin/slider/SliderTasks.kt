@@ -30,6 +30,7 @@ object SliderTasks {
             registerTranslateDeckTask()
             DeckMaintenanceTaskRegistrar.register(this)
             slider.lint.LintDeckTaskRegistrar.register(this)
+            slider.dev.DevTaskRegistrar.register(this)
         }
     }
 

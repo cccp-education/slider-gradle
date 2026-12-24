@@ -55,6 +55,7 @@ class TaskDescriptionsI18nCatalogTest {
             "previewDeck",
             "lintDeck",
             "validateDeck",
+            "sliderDev",
             "initSlides",
         ).map { "task.$it.description" }
 
