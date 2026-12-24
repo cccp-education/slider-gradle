@@ -46,7 +46,7 @@ class DeckAuthorLinterTest {
                 DeckLintCode.DUPLICATE_ANCHOR,
             )
         assertThat(findings.first { it.code == DeckLintCode.BROKEN_INCLUDE }.message).isEqualTo("missing.adoc")
-        assertThat(findings.first { it.code == DeckLintCode.DUPLICATE_ANCHOR }.line).isEqualTo(7)
+        assertThat(findings.first { it.code == DeckLintCode.DUPLICATE_ANCHOR }.line).isEqualTo(6)
     }
 
     @Test

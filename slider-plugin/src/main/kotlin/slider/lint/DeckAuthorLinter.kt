@@ -98,15 +98,15 @@ object DeckAuthorLinter {
             }
             LINK.findAll(raw).forEach { match ->
                 val target = match.groupValues[1].trim()
-                checkLink(target, deckName, lineNo, deckFile.parentFile, sourceRoot, anchors, findings, DeckLintCode.BROKEN_LINK)
+                checkLink(target, deckName, lineNo, deckFile.parentFile, sourceRoot, anchors, findings, DeckLintCode.BROKEN_LINK, false)
             }
             XREF.findAll(raw).forEach { match ->
                 val target = match.groupValues[1].trim()
-                checkLink(target, deckName, lineNo, deckFile.parentFile, sourceRoot, anchors, findings, DeckLintCode.BROKEN_XREF)
+                checkLink(target, deckName, lineNo, deckFile.parentFile, sourceRoot, anchors, findings, DeckLintCode.BROKEN_XREF, false)
             }
             ANGLE_XREF.findAll(raw).forEach { match ->
                 val target = match.groupValues[1].trim()
-                checkLink(target, deckName, lineNo, deckFile.parentFile, sourceRoot, anchors, findings, DeckLintCode.BROKEN_XREF)
+                checkLink(target, deckName, lineNo, deckFile.parentFile, sourceRoot, anchors, findings, DeckLintCode.BROKEN_XREF, true)
             }
 
             // Duplicate explicit anchors on this line.
@@ -189,28 +189,43 @@ object DeckAuthorLinter {
         anchors: Map<String, Int?>,
         findings: MutableList<DeckLintFinding>,
         code: DeckLintCode,
+        angleSyntax: Boolean,
     ) {
         if (target.isBlank() || target.startsWith("http://") || target.startsWith("https://") || target.startsWith("mailto:")) return
         if (target.contains("{") && target.contains("}")) return
         val hash = target.indexOf('#')
         val filePart = if (hash >= 0) target.substring(0, hash) else target
         val anchorPart = if (hash >= 0) target.substring(hash + 1) else null
-        if (filePart.isNotBlank()) {
+        val targetAnchors: Map<String, Int?>
+        if (filePart.isNotBlank() && !(angleSyntax && hash < 0)) {
             val resolved = resolveFile(filePart, deckDir, sourceRoot)
             if (resolved == null || !resolved.isFile) {
+                if (angleSyntax && anchors.containsKey(target)) return
                 findings += DeckLintFinding(code, deckName, lineNo, target)
                 return
             }
-        } else if (hash < 0 && target.isNotBlank()) {
-            // Plain <<anchor>> reference: check implicit/explicit anchors.
-            if (!anchors.containsKey(target)) {
-                findings += DeckLintFinding(code, deckName, lineNo, target)
-            }
-            return
+            targetAnchors = anchorsOf(resolved, sourceRoot)
+        } else {
+            targetAnchors = anchors
         }
-        if (anchorPart != null && anchorPart.isNotBlank() && !anchors.containsKey(anchorPart)) {
+        val anchorToCheck =
+            when {
+                hash >= 0 -> anchorPart
+                angleSyntax -> target
+                else -> null
+            }
+        if (anchorToCheck != null && anchorToCheck.isNotBlank() && !targetAnchors.containsKey(anchorToCheck)) {
             findings += DeckLintFinding(code, deckName, lineNo, target)
         }
+    }
+
+    private fun anchorsOf(
+        file: java.io.File,
+        sourceRoot: java.io.File,
+    ): Map<String, Int?> {
+        val anchors = mutableMapOf<String, Int?>()
+        collectAnchors(file, sourceRoot, file.readText(), anchors, mutableSetOf(), mutableSetOf())
+        return anchors
     }
 
     private fun resolveFile(
