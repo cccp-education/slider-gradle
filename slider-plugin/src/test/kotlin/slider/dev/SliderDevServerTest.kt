@@ -41,12 +41,48 @@ class SliderDevServerTest {
             assertThat(css.headers().firstValue("Content-Type").orElse("")).startsWith("text/css")
             assertThat(css.body()).contains("body { color: black; }")
 
+            val rootPage =
+                client.send(
+                    HttpRequest.newBuilder(URI.create("$base/")).GET().build(),
+                    HttpResponse.BodyHandlers.ofString(),
+                )
+            assertThat(rootPage.statusCode()).isEqualTo(200)
+            assertThat(rootPage.body())
+                .contains("Slider Dev")
+                .contains("/?deck=deck")
+                .contains("/__slider_dev/qr.svg")
+                .contains("http://127.0.0.1:${server.port}/")
+
+            val selected =
+                client.send(
+                    HttpRequest.newBuilder(URI.create("$base/?deck=deck")).GET().build(),
+                    HttpResponse.BodyHandlers.ofString(),
+                )
+            assertThat(selected.statusCode()).isEqualTo(200)
+            assertThat(selected.body()).contains(DevLiveReload.MARKER).contains("<h1>Deck</h1>")
+
+            val qr =
+                client.send(
+                    HttpRequest.newBuilder(URI.create("$base/__slider_dev/qr.svg?deck=deck")).GET().build(),
+                    HttpResponse.BodyHandlers.ofString(),
+                )
+            assertThat(qr.statusCode()).isEqualTo(200)
+            assertThat(qr.headers().firstValue("Content-Type").orElse("")).startsWith("image/svg+xml")
+            assertThat(qr.body()).startsWith("<svg").contains("<rect")
+
             val missing =
                 client.send(
                     HttpRequest.newBuilder(URI.create("$base/missing.html")).GET().build(),
                     HttpResponse.BodyHandlers.discarding(),
                 )
             assertThat(missing.statusCode()).isEqualTo(404)
+
+            val missingDeck =
+                client.send(
+                    HttpRequest.newBuilder(URI.create("$base/?deck=missing")).GET().build(),
+                    HttpResponse.BodyHandlers.discarding(),
+                )
+            assertThat(missingDeck.statusCode()).isEqualTo(404)
 
             val post =
                 client.send(

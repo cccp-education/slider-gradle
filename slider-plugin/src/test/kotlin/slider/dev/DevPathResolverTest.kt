@@ -37,6 +37,23 @@ class DevPathResolverTest {
     }
 
     @Test
+    fun `lists decks and resolves a selected deck safely`(
+        @TempDir dir: File,
+    ) {
+        val root = dir.resolve("served").apply { mkdirs() }
+        root.resolve("b.html").writeText("b")
+        root.resolve("a.html").writeText("a")
+        root.resolve("style.css").writeText("css")
+
+        assertThat(DevPathResolver.listDecks(root)).containsExactly("a", "b")
+        assertThat(DevPathResolver.resolveDeck(root, "b")).isEqualTo(root.resolve("b.html").canonicalFile)
+        assertThat(DevPathResolver.resolveDeck(root, "b.html")).isEqualTo(root.resolve("b.html").canonicalFile)
+        assertThat(DevPathResolver.resolveDeck(root, "../secret")).isNull()
+        assertThat(DevPathResolver.resolveDeck(root, "missing")).isNull()
+        assertThat(DevPathResolver.listDecks(dir.resolve("missing"))).isEmpty()
+    }
+
+    @Test
     fun `maps common asset extensions to content types`(
         @TempDir dir: File,
     ) {

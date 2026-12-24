@@ -60,6 +60,7 @@ class SliderDevTaskTest {
         task.buildGradleFile.set("build.gradle.kts")
         task.engine.set("asciidoctorj")
         task.port.set(0)
+        task.host.set("127.0.0.1")
         return task
     }
 
@@ -85,7 +86,7 @@ class SliderDevTaskTest {
         val deck = File(source, "demo.adoc").apply { writeText("= Demo\n") }
         val task = task(dir)
         val server = FakeServer()
-        task.serverFactory = { _, _ -> server }
+        task.serverFactory = { _, _, _ -> server }
         task.maxPolls = 1
         task.pollIntervalMillis = 0
         val renderer = CountingRenderer()
@@ -107,7 +108,7 @@ class SliderDevTaskTest {
         val source = File(dir, "slides/misc").apply { mkdirs() }
         File(source, "demo.adoc").writeText("= Demo\n")
         val task = task(dir)
-        task.serverFactory = { _, _ -> FakeServer() }
+        task.serverFactory = { _, _, _ -> FakeServer() }
 
         assertThatThrownBy { task.serveWith(CountingRenderer(degrade = true)) }
             .isInstanceOf(GradleException::class.java)

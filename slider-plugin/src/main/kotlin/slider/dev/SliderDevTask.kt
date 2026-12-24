@@ -68,8 +68,13 @@ abstract class SliderDevTask : DefaultTask() {
     @get:Input
     abstract val port: Property<Int>
 
+    @get:Input
+    abstract val host: Property<String>
+
     @get:Internal
-    var serverFactory: (File, Int) -> DevServer = { root, requestedPort -> SliderDevServer(root, requestedPort) }
+    var serverFactory: (File, Int, String) -> DevServer = { root, requestedPort, hostValue ->
+        SliderDevServer(root, requestedPort, hostValue)
+    }
 
     @get:Internal
     var maxPolls: Long = Long.MAX_VALUE
@@ -113,9 +118,9 @@ abstract class SliderDevTask : DefaultTask() {
         if (!initial.passed) {
             throw GradleException("Reveal.js rendering failed:\n${initial.failures.joinToString("\n")}")
         }
-        val server = serverFactory(output, port.get())
+        val server = serverFactory(output, port.get(), host.get())
         server.start()
-        logger.lifecycle("sliderDev: serving ${output.absolutePath} at http://127.0.0.1:${server.port} (Ctrl+C to stop)")
+        logger.lifecycle("sliderDev: serving ${output.absolutePath} at http://${host.get()}:${server.port} (Ctrl+C to stop)")
         try {
             var snapshot = DevSourceWatcher.snapshot(sourceRoot)
             var polls = 0L
@@ -146,7 +151,9 @@ abstract class SliderDevTask : DefaultTask() {
 object DevTaskRegistrar {
     const val TASK_SLIDER_DEV: String = "sliderDev"
     const val PORT_PROPERTY: String = "slider.dev.port"
+    const val HOST_PROPERTY: String = "slider.dev.host"
     const val DEFAULT_PORT: Int = 8080
+    const val DEFAULT_HOST: String = "127.0.0.1"
 
     fun register(project: Project) {
         project.tasks.register<SliderDevTask>(TASK_SLIDER_DEV) {
@@ -193,6 +200,14 @@ object DevTaskRegistrar {
                     ?.toIntOrNull()
                     ?: DEFAULT_PORT
             port.set(configuredPort)
+            val configuredHost =
+                project.providers
+                    .gradleProperty(HOST_PROPERTY)
+                    .orNull
+                    ?.trim()
+                    ?.takeIf { it.isNotEmpty() }
+                    ?: DEFAULT_HOST
+            host.set(configuredHost)
         }
     }
 }

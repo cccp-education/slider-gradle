@@ -26,6 +26,24 @@ object DevPathResolver {
         return canonical.takeIf { it.isFile }
     }
 
+    fun listDecks(root: File): List<String> {
+        if (!root.isDirectory) return emptyList()
+        return root
+            .listFiles { file -> file.isFile && file.extension == "html" }
+            .orEmpty()
+            .sortedBy { it.name }
+            .map { it.nameWithoutExtension }
+    }
+
+    fun resolveDeck(
+        root: File,
+        deck: String,
+    ): File? {
+        val clean = deck.trim().removeSuffix(".html")
+        if (clean.isBlank() || clean.contains('/') || clean.contains('\\') || clean.contains("..")) return null
+        return resolve(root, "/$clean.html")
+    }
+
     private fun indexFile(root: File): File? =
         root.resolve("index.html").takeIf { it.isFile }
             ?: root

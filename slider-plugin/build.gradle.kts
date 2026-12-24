@@ -59,6 +59,7 @@ dependencies {
     implementation(libs.asciidoctorj)
     implementation(libs.node.gradle)
     implementation(libs.playwright)
+    implementation(libs.zxing.core)
 
     api(libs.bundles.slider)
     api(libs.bundles.jgit)
