@@ -5,6 +5,7 @@ commons-io = "2.13.0"
 jgit = "7.8.0.202609011348-r"
 slf4j = "2.0.17"
 xz = "1.12"
+asciidoctorj = "3.0.1"
 asciidoctorj-diagram = "3.2.1"
 asciidoctorj-diagram-plantuml = "1.2026.2"
 kotlin = "2.5.0"
@@ -33,6 +34,7 @@ i18n-contracts = "0.0.136"
 koog = "1.3.0"
 
 [libraries]
+asciidoctorj = { module = "org.asciidoctor:asciidoctorj", version.ref = "asciidoctorj" }
 asciidoctorj-diagram = { module = "org.asciidoctor:asciidoctorj-diagram", version.ref = "asciidoctorj-diagram" }
 asciidoctorj-diagram-plantuml = { module = "org.asciidoctor:asciidoctorj-diagram-plantuml", version.ref = "asciidoctorj-diagram-plantuml" }
 node-gradle = { module = "com.github.node-gradle:gradle-node-plugin", version.ref = "node-gradle" }

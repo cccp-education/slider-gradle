@@ -53,6 +53,8 @@ class TaskDescriptionsI18nCatalogTest {
             "listThemes",
             "scaffoldVscode",
             "previewDeck",
+            "lintDeck",
+            "validateDeck",
             "initSlides",
         ).map { "task.$it.description" }
 

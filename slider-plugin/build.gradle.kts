@@ -56,6 +56,7 @@ dependencies {
     implementation(gradleApi())
     implementation(gradleKotlinDsl())
     implementation(libs.asciidoc.kernel)
+    implementation(libs.asciidoctorj)
     implementation(libs.node.gradle)
     implementation(libs.playwright)
 

@@ -29,6 +29,7 @@ object SliderTasks {
             registerGenerateRevealUiMessagesTask()
             registerTranslateDeckTask()
             DeckMaintenanceTaskRegistrar.register(this)
+            slider.lint.LintDeckTaskRegistrar.register(this)
         }
     }
 

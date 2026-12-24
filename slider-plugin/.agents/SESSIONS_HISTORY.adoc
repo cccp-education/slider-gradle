@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 150 (2026-12-24) — SLD-LINT-1 : lintDeck / validateDeck ✅ TERMINÉ (US 1/3 P1 LINT)
+
+* Lint d'auteur : includes/images/liens/xrefs cassés, ancres dupliquées,
+  warnings Asciidoctor ; tâches `lintDeck`/`validateDeck` + rapport.
+* Rapport `.agents/sessions/150-sld-lint-1-author-lint.adoc`.
+
 == Session 149 (2026-12-24) — SLD-E2E-4 : compat matrix + compatibility ✅ TERMINÉ — EPIC `SLD-E2E-CI` CLOS (4/4)
 
 * `gradlePluginConventions` CC+IP explicite ; matrice CI Linux/macOS/Windows ×

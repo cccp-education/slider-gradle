@@ -1,4 +1,17 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 150 — SLD-LINT-1 : `lintDeck`/`validateDeck` (2026-12-24)
+
+* Domaine `slider.lint` : `DeckAuthorLinter` (include/image/link/xref cassés,
+  ancres dupliquées, collecte récursive des ancres), `AsciidoctorWarningCollector`
+  (LogHandler AsciidoctorJ → `ASCIIDOCTOR_WARNING`), `LintDeckTask` +
+  `LintDeckTaskRegistrar` (`lintDeck` consultatif / `validateDeck` strict).
+* `asciidoctorj 3.0.1` ajouté au catalogue local ; i18n (EN/FR) + catalogue.
+* Tests : `DeckAuthorLinterTest` (3), `AsciidoctorWarningCollectorTest`,
+  `LintDeckTaskTest` (2) ; compiles + ktlint + validatePlugins VERTS.
+* Rapport `.agents/sessions/150-sld-lint-1-author-lint.adoc`.
+* **Prochaine session : S-151 — SLD-LINT-2** (lint a11y/contraste + budget
+  réutilisant `DeckRenderAudit`/`ContrastReport`).
+
 == Session 149 — SLD-E2E-4 : matrice OS × JDK + `compatibility` — EPIC E2E TERMINÉ (2026-12-24)
 
 * `gradlePluginConventions { configurationCache = true; isolatedProjects = true }`

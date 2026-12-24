@@ -1,5 +1,10 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 150 — 2026-12-24 — SLD-LINT-1 : lintDeck / validateDeck
+
+* Lint d'auteur (includes/images/liens/xrefs/ancres/warnings Asciidoctor) en
+  tâches `lintDeck` (consultatif) et `validateDeck` (strict).
+
 == Session 149 — 2026-12-24 — SLD-E2E-4 : matrice OS × JDK + compatibility
 
 * Déclaration compatibility CC+IP ; matrice Linux/macOS/Windows × JDK 25 ;

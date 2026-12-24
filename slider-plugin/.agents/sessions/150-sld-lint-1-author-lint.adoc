@@ -1,0 +1,52 @@
+= Session 150 — SLD-LINT-1 : `lintDeck`/`validateDeck` — includes/images/liens/ancres + warnings Asciidoctor
+:session: 150
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / lint (P1)
+:us: SLD-LINT-1
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème (constat C-13 du cadrage S-130)
+
+Aucun lint d'auteur : un `include::`, `image::`, `link:`/`xref:`/`<<>>` cassé,
+une ancre dupliquée ou un warning Asciidoctor n'était visible qu'au rendu (ou
+jamais). Le plugin n'exposait ni `lintDeck` ni `validateDeck`.
+
+== Livré
+
+* Nouveau domaine `slider.lint` :
+  * `DeckAuthorLinter` (pur filesystem/texte) : `BROKEN_INCLUDE`,
+    `BROKEN_IMAGE` (résolution `imagesdir`/`images`/deck/source), `BROKEN_LINK`
+    (`link:`), `BROKEN_XREF` (`xref:`, `<<>>`, ancres implicites de titres),
+    `DUPLICATE_ANCHOR` (`[[id]]`, `[#id]`, `anchor:id[]`) ; ignore blocs de
+    listing et commentaires ; collecte récursive des ancres via inclus.
+  * `AsciidoctorWarningCollector` : charge chaque deck via AsciidoctorJ
+    (`LogHandler`) et promeut `WARN`/`ERROR`/`FATAL` en
+    `DeckLintFinding(ASCIIDOCTOR_WARNING)` (ligne + message).
+  * `LintDeckTask` (`@DisableCachingByDefault`, `@InputDirectory sourceDir`,
+    `@Input strict`, `@OutputFile reportFile`) : `build/slider/deck-lint.txt`
+    (`lintDeck`) / `deck-lint-validate.txt` (`validateDeck`).
+  * `LintDeckTaskRegistrar` : `lintDeck` (consultatif, strict opt-in
+    `-Pdeck.lintStrict=true`) et `validateDeck` (strict, échoue si finding).
+* Dépendance `asciidoctorj` `3.0.1` ajoutée au catalogue local.
+* i18n : `task.lintDeck.description` / `task.validateDeck.description`
+  (EN base + FR) + catalogue i18n étendu.
+
+== Tests
+
+* `DeckAuthorLinterTest` (3) : tous les codes cassés + ancre dupliquée /
+  cas valides (include, image, link, xref, ancres explicites/implicites) /
+  blocs listing et commentaires ignorés.
+* `AsciidoctorWarningCollectorTest` : warning include manquant promu ;
+  deck propre = 0.
+* `LintDeckTaskTest` (2) : `lintDeck` écrit le rapport, `validateDeck` échoue
+  sur finding et passe sur deck propre.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Suite
+
+* **SLD-LINT-2** : lint a11y/contraste + budget réutilisant
+  `DeckRenderAudit`/`ContrastReport`.
