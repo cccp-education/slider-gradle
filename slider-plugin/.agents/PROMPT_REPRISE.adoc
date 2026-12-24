@@ -1,4 +1,24 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 151 — SLD-LINT-2 : lint a11y/contraste + budget (2026-12-24)
+
+* Domaine `slider.lint.DeckA11yLinter` : `lintSource` (réutilise
+  `DeckContentBudget` : `SLIDE_CONTENT_TOO_DENSE`/`CODE_BLOCK_TOO_TALL`/
+  `CODE_LINE_TOO_LONG` + `MISSING_IMAGE_ALT`), `lintContrast` (réutilise
+  `ContrastReport` WCAG AA 4.5 → `CONTRAST`), `lintRendered` (réutilise
+  `DeckRenderAudit` → `RENDER_AUDIT`, sans doublon budget).
+* `LintDeckTask` : entrées optionnelles `renderedHtmlFiles`
+  (`build/docs/asciidocRevealJs`) et `contrastReportFiles`
+  (`build/slider/contrast-report.json`), `mustRunAfter(asciidoctorRevealJs)`.
+* `DeckLintCode` étendu (6 codes) ; i18n EN/FR mis à jour.
+* Tests : `DeckA11yLinterTest` (5), `LintDeckTaskTest` (+1) ; compiles +
+  ktlint + validatePlugins VERTS ; CI `Full Tests` **`51543835191`** verte
+  (17/17) ; commit `3ce2f7b`.
+* Rapport `.agents/sessions/151-sld-lint-2-a11y-contrast-budget.adoc`.
+* **Prochaine session : S-152 — SLD-LINT-3** (opt-in `check` consommateur +
+  rapport JSON non bloquant par défaut — dernière US de `SLD-LINT-AUTHOR`).
+* Surface consommateur modifiée ? **oui** (lintDeck/validateDeck étendus) →
+  candidat train ; aucune publication en session.
+
 == Session 150 — SLD-LINT-1 : `lintDeck`/`validateDeck` (2026-12-24)
 
 * Domaine `slider.lint` : `DeckAuthorLinter` (include/image/link/xref cassés,

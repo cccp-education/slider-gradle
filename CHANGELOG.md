@@ -19,7 +19,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   published workspace catalog == local catalog).
 - `lintDeck` (advisory, strict with `-Pdeck.lintStrict=true`) and `validateDeck`
   (strict) author-lint tasks: broken includes/images/links/xrefs, duplicate
-  anchors and Asciidoctor warnings promoted to findings (`build/slider/deck-lint*.txt`).
+  anchors, Asciidoctor warnings, missing image alt text, content budget,
+  WCAG contrast report and rendered-HTML audit findings promoted to findings
+  (`build/slider/deck-lint*.txt`).
 - Real Chromium coverage in CI: 3 Playwright browser suites + generated LTR/RTL
   fixtures (`ci/playwright-fixtures.sh`), behavioural speaker-view test (`S`),
   real PDF/PNG export assertions and WCAG contrast wired to the strict audit gate.

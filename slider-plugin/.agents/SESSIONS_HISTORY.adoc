@@ -1,5 +1,13 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 151 (2026-12-24) — SLD-LINT-2 : a11y / contraste / budget ✅ TERMINÉ (US 2/3 P1 LINT)
+
+* `DeckA11yLinter` (alt text images, budget de contenu réutilisant
+  `DeckContentBudget`, contraste `ContrastReport`, audit rendu `DeckRenderAudit`
+  sans doublon) ; `LintDeckTask` entrées optionnelles HTML + contraste ;
+  `DeckLintCode` +6 ; i18n EN/FR ; 5 UT + 1 UT task ; CI `51543835191` verte 17/17.
+* Rapport `.agents/sessions/151-sld-lint-2-a11y-contrast-budget.adoc`.
+
 == Session 150 (2026-12-24) — SLD-LINT-1 : lintDeck / validateDeck ✅ TERMINÉ (US 1/3 P1 LINT)
 
 * Lint d'auteur : includes/images/liens/xrefs cassés, ancres dupliquées,

@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 151 — 2026-12-24 — SLD-LINT-2 : lint a11y / contraste + budget
+
+* `DeckA11yLinter` (alt text, budget réutilisant `DeckContentBudget`, contraste
+  `ContrastReport`, audit rendu `DeckRenderAudit`) raccordé à `lintDeck`/
+  `validateDeck` ; CI `51543835191` verte 17/17.
+
 == Session 150 — 2026-12-24 — SLD-LINT-1 : lintDeck / validateDeck
 
 * Lint d'auteur (includes/images/liens/xrefs/ancres/warnings Asciidoctor) en

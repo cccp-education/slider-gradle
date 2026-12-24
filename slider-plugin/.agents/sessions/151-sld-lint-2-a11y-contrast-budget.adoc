@@ -1,0 +1,69 @@
+= Session 151 — SLD-LINT-2 : lint a11y/contraste + budget de contenu
+:session: 151
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / lint (P1)
+:us: SLD-LINT-2
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130)
+
+== Problème
+
+Le lint d'auteur livré en S-150 (`lintDeck`/`validateDeck`) couvrait uniquement
+les références cassées (includes/images/liens/xrefs/ancres), les warnings
+Asciidoctor et les ancres dupliquées. Il ne vérifiait ni l'accessibilité des
+images, ni le budget de contenu des diapositives, ni le contraste WCAG, ni
+l'audit structurel rendu (`DeckRenderAudit`) — déjà disponibles mais non
+raccordés au rapport de lint unifié.
+
+== Livré
+
+* Nouveau domaine `slider.lint.DeckA11yLinter` :
+  * `lintSource` — réutilise `DeckContentBudget.audit` (codes
+    `SLIDE_CONTENT_TOO_DENSE`, `CODE_BLOCK_TOO_TALL`, `CODE_LINE_TOO_LONG`) et
+    vérifie le texte alternatif des images (`MISSING_IMAGE_ALT`, macro
+    `image::`/`image:`, attribut `alt` nommé accepté, blocs listing/commentaires
+    ignorés).
+  * `lintContrast` — réutilise `ContrastReport.parse`/`ContrastReport.finding`
+    (seuil WCAG AA 4.5) et émet `CONTRAST` ; rapport absent/blank = no-op,
+    rapport invalide = finding explicite.
+  * `lintRendered` — réutilise `DeckRenderAudit.audit` sur les HTML rendus
+    appariés aux sources `.adoc` (`RENDER_AUDIT`), sans dupliquer les findings
+    de budget déjà émis par `lintSource`.
+* `DeckLintCode` étendu : `MISSING_IMAGE_ALT`, `SLIDE_CONTENT_TOO_DENSE`,
+  `CODE_BLOCK_TOO_TALL`, `CODE_LINE_TOO_LONG`, `CONTRAST`, `RENDER_AUDIT`.
+* `LintDeckTask` consomme en entrées optionnelles `renderedHtmlFiles`
+  (`build/docs/asciidocRevealJs`) et `contrastReportFiles`
+  (`build/slider/contrast-report.json`) ; `mustRunAfter(asciidoctorRevealJs)`
+  si le rendu est planifié. `lintDeck` reste consultatif, `validateDeck` strict.
+* i18n EN/FR (base + en + fr) : descriptions `lintDeck`/`validateDeck` mises à
+  jour (alt text, budget, accessibilité, contraste).
+
+== Tests
+
+* `DeckA11yLinterTest` (5 UT) : budget (dense / bloc de code trop haut / ligne
+  trop longue), alt text manquant vs décrit/literal ignoré, contraste (échec,
+  succès, rapport absent, rapport invalide), audit rendu réutilisant
+  `DeckRenderAudit` sans doublon de budget, HTML orphelin/répertoire absent
+  ignorés.
+* `LintDeckTaskTest` (+1 UT) : `lintDeck` agrège budget + alt + contraste +
+  audit rendu dans `build/slider/deck-lint.txt`.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51543835191`** **VERTE 17/17** (unit + BDD ×7 +
+  functional ×3 + smoke + coverage + compat ubuntu/macOS/Windows).
+
+== Suite
+
+* **SLD-LINT-3** : opt-in `check` consommateur + rapport JSON (non bloquant par
+  défaut) — dernière US de l'EPIC `SLD-LINT-AUTHOR`.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (les tâches `lintDeck`/`validateDeck`
+  émettent de nouveaux codes et consomment HTML rendu + rapport de contraste)
+  → **candidat train** (aucune publication en session, GBL-017 D12).

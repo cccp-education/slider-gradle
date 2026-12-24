@@ -1,12 +1,20 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 151_ : `DeckA11yLinterTest` (5 UT : budget de contenu via
+`DeckContentBudget`, alt text manquant vs décrit/literal ignoré, contraste via
+`ContrastReport` + rapport invalide/absent, audit rendu réutilisant
+`DeckRenderAudit` sans doublon de budget, HTML orphelin/répertoire absent),
+`LintDeckTaskTest` (+1 UT : rapport `lintDeck` agrégeant budget, alt, contraste
+et audit rendu). CI `Full Tests` **`51543835191`** verte (17/17, `Coverage gate`
+verte).
+
 _Statut session 150_ : `DeckAuthorLinterTest` (3 UT : tous les codes cassés,
 cas valides, blocs listing/commentaires ignorés), `AsciidoctorWarningCollectorTest`
 (warning include promu / deck propre), `LintDeckTaskTest` (2 UT : rapport
 `lintDeck`, échec strict `validateDeck`, deck propre). CI `Full Tests`
 **`51526634794`** verte (17/17, `Coverage gate` verte).
 
-_Statut sessions 131→150_ : P0 `SLD-HARDENING` (DeployTokenTest 5, fail-loud
+_Statut sessions 131→151_ : P0 `SLD-HARDENING` (DeployTokenTest 5, fail-loud
 task/publisher, SliderConfigResolveTest 4, Messages/Writer/SliderTasks/Registrar
 DSL) · P1 `SLD-BUILD-CONTRACT` (initSlides unit/TestKit, Node opt-in,
 RevealJsDeckPipeline incremental ×2, ExportDeckPlaywrightTest réel PDF/PNG,
@@ -15,7 +23,8 @@ SliderVersionAlignmentTest, Firefox tasks opt-in, matrix OS × JDK 25) ·
 `SLD-DOCS-CONTINUITY` (docs/translations) · `SLD-E2E-CI` (Playwright réel
 3 suites + fixtures générées + export PDF/PNG réel + contraste WCAG au gate
 strict + compatibilité Linux/macOS/Windows) · `SLD-LINT-AUTHOR` (lintDeck /
-validateDeck). Couverture globale maintenue ≥ 85 % (gate CI).
+validateDeck S-150 + a11y/contraste/budget/audit rendu S-151). Couverture
+globale maintenue ≥ 85 % (gate CI).
 
 _Statut session 129_ : garde de couverture du speaker view — `SliderSmokeRunner`
 vérifie désormais `runtime-assets` (toute référence `reveal.js/...` du HTML rendu
