@@ -42,6 +42,7 @@ object DashboardHtmlRenderer {
             appendLine("""  <meta charset="UTF-8">""")
             appendLine("""  <meta name="viewport" content="width=device-width, initial-scale=1.0">""")
             appendLine("  <title>$safeTitle</title>")
+            appendLine("""  <link rel="stylesheet" href="print.css" media="print">""")
             appendLine("  <style>")
             appendLine(
                 """

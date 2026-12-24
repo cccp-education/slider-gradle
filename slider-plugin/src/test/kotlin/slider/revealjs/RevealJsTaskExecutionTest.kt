@@ -34,6 +34,11 @@ class RevealJsTaskExecutionTest {
             .contains("Presentations")
             .contains("href=\"demo.html\"")
             .contains("1 presentation")
+            .contains("print.css")
+        assertThat(File(output, "feed.xml")).exists()
+        assertThat(File(output, "feed.xml").readText()).contains("demo.html")
+        assertThat(File(output, "print.css")).exists()
+        assertThat(File(output, "print.css").readText()).contains("@media print")
     }
 
     @Test
@@ -45,6 +50,9 @@ class RevealJsTaskExecutionTest {
         val output = File(dir, "build/docs/asciidocRevealJs").apply { mkdirs() }
         File(output, "index.html").writeText("stale")
         File(output, "slides.json").writeText("stale")
+        File(output, "feed.xml").writeText("stale")
+        File(output, "print.css").writeText("stale")
+        File(output, "lang-fr.html").writeText("stale")
         val project = ProjectBuilder.builder().withProjectDir(dir).build()
         RevealJsTaskRegistrar.register(project)
 
@@ -52,6 +60,9 @@ class RevealJsTaskExecutionTest {
 
         assertThat(File(output, "index.html")).doesNotExist()
         assertThat(File(output, "slides.json")).doesNotExist()
+        assertThat(File(output, "feed.xml")).doesNotExist()
+        assertThat(File(output, "print.css")).doesNotExist()
+        assertThat(File(output, "lang-fr.html")).doesNotExist()
     }
 
     @Test

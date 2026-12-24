@@ -15,6 +15,7 @@ import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import slider.SliderConfig
 import slider.config.PluginConfigurationResolver
+import java.io.File
 
 /**
  * Typed, cacheable task that writes the presentations hub (`slides.json` and
@@ -74,9 +75,14 @@ abstract class GenerateDashboardTask : DefaultTask() {
                 yaml = yamlDashboard,
                 default = false,
             )
+        val feedFile = output.resolve("feed.xml")
+        val printCssFile = output.resolve("print.css")
         if (!enabled) {
             indexFile.delete()
             slidesJsonFile.delete()
+            feedFile.delete()
+            printCssFile.delete()
+            staleLanguagePages(output).forEach { file -> file.delete() }
             logger.lifecycle(
                 "generateDashboard: disabled (enable with -Pslider.dashboard=true, " +
                     "slider { dashboard = true } or slides-context.yml dashboard: true)",
@@ -85,6 +91,13 @@ abstract class GenerateDashboardTask : DefaultTask() {
         }
         val metas = SlideMetadataScanner.scan(sourceDir.get().asFile)
         slidesJsonFile.writeText(DashboardJsonSerializer.serialize(metas))
+        feedFile.writeText(DashboardHubFiles.rss(metas))
+        printCssFile.writeText(DashboardHubFiles.printCss())
+        val languagePages = DashboardHubFiles.languagePages(metas)
+        staleLanguagePages(output)
+            .filterNot { file -> file.name in languagePages }
+            .forEach { file -> file.delete() }
+        languagePages.forEach { (name, html) -> output.resolve(name).writeText(html) }
         val template = dashboardTemplate.orNull?.asFile
         if (template != null) {
             template.copyTo(indexFile, overwrite = true)
@@ -93,4 +106,10 @@ abstract class GenerateDashboardTask : DefaultTask() {
         }
         logger.lifecycle("generateDashboard: ${metas.size} presentation(s) -> ${indexFile.absolutePath}")
     }
+
+    private fun staleLanguagePages(output: File): List<File> =
+        output
+            .listFiles { file -> file.isFile && file.name.startsWith("lang-") && file.extension == "html" }
+            .orEmpty()
+            .toList()
 }
