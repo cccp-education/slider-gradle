@@ -85,5 +85,7 @@ class ProductMaturityTaskTest {
         assertThat(dir.resolve(".vscode/tasks.json")).exists()
         assertThat(dir.resolve(".vscode/slider.code-snippets")).exists()
         assertThat(dir.resolve(".vscode/extensions.json")).exists()
+        assertThat(dir.resolve(".vscode/slider-extension/package.json")).exists()
+        assertThat(dir.resolve(".vscode/slider-extension/extension.js")).exists()
     }
 }

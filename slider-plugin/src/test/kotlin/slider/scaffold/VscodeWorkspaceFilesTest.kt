@@ -14,6 +14,9 @@ class VscodeWorkspaceFilesTest {
         assertThat(json).contains("slider: audit")
         assertThat(json).contains("slider: export")
         assertThat(json).contains("slider: translate")
+        assertThat(json).contains("slider: dev")
+        assertThat(json).contains("slider: lint")
+        assertThat(json).contains("slider: new deck")
         assertThat(json).contains("./gradlew auditDeckRender -Pdeck.renderAuditStrict=true")
     }
 
@@ -27,12 +30,43 @@ class VscodeWorkspaceFilesTest {
     }
 
     @Test
-    fun `write creates three workspace files under vscode dir`(
+    fun `write creates workspace files and the local vscode extension`(
         @TempDir dir: File,
     ) {
         val files = VscodeWorkspaceFiles.write(dir)
-        assertThat(files.map { it.name }).containsExactly("tasks.json", "slider.code-snippets", "extensions.json")
-        assertThat(files.map { it.parentFile.name }).containsOnly(".vscode")
+        assertThat(files.map { it.name }).containsExactly(
+            "tasks.json",
+            "slider.code-snippets",
+            "extensions.json",
+            "package.json",
+            "extension.js",
+        )
+        assertThat(files.map { it.parentFile.name }).containsExactly(
+            ".vscode",
+            ".vscode",
+            ".vscode",
+            "slider-extension",
+            "slider-extension",
+        )
         assertThat(files).allMatch { it.isFile && it.readText().isNotBlank() }
+    }
+
+    @Test
+    fun `local extension declares preview outline and lint diagnostics`() {
+        val pkg = VscodeExtensionFiles.packageJson()
+        val js = VscodeExtensionFiles.extensionJs()
+
+        assertThat(pkg)
+            .contains("\"slider.openPreview\"")
+            .contains("\"slider.refreshOutline\"")
+            .contains("\"slider.runLint\"")
+            .contains("\"sliderOutline\"")
+            .contains("\"slider.devPort\"")
+        assertThat(js)
+            .contains("createWebviewPanel")
+            .contains("registerTreeDataProvider")
+            .contains("createDiagnosticCollection")
+            .contains("deck-lint.json")
+            .contains("module.exports = { activate, deactivate }")
     }
 }

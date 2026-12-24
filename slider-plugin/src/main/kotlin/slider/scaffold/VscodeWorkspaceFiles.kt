@@ -57,6 +57,26 @@ object VscodeWorkspaceFiles {
               "type": "shell",
               "command": "./gradlew translateDeck",
               "problemMatcher": []
+            },
+            {
+              "label": "slider: dev",
+              "type": "shell",
+              "command": "./gradlew sliderDev",
+              "isBackground": true,
+              "problemMatcher": []
+            },
+            {
+              "label": "slider: lint",
+              "type": "shell",
+              "command": "./gradlew lintDeck",
+              "group": "test",
+              "problemMatcher": []
+            },
+            {
+              "label": "slider: new deck",
+              "type": "shell",
+              "command": "./gradlew newDeck",
+              "problemMatcher": []
             }
           ]
         }
@@ -109,14 +129,18 @@ object VscodeWorkspaceFiles {
     fun write(projectDir: File): List<File> {
         val dir = File(projectDir, VSCODE_DIR)
         dir.mkdirs()
+        val extensionDir = File(dir, VscodeExtensionFiles.EXTENSION_DIR)
+        extensionDir.mkdirs()
         val files =
             listOf(
-                TASKS_FILE to tasksJson(),
-                SNIPPETS_FILE to snippetsJson(),
-                EXTENSIONS_FILE to extensionsJson(),
+                File(dir, TASKS_FILE) to tasksJson(),
+                File(dir, SNIPPETS_FILE) to snippetsJson(),
+                File(dir, EXTENSIONS_FILE) to extensionsJson(),
+                File(extensionDir, VscodeExtensionFiles.PACKAGE_FILE) to VscodeExtensionFiles.packageJson(),
+                File(extensionDir, VscodeExtensionFiles.EXTENSION_FILE) to VscodeExtensionFiles.extensionJs(),
             )
-        return files.map { (name, content) ->
-            File(dir, name).apply { writeText(content) }
+        return files.map { (file, content) ->
+            file.apply { writeText(content) }
         }
     }
 }
