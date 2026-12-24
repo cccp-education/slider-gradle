@@ -216,6 +216,9 @@ class SlidePublisherTest {
         File(slidesDir, "deck.html").writeText("<html>deck</html>")
         File(slidesDir, "index.html").writeText("<html>hub</html>")
         File(slidesDir, "slides.json").writeText("[]")
+        File(slidesDir, "feed.xml").writeText("<rss/>")
+        File(slidesDir, "print.css").writeText("body{}")
+        File(slidesDir, "lang-en.html").writeText("<html>en</html>")
         File(dir, "build").mkdirs()
         val request =
             SlideDeploymentRequest(
@@ -243,5 +246,57 @@ class SlidePublisherTest {
         assertThat(File(checkout, "deck.html")).exists()
         assertThat(File(checkout, "index.html")).doesNotExist()
         assertThat(File(checkout, "slides.json")).doesNotExist()
+        assertThat(File(checkout, "feed.xml")).doesNotExist()
+        assertThat(File(checkout, "print.css")).doesNotExist()
+        assertThat(File(checkout, "lang-en.html")).doesNotExist()
+    }
+
+    @Test
+    fun `hub deployment includes index slides json feed print css and language pages`(
+        @TempDir dir: File,
+    ) {
+        val remote = File(dir, "hub.git")
+        Git
+            .init()
+            .setBare(true)
+            .setDirectory(remote)
+            .call()
+            .close()
+        val slidesDir = File(dir, "docs/asciidocRevealJs").apply { mkdirs() }
+        File(slidesDir, "deck.html").writeText("<html>deck</html>")
+        File(slidesDir, "index.html").writeText("<html>hub</html>")
+        File(slidesDir, "slides.json").writeText("[]")
+        File(slidesDir, "feed.xml").writeText("<rss/>")
+        File(slidesDir, "print.css").writeText("body{}")
+        File(slidesDir, "lang-en.html").writeText("<html>en</html>")
+        File(dir, "build").mkdirs()
+        val request =
+            SlideDeploymentRequest(
+                slidesDir = slidesDir,
+                repoDir = File(dir, "build/slides-repo"),
+                remoteUrl = remote.toURI().toString(),
+                branch = "main",
+                commitMessage = "deploy hub",
+                username = "user",
+                password = "token",
+            )
+
+        val result = SlidePublisher.publish(request, includeDashboard = true)
+
+        assertThat(result).isEqualTo(SlidePublishResult.Success)
+        val checkout = File(dir, "checkout")
+        Git
+            .cloneRepository()
+            .setURI(remote.toURI().toString())
+            .setDirectory(checkout)
+            .setBranchesToClone(listOf("refs/heads/main"))
+            .setBranch("main")
+            .call()
+            .close()
+        assertThat(File(checkout, "index.html")).exists()
+        assertThat(File(checkout, "slides.json")).exists()
+        assertThat(File(checkout, "feed.xml")).exists()
+        assertThat(File(checkout, "print.css")).exists()
+        assertThat(File(checkout, "lang-en.html")).exists()
     }
 }

@@ -49,6 +49,12 @@ object SlidePublisher {
         if (!includeDashboard) {
             request.repoDir.resolve("index.html").delete()
             request.repoDir.resolve("slides.json").delete()
+            request.repoDir.resolve("feed.xml").delete()
+            request.repoDir.resolve("print.css").delete()
+            request.repoDir
+                .listFiles { file -> file.isFile && file.name.startsWith("lang-") && file.extension == "html" }
+                .orEmpty()
+                .forEach { file -> file.delete() }
         }
 
         val commitResult = JGitSlidePusher.initAndCommit(request)
