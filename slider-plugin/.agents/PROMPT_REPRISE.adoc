@@ -1,4 +1,31 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 160 — SLD-EXPORT-4 : DSL d'export typé + rapport déterministe — EPIC `SLD-EXPORT-PRO` TERMINÉ (2026-12-24)
+
+* `ExportDsl` (`slider { export { formats; printTheme } }`) + `SliderExtension.export`,
+  `ExportConfigResolver` (CLI/property > DSL > défaut), `ExportDeckTask` câblé,
+  ligne HTML déterministe `OK html html`, `DeckExportReport.toJson()` +
+  `export-report.json`.
+* Tests : `ExportConfigResolverTest` (3 UT), `DeckExportRunnerTest` JSON
+  déterministe, `ProductMaturityTaskTest` rapport JSON.
+* Compiles + ktlint + validatePlugins VERTS ; CI `Full Tests` `51564434365`
+  (clôture groupée S-159/S-160) ; commit `5d78f35`.
+* Rapport `.agents/sessions/160-sld-export-4-dsl-deterministic-report.adoc`.
+* **EPIC `SLD-EXPORT-PRO` TERMINÉ 4/4 (S-157..S-160)**.
+* **Prochaine session : S-161 — SLD-HUB-1** (hub riche — scan récursif +
+  métadonnées — EPIC P2 `SLD-HUB-PORTAL`).
+* Surface consommateur modifiée ? **oui** → candidat train ; aucune publication
+  en session.
+
+== Session 159 — SLD-EXPORT-3 : HTML single-file autonome + ZIP PNG (2026-12-24)
+
+* `HtmlSingleFileInliner` (CSS/JS/images/CSS `url()` inlinés data URI, externe
+  préservé), `DeckPngZip` (ZIP déterministe), formats `single` + `zip`
+  (défaut 7 formats), runner (`single/<deck>.html`, `zip/<deck>.zip`), i18n.
+* Tests : `HtmlSingleFileInlinerTest` (2 UT), planner/runner alignés ; CI
+  `Full Tests` `51564434365` (clôture groupée S-159/S-160) ; commit `9bfa512`.
+* Rapport `.agents/sessions/159-sld-export-3-single-file-zip-png.adoc`.
+* Surface consommateur modifiée ? **oui** → candidat train.
+
 == Session 158 — SLD-EXPORT-2 : handout PDF notes d'orateur + thème d'impression (2026-12-24)
 
 * `DeckPrintTheme` (`print`/`high-contrast`, CSS A4 paysage `@page`/`@media print`),

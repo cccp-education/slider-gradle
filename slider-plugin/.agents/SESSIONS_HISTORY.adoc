@@ -1,5 +1,17 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 160 (2026-12-24) — SLD-EXPORT-4 : DSL export typé + rapport déterministe ✅ TERMINÉ — EPIC `SLD-EXPORT-PRO` CLOS (4/4)
+
+* `ExportDsl`/`ExportConfigResolver` (CLI > DSL > défaut), rapport JSON
+  déterministe `export-report.json` ; 5 UT ; CI `51564434365` (groupée).
+* Rapport `.agents/sessions/160-sld-export-4-dsl-deterministic-report.adoc`.
+
+== Session 159 (2026-12-24) — SLD-EXPORT-3 : HTML single-file + ZIP PNG ✅ TERMINÉ (US 3/4 P2 EXPORT)
+
+* `HtmlSingleFileInliner` + `DeckPngZip` + formats `single`/`zip` ; 2 UT +
+  planner/runner ; CI `51564434365` (groupée).
+* Rapport `.agents/sessions/159-sld-export-3-single-file-zip-png.adoc`.
+
 == Session 158 (2026-12-24) — SLD-EXPORT-2 : handout PDF + thème d'impression ✅ TERMINÉ (US 2/4 P2 EXPORT)
 
 * `DeckPrintTheme` (print/high-contrast) + `DeckHandoutRenderer` (HTML

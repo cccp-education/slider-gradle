@@ -1,5 +1,15 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 160 — 2026-12-24 — SLD-EXPORT-4 : DSL export typé + rapport déterministe
+
+* `ExportDsl` + `ExportConfigResolver` + rapport JSON déterministe ;
+  **EPIC `SLD-EXPORT-PRO` TERMINÉ (4/4)** ; CI `51564434365` (groupée).
+
+== Session 159 — 2026-12-24 — SLD-EXPORT-3 : HTML single-file + ZIP PNG
+
+* `HtmlSingleFileInliner` + `DeckPngZip` + formats `single`/`zip` ; 2 UT ;
+  CI `51564434365` (groupée).
+
 == Session 158 — 2026-12-24 — SLD-EXPORT-2 : handout PDF + thème d'impression
 
 * `DeckPrintTheme` (print/high-contrast), `DeckHandoutRenderer` (HTML + notes),

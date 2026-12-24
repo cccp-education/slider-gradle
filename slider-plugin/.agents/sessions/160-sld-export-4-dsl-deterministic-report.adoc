@@ -1,0 +1,55 @@
+= Session 160 — SLD-EXPORT-4 : DSL d'export typé + rapport déterministe — EPIC `SLD-EXPORT-PRO` TERMINÉ
+:session: 160
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / export (P2)
+:us: SLD-EXPORT-4
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-EXPORT-PRO`
+
+== Problème
+
+Les options d'export n'existaient que par propriétés Gradle
+(`-Pdeck.exportFormats`, `-Pdeck.printTheme`), sans DSL typé ni rapport JSON
+déterministe (la ligne `OK html` exposait un chemin absolu, non déterministe).
+
+== Livré
+
+* `slider.extension.ExportDsl` — DSL typé `slider { export { formats.set(listOf(...)); printTheme.set(...) } }`
+  (`ListProperty<String>` + `Property<String>`), exposé par
+  `SliderExtension.export`.
+* `ExportConfigResolver` — cascade CLI/`gradle.properties` > DSL > défaut
+  (`deck.exportFormats`, `deck.printTheme`, défauts 7 formats + `print`).
+* `ExportDeckTask` résout formats/thème via le résolveur (lazy, DSL pris en
+  compte).
+* Rapport déterministe : ligne HTML `OK html html` (plus de chemin absolu) ;
+  `DeckExportReport.toJson()` (`exportedCount` + `entries` échappées) écrit
+  dans `build/slider/export/export-report.json` à côté de `export-report.txt`.
+* i18n `exportDeck` mis à jour (déjà 7 formats + `printTheme`).
+
+== Tests
+
+* `ExportConfigResolverTest` (3 UT) : cascade défaut/DSL/propriété, résolution
+  DSL typée dans `exportDeck`, priorité CLI sur DSL.
+* `DeckExportRunnerTest` (+2 assertions) : `toJson()` vide + entrées ordonnées
+  échappées, ligne HTML déterministe.
+* `ProductMaturityTaskTest` : `export-report.json` écrit par la tâche.
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51564434365`** (clôture groupée S-159/S-160) —
+  rapport de clôture ci-dessous. Commit `5d78f35`.
+
+== Suite
+
+* **EPIC `SLD-EXPORT-PRO` TERMINÉ 4/4 (S-157..S-160)**.
+* **Prochaine US : S-161 — SLD-HUB-1** (EPIC P2 `SLD-HUB-PORTAL` : hub riche —
+  scan récursif + métadonnées).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (DSL `slider { export { … } }`,
+  rapport JSON) → **candidat train** (aucune publication en session, GBL-017 D12).

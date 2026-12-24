@@ -1,0 +1,53 @@
+= Session 159 — SLD-EXPORT-3 : HTML single-file autonome + ZIP PNG
+:session: 159
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / export (P2)
+:us: SLD-EXPORT-3
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-EXPORT-PRO`
+
+== Problème
+
+L'export HTML copiait le répertoire rendu complet (CSS/JS/images en fichiers
+séparés) et l'export PNG laissait un répertoire par deck sans archive
+partageable.
+
+== Livré
+
+* `HtmlSingleFileInliner` — rend un deck HTML autonome : `<link rel=stylesheet>`
+  inliné en `<style>` (avec `url(...)` CSS convertis en data URI), `<script src>`
+  inliné, `<img src>` local en data URI base64 (MIME par extension) ; URLs
+  externes et références distantes préservées ; confinement au `rootDir`.
+* `DeckPngZip` — archive ZIP déterministe (`slide-*.png` triés, timestamps 0).
+* Formats `SINGLE` (`single`) et `ZIP` (`zip`) ajoutés ; défaut
+  `html,pdf,png,pptx,handout,single,zip` ; `plan.singleHtmlFile`/`pngZipFile` ;
+  runner : `single/<deck>.html` (ligne `OK single`), `zip/<deck>.zip` (ligne
+  `OK zip`, export PNG requis au passage) ; `ExportDeckTask` défaut 7 formats ;
+  i18n `exportDeck` mis à jour.
+
+== Tests
+
+* `HtmlSingleFileInlinerTest` (2 UT) : inline CSS/JS/images + CSS `url()` data
+  URI + externe préservé + assets locaux absents du HTML, ZIP PNG déterministe
+  et ordonné.
+* `DeckExportPlannerTest`/`DeckExportRunnerTest` alignés (7 formats défaut,
+  `single`/`zip`, compteur 7, fichiers produits).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51564434365`** (clôture groupée S-159/S-160) —
+  rapport de clôture ci-dessous. Commit `9bfa512`.
+
+== Suite
+
+* **S-160 — SLD-EXPORT-4** : DSL d'export typé + rapport déterministe (dernière
+  US `SLD-EXPORT-PRO`).
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (`single`/`zip`, défaut 7 formats) →
+  **candidat train** (aucune publication en session, GBL-017 D12).

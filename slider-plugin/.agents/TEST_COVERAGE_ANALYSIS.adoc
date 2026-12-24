@@ -1,5 +1,14 @@
 = Test Coverage Analysis — Slider Gradle
 
+_Statut session 159_ : `HtmlSingleFileInlinerTest` (2 UT : inline CSS/JS/img +
+CSS url data URI, externe préservé, ZIP PNG déterministe), planner/runner
+alignés (7 formats, `single`/`zip`). CI `51564434365` (groupée).
+
+_Statut session 160_ : `ExportConfigResolverTest` (3 UT : cascade, DSL typée
+dans la task, priorité CLI), `DeckExportRunnerTest` JSON déterministe,
+`ProductMaturityTaskTest` rapport JSON. CI `51564434365` (groupée). **EPIC
+`SLD-EXPORT-PRO` TERMINÉ 4/4.**
+
 _Statut session 158_ : `DeckHandoutRendererTest` (3 UT : handout complet,
 thèmes print/high-contrast + erreur, titre seul), `DeckExportPlannerTest`/
 `DeckExportRunnerTest` alignés (5 formats défaut, `handout`). CI `Full Tests`
