@@ -7,6 +7,12 @@ enum class DeckLintCode {
     BROKEN_XREF,
     DUPLICATE_ANCHOR,
     ASCIIDOCTOR_WARNING,
+    MISSING_IMAGE_ALT,
+    SLIDE_CONTENT_TOO_DENSE,
+    CODE_BLOCK_TOO_TALL,
+    CODE_LINE_TOO_LONG,
+    CONTRAST,
+    RENDER_AUDIT,
 }
 
 data class DeckLintFinding(

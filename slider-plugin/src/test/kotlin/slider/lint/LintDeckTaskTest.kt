@@ -47,4 +47,31 @@ class LintDeckTaskTest {
 
         assertThat(dir.resolve("build/slider/deck-lint-validate.txt").readText()).contains("0 finding(s)")
     }
+
+    @Test
+    fun `lintDeck includes content budget alt text contrast and rendered audit findings`(
+        @TempDir dir: File,
+    ) {
+        val misc = dir.resolve("slides/misc").apply { mkdirs() }
+        val dense = (1..9).joinToString("\n") { "* item $it" }
+        misc.resolve("dense.adoc").writeText("= Demo\n\n== Dense\n$dense\n\nimage::missing.png[]\n")
+        dir.resolve("build/slider/contrast-report.json").apply {
+            parentFile.mkdirs()
+            writeText("[{\"slide\":\"Dense\",\"ratio\":2.0}]")
+        }
+        val renderedDir = dir.resolve("build/docs/asciidocRevealJs").apply { mkdirs() }
+        val renderedHtml = "<html><body><div class=\"reveal\"><div class=\"slides\"><section></section></div></div></body></html>"
+        renderedDir.resolve("dense.html").writeText(renderedHtml)
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        LintDeckTaskRegistrar.register(project)
+
+        executeActions(project.tasks.getByName("lintDeck"))
+
+        val report = dir.resolve("build/slider/deck-lint.txt").readText()
+        assertThat(report)
+            .contains("SLIDE_CONTENT_TOO_DENSE")
+            .contains("MISSING_IMAGE_ALT")
+            .contains("CONTRAST")
+            .contains("RENDER_AUDIT")
+    }
 }

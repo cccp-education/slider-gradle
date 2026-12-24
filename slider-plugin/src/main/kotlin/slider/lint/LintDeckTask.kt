@@ -3,11 +3,14 @@ package slider.lint
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.Project
+import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
@@ -15,11 +18,15 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.kotlin.dsl.register
 import org.gradle.work.DisableCachingByDefault
 import slider.i18n.SliderMessages
+import slider.revealjs.RevealJsTaskRegistrar
 
 /**
  * Author lint task (`lintDeck` advisory / `validateDeck` strict):
- * broken includes/images/links/xrefs, duplicate anchors and Asciidoctor
- * warnings promoted to findings, written to `build/slider/deck-lint.txt`.
+ * broken includes/images/links/xrefs, duplicate anchors, Asciidoctor warnings,
+ * accessibility (image alt text), content budget ([slider.revealjs.DeckContentBudget])
+ * and — when available — rendered-HTML audit ([slider.revealjs.DeckRenderAudit])
+ * and WCAG contrast ([slider.revealjs.ContrastReport]) findings, written to
+ * `build/slider/deck-lint.txt`.
  */
 @DisableCachingByDefault(because = "Lint resolves include graphs and Asciidoctor diagnostics not fully captured as declared inputs.")
 abstract class LintDeckTask : DefaultTask() {
@@ -33,6 +40,16 @@ abstract class LintDeckTask : DefaultTask() {
     @get:OutputFile
     abstract val reportFile: RegularFileProperty
 
+    @get:InputFiles
+    @get:Optional
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val renderedHtmlFiles: ConfigurableFileCollection
+
+    @get:InputFiles
+    @get:Optional
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val contrastReportFiles: ConfigurableFileCollection
+
     @TaskAction
     fun lint() {
         val root = sourceDir.get().asFile
@@ -45,7 +62,13 @@ abstract class LintDeckTask : DefaultTask() {
         decks.forEach { deck ->
             findings += DeckAuthorLinter.lint(deck, root)
             findings += AsciidoctorWarningCollector.collect(deck, root)
+            findings += DeckA11yLinter.lintSource(deck, root)
         }
+        findings += DeckA11yLinter.lintContrast(contrastReportFiles.files.firstOrNull { it.isFile }?.readText())
+        renderedHtmlFiles.files
+            .filter { it.isDirectory }
+            .sortedBy { it.absolutePath }
+            .forEach { htmlRoot -> findings += DeckA11yLinter.lintRendered(htmlRoot, root) }
         val report = DeckLintReport(findings)
         val file = reportFile.get().asFile
         file.parentFile.mkdirs()
@@ -87,6 +110,9 @@ object LintDeckTaskRegistrar {
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             strict.set(strictValue)
             reportFile.set(project.layout.buildDirectory.file(reportPath))
+            renderedHtmlFiles.from(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
+            contrastReportFiles.from(project.layout.buildDirectory.file("slider/contrast-report.json"))
+            mustRunAfter(RevealJsTaskRegistrar.TASK_ASCIIDOCTOR_REVEALJS)
         }
     }
 }
