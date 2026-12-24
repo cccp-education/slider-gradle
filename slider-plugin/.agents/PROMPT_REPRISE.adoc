@@ -1,4 +1,20 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 157 — SLD-EXPORT-1 : export PPTX Open XML pur (2026-12-24)
+
+* `PptxExporter` (ZIP OOXML minimal validé par LibreOffice) : slide de titre +
+  une slide par `==` (`AsciidocContentParser`), listes `•`, échappement XML,
+  timestamps déterministes ; `DeckExportFormat.PPTX` (défaut
+  `html,pdf,png,pptx`), `DeckExportTarget.sourceFile`, `plan.pptxFile`,
+  runner `OK pptx <deck>`, i18n.
+* Tests : `PptxExporterTest` (2 UT), planner/runner alignés.
+* Compiles + ktlint + validatePlugins VERTS ; CI `Full Tests` `51561633128`
+  (tests verts, coverage/macOS en file infra) ; commit `7712e4a`.
+* Rapport `.agents/sessions/157-sld-export-1-pptx.adoc`.
+* **Prochaine session : S-158 — SLD-EXPORT-2** (PDF notes d'orateur / handout
+  + thème d'impression — EPIC `SLD-EXPORT-PRO`).
+* Surface consommateur modifiée ? **oui** → candidat train ; aucune publication
+  en session.
+
 == Session 156 — SLD-DEV-4 : sélection deck, page dev, partage live/QR — EPIC `SLD-DEVLOOP` TERMINÉ (2026-12-24)
 
 * `DevShareLink` (URL live + QR SVG via ZXing core 3.5.3), `DevIndexPage`

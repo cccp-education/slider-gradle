@@ -1,0 +1,56 @@
+= Session 157 — SLD-EXPORT-1 : export PPTX (Open XML pur)
+:session: 157
+:date: 2026-12-24
+:borough: MIAMI — slider-gradle
+:type: feature / export (P2)
+:us: SLD-EXPORT-1
+:cadrage: `.agents/CADRAGE_EPIC_SLD_PRODUCT_READINESS.adoc` (S-130) — EPIC `SLD-EXPORT-PRO`
+
+== Problème
+
+`exportDeck` ne produisait que HTML, PDF et PNG ; aucun format bureautique
+éditable (PPTX) pour un livrable professionnel.
+
+== Livré
+
+* `slider.export.PptxExporter` — générateur PPTX **Open XML pur** (zéro
+  dépendance) : package ZIP minimal valide (`[Content_Types].xml`, rels,
+  `presentation.xml`, slideMaster, slideLayout, thème, slides + rels),
+  diapositive de titre (titre du document) + une diapositive par slide
+  AsciiDoc (`AsciidocContentParser` : sous-titres, paragraphes, listes
+  puces avec `•`), échappement XML, timestamps ZIP déterministes.
+* `DeckExportFormat.PPTX` (`pptx`) ajouté (défaut `html,pdf,png,pptx`),
+  `DeckExportTarget.sourceFile`, `DeckExportPlan.pptxFile`.
+* `DeckExportRunner` : export PPTX par deck (`pptx/<deck>.pptx`, ligne
+  `OK pptx <deck>`) à partir de la source `.adoc` (repli titre seul).
+* `ExportDeckTask` : format par défaut `html,pdf,png,pptx` ; i18n
+  `exportDeck` mis à jour.
+* Dogfooding : package généré converti avec succès par LibreOffice
+  (`soffice --headless --convert-to pdf` → PDF 6 612 o).
+
+== Tests
+
+* `PptxExporterTest` (2 UT) : package ZIP complet (entrées, 3 slides,
+  contenu échappé, content-types), deck titre seul.
+* `DeckExportPlannerTest` / `DeckExportRunnerTest` alignés (défaut 4 formats,
+  parse `pptx`, runner produit `pptx/deck.pptx`, compteur 4).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT.
+* Dogfooding LibreOffice conversion OK.
+
+== Preuves CI
+
+* CI `Full Tests` run **`51561633128`** : tests unit/functional/BDD/smoke
+  verts (coverage/macOS en file infra). Commit `7712e4a`.
+
+== Suite
+
+* **S-158 — SLD-EXPORT-2** : PDF notes d'orateur / handout + thème
+  d'impression.
+
+== Surface consommateur
+
+* Surface consommateur modifiée ? **oui** (format `pptx` + défaut export) →
+  **candidat train** (aucune publication en session, GBL-017 D12).

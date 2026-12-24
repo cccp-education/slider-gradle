@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 157 — 2026-12-24 — SLD-EXPORT-1 : export PPTX
+
+* `PptxExporter` OOXML pur (ZIP minimal, titre + slides, échappement XML,
+  validé LibreOffice) ; format `pptx` + défaut ; 2 UT + planner/runner ;
+  CI `51561633128` (tests verts).
+
 == Session 156 — 2026-12-24 — SLD-DEV-4 : sélection deck + partage live/QR
 
 * Page dev multi-decks, sélection `?deck=`, partage live + QR SVG (ZXing),

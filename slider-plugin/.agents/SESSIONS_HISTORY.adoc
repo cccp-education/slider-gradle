@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 157 (2026-12-24) — SLD-EXPORT-1 : export PPTX Open XML pur ✅ TERMINÉ (US 1/4 P2 EXPORT)
+
+* `PptxExporter` OOXML pur (titre + slides, listes, échappement, ZIP
+  déterministe, validé LibreOffice) ; format `pptx` + défaut export ; tests
+  2 UT + planner/runner ; CI `51561633128` (tests verts).
+* Rapport `.agents/sessions/157-sld-export-1-pptx.adoc`.
+
 == Session 156 (2026-12-24) — SLD-DEV-4 : sélection deck + partage live/QR ✅ TERMINÉ — EPIC `SLD-DEVLOOP` CLOS (4/4)
 
 * `DevShareLink`/`DevIndexPage`/`DevPathResolver`/`SliderDevServer` (page dev,
