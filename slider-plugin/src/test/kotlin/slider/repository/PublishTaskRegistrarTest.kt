@@ -83,4 +83,33 @@ class PublishTaskRegistrarTest {
             .hasMessageContaining("deploySlides")
             .hasMessageContaining("missing deployment token")
     }
+
+    @Test
+    fun `deploySlides dry-run target writes a deterministic deployment report`(
+        @TempDir dir: File,
+    ) {
+        val configFile = writeConfig(dir, to = "slides-repo")
+        val slides = File(dir, "build/docs/asciidocRevealJs").apply { mkdirs() }
+        File(slides, "index.html").writeText("<html/>")
+        val project = ProjectBuilder.builder().withProjectDir(dir).build()
+        project.extensions.extraProperties.set(SliderConfig.CONFIG_PATH_KEY, configFile.absolutePath)
+        project.extensions.extraProperties.set("slider.deploy.target", "netlify")
+        project.extensions.extraProperties.set("slider.deploy.targetId", "site-1")
+        project.extensions.extraProperties.set("slider.deploy.preview", "true")
+        project.extensions.extraProperties.set("slider.deploy.dryRun", "true")
+        PublishTaskRegistrar.register(project)
+
+        executeActions(project.tasks.getByName("deploySlides"))
+
+        val report = File(dir, "build/slider/deploy-report.json")
+        assertThat(report).exists()
+        assertThat(report.readText())
+            .contains("\"target\":\"netlify\"")
+            .contains("\"branch\":\"preview/gh-pages\"")
+            .contains("\"dryRun\":true")
+            .contains("\"success\":true")
+            .contains("dry-run target=netlify")
+        assertThat(File(dir, "build/slider/deploy-report.txt").readText())
+            .startsWith("deploy: target=netlify branch=preview/gh-pages dryRun=true success=true")
+    }
 }

@@ -64,19 +64,55 @@ object PublishTaskRegistrar {
             val deployRepoDsl = sliderExt?.deployRepo?.orNull
             val deployBranchDsl = sliderExt?.deployBranch?.orNull
             val deployUsernameDsl = sliderExt?.deployUsername?.orNull
+            val targetValue = project.findProperty("slider.deploy.target")?.toString().orEmpty()
+            val targetId = project.findProperty("slider.deploy.targetId")?.toString().orEmpty()
+            val baseUrl = project.findProperty("slider.deploy.baseUrl")?.toString().orEmpty()
+            val preview = PluginConfigurationResolver.parseBoolean(project.findProperty("slider.deploy.preview")?.toString()) == true
+            val dryRun = PluginConfigurationResolver.parseBoolean(project.findProperty("slider.deploy.dryRun")?.toString()) == true
+            val tokenEnv = project.findProperty("slider.deploy.tokenEnv")?.toString().orEmpty()
+            val prefix = project.findProperty("slider.deploy.prefix")?.toString().orEmpty()
             doFirst { task ->
                 logger.info("Task description :\n\t${task.description}")
             }
             doLast {
                 val conf = SliderConfig.readSlidesConfigurationFile { configPath }
                 val pushConf = conf.pushSlides
+                val targetType = DeployTargetType.parse(targetValue)
+                val slidesDir = File(buildDir, conf.srcPath ?: "docs/asciidocRevealJs")
+                val branch =
+                    PluginConfigurationResolver.resolveString(deployBranchProperty, deployBranchDsl)
+                        ?: pushConf?.branch
+                        ?: "main"
+                if (targetType != DeployTargetType.PAGES) {
+                    val config =
+                        DeployTargetConfig(
+                            type = targetType,
+                            targetId = targetId,
+                            baseUrl = baseUrl,
+                            branch = branch,
+                            preview = preview,
+                            dryRun = dryRun,
+                            tokenEnv = tokenEnv,
+                            prefix = prefix,
+                        )
+                    val token = resolveTargetToken(config, dryRun)
+                    val outcome = DeployDispatcher().dispatch(config, slidesDir, token)
+                    val files = slidesDir.walkTopDown().count { it.isFile }
+                    val success = outcome is DeployOutcome.Success
+                    val url = (outcome as? DeployOutcome.Success)?.url.orEmpty()
+                    val message = (outcome as? DeployOutcome.Success)?.message ?: (outcome as DeployOutcome.Failure).message
+                    writeDeployReport(buildDir, DeployReport(targetType.id, DeployPlanner.resolveBranch(config), dryRun, success, url, message, files))
+                    when (outcome) {
+                        is DeployOutcome.Success -> logger.lifecycle("deploySlides: ${targetType.id} -> $message")
+                        is DeployOutcome.Failure -> throw GradleException("deploySlides: ${outcome.message}")
+                    }
+                    return@doLast
+                }
                 if (pushConf == null) {
                     logger.warn("deploySlides: no pushSlides configuration — nothing to deploy")
                     return@doLast
                 }
-                val slidesDir = File(buildDir, conf.srcPath ?: "docs/asciidocRevealJs")
                 val repoDir = File(buildDir, pushConf.to)
-                val token = DeployToken.fromEnvironment()
                 val includeDashboard =
                     PluginConfigurationResolver.resolveBoolean(
                         property = dashboardProperty,
@@ -91,23 +127,78 @@ object PublishTaskRegistrar {
                         remoteUrl =
                             PluginConfigurationResolver.resolveString(deployRepoProperty, deployRepoDsl)
                                 ?: pushConf.repo.repository,
-                        branch =
-                            PluginConfigurationResolver.resolveString(deployBranchProperty, deployBranchDsl)
-                                ?: pushConf.branch,
+                        branch = DeployPlanner.targetBranch(branch, preview),
                         commitMessage = pushConf.message,
                         username =
                             PluginConfigurationResolver.resolveString(deployUsernameProperty, deployUsernameDsl)
                                 ?: pushConf.repo.credentials.username,
-                        password = token,
+                        password = if (dryRun) "dry-run" else DeployToken.fromEnvironment(),
                     )
+                if (dryRun) {
+                    val files = slidesDir.walkTopDown().count { it.isFile }
+                    val report =
+                        DeployReport(
+                            target = DeployTargetType.PAGES.id,
+                            branch = request.branch,
+                            dryRun = true,
+                            success = true,
+                            url = request.remoteUrl,
+                            message = "dry-run (no push)",
+                            files = files,
+                        )
+                    writeDeployReport(buildDir, report)
+                    logger.lifecycle("deploySlides: dry-run -> ${report.render()}")
+                    return@doLast
+                }
                 when (val result = SlidePublisher.publish(request, includeDashboard)) {
-                    is SlidePublishResult.Success ->
+                    is SlidePublishResult.Success -> {
+                        val files = slidesDir.walkTopDown().count { it.isFile }
+                        writeDeployReport(
+                            buildDir,
+                            DeployReport(
+                                DeployTargetType.PAGES.id,
+                                request.branch,
+                                false,
+                                true,
+                                request.remoteUrl,
+                                "published (dashboard=$includeDashboard)",
+                                files,
+                            ),
+                        )
                         logger.lifecycle(
                             "deploySlides: published to ${request.remoteUrl} (${request.branch}, dashboard=$includeDashboard)",
                         )
+                    }
                     is SlidePublishResult.Failure -> throw GradleException("deploySlides: ${result.error}")
                 }
             }
         }
+    }
+
+    private fun resolveTargetToken(
+        config: DeployTargetConfig,
+        dryRun: Boolean,
+    ): String {
+        if (dryRun) return ""
+        val envVar =
+            config.tokenEnv.ifBlank {
+                when (config.type) {
+                    DeployTargetType.NETLIFY -> "NETLIFY_AUTH_TOKEN"
+                    DeployTargetType.CLOUDFLARE -> "CLOUDFLARE_API_TOKEN"
+                    DeployTargetType.S3 -> "AWS_SECRET_ACCESS_KEY"
+                    DeployTargetType.PAGES -> DeployToken.ENV_VAR
+                }
+            }
+        return System.getenv(envVar)?.takeIf { it.isNotBlank() }
+            ?: throw GradleException("deploySlides: missing deployment token — set $envVar for target '${config.type.id}'")
+    }
+
+    private fun writeDeployReport(
+        buildDir: File,
+        report: DeployReport,
+    ) {
+        val dir = File(buildDir, "slider").apply { mkdirs() }
+        dir.resolve("deploy-report.txt").writeText(report.render() + "\n")
+        dir.resolve("deploy-report.json").writeText(report.toJson() + "\n")
     }
 }
