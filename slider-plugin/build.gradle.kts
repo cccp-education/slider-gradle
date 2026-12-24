@@ -258,6 +258,13 @@ koverConventions {
     threshold = 85.0
 }
 
+// SLD-E2E-4 — Plugin Portal compatibility declaration (proven in CI with
+// Configuration Cache + Isolated Projects enabled in root consumer builds).
+gradlePluginConventions {
+    configurationCache = true
+    isolatedProjects = true
+}
+
 publishing {
     repositories {
         mavenCentral()
