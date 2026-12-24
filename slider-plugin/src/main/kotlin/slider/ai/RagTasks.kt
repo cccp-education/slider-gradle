@@ -55,6 +55,12 @@ abstract class ReindexRagTask : RagTask() {
 abstract class ProposeDeckContextTask : RagTask() {
     @TaskAction
     fun run() {
+        if (project.findProperty("subject") == null) {
+            error(
+                "Missing required property -Psubject.\n" +
+                    "Usage: ./gradlew proposeDeckContext -Psubject=\"Introduction to Kotlin\"",
+            )
+        }
         val pgService = service()
         val provider = project.aiProvider
         val model = project.resolveModel(provider, llmService)
