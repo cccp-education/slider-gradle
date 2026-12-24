@@ -55,6 +55,9 @@ class ProductMaturityTaskTest {
         val report = dir.resolve("build/slider/export/export-report.txt")
         assertThat(report).exists()
         assertThat(report.readText()).contains("OK html").contains("OK pdf deck")
+        assertThat(dir.resolve("build/slider/export/export-report.json").readText())
+            .contains("\"exportedCount\":2")
+            .contains("\"OK html html\"")
     }
 
     @Test

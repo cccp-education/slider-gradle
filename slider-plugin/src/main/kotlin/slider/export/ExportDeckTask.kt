@@ -58,6 +58,8 @@ abstract class ExportDeckTask : DefaultTask() {
             val reportFile = File(outputDir.get().asFile, "export-report.txt")
             reportFile.parentFile.mkdirs()
             reportFile.writeText(report.render())
+            val jsonReportFile = File(outputDir.get().asFile, "export-report.json")
+            jsonReportFile.writeText(report.toJson() + "\n")
             logger.lifecycle("exportDeck: ${report.exportedCount} export(s) -> ${outputDir.get().asFile.absolutePath}")
         } finally {
             backend.close()
@@ -77,8 +79,22 @@ object ExportDeckTaskRegistrar {
             htmlDir.set(project.layout.buildDirectory.dir("docs/asciidocRevealJs"))
             sourceDir.set(project.layout.projectDirectory.dir("slides/misc"))
             outputDir.set(project.layout.buildDirectory.dir("slider/export"))
-            formats.set(project.providers.gradleProperty("deck.exportFormats").orElse("html,pdf,png,pptx,handout,single,zip"))
-            printTheme.set(project.providers.gradleProperty("deck.printTheme").orElse("print"))
+            val dslExport =
+                project.extensions
+                    .findByType(slider.extension.SliderExtension::class.java)
+                    ?.export
+            formats.set(
+                ExportConfigResolver.resolveFormats(
+                    project.findProperty(ExportConfigResolver.FORMATS_PROPERTY)?.toString(),
+                    dslExport?.formats?.orNull,
+                ),
+            )
+            printTheme.set(
+                ExportConfigResolver.resolvePrintTheme(
+                    project.findProperty(ExportConfigResolver.PRINT_THEME_PROPERTY)?.toString(),
+                    dslExport?.printTheme?.orNull,
+                ),
+            )
         }
     }
 }

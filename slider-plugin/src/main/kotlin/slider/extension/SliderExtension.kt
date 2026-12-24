@@ -55,4 +55,7 @@ open class SliderExtension
          * value; no brand URL is hardcoded by the plugin.
          */
         val endpointUrl: Property<String> = objects.property(String::class.java)
+
+        /** Typed export configuration (formats + print theme). */
+        val export: ExportDsl = objects.newInstance(ExportDsl::class.java)
     }

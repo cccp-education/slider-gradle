@@ -153,6 +153,18 @@ class DeckExportRunnerTest {
     @Test
     fun `empty plan renders NO_DECKS`() {
         assertThat(DeckExportReport(emptyList()).render()).isEqualTo("NO_DECKS\n")
+        assertThat(DeckExportReport(emptyList()).toJson())
+            .isEqualTo("{\"exportedCount\":0,\"entries\":[]}")
+    }
+
+    @Test
+    fun `report json preserves deterministic entries and escapes strings`() {
+        val report = DeckExportReport(listOf("OK html html", "OK pdf deck \"quoted\"\nline"))
+
+        assertThat(report.render()).startsWith("OK html html\nOK pdf deck")
+        assertThat(report.toJson()).isEqualTo(
+            "{\"exportedCount\":2,\"entries\":[\"OK html html\",\"OK pdf deck \\\"quoted\\\"\\nline\"]}",
+        )
     }
 }
 

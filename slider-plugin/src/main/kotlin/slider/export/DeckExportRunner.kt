@@ -38,6 +38,28 @@ data class DeckExportReport(
     val exportedCount: Int get() = lines.count { it.startsWith("OK ") }
 
     fun render(): String = if (lines.isEmpty()) "NO_DECKS\n" else lines.joinToString("\n", postfix = "\n")
+
+    fun toJson(): String {
+        val entries =
+            lines.joinToString(",") { line ->
+                "\"${escapeJson(line)}\""
+            }
+        return "{\"exportedCount\":$exportedCount,\"entries\":[$entries]}"
+    }
+
+    private fun escapeJson(value: String): String =
+        buildString {
+            value.forEach { char ->
+                when (char) {
+                    '\\' -> append("\\\\")
+                    '"' -> append("\\\"")
+                    '\n' -> append("\\n")
+                    '\r' -> append("\\r")
+                    '\t' -> append("\\t")
+                    else -> append(char)
+                }
+            }
+        }
 }
 
 object DeckExportRunner {
@@ -52,7 +74,7 @@ object DeckExportRunner {
             val target = plan.htmlDir()
             if (target.exists()) target.deleteRecursively()
             plan.htmlRoot.copyRecursively(target, overwrite = true)
-            lines += "OK html ${target.absolutePath}"
+            lines += "OK html ${target.name}"
         }
         plan.targets.forEach { deck ->
             if (plan.include(DeckExportFormat.PDF)) {
