@@ -237,7 +237,7 @@ jobs:
       # SLD-E2E-3 — measure WCAG contrast in a real browser and write the report
       # consumed by the strict root audit gate.
       - name: Measure WCAG contrast (Playwright)
-        run: ./gradlew test --tests slider.ContentPlaywrightFunctionalTest --no-daemon --console=plain
+        run: ./gradlew test --tests "slider.ContentPlaywrightFunctionalTest" --no-daemon --console=plain
         working-directory: slider-plugin
         env:
           CI: "true"
