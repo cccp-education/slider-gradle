@@ -20,7 +20,7 @@
   `publishToMavenLocal` VERT ; zéro secret.
 * CI `Full Tests` run **`51581508853`** (commit `840dcbc`) : **15/16 verts**
   (unit + 7 BDD + 3 functional + smoke + coverage + compat Windows/Ubuntu) ;
-  `Compat · macOS` en file infra (précédent S-154/S-158). Premier run
+  `Compat · macOS` annulé par la file infra (précédent S-154/S-158). Premier run
   `51580568452` rouge unité → `SliderCucumberShardCoverageTest` a exigé
   l'inscription des 2 nouveaux tests fonctionnels dans les shards (commit
   `840dcbc`).

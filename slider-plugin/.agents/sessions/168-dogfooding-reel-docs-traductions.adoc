@@ -119,12 +119,12 @@ variantes `fr`/`ar`, `theme-ocean-demo`) + 1 deck `newDeck`.
     `wiring+i18n`, `ExportDeckFunctionalTest` → shard `core`.
   * run **`51581508853`** (commit `840dcbc`) : **15/16 jobs verts** (Unit +
     7 BDD + 3 functional + smoke + coverage + compat Windows/Ubuntu) —
-    seul `Compat · macOS` reste **en file infra** (pool macOS), précédent
+    seul `Compat · macOS` a été **annulé par la file infra** (pool macOS), précédent
     documenté S-154/S-158.
 
 == Reste
 
-* `Compat · macOS` du run `51581508853` en file infra (non bloquant pour le
+* `Compat · macOS` du run `51581508853` annulé par la file infra (non bloquant pour le
   code — même pattern que S-149/S-154/S-158).
 * Delta suivant `0.0.29` si changement de surface consommateur (surface
   modifiée : oui — surcharges DSL `export`/`ai`, comportement deploy/export).
