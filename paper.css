@@ -1,0 +1,24 @@
+/* @theme paper */
+/* @description Light paper theme for printed and training handouts */
+
+:root {
+  --paper-bg: #fbfaf7;
+  --paper-ink: #1f2937;
+  --paper-accent: #b45309;
+  --paper-muted: #6b7280;
+}
+
+.reveal {
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.reveal h1, .reveal h2 { color: var(--paper-accent); }
+.reveal pre {
+  background: #f1efe9;
+  color: var(--paper-ink);
+  border: 1px solid #d6d3cb;
+  overflow: visible !important;
+  white-space: pre-wrap !important;
+}

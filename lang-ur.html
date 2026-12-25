@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentations — ur</title>
+  <link rel="stylesheet" href="print.css" media="print">
+  <style>
+    :root { color-scheme: light; --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#0369a1; --border:#cbd5e1; }
+    [data-bs-theme="dark"] { color-scheme: dark; --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    [data-bs-theme="high-contrast"] { color-scheme: dark; --bg:#000000; --card:#000000; --text:#ffffff; --muted:#ffe600; --accent:#ffe600; --border:#ffffff; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); }
+    header { max-width:1100px; margin:0 auto; padding:3rem 1.5rem 1.5rem; }
+    h1 { margin:0 0 .5rem; font-size:2rem; color:var(--accent); }
+    .count { color:var(--muted); margin:0 0 1.5rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+    input[type=search], select { padding:.75rem 1rem; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:1rem; }
+    input[type=search] { width:100%; max-width:420px; }
+    label.theme-label { color:var(--muted); font-size:.9rem; }
+    main { max-width:1100px; margin:0 auto; padding:0 1.5rem 3rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
+    .card { display:flex; flex-direction:column; gap:1.25rem; padding:1.25rem; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; transition:transform .15s ease, border-color .15s ease; }
+    .card:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .card-title { font-weight:700; word-break:break-word; }
+    .card-open { color:var(--accent); font-size:.9rem; }
+    .card-thumb { width:100%; height:auto; border-radius:8px; border:1px solid var(--border); }
+    .card-desc { color:var(--muted); font-size:.9rem; }
+    .card-info { display:flex; gap:.5rem; flex-wrap:wrap; color:var(--muted); font-size:.8rem; }
+    .card-tags { display:flex; gap:.35rem; flex-wrap:wrap; }
+    .card-tag { font-size:.75rem; padding:.15rem .45rem; border-radius:999px; border:1px solid var(--border); color:var(--accent); }
+    .empty { grid-column:1 / -1; color:var(--muted); }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Presentations — ur</h1>
+    <p class="count">3 presentations</p>
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="Filter presentations…" aria-label="Filter presentations">
+      <label class="theme-label" for="theme-select">Theme</label>
+      <select id="theme-select" aria-label="Interface theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="high-contrast">High contrast</option>
+      </select>
+      <label class="theme-label" for="lang-filter">Language</label>
+      <select id="lang-filter" aria-label="Filter by language">
+        <option value="">All</option>
+        <option value="ur">ur</option>
+      </select>
+      <label class="theme-label" for="sort-select">Sort</label>
+      <select id="sort-select" aria-label="Sort presentations">
+        <option value="name">Name</option>
+        <option value="title">Title</option>
+        <option value="date">Date</option>
+        <option value="language">Language</option>
+      </select>
+    </div>
+  </header>
+  <main id="grid">
+      <a class="card" href="capsule-feed-demo-ar_ur-deck.html" data-name="capsule-feed-demo-ar_ur-deck" data-base="capsule-feed-demo" data-language="ur" data-title="capsule feed demo" data-date="" data-search="capsule-feed-demo-ar_ur-deck capsule feed demo ">
+        <span class="card-title">Capsule Feed Demo</span>
+        <span class="card-info"><span class="card-meta">ur</span></span>
+        <span class="card-open">Open &rarr;</span>
+      </a>
+      <a class="card" href="capsule-feed-demo-en_ur-deck.html" data-name="capsule-feed-demo-en_ur-deck" data-base="capsule-feed-demo" data-language="ur" data-title="کیپسول فیڈ ڈیمو (انگریزی)" data-date="" data-search="capsule-feed-demo-en_ur-deck کیپسول فیڈ ڈیمو (انگریزی) ">
+        <span class="card-title">کیپسول فیڈ ڈیمو (انگریزی)</span>
+        <span class="card-info"><span class="card-meta">ur</span></span>
+        <span class="card-open">Open &rarr;</span>
+      </a>
+      <a class="card" href="capsule-feed-demo-fr_ur-deck.html" data-name="capsule-feed-demo-fr_ur-deck" data-base="capsule-feed-demo" data-language="ur" data-title="کیپسول فیڈ ڈیمو (فرانسیسی)" data-date="" data-search="capsule-feed-demo-fr_ur-deck کیپسول فیڈ ڈیمو (فرانسیسی) ">
+        <span class="card-title">کیپسول فیڈ ڈیمو (فرانسیسی)</span>
+        <span class="card-info"><span class="card-meta">ur</span></span>
+        <span class="card-open">Open &rarr;</span>
+      </a>
+  </main>
+  <script>
+    const THEME_STORAGE_KEY = 'preferred-theme';
+    const THEMES = ['light', 'dark', 'high-contrast'];
+    const themeSelect = document.getElementById('theme-select');
+    const root = document.documentElement;
+    
+    function applyTheme(theme) {
+      if (!THEMES.includes(theme)) return;
+      root.setAttribute('data-bs-theme', theme);
+      if (themeSelect) themeSelect.value = theme;
+    }
+    
+    (function initTheme() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved && THEMES.includes(saved)) {
+        applyTheme(saved);
+      } else {
+        applyTheme(window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+    })();
+    
+    themeSelect?.addEventListener('change', () => {
+      const theme = themeSelect.value;
+      applyTheme(theme);
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    });
+    
+    window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+        applyTheme(event.matches ? 'dark' : 'light');
+      }
+    });
+    
+    const input = document.getElementById('filter');
+    const langFilter = document.getElementById('lang-filter');
+    const sortSelect = document.getElementById('sort-select');
+    const grid = document.getElementById('grid');
+    function applyFilters() {
+      const query = input.value.trim().toLowerCase();
+      const language = langFilter ? langFilter.value : '';
+      Array.from(document.querySelectorAll('.card')).forEach((card) => {
+        const matchQuery = (card.dataset.search || card.dataset.name).includes(query);
+        const matchLanguage = !language || card.dataset.language === language;
+        card.classList.toggle('hidden', !(matchQuery && matchLanguage));
+      });
+    }
+    function applySort() {
+      const key = sortSelect ? sortSelect.value : 'name';
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      cards.sort((a, b) => {
+        if (key === 'date') return (b.dataset.date || '').localeCompare(a.dataset.date || '') || a.dataset.name.localeCompare(b.dataset.name);
+        if (key === 'language') return (a.dataset.language || '').localeCompare(b.dataset.language || '') || a.dataset.name.localeCompare(b.dataset.name);
+        if (key === 'title') return (a.dataset.title || a.dataset.name).localeCompare(b.dataset.title || b.dataset.name);
+        return a.dataset.name.localeCompare(b.dataset.name);
+      });
+      cards.forEach((card) => grid.appendChild(card));
+    }
+    input.addEventListener('input', applyFilters);
+    langFilter?.addEventListener('change', applyFilters);
+    sortSelect?.addEventListener('change', applySort);
+  </script>
+</body>
+</html>

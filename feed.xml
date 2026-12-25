@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Presentations</title>
+    <link>index.html</link>
+    <description>Presentations — slider presentations hub</description>
+    <item>
+      <title>Bakery and GitHub Pages</title>
+      <link>bakery-gh-pages_en-deck.html</link>
+      <language>en</language>
+    </item>
+    <item>
+      <title>Bakery et GitHub Pages</title>
+      <link>bakery-gh-pages_fr-deck.html</link>
+      <language>fr</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar-deck.html</link>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (English)</title>
+      <link>capsule-feed-demo-en-deck.html</link>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Francais)</title>
+      <link>capsule-feed-demo-fr-deck.html</link>
+    </item>
+    <item>
+      <title>عرض تغذية الكبسولة (العربية)</title>
+      <link>capsule-feed-demo-en_ar-deck.html</link>
+      <language>ar</language>
+    </item>
+    <item>
+      <title>عرض تغذية الكبسولة (فرنسي)</title>
+      <link>capsule-feed-demo-fr_ar-deck.html</link>
+      <language>ar</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_bn-deck.html</link>
+      <language>bn</language>
+    </item>
+    <item>
+      <title>ক্যাপসুল ফিড ডেমো (ইংরেজি)</title>
+      <link>capsule-feed-demo-en_bn-deck.html</link>
+      <language>bn</language>
+    </item>
+    <item>
+      <title>ক্যাপসুল ফিড ডেমো (ফরাসি)</title>
+      <link>capsule-feed-demo-fr_bn-deck.html</link>
+      <language>bn</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_de-deck.html</link>
+      <language>de</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Deutsch)</title>
+      <link>capsule-feed-demo-en_de-deck.html</link>
+      <language>de</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Deutsch)</title>
+      <link>capsule-feed-demo-fr_de-deck.html</link>
+      <language>de</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_el-deck.html</link>
+      <language>el</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Ελληνικά)</title>
+      <link>capsule-feed-demo-en_el-deck.html</link>
+      <language>el</language>
+    </item>
+    <item>
+      <title>Demo Capsule Feed (Γαλλικά)</title>
+      <link>capsule-feed-demo-fr_el-deck.html</link>
+      <language>el</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_en-deck.html</link>
+      <language>en</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (English)</title>
+      <link>capsule-feed-demo-fr_en-deck.html</link>
+      <language>en</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_es-deck.html</link>
+      <language>es</language>
+    </item>
+    <item>
+      <title>Demostración del Feed de Cápsulas (Español)</title>
+      <link>capsule-feed-demo-en_es-deck.html</link>
+      <language>es</language>
+    </item>
+    <item>
+      <title>Demostración del Feed de Cápsula (Español)</title>
+      <link>capsule-feed-demo-fr_es-deck.html</link>
+      <language>es</language>
+    </item>
+    <item>
+      <title>دمو Capsule Feed</title>
+      <link>capsule-feed-demo-ar_fa-deck.html</link>
+      <language>fa</language>
+    </item>
+    <item>
+      <title>دموی فید کپسول (فارسی)</title>
+      <link>capsule-feed-demo-en_fa-deck.html</link>
+      <language>fa</language>
+    </item>
+    <item>
+      <title>نمایش فید کپسول (فرانسوی)</title>
+      <link>capsule-feed-demo-fr_fa-deck.html</link>
+      <language>fa</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_fr-deck.html</link>
+      <language>fr</language>
+    </item>
+    <item>
+      <title>Démo du flux de capsule (Anglais)</title>
+      <link>capsule-feed-demo-en_fr-deck.html</link>
+      <language>fr</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_hi-deck.html</link>
+      <language>hi</language>
+    </item>
+    <item>
+      <title>कैप्सूल फ़ीड डेमो (अंग्रेज़ी)</title>
+      <link>capsule-feed-demo-en_hi-deck.html</link>
+      <language>hi</language>
+    </item>
+    <item>
+      <title>कैप्सूल फीड डेमो (फ़्रेंच)</title>
+      <link>capsule-feed-demo-fr_hi-deck.html</link>
+      <language>hi</language>
+    </item>
+    <item>
+      <title>Demo Capsule Feed</title>
+      <link>capsule-feed-demo-ar_id-deck.html</link>
+      <language>id</language>
+    </item>
+    <item>
+      <title>Demo Feed Kapsul (Bahasa Indonesia)</title>
+      <link>capsule-feed-demo-en_id-deck.html</link>
+      <language>id</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Indonesia)</title>
+      <link>capsule-feed-demo-fr_id-deck.html</link>
+      <language>id</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_it-deck.html</link>
+      <language>it</language>
+    </item>
+    <item>
+      <title>Demo di Capsule Feed (Italiano)</title>
+      <link>capsule-feed-demo-en_it-deck.html</link>
+      <language>it</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Francese)</title>
+      <link>capsule-feed-demo-fr_it-deck.html</link>
+      <language>it</language>
+    </item>
+    <item>
+      <title>Capsule Feed デモ</title>
+      <link>capsule-feed-demo-ar_ja-deck.html</link>
+      <language>ja</language>
+    </item>
+    <item>
+      <title>Capsule Feed デモ (日本語)</title>
+      <link>capsule-feed-demo-en_ja-deck.html</link>
+      <language>ja</language>
+    </item>
+    <item>
+      <title>カプセルフィード デモ（フランス語）</title>
+      <link>capsule-feed-demo-fr_ja-deck.html</link>
+      <language>ja</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_ko-deck.html</link>
+      <language>ko</language>
+    </item>
+    <item>
+      <title>캡슐 피드 데모 (English)</title>
+      <link>capsule-feed-demo-en_ko-deck.html</link>
+      <language>ko</language>
+    </item>
+    <item>
+      <title>Capsule Feed 데모 (한국어)</title>
+      <link>capsule-feed-demo-fr_ko-deck.html</link>
+      <language>ko</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_nl-deck.html</link>
+      <language>nl</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Nederlands)</title>
+      <link>capsule-feed-demo-en_nl-deck.html</link>
+      <language>nl</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Nederlands)</title>
+      <link>capsule-feed-demo-fr_nl-deck.html</link>
+      <language>nl</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_pt-deck.html</link>
+      <language>pt</language>
+    </item>
+    <item>
+      <title>Demonstração de Feed de Cápsula (Inglês)</title>
+      <link>capsule-feed-demo-en_pt-deck.html</link>
+      <language>pt</language>
+    </item>
+    <item>
+      <title>Demonstração de Feed de Cápsula (Português)</title>
+      <link>capsule-feed-demo-fr_pt-deck.html</link>
+      <language>pt</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_ru-deck.html</link>
+      <language>ru</language>
+    </item>
+    <item>
+      <title>Демонстрация Capsule Feed (English)</title>
+      <link>capsule-feed-demo-en_ru-deck.html</link>
+      <language>ru</language>
+    </item>
+    <item>
+      <title>Демонстрация Capsule Feed (Французский)</title>
+      <link>capsule-feed-demo-fr_ru-deck.html</link>
+      <language>ru</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_sr-deck.html</link>
+      <language>sr</language>
+    </item>
+    <item>
+      <title>Demonstracija Capsule Feed (Engleski)</title>
+      <link>capsule-feed-demo-en_sr-deck.html</link>
+      <language>sr</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Srpski)</title>
+      <link>capsule-feed-demo-fr_sr-deck.html</link>
+      <language>sr</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_th-deck.html</link>
+      <language>th</language>
+    </item>
+    <item>
+      <title>สาธิต Capsule Feed (ภาษาอังกฤษ)</title>
+      <link>capsule-feed-demo-en_th-deck.html</link>
+      <language>th</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (ไทย)</title>
+      <link>capsule-feed-demo-fr_th-deck.html</link>
+      <language>th</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_tr-deck.html</link>
+      <language>tr</language>
+    </item>
+    <item>
+      <title>Kapsül Besleme Demosu (İngilizce)</title>
+      <link>capsule-feed-demo-en_tr-deck.html</link>
+      <language>tr</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo (Türkçe)</title>
+      <link>capsule-feed-demo-fr_tr-deck.html</link>
+      <language>tr</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_ur-deck.html</link>
+      <language>ur</language>
+    </item>
+    <item>
+      <title>کیپسول فیڈ ڈیمو (انگریزی)</title>
+      <link>capsule-feed-demo-en_ur-deck.html</link>
+      <language>ur</language>
+    </item>
+    <item>
+      <title>کیپسول فیڈ ڈیمو (فرانسیسی)</title>
+      <link>capsule-feed-demo-fr_ur-deck.html</link>
+      <language>ur</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_vi-deck.html</link>
+      <language>vi</language>
+    </item>
+    <item>
+      <title>Demo Capsule Feed (Tiếng Việt)</title>
+      <link>capsule-feed-demo-en_vi-deck.html</link>
+      <language>vi</language>
+    </item>
+    <item>
+      <title>Demo Capsule Feed (Pháp)</title>
+      <link>capsule-feed-demo-fr_vi-deck.html</link>
+      <language>vi</language>
+    </item>
+    <item>
+      <title>Capsule Feed Demo</title>
+      <link>capsule-feed-demo-ar_zh-deck.html</link>
+      <language>zh</language>
+    </item>
+    <item>
+      <title>胶囊 Feed 演示 (英文)</title>
+      <link>capsule-feed-demo-en_zh-deck.html</link>
+      <language>zh</language>
+    </item>
+    <item>
+      <title>胶囊提要演示（法语）</title>
+      <link>capsule-feed-demo-fr_zh-deck.html</link>
+      <language>zh</language>
+    </item>
+    <item>
+      <title>Utilisation du plugin Capsule-Gradle</title>
+      <link>capsule-plugin.html</link>
+    </item>
+    <item>
+      <title>Présentation du plugin Capsule-Gradle</title>
+      <link>capsule-plugin-deck.html</link>
+    </item>
+    <item>
+      <title>Example Deck</title>
+      <link>example-deck.html</link>
+    </item>
+    <item>
+      <title>Kotlin Coroutines</title>
+      <link>kotlin-coroutines-zero-deck.html</link>
+    </item>
+    <item>
+      <title>Coroutines Kotlin</title>
+      <link>kotlin-coroutines-zero_fr-deck.html</link>
+      <language>fr</language>
+    </item>
+    <item>
+      <title>Kotlin — Inline &amp; Reification</title>
+      <link>kotlin-inline-reification_fr-deck.html</link>
+      <language>fr</language>
+    </item>
+    <item>
+      <title>Introduction à Kotlin</title>
+      <link>kotlin-intro-deck.html</link>
+    </item>
+    <item>
+      <title>Introduction à Kotlin</title>
+      <link>kotlin-intro-zero-deck.html</link>
+      <pubDate>2024-07-20</pubDate>
+    </item>
+    <item>
+      <title>Reveal.js Upgrade Demo — Transitions &amp; Auto-Animate</title>
+      <link>revealjs-upgrade-demo_en-deck.html</link>
+      <language>en</language>
+    </item>
+    <item>
+      <title>Ocean Theme Demo</title>
+      <link>theme-ocean-demo.html</link>
+    </item>
+    <item>
+      <title>understand gradle</title>
+      <link>understand-gradle_en-deck.html</link>
+      <language>en</language>
+    </item>
+    <item>
+      <title>understand gradle</title>
+      <link>understand-gradle_fr-deck.html</link>
+      <language>fr</language>
+    </item>
+    <item>
+      <title>understand gradle</title>
+      <link>understand-gradle_ne-deck.html</link>
+      <language>ne</language>
+    </item>
+  </channel>
+</rss>
