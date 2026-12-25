@@ -1,0 +1,83 @@
+= Session 171 — Cibles de déploiement de test (Netlify dédié + branche gh-pages) + workflow CI
+:session: 171
+:date: 2026-12-25
+:borough: MIAMI — slider-gradle
+:type: dogfooding / infrastructure de test de déploiement
+
+== Origine
+
+Demande pilote : créer un projet Netlify dédié au test de déploiement des
+slides et une branche `gh-pages` dédiée dans le dépôt slider pour vérifier que
+`deploySlides` déploie correctement, puis câbler le test en CI.
+
+== 1. Synchronisation du backlog racine
+
+* `BACKLOG.adoc` racine resynchronisé : `:date:` au 2026-12-24, table « EPICs —
+  Statut final » complétée (SLD-ASCIIDOCTORJ, SLD-MATURITY, SLD-COVERAGE,
+  SLD-RENDER-FIT, SLD-LEGACY-DECKS, SLD-PRODUCT-MATURITY, 10 EPICs S-130),
+  `SLD-MATURITY` `🟡` → `✅ TERMINÉ`, `SLD-CR3` `🟠` → `✅ TERMINÉ`, note
+  Playwright `@Disabled` obsolète corrigée.
+* Vérification : aucun marqueur périmé (`🟡/⏳/🟠/À FAIRE/EN PAUSE`).
+* Commit `68b7b58`.
+
+== 2. Projet Netlify dédié au test
+
+* Site créé via l'API Netlify : **`cccp-slider-deploy-test`**
+  (`id 4dee5bab-0be3-4816-bdd8-a2b2c2da6cf6`),
+  URL `https://cccp-slider-deploy-test.netlify.app`.
+* Le site héritait `sso_login=true` / `account_sso_login=true` (accès
+  protégé) → désactivé (`PATCH /sites/{id}`), `has_password=false`.
+* Déploiement réel testé : `deploySlides -Pslider.deploy.target=netlify
+  -Pslider.deploy.targetId=4dee5bab-...` → rapport
+  `success:true`, `files:153`, état deploy `ready`.
+* Vérifié HTTP 200 : `/` (hub 81 présentations), `slides.json` (81),
+  `bakery-gh-pages_en-deck.html` (31,9 Ko, `class="reveal"` présent).
+
+== 3. Branche `gh-pages` dédiée (dépôt slider)
+
+* Branche **`gh-pages`** créée dans `cccp-education/slider-gradle` par un vrai
+  `deploySlides` (`pages`) : commit `62aeeb7`, **153 fichiers**
+  (`index.html`, `slides.json`, `feed.xml`, `print.css`, 79 decks + assets).
+* Vérifié par clone shallow : `index.html`, `slides.json` (81), deck rendu.
+* GitHub Pages n'est pas activé sur la branche (`has_pages=false`, droit admin
+  requis — `permissions.admin=false` côté token utilisé) ; la branche est prête.
+* Incident de parcours : un premier run a réutilisé la configuration cache du
+  root (DSL root prioritaire sur le YAML neutre) et poussé sur
+  `pages-content/slides` `main` → `main` restauré immédiatement à `1a4daf2`.
+
+== 4. Configuration/secrets
+
+* `slider-plugin/.gitignore` : `netlify_token.txt` et `.env.local` ignorés
+  (vérifié `git check-ignore`).
+* Copie locale gitignorée `slider-plugin/netlify_token.txt` (chmod 600).
+* GitHub Actions : secret `NETLIFY_AUTH_TOKEN` + variable
+  `NETLIFY_TEST_SITE_ID` = `4dee5bab-0be3-4816-bdd8-a2b2c2da6cf6`.
+
+== 5. Workflow CI de test de déploiement
+
+* `.github/workflows/deploy-test.yml` — `workflow_dispatch` uniquement
+  (gouvernance CI), `permissions: contents: write`, 2 jobs parallèles :
+  * `Deploy test · Netlify` : publie le plugin en mavenLocal, lance
+    `deploySlides` vers le site dédié, vérifie `slides.json` + deck HTTP 200 ;
+  * `Deploy test · gh-pages branch` : pousse sur `gh-pages` via
+    `GITHUB_TOKEN`, clone la branche et vérifie `index.html`/`slides.json`/deck.
+  * Artefacts `deploy-report-netlify` / `deploy-report-gh-pages`.
+* `ci/deploy-test-context.yml` : configuration de déploiement de test non
+  secrète (repo `slider-gradle`, branche `gh-pages`, dashboard true).
+* Run CI `51803100285` : **vert 2/2 jobs** (~1m11s / ~1m21s) ; branche
+  `gh-pages` redéployée par la CI (`f342729`).
+* Commit `d625823`.
+
+== Preuves
+
+* `deploySlides` réel Netlify : succès, HTTP 200 site + deck.
+* `deploySlides` réel gh-pages : branche `gh-pages` 153 fichiers, vérifiée.
+* Workflow `deploy-test.yml` : run manuel `51803100285` VERT (2/2).
+* `git status` propre, zéro secret dans les fichiers versionnés.
+* Aucun code du plugin modifié (CI/config/gouvernance uniquement) →
+  **surface consommateur modifiée ? non** (pas de candidat train).
+
+== Reste
+
+* Activation GitHub Pages sur `gh-pages` (droit admin requis).
+* Extension éventuelle à Cloudflare/S3 (credentials dédiés absents).

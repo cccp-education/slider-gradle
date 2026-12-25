@@ -1,5 +1,18 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 171 (2026-12-25) — Cibles de déploiement de test (Netlify dédié + branche gh-pages) + workflow CI ✅ TERMINÉ
+
+* Backlog racine resynchronisé (table statut final + marqueurs, commit `68b7b58`).
+* Site Netlify dédié `cccp-slider-deploy-test` (`4dee5bab-0be3-4816-bdd8-a2b2c2da6cf6`),
+  SSO désactivé, déployé réellement via `deploySlides` (153 fichiers, HTTP 200
+  hub + deck).
+* Branche `gh-pages` dédiée du dépôt slider (153 fichiers, vérifiée par clone).
+* Secrets/vars GitHub (`NETLIFY_AUTH_TOKEN`, `NETLIFY_TEST_SITE_ID`), `.gitignore`
+  local + token gitignoré, workflow `deploy-test.yml` + `ci/deploy-test-context.yml`
+  (run `51803100285` **VERT 2/2**, commit `d625823`).
+* Surface consommateur non modifiée ; rapport
+  `.agents/sessions/171-deploy-test-targets-netlify-gh-pages.adoc`.
+
 == Session 170 (2026-12-24) — Release `slider-plugin 0.0.29` + train `0.0.262` ✅ TERMINÉ
 
 * `slider-plugin 0.0.29` : bump + tag `v0.0.29` (`e458b8d`), Central bundle

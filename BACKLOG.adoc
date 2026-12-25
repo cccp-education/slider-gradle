@@ -1,6 +1,6 @@
 := Backlog — MIAMI (slider-gradle)
 :description: Resume du backlog — source de verite : slider-plugin/.agents/INDEX.adoc
-_.date: 2026-12-24
+_.date: 2026-12-25
 :toc: left
 :sectnums:
 
@@ -1294,3 +1294,11 @@ Rapport : `.agents/sessions/103-cadrage-sld-maturity.adoc`.
 
 * **TERMINÉ 7/7 US (S-103 → S-111)** — release `slider-plugin 0.0.25` (Central `eb72fa3a` + Portal), tag `v0.0.25`, train MEMPHIS `0.0.257` ; rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.
 * Suite : `SLD-COVERAGE` (S-112→S-117), `SLD-RENDER-FIT` (S-118→S-119), `SLD-LEGACY-DECKS` (S-120→S-121), `SLD-PRODUCT-MATURITY` (S-122→S-124), portefeuille S-130 (10 EPICs, S-131→S-166), dogfooding S-168→S-169, release `0.0.28` (S-167), `0.0.29` + train `0.0.262` (S-170).
+
+== ✅ Session 171 — Cibles de déploiement de test (Netlify dédié + branche gh-pages) + workflow CI (TERMINÉ)
+
+* **Netlify dédié** `cccp-slider-deploy-test` (`4dee5bab-0be3-4816-bdd8-a2b2c2da6cf6`, `https://cccp-slider-deploy-test.netlify.app`, SSO désactivé) — déploiement réel `deploySlides` : 153 fichiers, hub + deck HTTP 200.
+* **Branche `gh-pages`** dédiée du dépôt slider-gradle (153 fichiers vérifiés) ; GitHub Pages non activé (admin requis).
+* **CI** : workflow `.github/workflows/deploy-test.yml` (dispatch manuel, jobs Netlify + gh-pages) + `ci/deploy-test-context.yml` ; run `51803100285` **VERT 2/2** ; secrets GitHub `NETLIFY_AUTH_TOKEN` + variable `NETLIFY_TEST_SITE_ID`.
+* **Commits** : `68b7b58` (backlog racine), `d625823` (workflow + config + gitignore).
+* Rapport `slider-plugin/.agents/sessions/171-deploy-test-targets-netlify-gh-pages.adoc`.

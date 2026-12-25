@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 171 — 2026-12-25 — Cibles de déploiement de test (Netlify dédié + gh-pages) + workflow CI
+
+* Backlog racine resynchronisé (`68b7b58`) ; Netlify `cccp-slider-deploy-test`
+  créé et déployé (153 fichiers, HTTP 200) ; branche `gh-pages` dédiée (153
+  fichiers) ; workflow `deploy-test.yml` (run `51803100285` VERT 2/2, `d625823`).
+
 == Session 170 — 2026-12-24 — Release `slider-plugin 0.0.29` + train `0.0.262`
 
 * Central bundle `0130e84d` + Portal, tag `v0.0.29` ; BOM/catalogue `0.0.262`
