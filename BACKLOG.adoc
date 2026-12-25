@@ -1,6 +1,6 @@
 := Backlog — MIAMI (slider-gradle)
 :description: Resume du backlog — source de verite : slider-plugin/.agents/INDEX.adoc
-_.date: 2026-09-17
+_.date: 2026-12-24
 :toc: left
 :sectnums:
 
@@ -582,9 +582,25 @@ VERT — 421 unit (+2 Playwright préexistants) + functional OK + Cucumber OK.
 | SLD-9 | i18n Completion via LLM — AssistantManager + tests de traduction 10 langues | ✅ TERMINÉ (S-057, 5/5 US — 9.0/9.1/9.2/9.3/9.4) | 5 US ~10 pts
 | SLD-10 | Slide Content Model & Rendering Validation — domaine DDD `slider.content` + assertions Playwright | ✅ TERMINÉ (S-054, 7/7 US — 10.0→10.6) | 7 US ~18 pts
 | SLD-11 | Expulsion `slider.capsule` — realignment boundary slider ↔ capsule. Domaine `slider.capsule` (4 fichiers prod + 8 fichiers test, 1251l) = fuite de responsabilite (preparation script video dans slider). Expulsion vers capsule-side. | ✅ TERMINÉ (S-058, 6/6 US — 11.0 cadrage S-056 + 11.1→11.6) | 6 US ~14 pts
+| SLD-ASCIIDOCTORJ | Reveal.js via le noyau `asciidoc-kernel` (sans grolifant, IP réactivé) | ✅ TERMINÉ (S-091..S-094) | 4/4
+| SLD-MATURITY | Mise à niveau produit de slider (GBL-035) | ✅ TERMINÉ (S-103..S-111, release 0.0.25 + train 0.0.257) | 7/7
+| SLD-COVERAGE | Couverture mesurée 53,29 % → ≥ 85 % (gate 85,0) | ✅ TERMINÉ (S-112..S-117) | 6/6
+| SLD-RENDER-FIT | Contraintes générales de cadrage des slides (budget, audit) | ✅ TERMINÉ (S-118..S-119) | 4/4
+| SLD-LEGACY-DECKS | Découper/condenser les decks historiques trop denses | ✅ TERMINÉ (S-120..S-121) | 3/3
+| SLD-PRODUCT-MATURITY | Maturité produit et écosystème (docs-site, export, thèmes, VS Code) | ✅ TERMINÉ (S-122..S-124) | 6/6
+| SLD-HARDENING | Fiabilité & sécurité (P0 — S-130) | ✅ TERMINÉ (S-131..S-135) | 5/5
+| SLD-BUILD-CONTRACT | Architecture Gradle & hygiène (P1 — S-130) | ✅ TERMINÉ (S-136..S-141) | 6/6
+| SLD-DOCS-CONTINUITY | Vérité documentaire (P1 — S-130) | ✅ TERMINÉ (S-142..S-145) | 4/4
+| SLD-E2E-CI | Preuves réelles et compatibilité (P1 — S-130) | ✅ TERMINÉ (S-146..S-149) | 4/4
+| SLD-LINT-AUTHOR | Lint d'auteur (P1 — S-130) | ✅ TERMINÉ (S-150..S-152) | 3/3
+| SLD-DEVLOOP | Boucle de développement (P2 — S-130) | ✅ TERMINÉ (S-153..S-156) | 4/4
+| SLD-EXPORT-PRO | Livrables professionnels (P2 — S-130) | ✅ TERMINÉ (S-157..S-160) | 4/4
+| SLD-HUB-PORTAL | Hub comme portail (P2 — S-130) | ✅ TERMINÉ (S-161..S-164) | 4/4
+| SLD-DEPLOY-PRO | Déploiement multi-cible (P2 — S-130) | ✅ TERMINÉ (S-165) | 4/4
+| SLD-AI-OPTIN | IA/RAG strictement optionnels (P2 — S-130) | ✅ TERMINÉ (S-166) | 3/3
 |===
 
-_Tous les EPICs de feature sont terminés. EPIC SLD-11 (expulsion slider.capsule) TERMINÉ S-058 (6/6 US). EPIC CAP-MODEL (unification modèle capsule.feed) TERMINÉ capsule S-069 (7/7 US). Publication slider 0.0.16 + BOM 0.0.17 (S-066). EPIC SLD-8 (slider consomme codebase) TERMINÉ S-065 (US-8.0/8.1/8.2/8.3 ✅, US-8.4 caduque). EPIC SLD-9 (i18n Completion) TERMINÉ — SLD-9.0→9.4 ✅ (5/5 US). EPIC SLD-10 (Slide Content Model) TERMINÉ — SLD-10.0→10.6 ✅ (7/7 US)._
+_Tous les EPICs sont terminés (dernière clôture : `SLD-AI-OPTIN` S-166, `SLD-MATURITY` S-111, `SLD-COVERAGE` S-117, `SLD-PRODUCT-MATURITY` S-123, `SLD-LEGACY-DECKS` S-121). Dernière release publiée : `slider-plugin 0.0.29` (S-170, train MEMPHIS `0.0.262`). Points restants hors EPIC : credentials réels Netlify/Cloudflare/S3 (`SLD-DOGFOOD-6`, partiel assumé), activation GitHub Pages du docs-site (`DOCS_PAGES_ENABLED`, admin requis), prochain delta `0.0.30`._
 
 '''
 == ✅ EPIC SLD-11 — Expulsion slider.capsule : realignment boundary slider ↔ capsule (Session 058 — TERMINÉ)
@@ -767,7 +783,7 @@ English only code/Gherkin. _Pattern de référence_ : plantuml-gradle i18n
 '''
 
 '''
-== 🟠 EPIC SLD-CR3 — Revue CR-GLOBALE-003 : Création de Contenu Solide
+== ✅ EPIC SLD-CR3 — Revue CR-GLOBALE-003 : Création de Contenu Solide — TERMINÉ (S-044)
 
 _Source_ : `GLOBAL_CODE_REVIEW.adoc` (workspace root) — session CR-GLOBALE-003 (2026-08-04).
 _Focus_ : slider est la source des decks consommés par capsule ; nettoyer la chaîne amont.
@@ -791,8 +807,7 @@ avale toute exception quand il auto-applique `education.cccp.slider`. Rendre l'�
 | 1
 |===
 
-_Note_ : les tests Playwright E2E `@Disabled` (GradleRunner 9.6.1 / gem JRuby) restent un bloqueur
-de validation réelle — à rouvrir avec la migration Gradle 9.6.1 résolue.
+_Note_ : le bloqueur Playwright E2E `@Disabled` (GradleRunner 9.6.1 / gem JRuby) est soldé — tests navigateur réels exécutés en CI depuis `SLD-E2E-CI` (S-146→S-149).
 
 '''
 == Session 041 (2026-07-31) — SLD-7 Câblage Explicite translateDeck → Capsule ✅ TERMINÉ
@@ -1263,7 +1278,7 @@ nouveau : la suite est de la **maintenance**. Rapport
 * CI vertes `43683419555`, `43688243655`, `43690101435`.
 * Rapport `slider-plugin/.agents/sessions/084-gbl-014-4-and-node-lts.adoc`.
 
-== 🟡 EPIC SLD-MATURITY — mise à niveau produit de slider (GBL-035) — CADRÉ S-103 (2026-12-22)
+== ✅ EPIC SLD-MATURITY — mise à niveau produit de slider (GBL-035) — TERMINÉ (S-103..S-111)
 
 Décision pilote : Bakery est gelé fonctionnellement (référence) ; Slider est
 porté au même ordre de maturité produit car incontournable pour l'animateur de
@@ -1276,3 +1291,6 @@ Source de vérité : `slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc` et
 `AK-SLD-1` (asciidoc-kernel), `DOC-SLD-1` (document), `CAP-SLD-1` (capsule),
 `TRN-SLD-1` (training), `RUN-SLD-1` (runner), `MEM-SLD-1` (workspace-bom).
 Rapport : `.agents/sessions/103-cadrage-sld-maturity.adoc`.
+
+* **TERMINÉ 7/7 US (S-103 → S-111)** — release `slider-plugin 0.0.25` (Central `eb72fa3a` + Portal), tag `v0.0.25`, train MEMPHIS `0.0.257` ; rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.
+* Suite : `SLD-COVERAGE` (S-112→S-117), `SLD-RENDER-FIT` (S-118→S-119), `SLD-LEGACY-DECKS` (S-120→S-121), `SLD-PRODUCT-MATURITY` (S-122→S-124), portefeuille S-130 (10 EPICs, S-131→S-166), dogfooding S-168→S-169, release `0.0.28` (S-167), `0.0.29` + train `0.0.262` (S-170).
