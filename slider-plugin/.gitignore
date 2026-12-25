@@ -7,3 +7,5 @@ local.properties
 doc
 doc.adoc
 src/test/resources/local.properties
+netlify_token.txt
+.env.local

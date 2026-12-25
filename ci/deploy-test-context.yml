@@ -1,0 +1,12 @@
+srcPath: "docs/asciidocRevealJs"
+pushSlides:
+  from: "docs/asciidocRevealJs"
+  to: "slides-deploy-test-repo"
+  repo:
+    name: "slider-gradle"
+    repository: "https://github.com/cccp-education/slider-gradle.git"
+    credentials:
+      username: "cheroliv"
+  branch: "gh-pages"
+  message: "test(slider): verify deploySlides gh-pages dedicated test branch"
+dashboard: true

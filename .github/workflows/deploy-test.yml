@@ -1,0 +1,147 @@
+name: Deploy test targets
+
+# Dedicated deployment smoke tests (manual only, per CI governance):
+#   gh workflow run deploy-test.yml --repo cccp-education/slider-gradle
+# Targets:
+#   - Netlify dedicated test site (NETLIFY_TEST_SITE_ID variable, NETLIFY_AUTH_TOKEN secret)
+#   - gh-pages branch of this repository (GITHUB_TOKEN, contents: write)
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this deploy-test run (visible in the run)"
+        required: false
+        default: "manual deploy test"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  netlify:
+    name: "Deploy test · Netlify"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Publish slider plugin to mavenLocal
+        working-directory: slider-plugin
+        run: ./gradlew publishToMavenLocal --no-daemon --console=plain
+        env:
+          CI: "true"
+
+      - name: Deploy slides to dedicated Netlify test site
+        run: >-
+          ./gradlew deploySlides
+          -Pmanaged_config_path="$GITHUB_WORKSPACE/ci/deploy-test-context.yml"
+          -Pslider.deploy.target=netlify
+          -Pslider.deploy.targetId="${{ vars.NETLIFY_TEST_SITE_ID }}"
+          -Pslider.deploy.branch=main
+          --no-daemon --console=plain
+        env:
+          CI: "true"
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+
+      - name: Verify the Netlify deployment serves slides
+        run: |
+          set -euo pipefail
+          base="https://cccp-slider-deploy-test.netlify.app"
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS "$base/slides.json" -o /tmp/slider-slides.json &&
+              jq -e 'length > 0' /tmp/slider-slides.json >/dev/null &&
+              deck="$(jq -r '.[0].filename' /tmp/slider-slides.json)" &&
+              curl -fsS "$base/$deck" -o /tmp/slider-deck.html &&
+              grep -q 'class="reveal"' /tmp/slider-deck.html; then
+              printf 'OK: %s serves %s presentation(s) (checked %s)\n' \
+                "$base" "$(jq length /tmp/slider-slides.json)" "$deck"
+              exit 0
+            fi
+            sleep 10
+          done
+          printf 'Netlify deployment not reachable or invalid at %s\n' "$base" >&2
+          exit 1
+
+      - name: Upload deploy report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: deploy-report-netlify
+          path: |
+            build/slider/deploy-report.txt
+            build/slider/deploy-report.json
+
+  gh-pages:
+    name: "Deploy test · gh-pages branch"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Publish slider plugin to mavenLocal
+        working-directory: slider-plugin
+        run: ./gradlew publishToMavenLocal --no-daemon --console=plain
+        env:
+          CI: "true"
+
+      - name: Deploy slides to dedicated gh-pages test branch
+        run: >-
+          ./gradlew deploySlides
+          -Pmanaged_config_path="$GITHUB_WORKSPACE/ci/deploy-test-context.yml"
+          -Pslider.deploy.repo="https://github.com/${{ github.repository }}.git"
+          -Pslider.deploy.branch=gh-pages
+          -Pslider.deploy.username=x-access-token
+          --no-daemon --console=plain
+        env:
+          CI: "true"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify the gh-pages branch contains the rendered slides
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/slider-gh-pages-check
+          git clone --quiet --depth 1 --branch gh-pages "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/slider-gh-pages-check
+          test -f /tmp/slider-gh-pages-check/index.html
+          test -f /tmp/slider-gh-pages-check/slides.json
+          deck="$(jq -r '.[0].filename' /tmp/slider-gh-pages-check/slides.json)"
+          test -f "/tmp/slider-gh-pages-check/$deck"
+          grep -q 'class="reveal"' "/tmp/slider-gh-pages-check/$deck"
+          printf 'OK: gh-pages branch serves %s presentation(s) (checked %s)\n' \
+            "$(jq length /tmp/slider-gh-pages-check/slides.json)" "$deck"
+
+      - name: Upload deploy report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: deploy-report-gh-pages
+          path: |
+            build/slider/deploy-report.txt
+            build/slider/deploy-report.json
