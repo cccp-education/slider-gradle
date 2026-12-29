@@ -6,6 +6,17 @@ Cette copie racine est conservée comme pointeur pour les anciens liens ; elle
 n'est plus mise à jour. Ouvrir `.agents/PROMPT_REPRISE.adoc` à l'ouverture de
 session (SESSION_CHECKLIST).
 
+== Clôture S-175 — GBL-030 remédiation CVE : bump commons-io + jackson (2026-12-29)
+
+`commons-io` `2.13.0 → 2.22.0` (CVE-2024-47554) et `jackson` `2.21.2 → 2.21.10`
+(16 advisories) dans `slider-plugin/gradle/libs.versions.toml` ; lockfile
+régénéré (`commons-io` résolu `2.22.0`, jackson résolu `2.22.1` via BOM
+`workspace-bom:0.0.227`) ; gates locales VERTS ; aucun test local, aucun
+bump/publication/tag ; surface consommateur modifiée (POM) → candidat release
+`0.0.30` + train MEMPHIS. Note : `jackson-bom:2.22.1` garde 5 advisories OSV
+(remédiation BOM MEMPHIS, cible `2.22.3` ou pin `2.21.10`).
+Rapport : `.agents/sessions/175-gbl-030-cve-bump-commons-io-jackson.adoc`.
+
 == Clôture S-174 — CNV-21-4 : convention gelée `education.cccp.build.quality` (2026-12-29)
 
 Convention `quality` (0.0.57) appliquée : explicit API strict (143 fichiers,

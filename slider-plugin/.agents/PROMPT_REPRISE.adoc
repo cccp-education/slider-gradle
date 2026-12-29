@@ -1,4 +1,21 @@
 = PROMPT_REPRISE — Slider Gradle
+
+== Session 175 — GBL-030 remédiation CVE : bump commons-io + jackson (2026-12-29)
+
+* `slider-plugin/gradle/libs.versions.toml` : `commons-io` `2.13.0 → 2.22.0`
+  (CVE-2024-47554 / `GHSA-78wr-2p64-hpwj`) et `jackson` `2.21.2 → 2.21.10`
+  (16 advisories `jackson-databind`).
+* `slider-plugin/gradle.lockfile` régénéré (`dependencies --write-locks`) :
+  `commons-io` `2.21.0 → 2.22.0` ; jackson résolu reste `2.22.1` (contrainte
+  `workspace-bom:0.0.227` / `jackson-bom:2.22.1` > `2.21.10` déclaré).
+* Gates locales (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
+  ktlintCheck validatePlugins checkKotlinAbi`) VERTS ; aucun test local
+  (Local = Build, Tests = CI). Aucun bump/publication/tag, zéro secret.
+* Surface consommateur **modifiée ? oui (POM)** → candidat release `0.0.30`
+  + train MEMPHIS. Point non tranché : `jackson-bom:2.22.1` (BOM) porte encore
+  5 advisories OSV → remédiation `workspace-bom` (cible `2.22.3` ou pin `2.21.10`).
+* Rapport `.agents/sessions/175-gbl-030-cve-bump-commons-io-jackson.adoc`.
+
 == Session 174 — CNV-21-4 : convention gelée `education.cccp.build.quality` (2026-12-29)
 
 * `id("education.cccp.build.quality")` ajouté dans `slider-plugin/build.gradle.kts`
