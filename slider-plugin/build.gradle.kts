@@ -17,13 +17,13 @@ plugins {
     `java-library`
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
-    id("education.cccp.build.gradle-plugin") version "0.0.55"
-    id("education.cccp.build.publishing") version "0.0.55"
-    id("education.cccp.build.functional-test") version "0.0.55"
-    id("education.cccp.build.cucumber") version "0.0.55"
-    id("education.cccp.build.logback-exclusion") version "0.0.55"
-    id("education.cccp.build.lint") version "0.0.55"
-    id("education.cccp.build.kover") version "0.0.55"
+    id("education.cccp.build.gradle-plugin") version "0.0.56"
+    id("education.cccp.build.publishing") version "0.0.56"
+    id("education.cccp.build.functional-test") version "0.0.56"
+    id("education.cccp.build.cucumber") version "0.0.56"
+    id("education.cccp.build.logback-exclusion") version "0.0.56"
+    id("education.cccp.build.lint") version "0.0.56"
+    id("education.cccp.build.kover") version "0.0.56"
 }
 
 group = "education.cccp"
@@ -174,9 +174,6 @@ tasks.named<Test>("test") {
 }
 
 tasks.withType<Test>().configureEach {
-    // Permet de masquer l'avertissement relatif au chargement dynamique d'agents
-    jvmArgs("-XX:+EnableDynamicAgentLoading")
-    failOnNoDiscoveredTests = false
     // SLD-BUILD-5 — anti split-brain guard inputs (build version vs published
     // workspace catalog vs local version catalog).
     systemProperty("slider.build.version", version.toString())
