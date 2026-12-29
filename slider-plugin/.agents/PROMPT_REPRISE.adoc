@@ -1,4 +1,12 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 173 — CNV-21-4 : rollout settings plugin `build.workspace` (2026-12-29)
+
+* Conventions `0.0.57`, catalogue/BOM `0.0.268`, `workspaceConventions` dans
+  `settings.gradle.kts` ; 7 plugins `education.cccp.build.*` sans version.
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
+  VERTS. Aucun bump/publication/tag ; surface consommateur non modifiée.
+  Rapport `.agents/sessions/173-cnv-21-4-settings-plugin-rollout.adoc`.
+
 == Session 172 — CNV-21-2 : rollout conventions 0.0.56 (2026-12-29)
 
 * Commit `7a034ff` (déjà poussé) : 7 pins `education.cccp.build.*`

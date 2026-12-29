@@ -467,3 +467,7 @@
 
 * 15 constats, 12 décisions, 10 EPICs / 93 pts (P0→P2), BACKLOG mis à jour.
 * Gouvernance pure ; rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.
+
+== Session 173 — CNV-21-4 rollout settings plugin build.workspace
+
+* Settings plugin 0.0.57 + catalogue 0.268.

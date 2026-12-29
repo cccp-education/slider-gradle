@@ -2264,3 +2264,5 @@ Rapport `.agents/sessions/098-hygiene-asciidoc.adoc`.
 * Central bundle `eb72fa3a`, Portal OK, propagation 200 ; root re-pin `0.0.25`.
 * Train 0.0.257 ; EPIC `SLD-MATURITY` clos.
 * Rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.
+
+[2026-12-29] Session 173 — **CNV-21-4 rollout settings plugin `build.workspace`** : `settings.gradle.kts` factorisé (conventions `0.0.57`, catalogue/BOM `0.0.268`, `workspaceConventions`), 7 plugins conventions sans version ; compileKotlin + compileTestKotlin + ktlintCheck + validatePlugins VERTS. Aucun bump/publication/tag ; surface consommateur non modifiée. Rapport `.agents/sessions/173-cnv-21-4-settings-plugin-rollout.adoc`.
