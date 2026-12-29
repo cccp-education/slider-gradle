@@ -16,3 +16,8 @@
 * `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
   VERTS (2 warnings de test préexistants). Aucun test local, zéro secret.
 * Aucun bump/publication/tag. Surface consommateur : **non**.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/slider-gradle` → run `52453627331`
+  **verte** (commit `65bb9e9`).
