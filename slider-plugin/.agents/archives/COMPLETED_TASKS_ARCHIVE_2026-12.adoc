@@ -482,4 +482,5 @@
   gates locales VERTS (`compileKotlin`, `compileTestKotlin`,
   `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
   `checkKotlinAbi`) ; surface consommateur non modifiée ; aucune publication.
+* CI manuelle `52476882136` verte (commit `a0b931c`).
 * Rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.

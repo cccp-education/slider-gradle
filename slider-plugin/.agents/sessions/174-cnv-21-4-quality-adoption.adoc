@@ -61,9 +61,13 @@ BUILD SUCCESSFUL
 
 == CI
 
-Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note` seul) —
-à déclencher après le push : `ci/run.sh fast` (tests unitaires dont Playwright
-réel, fixtures préparées par `ci/playwright-fixtures.sh`).
+Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note` seul)
+déclenché le 2026-12-29 :
+`gh workflow run test.yml --repo cccp-education/slider-gradle -f note="CNV-21-4 quality adoption"`.
+Run **`52476882136`** sur `a0b931c` (branche `main`) : ✅ **success**
+(job `Fast Tests (PR Gate)` = `ci/run.sh fast` OK, 3m30s).
+Note : un premier dispatch (`52472520435`) est resté `queued` sans job ;
+un second dispatch a créé le job et terminé vert.
 
 == Blocages
 

@@ -12,6 +12,7 @@
 * Gates locales (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
   ktlintCheck validatePlugins checkKotlinAbi`) VERTS ; aucun test local.
 * Surface consommateur **non** modifiée ; aucun bump/publication/tag.
+* CI manuelle `test.yml` run `52476882136` ✅ **success** (commit `a0b931c`).
 * Rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.
 
 == Session 173 — CNV-21-4 : rollout settings plugin `build.workspace` (2026-12-29)
