@@ -441,3 +441,11 @@ et rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.
 * **Commits** : `68b7b58` (backlog racine), `d625823` (workflow + config + gitignore).
 * **Reste** : activation GitHub Pages sur `gh-pages` (droit admin requis) ; extension Cloudflare/S3 (credentials absents).
 * Rapport `.agents/sessions/171-deploy-test-targets-netlify-gh-pages.adoc`.
+
+== ✅ CNV-21-4 — Adoption convention gelée `education.cccp.build.quality` (TERMINÉ S-174, 2026-12-29)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Périmètre : `slider-plugin` — `id("education.cccp.build.quality")` (conventions `0.0.57`), explicit API strict sur `src/main/kotlin` (143 fichiers `slider.*`, 972 déclarations), warnings-as-errors sur `main`/`test`/`functionalTest`, `api/slider-plugin.api` (`updateKotlinAbi`), `gradle.lockfile` + `settings-gradle.lockfile`, gardes locales préservées.
+* Priorité : P1 (vague 2 CNV-21-4, après les pilotes bureau-gradle session 009 et document-gradle session 347).
+* Patron : bureau-gradle session 009, document-gradle session 347, graphify-gradle session 045.
+* ✅ TERMINÉ (S-174) — convention appliquée, explicit API corrigé (972 déclarations, 143 fichiers), 4 warnings corrigés, 1 violation ktlint, `api/slider-plugin.api` + lockfiles commités ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; surface consommateur non modifiée ; rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.

@@ -24,27 +24,27 @@ import slider.i18n.SliderMessages
  * `-Pdeck.renderAuditStrict=true` to fail the build on any finding.
  */
 @DisableCachingByDefault(because = "Reads rendered HTML produced by another task")
-abstract class AuditDeckRenderTask : DefaultTask() {
+public abstract class AuditDeckRenderTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val htmlDir: DirectoryProperty
+    public abstract val htmlDir: DirectoryProperty
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val contrastReportFiles: ConfigurableFileCollection
+    public abstract val contrastReportFiles: ConfigurableFileCollection
 
     @TaskAction
-    fun audit() {
+    public fun audit() {
         val contrastFile = contrastReportFiles.files.firstOrNull()
         val contrast = if (contrastFile != null && contrastFile.isFile) ContrastReport.parse(contrastFile.readText()) else emptyList()
         if (strict.get() && contrast.isEmpty()) {
@@ -64,10 +64,10 @@ abstract class AuditDeckRenderTask : DefaultTask() {
     }
 }
 
-object DeckRenderAuditTaskRegistrar {
-    const val TASK_AUDIT_DECK_RENDER = "auditDeckRender"
+public object DeckRenderAuditTaskRegistrar {
+    public const val TASK_AUDIT_DECK_RENDER: String = "auditDeckRender"
 
-    fun register(project: Project) {
+    public fun register(project: Project) {
         project.tasks.register<AuditDeckRenderTask>(TASK_AUDIT_DECK_RENDER) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.verify", lang)

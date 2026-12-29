@@ -7,7 +7,7 @@ package slider.pipeline
  * Pure enum — no Gradle, no LLM, no I/O. Drives the conditional edges of
  * [DeckPipelineGraph] and the invariants of [DeckState].
  */
-enum class DeckStage {
+public enum class DeckStage {
     /** Fresh state — subject, language, author, ragContext set; no LLM call yet. */
     INITIALIZED,
 

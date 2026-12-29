@@ -26,7 +26,7 @@ import codebase.koog.pipeline.PipelineDefinition
  * @param llm           the LLM provider (production: adapter on codebase's
  *                      `LlmBuildService`; tests: a fake).
  */
-class DeckPipelineDefinition(
+public class DeckPipelineDefinition(
     private val promptBuilder: DeckPromptBuilder,
     private val llm: DeckLlm,
 ) : PipelineDefinition<DeckState> {
@@ -90,8 +90,8 @@ class DeckPipelineDefinition(
             error = "GenerateDeckFailed: ${cause.message}",
         )
 
-    companion object {
+    public companion object {
         /** Strategy name exposed by the built koog graph. */
-        const val NAME: String = "deck-pipeline"
+        public const val NAME: String = "deck-pipeline"
     }
 }

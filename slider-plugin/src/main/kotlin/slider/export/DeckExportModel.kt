@@ -5,8 +5,8 @@ import java.io.File
 /**
  * Output format supported by the unified `exportDeck` task.
  */
-enum class DeckExportFormat(
-    val id: String,
+public enum class DeckExportFormat(
+    public val id: String,
 ) {
     HTML("html"),
     PDF("pdf"),
@@ -17,10 +17,10 @@ enum class DeckExportFormat(
     ZIP("zip"),
     ;
 
-    companion object {
-        val DEFAULT: List<DeckExportFormat> = listOf(HTML, PDF, PNG, PPTX, HANDOUT, SINGLE, ZIP)
+    public companion object {
+        public val DEFAULT: List<DeckExportFormat> = listOf(HTML, PDF, PNG, PPTX, HANDOUT, SINGLE, ZIP)
 
-        fun parse(raw: String): List<DeckExportFormat> {
+        public fun parse(raw: String): List<DeckExportFormat> {
             val tokens = raw.split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
             if (tokens.isEmpty()) return DEFAULT
             val parsed =
@@ -36,43 +36,43 @@ enum class DeckExportFormat(
     }
 }
 
-data class DeckExportTarget(
+public data class DeckExportTarget(
     val deckName: String,
     val htmlFile: File,
     val sourceFile: File? = null,
 )
 
-data class DeckExportPlan(
+public data class DeckExportPlan(
     val htmlRoot: File,
     val outputDir: File,
     val targets: List<DeckExportTarget>,
     val formats: Set<DeckExportFormat>,
 ) {
-    fun include(format: DeckExportFormat): Boolean = format in formats
+    public fun include(format: DeckExportFormat): Boolean = format in formats
 
-    fun htmlDir(): File = File(outputDir, "html")
+    public fun htmlDir(): File = File(outputDir, "html")
 
-    fun pdfFile(deck: DeckExportTarget): File = File(outputDir, "pdf/${deck.deckName}.pdf")
+    public fun pdfFile(deck: DeckExportTarget): File = File(outputDir, "pdf/${deck.deckName}.pdf")
 
-    fun pngDir(deck: DeckExportTarget): File = File(outputDir, "png/${deck.deckName}")
+    public fun pngDir(deck: DeckExportTarget): File = File(outputDir, "png/${deck.deckName}")
 
-    fun pptxFile(deck: DeckExportTarget): File = File(outputDir, "pptx/${deck.deckName}.pptx")
+    public fun pptxFile(deck: DeckExportTarget): File = File(outputDir, "pptx/${deck.deckName}.pptx")
 
-    fun handoutHtmlFile(deck: DeckExportTarget): File = File(outputDir, "handout/${deck.deckName}.html")
+    public fun handoutHtmlFile(deck: DeckExportTarget): File = File(outputDir, "handout/${deck.deckName}.html")
 
-    fun handoutFile(deck: DeckExportTarget): File = File(outputDir, "handout/${deck.deckName}.pdf")
+    public fun handoutFile(deck: DeckExportTarget): File = File(outputDir, "handout/${deck.deckName}.pdf")
 
-    fun singleHtmlFile(deck: DeckExportTarget): File = File(outputDir, "single/${deck.deckName}.html")
+    public fun singleHtmlFile(deck: DeckExportTarget): File = File(outputDir, "single/${deck.deckName}.html")
 
-    fun pngZipFile(deck: DeckExportTarget): File = File(outputDir, "zip/${deck.deckName}.zip")
+    public fun pngZipFile(deck: DeckExportTarget): File = File(outputDir, "zip/${deck.deckName}.zip")
 }
 
 /**
  * Pure planner: derives export targets from rendered HTML files backed by an
  * AsciiDoc source (dashboard shells such as `index.html` are ignored).
  */
-object DeckExportPlanner {
-    fun plan(
+public object DeckExportPlanner {
+    public fun plan(
         htmlRoot: File,
         sourceRoot: File,
         outputDir: File,

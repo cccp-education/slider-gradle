@@ -12,7 +12,7 @@ import slider.DeckContext
  * @param to         target language ISO 639-1 code.
  * @param sourceDeck the deck context to translate from.
  */
-data class TranslationTask(
+public data class TranslationTask(
     val from: String,
     val to: String,
     val sourceDeck: DeckContext,
@@ -29,12 +29,12 @@ data class TranslationTask(
  * @param targetLanguages  the target languages to translate into.
  * @param tasks            the individual translation tasks to execute.
  */
-data class DeckTranslationPlan(
+public data class DeckTranslationPlan(
     val sourceLanguage: String,
     val targetLanguages: List<String>,
     val tasks: List<TranslationTask>,
 ) {
-    companion object {
+    public companion object {
         /**
          * Builds a plan from a [TranslationRequest].
          *
@@ -42,7 +42,7 @@ data class DeckTranslationPlan(
          * source language happens to be in the target list, it is skipped
          * rather than producing a no-op translation.
          */
-        fun from(request: TranslationRequest): DeckTranslationPlan {
+        public fun from(request: TranslationRequest): DeckTranslationPlan {
             val from = request.sourceDeck.languageCode
             val tasks =
                 request.targetLanguages

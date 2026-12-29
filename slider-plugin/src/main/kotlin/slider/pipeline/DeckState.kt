@@ -27,7 +27,7 @@ package slider.pipeline
  * @param error           pipeline error message; null unless [stage] is FAILED.
  * @param stage           current [DeckStage] — defaults to [DeckStage.INITIALIZED].
  */
-data class DeckState(
+public data class DeckState(
     val subject: String,
     val language: String,
     val authorName: String,

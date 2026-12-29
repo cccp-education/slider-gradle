@@ -20,7 +20,7 @@ package slider.rtl
  * @param slideBoxX         x-coordinate of the slide bounding box.
  * @param slideBoxWidth     width of the slide bounding box in CSS pixels.
  */
-data class SlideRenderData(
+public data class SlideRenderData(
     val revealRtlConfig: Boolean,
     val revealHasRtlClass: Boolean,
     val navNextLeft: Boolean,

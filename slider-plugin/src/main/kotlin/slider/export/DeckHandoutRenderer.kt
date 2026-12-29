@@ -4,9 +4,9 @@ import slider.content.AsciidocContentParser
 import slider.content.SlideContent
 import java.io.File
 
-enum class DeckPrintTheme(
-    val id: String,
-    val css: String,
+public enum class DeckPrintTheme(
+    public val id: String,
+    public val css: String,
 ) {
     PRINT(
         id = "print",
@@ -48,8 +48,8 @@ enum class DeckPrintTheme(
     ),
     ;
 
-    companion object {
-        fun parse(raw: String?): DeckPrintTheme {
+    public companion object {
+        public fun parse(raw: String?): DeckPrintTheme {
             val clean = raw?.trim()?.lowercase().orEmpty()
             if (clean.isEmpty()) return PRINT
             return entries.firstOrNull { it.id == clean }
@@ -63,8 +63,8 @@ enum class DeckPrintTheme(
  * (one slide per page, slide content plus speaker notes) styled by
  * [DeckPrintTheme]. The Playwright backend converts it to PDF.
  */
-object DeckHandoutRenderer {
-    fun render(
+public object DeckHandoutRenderer {
+    public fun render(
         sourceAdoc: File,
         theme: DeckPrintTheme = DeckPrintTheme.PRINT,
     ): String {
@@ -80,7 +80,7 @@ object DeckHandoutRenderer {
         return render(title, slides, theme)
     }
 
-    fun render(
+    public fun render(
         title: String,
         slides: List<SlideContent>,
         theme: DeckPrintTheme = DeckPrintTheme.PRINT,

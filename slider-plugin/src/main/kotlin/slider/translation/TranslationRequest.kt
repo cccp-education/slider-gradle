@@ -21,7 +21,7 @@ import slider.DeckContext
  *                         to all 10 supported codes. Must not be empty,
  *                         must not contain duplicates.
  */
-data class TranslationRequest(
+public data class TranslationRequest(
     val sourceDeck: DeckContext,
     val targetLanguages: List<String> = LanguageCatalog.supportedCodes().toList(),
 ) {

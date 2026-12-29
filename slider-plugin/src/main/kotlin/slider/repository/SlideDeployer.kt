@@ -5,10 +5,10 @@ import java.io.File
 /**
  * Result of creating the temporary repository directory.
  */
-sealed class RepoDirResult {
-    data object Success : RepoDirResult()
+public sealed class RepoDirResult {
+    public data object Success : RepoDirResult()
 
-    data class Failure(
+    public data class Failure(
         val error: String,
     ) : RepoDirResult()
 }
@@ -16,10 +16,10 @@ sealed class RepoDirResult {
 /**
  * Result of copying slide files into the repository directory.
  */
-sealed class CopyResult {
-    data object Success : CopyResult()
+public sealed class CopyResult {
+    public data object Success : CopyResult()
 
-    data class Failure(
+    public data class Failure(
         val error: String,
     ) : CopyResult()
 }
@@ -33,7 +33,7 @@ sealed class CopyResult {
  * delegated to [JGitSlidePusher] (adapter) keeping the domain testable
  * without a real Git remote.
  */
-object SlideDeployer {
+public object SlideDeployer {
     /**
      * Creates a clean, empty directory at [repoDir].
      *
@@ -41,7 +41,7 @@ object SlideDeployer {
      * first. This mirrors the previous `FileOps.createRepoDir` behaviour
      * but returns a typed result instead of throwing.
      */
-    fun createRepoDir(repoDir: File): RepoDirResult =
+    public fun createRepoDir(repoDir: File): RepoDirResult =
         try {
             if (repoDir.exists() && !repoDir.isDirectory) {
                 if (!repoDir.delete()) {
@@ -71,7 +71,7 @@ object SlideDeployer {
      * deploying nothing would create an empty commit, which is almost
      * certainly a misconfiguration.
      */
-    fun copySlides(req: SlideDeploymentRequest): CopyResult =
+    public fun copySlides(req: SlideDeploymentRequest): CopyResult =
         try {
             val sources = req.slidesDir.listFiles() ?: emptyArray()
             if (sources.isEmpty()) {
@@ -90,14 +90,14 @@ object SlideDeployer {
      * Cleans up the temporary repository directory after a push
      * (whether the push succeeded or failed).
      */
-    fun cleanupRepoDir(req: SlideDeploymentRequest) {
+    public fun cleanupRepoDir(req: SlideDeploymentRequest) {
         req.repoDir.deleteRecursively()
     }
 
     /**
      * Cleans up the source slides directory after a successful deployment.
      */
-    fun cleanupSlidesDir(req: SlideDeploymentRequest) {
+    public fun cleanupSlidesDir(req: SlideDeploymentRequest) {
         req.slidesDir.deleteRecursively()
     }
 }

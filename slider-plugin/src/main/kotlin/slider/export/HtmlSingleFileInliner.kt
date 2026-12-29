@@ -8,7 +8,7 @@ import java.util.Base64
  * HTML file: stylesheets, scripts and images referenced locally are inlined
  * (CSS `url(...)` assets included as data URIs). External URLs are preserved.
  */
-object HtmlSingleFileInliner {
+public object HtmlSingleFileInliner {
     private val LINK = Regex("""<link\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>""", RegexOption.IGNORE_CASE)
     private val SCRIPT =
         Regex(
@@ -18,7 +18,7 @@ object HtmlSingleFileInliner {
     private val IMG = Regex("""<img\b([^>]*)\bsrc\s*=\s*["']([^"']+)["']([^>]*)>""", RegexOption.IGNORE_CASE)
     private val CSS_URL = Regex("""url\(\s*(['"]?)([^'")]+)\1\s*\)""")
 
-    fun inline(
+    public fun inline(
         htmlFile: File,
         rootDir: File,
     ): String {

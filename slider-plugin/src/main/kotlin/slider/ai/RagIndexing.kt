@@ -11,21 +11,21 @@ import dev.langchain4j.store.embedding.EmbeddingStore
 import dev.langchain4j.store.embedding.filter.MetadataFilterBuilder.metadataKey
 import java.io.File
 
-data class RagIndexStats(
+public data class RagIndexStats(
     val indexed: Int,
     val skipped: Int,
     val total: Int,
 )
 
-object RagIndexing {
-    const val META_SOURCE: String = "source"
-    const val META_FILE_HASH: String = "file_hash"
+public object RagIndexing {
+    public const val META_SOURCE: String = "source"
+    public const val META_FILE_HASH: String = "file_hash"
 
     private const val CHUNK_SIZE = 512
     private const val CHUNK_OVERLAP = 64
     private const val EMBEDDING_DIM = 384
 
-    fun indexSources(
+    public fun indexSources(
         store: EmbeddingStore<TextSegment>,
         embeddingModel: EmbeddingModel,
         projectDir: File,
@@ -46,6 +46,8 @@ object RagIndexing {
             }
             runCatching {
                 store.removeAll(metadataKey(META_SOURCE).isEqualTo(relativePath))
+            }.onFailure { e ->
+                println("⚠️  [RAG] Could not clear existing chunks for $relativePath: ${e.message}")
             }
             val document =
                 Document.from(

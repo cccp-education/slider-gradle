@@ -1,4 +1,19 @@
 = PROMPT_REPRISE — Slider Gradle
+== Session 174 — CNV-21-4 : convention gelée `education.cccp.build.quality` (2026-12-29)
+
+* `id("education.cccp.build.quality")` ajouté dans `slider-plugin/build.gradle.kts`
+  (`allWarningsAsErrors`, explicit API strict sur `compileKotlin`,
+  `abiValidation()`, `dependencyLocking.lockAllConfigurations()`).
+* Explicit API strict sur `src/main/kotlin` (143 fichiers `slider.*`, 972
+  déclarations : 876 visibilités `public`, 96 types) ; 4 warnings corrigés ;
+  1 violation ktlint corrigée.
+* `api/slider-plugin.api` (`updateKotlinAbi`, 3 026 lignes) + `gradle.lockfile`
+  (631 lignes) + `settings-gradle.lockfile` (5 lignes) commités.
+* Gates locales (`compileKotlin compileTestKotlin compileFunctionalTestKotlin
+  ktlintCheck validatePlugins checkKotlinAbi`) VERTS ; aucun test local.
+* Surface consommateur **non** modifiée ; aucun bump/publication/tag.
+* Rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.
+
 == Session 173 — CNV-21-4 : rollout settings plugin `build.workspace` (2026-12-29)
 
 * Conventions `0.0.57`, catalogue/BOM `0.0.268`, `workspaceConventions` dans

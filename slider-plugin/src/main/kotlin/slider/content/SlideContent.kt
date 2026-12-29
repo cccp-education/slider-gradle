@@ -16,7 +16,7 @@ package slider.content
  *                     `null` when the slide has no note. Must be non-blank
  *                     when present.
  */
-data class SlideContent(
+public data class SlideContent(
     val title: String,
     val subtitles: List<String> = emptyList(),
     val paragraphs: List<String> = emptyList(),
@@ -41,8 +41,8 @@ data class SlideContent(
     }
 
     /** `true` when the slide has a non-null speaker note. */
-    fun hasSpeakerNote(): Boolean = speakerNote != null
+    public fun hasSpeakerNote(): Boolean = speakerNote != null
 
     /** `true` when the slide has no subtitles, paragraphs, lists, or speaker note. */
-    fun isEmpty(): Boolean = subtitles.isEmpty() && paragraphs.isEmpty() && lists.isEmpty() && speakerNote == null
+    public fun isEmpty(): Boolean = subtitles.isEmpty() && paragraphs.isEmpty() && lists.isEmpty() && speakerNote == null
 }

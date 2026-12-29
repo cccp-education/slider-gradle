@@ -16,12 +16,12 @@ import javax.inject.Inject
  * }
  * ```
  */
-open class ExportDsl
+public open class ExportDsl
     @Inject
     constructor(
         objects: ObjectFactory,
     ) {
-        val formats: ListProperty<String> = objects.listProperty(String::class.java)
+        public val formats: ListProperty<String> = objects.listProperty(String::class.java)
 
-        val printTheme: Property<String> = objects.property(String::class.java)
+        public val printTheme: Property<String> = objects.property(String::class.java)
     }

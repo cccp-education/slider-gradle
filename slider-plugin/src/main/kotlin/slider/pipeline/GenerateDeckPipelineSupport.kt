@@ -4,7 +4,7 @@ import slider.ai.AuthorResolver
 import slider.ai.DeckSlug
 import java.io.File
 
-data class PipelineDeckInputs(
+public data class PipelineDeckInputs(
     val subject: String,
     val language: String,
     val authorName: String,
@@ -12,8 +12,8 @@ data class PipelineDeckInputs(
     val ragContext: String,
 )
 
-object PipelineDeckInputsResolver {
-    fun resolve(
+public object PipelineDeckInputsResolver {
+    public fun resolve(
         subjectProperty: String?,
         languageProperty: String?,
         ragContext: String?,
@@ -46,8 +46,8 @@ object PipelineDeckInputsResolver {
     }
 }
 
-object PipelineDeckPaths {
-    fun outputFile(
+public object PipelineDeckPaths {
+    public fun outputFile(
         projectDir: File,
         overriddenPath: String?,
         subject: String,

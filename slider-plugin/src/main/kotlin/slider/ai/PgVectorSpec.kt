@@ -4,10 +4,10 @@ package slider.ai
  * Pure pgvector container specification helpers (Docker env and host-port
  * resolution). No Docker client, no I/O.
  */
-object PgVectorSpec {
-    const val INTERNAL_PORT: Int = 5432
+public object PgVectorSpec {
+    public const val INTERNAL_PORT: Int = 5432
 
-    fun environment(
+    public fun environment(
         database: String,
         user: String,
         password: String,
@@ -18,7 +18,7 @@ object PgVectorSpec {
             "POSTGRES_PASSWORD=$password",
         )
 
-    fun resolveHostPort(
+    public fun resolveHostPort(
         hostPortSpec: String?,
         containerId: String,
     ): Int =

@@ -2,7 +2,7 @@ package slider.revealjs
 
 import java.io.File
 
-data class DeckRenderAuditRun(
+public data class DeckRenderAuditRun(
     val lines: List<String>,
     val htmlCount: Int,
     val findingCount: Int,
@@ -10,8 +10,8 @@ data class DeckRenderAuditRun(
     val passed: Boolean get() = findingCount == 0
 }
 
-object DeckRenderAuditRunner {
-    fun run(
+public object DeckRenderAuditRunner {
+    public fun run(
         htmlRoot: File,
         sourceRoot: File,
         contrast: List<ContrastMeasurement> = emptyList(),

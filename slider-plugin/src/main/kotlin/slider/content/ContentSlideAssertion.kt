@@ -17,11 +17,11 @@ package slider.content
  * - **P1_CONTRAST**      — the title-to-body font ratio is below
  *   ([MIN_TITLE_BODY_RATIO] = 1.25), indicating a flat visual hierarchy.
  */
-object ContentSlideAssertion {
-    const val MIN_BODY_FONT_SIZE: Double = 14.0
-    const val MIN_TITLE_BODY_RATIO: Double = 1.25
+public object ContentSlideAssertion {
+    public const val MIN_BODY_FONT_SIZE: Double = 14.0
+    public const val MIN_TITLE_BODY_RATIO: Double = 1.25
 
-    fun assertAll(
+    public fun assertAll(
         content: SlideContent,
         layout: SlideLayout,
     ): ContentAssertionResult {

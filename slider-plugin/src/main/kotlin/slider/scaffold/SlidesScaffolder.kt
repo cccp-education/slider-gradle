@@ -15,7 +15,7 @@ import java.util.zip.ZipInputStream
  * - Detect whether a slides/ configuration is complete ([isSlidesConfigComplete])
  * - Extract a bundled slides.zip into a target directory ([extractSlidesZip])
  */
-object SlidesScaffolder {
+public object SlidesScaffolder {
     private const val INDEX_HTML = "index.html"
     private const val DECK_ADOC_SUFFIX = "-deck.adoc"
 
@@ -27,7 +27,7 @@ object SlidesScaffolder {
      * Decks are discovered by scanning `*.adoc` files directly, following the
      * `<slug>_<lang>-deck.adoc` convention.
      */
-    fun isSlidesConfigComplete(miscDir: File): Boolean {
+    public fun isSlidesConfigComplete(miscDir: File): Boolean {
         if (!miscDir.resolve(INDEX_HTML).exists()) return false
         val decks =
             miscDir.listFiles { f ->
@@ -42,7 +42,7 @@ object SlidesScaffolder {
      * [ScaffoldResult.Created] on success, [ScaffoldResult.Failed] if the
      * stream is empty or unreadable.
      */
-    fun extractSlidesZip(
+    public fun extractSlidesZip(
         zipStream: InputStream,
         targetDir: File,
     ): ScaffoldResult =

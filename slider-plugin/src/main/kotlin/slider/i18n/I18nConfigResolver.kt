@@ -3,8 +3,8 @@ package slider.i18n
 import contracts.i18n.I18nConfig
 import contracts.i18n.LanguageCatalog
 
-object I18nConfigResolver {
-    fun resolve(
+public object I18nConfigResolver {
+    public fun resolve(
         cliProps: Map<String, String>,
         gradleProperties: Map<String, String>,
         dslLanguage: String,

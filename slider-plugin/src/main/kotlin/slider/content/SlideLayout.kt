@@ -15,7 +15,7 @@ package slider.content
  * @param titleFontSize  title font size in CSS pixels, must be positive.
  * @param bodyFontSize   body font size in CSS pixels, must be positive.
  */
-data class SlideLayout(
+public data class SlideLayout(
     val viewportWidth: Int,
     val viewportHeight: Int,
     val marginX: Double,

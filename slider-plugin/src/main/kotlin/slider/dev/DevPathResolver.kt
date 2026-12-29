@@ -7,8 +7,8 @@ import java.io.File
  * path to a file under the served root, rejects path traversal and serves the
  * first rendered deck (or `index.html`) for `/`.
  */
-object DevPathResolver {
-    fun resolve(
+public object DevPathResolver {
+    public fun resolve(
         root: File,
         requestPath: String,
     ): File? {
@@ -26,7 +26,7 @@ object DevPathResolver {
         return canonical.takeIf { it.isFile }
     }
 
-    fun listDecks(root: File): List<String> {
+    public fun listDecks(root: File): List<String> {
         if (!root.isDirectory) return emptyList()
         return root
             .listFiles { file -> file.isFile && file.extension == "html" }
@@ -40,7 +40,7 @@ object DevPathResolver {
     private const val HUB_INDEX = "index"
     private val LANG_PAGE = Regex("^lang-[a-z]{2}(?:-[A-Za-z0-9]+)?$")
 
-    fun resolveDeck(
+    public fun resolveDeck(
         root: File,
         deck: String,
     ): File? {
@@ -58,8 +58,8 @@ object DevPathResolver {
                 .firstOrNull()
 }
 
-object DevContentType {
-    fun forFile(file: File): String =
+public object DevContentType {
+    public fun forFile(file: File): String =
         when (file.extension.lowercase()) {
             "html", "htm" -> "text/html; charset=utf-8"
             "css" -> "text/css; charset=utf-8"

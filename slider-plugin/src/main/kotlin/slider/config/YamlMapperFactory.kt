@@ -15,7 +15,7 @@ import com.fasterxml.jackson.module.kotlin.registerKotlinModule
  * for slider YAML mapping. Replaces the former `SliderManager.Configuration
  * .yamlMapper` extension property.
  */
-object YamlMapperFactory {
+public object YamlMapperFactory {
     /**
      * Builds a fresh `ObjectMapper` configured for YAML, Kotlin and Arrow.
      *
@@ -25,7 +25,7 @@ object YamlMapperFactory {
      * The factory centralises the configuration so every call site uses the
      * same serialisation policy.
      */
-    fun create(): ObjectMapper =
+    public fun create(): ObjectMapper =
         YAMLFactory()
             .let(::ObjectMapper)
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)

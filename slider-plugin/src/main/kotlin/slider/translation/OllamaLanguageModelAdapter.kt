@@ -16,7 +16,7 @@ import slider.DeckContext
  *
  * @param model  the resolved langchain4j chat model for the active provider.
  */
-class OllamaLanguageModelAdapter(
+public class OllamaLanguageModelAdapter(
     private val model: ChatModel,
 ) : LanguageModelAdapter {
     override fun translate(

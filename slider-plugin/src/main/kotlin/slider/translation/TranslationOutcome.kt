@@ -9,7 +9,7 @@ package slider.translation
  * @param results  one result per target language, must not be empty,
  *                 must not contain duplicate target languages.
  */
-data class TranslationOutcome(
+public data class TranslationOutcome(
     val results: List<TranslationResult>,
 ) {
     init {
@@ -19,13 +19,13 @@ data class TranslationOutcome(
         }
     }
 
-    companion object {
-        val EMPTY = TranslationOutcome(emptyList())
+    public companion object {
+        public val EMPTY: TranslationOutcome = TranslationOutcome(emptyList())
 
         /**
          * Factory that validates and wraps a list of results.
          */
-        fun of(results: List<TranslationResult>): TranslationOutcome = if (results.isEmpty()) EMPTY else TranslationOutcome(results)
+        public fun of(results: List<TranslationResult>): TranslationOutcome = if (results.isEmpty()) EMPTY else TranslationOutcome(results)
     }
 
     val totalCount: Int get() = results.size
@@ -42,25 +42,25 @@ data class TranslationOutcome(
     /**
      * Returns only the [TranslationResult.Translated] results.
      */
-    fun translatedResults(): List<TranslationResult.Translated> = results.filterIsInstance<TranslationResult.Translated>()
+    public fun translatedResults(): List<TranslationResult.Translated> = results.filterIsInstance<TranslationResult.Translated>()
 
     /**
      * Returns only the [TranslationResult.Failed] results.
      */
-    fun failures(): List<TranslationResult.Failed> = results.filterIsInstance<TranslationResult.Failed>()
+    public fun failures(): List<TranslationResult.Failed> = results.filterIsInstance<TranslationResult.Failed>()
 
     /**
      * Returns the target languages of all successfully translated decks.
      */
-    fun translatedLanguages(): List<String> = translatedResults().map { it.targetLanguage }
+    public fun translatedLanguages(): List<String> = translatedResults().map { it.targetLanguage }
 
     /**
      * True when every result is [TranslationStatus.TRANSLATED].
      */
-    fun isAllTranslated(): Boolean = results.all { it.status == TranslationStatus.TRANSLATED }
+    public fun isAllTranslated(): Boolean = results.all { it.status == TranslationStatus.TRANSLATED }
 
     /**
      * Human-readable summary line with counts.
      */
-    fun summary(): String = "$translatedCount translated, $skippedCount skipped, $failedCount failed (total $totalCount)"
+    public fun summary(): String = "$translatedCount translated, $skippedCount skipped, $failedCount failed (total $totalCount)"
 }

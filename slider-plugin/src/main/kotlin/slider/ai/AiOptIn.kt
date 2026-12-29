@@ -9,12 +9,12 @@ import slider.extension.SliderExtension
  * `-Pslider.ai=true`, DSL `slider { ai { enabled.set(true) } }`, or an explicit
  * test/mock override (`-Pollama.baseUrl`, `-Ppgvector.port`).
  */
-object AiOptIn {
-    const val PROPERTY: String = "slider.ai"
-    const val PROVIDER_PROPERTY: String = "ai.provider"
-    const val DEFAULT_PROVIDER: String = "ollama"
+public object AiOptIn {
+    public const val PROPERTY: String = "slider.ai"
+    public const val PROVIDER_PROPERTY: String = "ai.provider"
+    public const val DEFAULT_PROVIDER: String = "ollama"
 
-    fun enabled(project: Project): Boolean {
+    public fun enabled(project: Project): Boolean {
         val dsl =
             project.extensions
                 .findByType(SliderExtension::class.java)
@@ -33,7 +33,7 @@ object AiOptIn {
             project.findProperty("pgvector.port") != null
     }
 
-    fun requireEnabled(
+    public fun requireEnabled(
         project: Project,
         taskName: String,
     ) {
@@ -44,7 +44,7 @@ object AiOptIn {
         )
     }
 
-    fun resolveProvider(project: Project): String {
+    public fun resolveProvider(project: Project): String {
         val dsl =
             project.extensions
                 .findByType(SliderExtension::class.java)

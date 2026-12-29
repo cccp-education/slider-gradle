@@ -7,8 +7,8 @@ import java.nio.charset.StandardCharsets
  * Generated landing page of the dev server: selects a deck and exposes the
  * live share link plus its QR code. Pure HTML rendering.
  */
-object DevIndexPage {
-    fun render(
+public object DevIndexPage {
+    public fun render(
         host: String,
         port: Int,
         decks: List<String>,

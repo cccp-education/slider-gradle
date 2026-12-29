@@ -6,6 +6,14 @@ Cette copie racine est conservée comme pointeur pour les anciens liens ; elle
 n'est plus mise à jour. Ouvrir `.agents/PROMPT_REPRISE.adoc` à l'ouverture de
 session (SESSION_CHECKLIST).
 
+== Clôture S-174 — CNV-21-4 : convention gelée `education.cccp.build.quality` (2026-12-29)
+
+Convention `quality` (0.0.57) appliquée : explicit API strict (143 fichiers,
+972 déclarations), 4 warnings corrigés, `api/slider-plugin.api` + `gradle.lockfile`
++ `settings-gradle.lockfile` ; gates locales VERTS ; aucun test local, aucun bump,
+aucune publication ; surface consommateur non modifiée.
+Rapport : `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.
+
 == Clôture S-172 — CNV-21-2 : rollout conventions 0.0.56 (2026-12-29)
 
 Commit `7a034ff` : 7 pins `education.cccp.build.*` `0.0.55 → 0.0.56`,

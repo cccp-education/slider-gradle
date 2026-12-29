@@ -9,6 +9,7 @@ import kotlinx.coroutines.runBlocking
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
 import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.options.Option
 import org.gradle.kotlin.dsl.register
 import org.gradle.work.DisableCachingByDefault
@@ -19,18 +20,18 @@ import slider.ai.AssistantManager.localModels
 import slider.translate.TranslatorManager.PromptManager.getTranslatePromptMessage
 import java.lang.System.getProperty
 
-object TranslatorManager {
+public object TranslatorManager {
     @JvmStatic
-    val String.uppercaseFirstChar: String
+    public val String.uppercaseFirstChar: String
         get() = replaceFirst(first(), first().uppercaseChar())
 
-    val MODEL: String =
+    public val MODEL: String =
         localModels
             .find { it.second == "Gemma3Instruct" }
             ?.first ?: ""
 
     @JvmStatic
-    fun main(args: Array<String>) {
+    public fun main(args: Array<String>) {
         @Suppress("SimplifyNestedEachInScopeFunction")
         supportedLanguages
             .translationTasks()
@@ -48,11 +49,11 @@ object TranslatorManager {
     }
 
     @JvmStatic
-    val supportedLanguages: Set<String> = LanguageCatalog.supportedCodes()
+    public val supportedLanguages: Set<String> = LanguageCatalog.supportedCodes()
 
     // Pair shape: taskName to (from to to), one entry per supported language.
     @JvmStatic
-    fun Set<String>.translationTasks(): Set<Pair<String, Pair<String, String>>> =
+    public fun Set<String>.translationTasks(): Set<Pair<String, Pair<String, String>>> =
         mutableSetOf<Pair<String, Pair<String, String>>>().apply {
             this@translationTasks
                 .map { it.uppercaseFirstChar }
@@ -67,15 +68,15 @@ object TranslatorManager {
                 }
         }
 
-    object PromptManager {
+    public object PromptManager {
         @JvmStatic
-        val userLanguage = getProperty("user.language")!!
+        public val userLanguage: String = getProperty("user.language")!!
 
         @JvmStatic
-        val fromLanguage = getProperty("user.language")!!
+        public val fromLanguage: String = getProperty("user.language")!!
 
         @JvmStatic
-        fun Pair<String, String>.getTranslatePromptMessage(text: String): String {
+        public fun Pair<String, String>.getTranslatePromptMessage(text: String): String {
             val source = LanguageCatalog.findByCode(first)
             val target = LanguageCatalog.findByCode(second)
             val sourceName = source?.nativeName ?: first
@@ -105,7 +106,7 @@ $text
         replaceWith = ReplaceWith("slider.translation.DeckTranslator"),
         level = DeprecationLevel.WARNING,
     )
-    fun Project.createDisplaySupportedLanguagesTask() = registerDisplaySupportedLanguagesTask()
+    public fun Project.createDisplaySupportedLanguagesTask(): TaskProvider<DefaultTask> = registerDisplaySupportedLanguagesTask()
 
     // Creating tasks for each model
     internal fun Project.registerTranslationTasks(): Unit =
@@ -123,17 +124,17 @@ $text
         replaceWith = ReplaceWith("slider.translation.DeckTranslator"),
         level = DeprecationLevel.WARNING,
     )
-    fun Project.createTranslationTasks(): Unit = registerTranslationTasks()
+    public fun Project.createTranslationTasks(): Unit = registerTranslationTasks()
 
     @DisableCachingByDefault(because = "jruby")
-    open class InputTranslationTextTask : DefaultTask() {
+    public open class InputTranslationTextTask : DefaultTask() {
         @set:Option(option = "text", description = "The text to translate")
         @get:Input
-        lateinit var text: String
+        public lateinit var text: String
     }
 
     // Generic function for chat model tasks
-    fun Project.createTranslationChatTask(
+    public fun Project.createTranslationChatTask(
         model: String,
         taskComponent: Pair<String, Pair<String, String>>,
     ) {
@@ -151,7 +152,7 @@ $text
     }
 
     // Generic function for streaming chat model tasks
-    fun Project.createStreamingTranslationChatTask(
+    public fun Project.createStreamingTranslationChatTask(
         model: String,
         taskComponent: Pair<String, Pair<String, String>>,
     ) {
@@ -168,24 +169,25 @@ $text
         }
     }
 
-    fun Project.runTranslationChat(
+    public fun Project.runTranslationChat(
         model: String,
         text: String,
-    ) = createOllamaChatModel(model = model).run { chat(text).let(::println) }
+    ): Unit = createOllamaChatModel(model = model).run { chat(text).let(::println) }
 
-    fun Project.runStreamTranslationChat(
+    public fun Project.runStreamTranslationChat(
         model: String,
         text: String,
-    ) = runBlocking {
-        createOllamaStreamingChatModel(model).run {
-            when (val answer = generateStreamingResponse(this, text)) {
-                is Right ->
-                    "Complete response received:\n${
-                        answer.value.aiMessage().text()
-                    }".run(::println)
+    ): Unit =
+        runBlocking {
+            createOllamaStreamingChatModel(model).run {
+                when (val answer = generateStreamingResponse(this, text)) {
+                    is Right ->
+                        "Complete response received:\n${
+                            answer.value.aiMessage().text()
+                        }".run(::println)
 
-                is Left -> "Error during response generation:\n${answer.value}".run(::println)
+                    is Left -> "Error during response generation:\n${answer.value}".run(::println)
+                }
             }
         }
-    }
 }

@@ -1,6 +1,6 @@
 package slider.lint
 
-enum class DeckLintCode {
+public enum class DeckLintCode {
     BROKEN_INCLUDE,
     BROKEN_IMAGE,
     BROKEN_LINK,
@@ -15,25 +15,25 @@ enum class DeckLintCode {
     RENDER_AUDIT,
 }
 
-data class DeckLintFinding(
+public data class DeckLintFinding(
     val code: DeckLintCode,
     val deck: String,
     val line: Int?,
     val message: String,
 ) {
-    fun render(): String = "$deck${line?.let { ":$it" }.orEmpty()} $code $message"
+    public fun render(): String = "$deck${line?.let { ":$it" }.orEmpty()} $code $message"
 }
 
-data class DeckLintReport(
+public data class DeckLintReport(
     val findings: List<DeckLintFinding>,
 ) {
-    fun render(): String {
+    public fun render(): String {
         val header = "deck-lint: ${findings.size} finding(s)"
         if (findings.isEmpty()) return "$header\n"
         return (listOf(header) + findings.map { it.render() }).joinToString("\n", postfix = "\n")
     }
 
-    fun toJson(): String {
+    public fun toJson(): String {
         val entries =
             findings.joinToString(",") { finding ->
                 val line = finding.line?.toString() ?: "null"
@@ -63,7 +63,7 @@ data class DeckLintReport(
  * cross-references, duplicate explicit anchors. Pure filesystem/text logic
  * (no Gradle), usable from tasks and tests.
  */
-object DeckAuthorLinter {
+public object DeckAuthorLinter {
     private val INCLUDE = Regex("""^\s*include::([^\[]+)\[[^\]]*]\s*$""")
     private val IMAGE = Regex("""image::?([^\[\s]+)\[[^\]]*]""")
     private val LINK = Regex("""link:([^\[\s]+)\[[^\]]*]""")
@@ -77,7 +77,7 @@ object DeckAuthorLinter {
     private val DELIMITER = Regex("""^\s*(-{4,}|\.{4,}|/{4,})\s*$""")
     private val ATTR_REF = Regex("""\{[^}]+}""")
 
-    fun lint(
+    public fun lint(
         deckFile: java.io.File,
         sourceRoot: java.io.File,
     ): List<DeckLintFinding> = lint(deckFile, sourceRoot, deckFile.readText(), mutableSetOf())

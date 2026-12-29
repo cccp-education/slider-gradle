@@ -8,14 +8,14 @@ import slider.SliderConfig.yamlMapper
 import slider.i18n.I18nConfigResolver
 import java.io.File
 
-fun interface RagChat {
-    fun complete(
+public fun interface RagChat {
+    public fun complete(
         systemPrompt: String,
         userPrompt: String,
     ): String
 }
 
-class ChatModelRagChat(
+public class ChatModelRagChat(
     private val model: ChatModel,
 ) : RagChat {
     override fun complete(
@@ -28,7 +28,7 @@ class ChatModelRagChat(
             .text()
 }
 
-data class ProposeDeckInputs(
+public data class ProposeDeckInputs(
     val subject: String,
     val language: String,
     val authorName: String,
@@ -36,8 +36,8 @@ data class ProposeDeckInputs(
     val outputPath: String,
 )
 
-object ProposeDeckInputsResolver {
-    fun resolve(
+public object ProposeDeckInputsResolver {
+    public fun resolve(
         subjectProperty: String?,
         languageProperty: String?,
         dslLanguage: String,
@@ -82,13 +82,13 @@ object ProposeDeckInputsResolver {
     }
 }
 
-data class ProposeDeckOutcome(
+public data class ProposeDeckOutcome(
     val context: DeckContext,
     val outputFile: File,
 )
 
-object ProposeDeckFlow {
-    fun run(
+public object ProposeDeckFlow {
+    public fun run(
         projectDir: File,
         inputs: ProposeDeckInputs,
         provider: String,
@@ -126,8 +126,8 @@ object ProposeDeckFlow {
     }
 }
 
-object GenerateDeckFlow {
-    fun run(
+public object GenerateDeckFlow {
+    public fun run(
         projectDir: File,
         contextPath: String,
         provider: String,

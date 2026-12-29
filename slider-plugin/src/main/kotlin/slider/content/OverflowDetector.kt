@@ -20,10 +20,10 @@ package slider.content
  * The average glyph width is approximated as `bodyFontSize * 0.5` — a
  * conservative estimate for proportional fonts (Latin average is ~0.45-0.5em).
  */
-object OverflowDetector {
+public object OverflowDetector {
     private const val AVERAGE_GLYPH_WIDTH_RATIO = 0.5
 
-    fun detect(
+    public fun detect(
         block: TextBlock,
         layout: SlideLayout,
     ): OverflowResult {
@@ -33,7 +33,7 @@ object OverflowDetector {
         return OverflowResult.Fits
     }
 
-    fun overflows(
+    public fun overflows(
         block: TextBlock,
         layout: SlideLayout,
     ): Boolean = detect(block, layout) is OverflowResult.Overflow

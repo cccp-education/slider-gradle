@@ -30,32 +30,32 @@ import slider.revealjs.RevealJsTaskRegistrar
  * `build/slider/deck-lint.txt` and `build/slider/deck-lint.json`.
  */
 @DisableCachingByDefault(because = "Lint resolves include graphs and Asciidoctor diagnostics not fully captured as declared inputs.")
-abstract class LintDeckTask : DefaultTask() {
+public abstract class LintDeckTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @get:OutputFile
-    abstract val jsonReportFile: RegularFileProperty
+    public abstract val jsonReportFile: RegularFileProperty
 
     @get:InputFiles
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val renderedHtmlFiles: ConfigurableFileCollection
+    public abstract val renderedHtmlFiles: ConfigurableFileCollection
 
     @get:InputFiles
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val contrastReportFiles: ConfigurableFileCollection
+    public abstract val contrastReportFiles: ConfigurableFileCollection
 
     @TaskAction
-    fun lint() {
+    public fun lint() {
         val root = sourceDir.get().asFile
         val decks =
             root
@@ -87,12 +87,12 @@ abstract class LintDeckTask : DefaultTask() {
     }
 }
 
-object LintDeckTaskRegistrar {
-    const val TASK_LINT_DECK: String = "lintDeck"
-    const val TASK_VALIDATE_DECK: String = "validateDeck"
-    const val LINT_STRICT_PROPERTY: String = "deck.lintStrict"
+public object LintDeckTaskRegistrar {
+    public const val TASK_LINT_DECK: String = "lintDeck"
+    public const val TASK_VALIDATE_DECK: String = "validateDeck"
+    public const val LINT_STRICT_PROPERTY: String = "deck.lintStrict"
 
-    fun register(project: Project) {
+    public fun register(project: Project) {
         val strictProperty =
             project.providers
                 .gradleProperty(LINT_STRICT_PROPERTY)

@@ -25,8 +25,8 @@ import slider.revealjs.RevealJsTaskRegistrar
  * ([ServeCommand], [InstallCommand], [VisualTestCommand], [PlaywrightDir]);
  * this object only translates that data into Gradle `NpxTask` declarations.
  */
-object PlaywrightTaskRegistrar {
-    const val NODE_PLUGIN_ID: String = "com.github.node-gradle.node"
+public object PlaywrightTaskRegistrar {
+    public const val NODE_PLUGIN_ID: String = "com.github.node-gradle.node"
     private const val DEFAULT_PLAYWRIGHT_VERSION: String = "1.52.0"
 
     /**
@@ -37,7 +37,7 @@ object PlaywrightTaskRegistrar {
      * `withId` reacts whether the consumer applies the Node plugin before or
      * after the slider plugin.
      */
-    fun register(project: Project) {
+    public fun register(project: Project) {
         project.plugins.withId(NODE_PLUGIN_ID) {
             registerTasks(project)
         }
@@ -55,7 +55,7 @@ object PlaywrightTaskRegistrar {
      * deck. Continuous rebuild stays native Gradle:
      * `./gradlew asciidoctorRevealJs --continuous`.
      */
-    fun registerPreviewDeckTask(project: Project) {
+    public fun registerPreviewDeckTask(project: Project) {
         project.tasks.register<DefaultTask>(PlaywrightTaskNames.PREVIEW_DECK) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.info", lang)
@@ -68,7 +68,7 @@ object PlaywrightTaskRegistrar {
      * Registers the `serveSlides` task — serves the generated slides via
      * `npx <SERVE_DEP> <outputDir>` using [ServeCommand].
      */
-    fun registerServeSlidesTask(project: Project) {
+    public fun registerServeSlidesTask(project: Project) {
         val outputDir =
             RevealJsOutputDir(
                 project.layout.buildDirectory
@@ -97,7 +97,7 @@ object PlaywrightTaskRegistrar {
      * browsers via `npx playwright install <browsers>` using
      * [InstallCommand.DEFAULT].
      */
-    fun registerInstallPlaywrightTask(project: Project) {
+    public fun registerInstallPlaywrightTask(project: Project) {
         val playwrightVersion = Playwright::class.java.`package`.implementationVersion ?: DEFAULT_PLAYWRIGHT_VERSION
         val installCommand = InstallCommand.DEFAULT.copy(binary = "playwright@$playwrightVersion")
         project.tasks.register<NpxTask>(PlaywrightTaskNames.INSTALL_PLAYWRIGHT) {
@@ -115,7 +115,7 @@ object PlaywrightTaskRegistrar {
      * tests via `npx playwright test --config <configPath>` using
      * [VisualTestCommand].
      */
-    fun registerVisualTestTask(project: Project) {
+    public fun registerVisualTestTask(project: Project) {
         val playwrightDir = PlaywrightDir(project.layout.projectDirectory.asFile)
         val visualCommand =
             VisualTestCommand(

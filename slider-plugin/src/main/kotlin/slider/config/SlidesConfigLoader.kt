@@ -20,13 +20,13 @@ import java.io.File
  *
  * Replaces `SliderManager.Configuration.readSlidesConfigurationFile`.
  */
-object SlidesConfigLoader {
+public object SlidesConfigLoader {
     /**
      * Reads and deserialises the configuration file at [configFile] using the
      * supplied [mapper]. Fails explicitly when the path is blank, the file does
      * not exist, or the YAML cannot be parsed.
      */
-    fun load(
+    public fun load(
         configFile: File,
         mapper: ObjectMapper,
     ): SlidesConfiguration {
@@ -51,7 +51,7 @@ object SlidesConfigLoader {
      * resolved against [baseDir] using the supplied [mapper]. Fails explicitly
      * on a blank path, a missing file or malformed YAML.
      */
-    fun load(
+    public fun load(
         configPath: String,
         baseDir: String,
         mapper: ObjectMapper,
@@ -68,7 +68,7 @@ object SlidesConfigLoader {
      * Public so callers (and tests) can assert identity with the neutral
      * configuration rather than re-constructing an equivalent instance.
      */
-    fun emptyConfiguration(): SlidesConfiguration =
+    public fun emptyConfiguration(): SlidesConfiguration =
         SlidesConfiguration(
             srcPath = "",
             pushSlides =

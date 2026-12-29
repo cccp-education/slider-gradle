@@ -12,7 +12,7 @@ package slider.content
  * slide content width, even when the block bounding box itself is
  * correctly positioned.
  */
-enum class OverflowReason {
+public enum class OverflowReason {
     HORIZONTAL_OVERFLOW,
     VERTICAL_OVERFLOW,
     ESTIMATED_TEXT_TOO_LONG,
@@ -23,11 +23,11 @@ enum class OverflowReason {
  * [OverflowDetector]. Sealed hierarchy: the block either [Fits] or
  * [Overflow] with a [OverflowReason].
  */
-sealed interface OverflowResult {
+public sealed interface OverflowResult {
     /**
      * The block fits within the slide content area.
      */
-    data object Fits : OverflowResult
+    public data object Fits : OverflowResult
 
     /**
      * The block overflows the slide content area for [reason].
@@ -35,7 +35,7 @@ sealed interface OverflowResult {
      * @param reason  why the block overflows.
      * @param message human-readable message including the reason name.
      */
-    data class Overflow(
+    public data class Overflow(
         val reason: OverflowReason,
         val message: String,
     ) : OverflowResult

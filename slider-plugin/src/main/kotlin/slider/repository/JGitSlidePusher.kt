@@ -10,12 +10,12 @@ import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider
  * The commit SHA is exposed as a plain [String] so that no JGit type
  * leaks through the domain boundary.
  */
-sealed class CommitResult {
-    data class Success(
+public sealed class CommitResult {
+    public data class Success(
         val commitSha: String,
     ) : CommitResult()
 
-    data class Failure(
+    public data class Failure(
         val error: String,
     ) : CommitResult()
 }
@@ -23,10 +23,10 @@ sealed class CommitResult {
 /**
  * Result of pushing the local repository to the configured remote.
  */
-sealed class SlidePushResult {
-    data object Success : SlidePushResult()
+public sealed class SlidePushResult {
+    public data object Success : SlidePushResult()
 
-    data class Failure(
+    public data class Failure(
         val error: String,
     ) : SlidePushResult()
 }
@@ -42,10 +42,10 @@ sealed class SlidePushResult {
  * All JGit types are contained within this file — the public API
  * returns only domain types ([CommitResult] / [SlidePushResult]).
  */
-object JGitSlidePusher {
+public object JGitSlidePusher {
     private const val REMOTE_ORIGIN: String = "origin"
 
-    fun initAndCommit(req: SlideDeploymentRequest): CommitResult =
+    public fun initAndCommit(req: SlideDeploymentRequest): CommitResult =
         try {
             val commit =
                 Git
@@ -67,7 +67,7 @@ object JGitSlidePusher {
             CommitResult.Failure(e.message ?: "Failed to init and commit")
         }
 
-    fun push(req: SlideDeploymentRequest): SlidePushResult =
+    public fun push(req: SlideDeploymentRequest): SlidePushResult =
         try {
             Git.open(req.repoDir).use { git ->
                 git

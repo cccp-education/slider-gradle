@@ -12,10 +12,10 @@ import java.nio.file.StandardCopyOption
  * freshness. Pure filesystem logic, independent of Gradle, so it is unit-tested
  * directly.
  */
-object RevealJsAssets {
-    const val IMAGES_DIR = "images"
+public object RevealJsAssets {
+    public const val IMAGES_DIR: String = "images"
 
-    fun copy(
+    public fun copy(
         sourceRoot: File,
         output: File,
     ) {

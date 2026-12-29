@@ -14,7 +14,7 @@ import contracts.i18n.LanguageCatalog
  * supported language, then written to `messages_{code}.js`
  * by [RevealUiMessagesWriter] for the Reveal.js i18n plugin.
  */
-data class RevealUiMessages(
+public data class RevealUiMessages(
     val languageCode: String,
     val nav: RevealUiNavMessages,
     val controls: RevealUiControlsMessages,
@@ -25,7 +25,7 @@ data class RevealUiMessages(
 }
 
 /** Navigation tooltips shown by Reveal.js on hover (prev/next/up/help). */
-data class RevealUiNavMessages(
+public data class RevealUiNavMessages(
     val prev: String,
     val next: String,
     val up: String,
@@ -33,7 +33,7 @@ data class RevealUiNavMessages(
 )
 
 /** Control bar button labels (overview, speaker notes, fullscreen). */
-data class RevealUiControlsMessages(
+public data class RevealUiControlsMessages(
     val overview: String,
     val speakerNotes: String,
     val fullscreen: String,

@@ -7,8 +7,8 @@ import java.io.File
 /**
  * Pure DeckContext parsing helpers shared by the RAG tasks.
  */
-object DeckContextParser {
-    fun parseJson(rawJson: String): DeckContext {
+public object DeckContextParser {
+    public fun parseJson(rawJson: String): DeckContext {
         val clean = LlmResponseCleaner.stripCodeFence(rawJson)
         return runCatching {
             yamlMapper.readValue(clean, DeckContext::class.java)
@@ -17,7 +17,7 @@ object DeckContextParser {
         }
     }
 
-    fun parseYamlFile(file: File): DeckContext {
+    public fun parseYamlFile(file: File): DeckContext {
         require(file.exists()) { "Deck context file not found: ${file.path}" }
         return yamlMapper.readValue(file, DeckContext::class.java)
     }

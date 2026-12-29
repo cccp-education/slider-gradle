@@ -1,0 +1,70 @@
+= Session 174 — CNV-21-4 : adoption de la convention gelée `education.cccp.build.quality`
+
+:session: 174
+:date: 2026-12-29
+:statut: ✅ TERMINÉ — build-only, aucun test local, aucun bump, aucune publication
+:epic: CNV-21-4 (conventions over configuration) — slider-gradle (MIAMI)
+:pilotes: bureau-gradle (session 009), document-gradle (session 347), graphify-gradle (session 045)
+
+== Mission
+
+Exécuter le cadrage `CADRAGE_CNV_21_4_QUALITY.adoc` : appliquer la convention
+gelée `education.cccp.build.quality` (conventions `0.0.57`) dans
+`slider-plugin/build.gradle.kts`, corriger l'explicit API strict sur
+`src/main/kotlin` (144 fichiers `slider.*`), corriger les warnings
+(`allWarningsAsErrors`), générer `api/slider-plugin.api` et les lockfiles,
+puis clôturer la session.
+
+== Livré
+
+* `slider-plugin/build.gradle.kts` : ajout de
+  `id("education.cccp.build.quality")` dans `plugins {}` (aucun autre changement).
+  La convention active `allWarningsAsErrors`, `-Xexplicit-api=strict` sur
+  `compileKotlin`, `abiValidation()` et `dependencyLocking.lockAllConfigurations()`.
+* Explicit API strict (`src/main/kotlin`) : **972 déclarations** rendues
+  explicites sur **143 fichiers** `slider.*` — **876** visibilités `public`
+  explicites (insertions exactes à la position rapportée par le compilateur) et
+  **96** types explicites (84 `const val`: `String`/`Long` ; 12 types manuels :
+  `localModels: Set<Pair<String, String>>`, `contextSystemPrompt: String`,
+  `deckSystemPrompt: String`, `checkJavaVersion(): Unit`,
+  `createDisplaySupportedLanguagesTask(): TaskProvider<DefaultTask>`,
+  `runTranslationChat(...): Unit`, `runStreamTranslationChat(...): Unit`,
+  `userLanguage: String`, `fromLanguage: String`,
+  `EMPTY: TranslationOutcome`, `configureRepositories(...): Unit`,
+  `applyPlugins(...): Unit`). Aucun changement de comportement.
+* Warnings de compilation Kotlin (`allWarningsAsErrors`) : **4 warnings corrigés**
+  (2 `main` `Unused return value of 'runCatching'` dans `PgVectorService.kt` et
+  `RagIndexing.kt` → `.onFailure` journalisé ; 2 `test` :
+  `Unused return value of 'readBytes'` dans `DeployTargetTest.kt` →
+  `use { it.readBytes() }`, `Unchecked cast` dans
+  `DeckMaintenanceTaskRegistrarTest.kt` → `@Suppress("UNCHECKED_CAST")`).
+* ktlint : 1 violation corrigée dans `TranslatorManager.kt` (corps d'expression
+  multiligne `runBlocking` sur nouvelle ligne + indentation).
+* `api/slider-plugin.api` généré par `./gradlew updateKotlinAbi` (3 026 lignes)
+  et commité.
+* `gradle.lockfile` (631 lignes) et `settings-gradle.lockfile` (5 lignes)
+  générés par `./gradlew dependencies --write-locks` (aucun `help --write-locks`
+  nécessaire).
+* Gardes locales préservées (versions injectées par Gradle).
+
+== Preuves locales (Local = Build, aucun test local)
+
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --console=plain
+BUILD SUCCESSFUL
+----
+
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* `surface consommateur modifiée ? **non**` (aucune surface API retirée ou
+  modifiée, seules les visibilités/types explicites sont ajoutés ; version publiée
+  `slider-plugin 0.0.29` inchangée).
+
+== CI
+
+Workflow `workflow_dispatch` `.github/workflows/test.yml` (input `note` seul) —
+à déclencher après le push : `ci/run.sh fast` (tests unitaires dont Playwright
+réel, fixtures préparées par `ci/playwright-fixtures.sh`).
+
+== Blocages
+
+Aucun.

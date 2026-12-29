@@ -9,7 +9,7 @@ import org.gradle.api.GradleException
 import slider.translation.variant.DeckVariantLayout
 import java.io.File
 
-data class RevealJsDeckRun(
+public data class RevealJsDeckRun(
     val rendered: List<String>,
     val failures: List<String>,
     val skipped: List<String> = emptyList(),
@@ -23,8 +23,8 @@ data class RevealJsDeckRun(
  * render signature (attributes + language). Changing the signature forces a
  * full re-render; editing one deck re-renders only that deck.
  */
-object RevealJsDeckStamp {
-    fun signature(
+public object RevealJsDeckStamp {
+    public fun signature(
         attributes: Map<String, String>,
         language: String,
     ): String =
@@ -33,23 +33,23 @@ object RevealJsDeckStamp {
                 "\nlanguage=$language",
         )
 
-    fun fingerprint(
+    public fun fingerprint(
         deck: File,
         signature: String,
     ): String = sha256(signature + "\n" + deck.readText())
 
-    fun stampFile(
+    public fun stampFile(
         stampDir: File,
         deck: File,
     ): File = File(stampDir, "${deck.name}.sha256")
 
-    fun isFresh(
+    public fun isFresh(
         html: File,
         stampFile: File,
         fingerprint: String,
     ): Boolean = html.isFile && stampFile.isFile && stampFile.readText().trim() == fingerprint
 
-    fun record(
+    public fun record(
         stampFile: File,
         fingerprint: String,
     ) {
@@ -66,8 +66,8 @@ object RevealJsDeckStamp {
     }
 }
 
-object RevealJsDeckPipeline {
-    fun render(
+public object RevealJsDeckPipeline {
+    public fun render(
         renderer: RevealJsRenderer,
         sourceRoot: File,
         output: File,
@@ -134,10 +134,10 @@ object RevealJsDeckPipeline {
     }
 }
 
-object RevealJsStaticAssets {
-    const val TALARIA_CSS: String = "talaria.css"
+public object RevealJsStaticAssets {
+    public const val TALARIA_CSS: String = "talaria.css"
 
-    fun writeTalariaCss(output: File) {
+    public fun writeTalariaCss(output: File) {
         val resource =
             RevealJsStaticAssets::class.java.getResourceAsStream("/revealjs/theme/talaria.css")
                 ?: throw GradleException(
@@ -153,7 +153,7 @@ object RevealJsStaticAssets {
      * rendered HTML so `:revealjs_customcss: ocean.css` resolves at runtime.
      * The bundled `talaria.css` is never overwritten by a consumer file.
      */
-    fun copyCustomThemes(
+    public fun copyCustomThemes(
         themeFiles: Collection<File>,
         output: File,
     ): List<File> =

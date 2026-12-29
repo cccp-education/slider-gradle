@@ -5,12 +5,12 @@ package slider.dev
  * SSE connection to [EVENT_PATH] and reloads the page when the server
  * broadcasts `reload` after a targeted rebuild.
  */
-object DevLiveReload {
-    const val EVENT_PATH: String = "/__slider_dev/events"
-    const val MARKER: String = "slider-dev-live-reload"
-    const val RELOAD_EVENT: String = "data: reload\n\n"
+public object DevLiveReload {
+    public const val EVENT_PATH: String = "/__slider_dev/events"
+    public const val MARKER: String = "slider-dev-live-reload"
+    public const val RELOAD_EVENT: String = "data: reload\n\n"
 
-    val script: String =
+    public val script: String =
         """
         <script id="$MARKER">
         (function () {
@@ -23,7 +23,7 @@ object DevLiveReload {
         </script>
         """.trimIndent()
 
-    fun inject(html: String): String {
+    public fun inject(html: String): String {
         if (html.contains(MARKER)) return html
         val lower = html.lowercase()
         val bodyClose = lower.lastIndexOf("</body>")

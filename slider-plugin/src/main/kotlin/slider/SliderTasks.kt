@@ -12,8 +12,8 @@ import slider.i18n.SliderMessages
 import slider.translation.registerTranslateDeckTask
 import slider.translation.variant.DeckMaintenanceTaskRegistrar
 
-object SliderTasks {
-    fun registerTasks(project: Project) {
+public object SliderTasks {
+    public fun registerTasks(project: Project) {
         with(project) {
             slider.revealjs.RevealJsTaskRegistrar.register(this)
             slider.playwright.PlaywrightTaskRegistrar.register(this)

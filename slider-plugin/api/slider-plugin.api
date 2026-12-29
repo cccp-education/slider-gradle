@@ -1,0 +1,3026 @@
+public final class slider/AiConfiguration {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lslider/AiConfiguration;
+	public static synthetic fun copy$default (Lslider/AiConfiguration;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lslider/AiConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getGemini ()Ljava/util/List;
+	public final fun getHuggingface ()Ljava/util/List;
+	public final fun getMistral ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/AuthorContext {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lslider/AuthorContext;
+	public static synthetic fun copy$default (Lslider/AuthorContext;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/AuthorContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEmail ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/DeckContext {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Lslider/AuthorContext;Lslider/RevealJsContext;Lslider/NotesConfiguration;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Lslider/AuthorContext;Lslider/RevealJsContext;Lslider/NotesConfiguration;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lslider/AuthorContext;
+	public final fun component7 ()Lslider/RevealJsContext;
+	public final fun component8 ()Lslider/NotesConfiguration;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Lslider/AuthorContext;Lslider/RevealJsContext;Lslider/NotesConfiguration;Ljava/util/List;)Lslider/DeckContext;
+	public static synthetic fun copy$default (Lslider/DeckContext;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Lslider/AuthorContext;Lslider/RevealJsContext;Lslider/NotesConfiguration;Ljava/util/List;ILjava/lang/Object;)Lslider/DeckContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAudience ()Ljava/lang/String;
+	public final fun getAuthor ()Lslider/AuthorContext;
+	public final fun getDuration ()I
+	public final fun getLanguageCode ()Ljava/lang/String;
+	public final fun getNotes ()Lslider/NotesConfiguration;
+	public final fun getOutputFile ()Ljava/lang/String;
+	public final fun getRevealjs ()Lslider/RevealJsContext;
+	public final fun getSlides ()Ljava/util/List;
+	public final fun getSubject ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun requireValidLanguage ()V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/GitPushConfiguration : java/lang/Record {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lslider/RepositoryConfiguration;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun branch ()Ljava/lang/String;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lslider/RepositoryConfiguration;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lslider/RepositoryConfiguration;Ljava/lang/String;Ljava/lang/String;)Lslider/GitPushConfiguration;
+	public static synthetic fun copy$default (Lslider/GitPushConfiguration;Ljava/lang/String;Ljava/lang/String;Lslider/RepositoryConfiguration;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/GitPushConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun from ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun message ()Ljava/lang/String;
+	public final fun repo ()Lslider/RepositoryConfiguration;
+	public final fun to ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/NotesConfiguration {
+	public fun <init> ()V
+	public fun <init> (ZZLslider/PageNotesStyle;)V
+	public synthetic fun <init> (ZZLslider/PageNotesStyle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Lslider/PageNotesStyle;
+	public final fun copy (ZZLslider/PageNotesStyle;)Lslider/NotesConfiguration;
+	public static synthetic fun copy$default (Lslider/NotesConfiguration;ZZLslider/PageNotesStyle;ILjava/lang/Object;)Lslider/NotesConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPageNotes ()Z
+	public final fun getPageNotesStyle ()Lslider/PageNotesStyle;
+	public final fun getSpeakerNotes ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/PageNotesStyle : java/lang/Enum {
+	public static final field DETAILED Lslider/PageNotesStyle;
+	public static final field EXERCISES_ONLY Lslider/PageNotesStyle;
+	public static final field MINIMAL Lslider/PageNotesStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/PageNotesStyle;
+	public static fun values ()[Lslider/PageNotesStyle;
+}
+
+public final class slider/RepositoryConfiguration : java/lang/Record {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lslider/RepositoryCredentials;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lslider/RepositoryCredentials;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lslider/RepositoryCredentials;)Lslider/RepositoryConfiguration;
+	public static synthetic fun copy$default (Lslider/RepositoryConfiguration;Ljava/lang/String;Ljava/lang/String;Lslider/RepositoryCredentials;ILjava/lang/Object;)Lslider/RepositoryConfiguration;
+	public final fun credentials ()Lslider/RepositoryCredentials;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun name ()Ljava/lang/String;
+	public final fun repository ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/RepositoryCredentials : java/lang/Record {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/RepositoryCredentials;
+	public static synthetic fun copy$default (Lslider/RepositoryCredentials;Ljava/lang/String;ILjava/lang/Object;)Lslider/RepositoryCredentials;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun username ()Ljava/lang/String;
+}
+
+public final class slider/RevealJsContext {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZ)Lslider/RevealJsContext;
+	public static synthetic fun copy$default (Lslider/RevealJsContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IIZLjava/lang/String;ZZILjava/lang/Object;)Lslider/RevealJsContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getControls ()Z
+	public final fun getControlsLayout ()Ljava/lang/String;
+	public final fun getFragmentInURL ()Z
+	public final fun getHeight ()I
+	public final fun getHistory ()Z
+	public final fun getSlideNumber ()Ljava/lang/String;
+	public final fun getTheme ()Ljava/lang/String;
+	public final fun getTransition ()Ljava/lang/String;
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/SlideHint {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Double;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/Double;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Double;)Lslider/SlideHint;
+	public static synthetic fun copy$default (Lslider/SlideHint;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Double;ILjava/lang/Object;)Lslider/SlideHint;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutoAnimate ()Z
+	public final fun getAutoAnimateDuration ()Ljava/lang/Double;
+	public final fun getAutoAnimateEasing ()Ljava/lang/String;
+	public final fun getPageNotesHint ()Ljava/lang/String;
+	public final fun getSpeakerHint ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getTransition ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/SliderConfig {
+	public static final field CONFIG_PATH_KEY Ljava/lang/String;
+	public static final field INSTANCE Lslider/SliderConfig;
+	public final fun getLocalConf (Lorg/gradle/api/Project;)Lslider/SlidesConfiguration;
+	public final fun getYamlMapper ()Lcom/fasterxml/jackson/databind/ObjectMapper;
+	public final fun readSlidesConfigurationFile (Lkotlin/jvm/functions/Function0;)Lslider/SlidesConfiguration;
+	public final fun resolveConfigPath (Lorg/gradle/api/Project;)Ljava/lang/String;
+}
+
+public final class slider/SliderPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/SliderTasks {
+	public static final field INSTANCE Lslider/SliderTasks;
+	public final fun registerTasks (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/Slides {
+	public static final field INSTANCE Lslider/Slides;
+}
+
+public final class slider/Slides$RevealJsSlides {
+	public static final field BUILD_GRADLE_KEY Ljava/lang/String;
+	public static final field CODERAY_CSS_KEY Ljava/lang/String;
+	public static final field DOCINFO_KEY Ljava/lang/String;
+	public static final field ENDPOINT_URL_KEY Ljava/lang/String;
+	public static final field GROUP_TASK_SLIDER Ljava/lang/String;
+	public static final field ICONS_KEY Ljava/lang/String;
+	public static final field IDPREFIX_KEY Ljava/lang/String;
+	public static final field IDSEPARATOR_KEY Ljava/lang/String;
+	public static final field IMAGEDIR_KEY Ljava/lang/String;
+	public static final field INSTANCE Lslider/Slides$RevealJsSlides;
+	public static final field REVEALJS_CUSTOMCSS_KEY Ljava/lang/String;
+	public static final field REVEALJS_HISTORY_KEY Ljava/lang/String;
+	public static final field REVEALJS_SLIDENUMBER_KEY Ljava/lang/String;
+	public static final field REVEALJS_THEME_KEY Ljava/lang/String;
+	public static final field REVEALJS_TRANSITION_KEY Ljava/lang/String;
+	public static final field REVEAL_I18N_OUTPUT_DIR Ljava/lang/String;
+	public static final field SETANCHORS_KEY Ljava/lang/String;
+	public static final field SOURCE_HIGHLIGHTER_KEY Ljava/lang/String;
+	public static final field TASK_ASCIIDOCTOR_REVEALJS Ljava/lang/String;
+	public static final field TASK_CLEAN_SLIDES_BUILD Ljava/lang/String;
+	public static final field TASK_DASHBOARD_SLIDES_BUILD Ljava/lang/String;
+	public static final field TASK_GENERATE_DECK_PIPELINE Ljava/lang/String;
+	public static final field TASK_GENERATE_REVEAL_UI_MESSAGES Ljava/lang/String;
+	public static final field TASK_INIT_SLIDES Ljava/lang/String;
+	public static final field TASK_INSTALL_PLAYWRIGHT Ljava/lang/String;
+	public static final field TASK_PUBLISH_SLIDES Ljava/lang/String;
+	public static final field TASK_SERVE_SLIDES Ljava/lang/String;
+	public static final field TASK_TRANSLATE_DECK Ljava/lang/String;
+	public static final field TASK_VISUAL_TEST Ljava/lang/String;
+	public static final field TOC_KEY Ljava/lang/String;
+}
+
+public final class slider/Slides$Serve {
+	public static final field INSTANCE Lslider/Slides$Serve;
+	public static final field PACKAGE_NAME Ljava/lang/String;
+	public static final field SERVE_DEP Ljava/lang/String;
+	public static final field VERSION Ljava/lang/String;
+}
+
+public final class slider/Slides$Slide {
+	public static final field DEFAULT_SLIDES_FOLDER Ljava/lang/String;
+	public static final field IMAGES Ljava/lang/String;
+	public static final field INSTANCE Lslider/Slides$Slide;
+	public static final field SLIDES_CONTEXT_YML Ljava/lang/String;
+	public static final field SLIDES_FOLDER Ljava/lang/String;
+}
+
+public final class slider/SlidesConfiguration {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lslider/GitPushConfiguration;Lslider/AiConfiguration;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Lslider/GitPushConfiguration;Lslider/AiConfiguration;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lslider/GitPushConfiguration;
+	public final fun component3 ()Lslider/AiConfiguration;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Lslider/GitPushConfiguration;Lslider/AiConfiguration;Ljava/lang/Boolean;)Lslider/SlidesConfiguration;
+	public static synthetic fun copy$default (Lslider/SlidesConfiguration;Ljava/lang/String;Lslider/GitPushConfiguration;Lslider/AiConfiguration;Ljava/lang/Boolean;ILjava/lang/Object;)Lslider/SlidesConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAi ()Lslider/AiConfiguration;
+	public final fun getDashboard ()Ljava/lang/Boolean;
+	public final fun getPushSlides ()Lslider/GitPushConfiguration;
+	public final fun getSrcPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/WorkspaceError {
+}
+
+public final class slider/WorkspaceError$FileNotFound : slider/WorkspaceError {
+	public static final field INSTANCE Lslider/WorkspaceError$FileNotFound;
+}
+
+public final class slider/WorkspaceError$ParsingError : slider/WorkspaceError {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/WorkspaceError$ParsingError;
+	public static synthetic fun copy$default (Lslider/WorkspaceError$ParsingError;Ljava/lang/String;ILjava/lang/Object;)Lslider/WorkspaceError$ParsingError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/ai/AiOptIn {
+	public static final field DEFAULT_PROVIDER Ljava/lang/String;
+	public static final field INSTANCE Lslider/ai/AiOptIn;
+	public static final field PROPERTY Ljava/lang/String;
+	public static final field PROVIDER_PROPERTY Ljava/lang/String;
+	public final fun enabled (Lorg/gradle/api/Project;)Z
+	public final fun requireEnabled (Lorg/gradle/api/Project;Ljava/lang/String;)V
+	public final fun resolveProvider (Lorg/gradle/api/Project;)Ljava/lang/String;
+}
+
+public final class slider/ai/AiProviderName {
+	public static final field DEFAULT Ljava/lang/String;
+	public static final field INSTANCE Lslider/ai/AiProviderName;
+	public final fun normalize (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/ai/AssistantManager {
+	public static final field INSTANCE Lslider/ai/AssistantManager;
+	public static final field PROP_AI_PROVIDER Ljava/lang/String;
+	public static final field PROVIDER_GEMINI Ljava/lang/String;
+	public static final field PROVIDER_HUGGINGFACE Ljava/lang/String;
+	public static final field PROVIDER_MISTRAL Ljava/lang/String;
+	public static final field PROVIDER_OLLAMA Ljava/lang/String;
+	public final fun createChatTasks (Lorg/gradle/api/Project;)V
+	public final fun createOllamaChatModel (Lorg/gradle/api/Project;Ljava/lang/String;)Ldev/langchain4j/model/ollama/OllamaChatModel;
+	public static synthetic fun createOllamaChatModel$default (Lslider/ai/AssistantManager;Lorg/gradle/api/Project;Ljava/lang/String;ILjava/lang/Object;)Ldev/langchain4j/model/ollama/OllamaChatModel;
+	public final fun createOllamaStreamingChatModel (Lorg/gradle/api/Project;Ljava/lang/String;)Ldev/langchain4j/model/ollama/OllamaStreamingChatModel;
+	public static synthetic fun createOllamaStreamingChatModel$default (Lslider/ai/AssistantManager;Lorg/gradle/api/Project;Ljava/lang/String;ILjava/lang/Object;)Ldev/langchain4j/model/ollama/OllamaStreamingChatModel;
+	public final fun generateStreamingResponse (Ldev/langchain4j/model/chat/StreamingChatModel;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getAiProvider (Lorg/gradle/api/Project;)Ljava/lang/String;
+	public final fun getLocalModels ()Ljava/util/Set;
+	public final fun registerLlmBuildService (Lorg/gradle/api/Project;)Lorg/gradle/api/provider/Provider;
+	public final fun resolveModel (Lorg/gradle/api/Project;Ljava/lang/String;Lorg/gradle/api/provider/Provider;)Ldev/langchain4j/model/chat/ChatModel;
+}
+
+public final class slider/ai/AssistantManager$PromptManager {
+	public static final field INSTANCE Lslider/ai/AssistantManager$PromptManager;
+	public final fun contextUserMessage (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun deckUserMessage (Lslider/DeckContext;Ljava/lang/String;)Ljava/lang/String;
+	public final fun getContextSystemPrompt ()Ljava/lang/String;
+	public final fun getDeckSystemPrompt ()Ljava/lang/String;
+}
+
+public final class slider/ai/AuthorResolver {
+	public static final field INSTANCE Lslider/ai/AuthorResolver;
+	public static final field UNKNOWN_EMAIL Ljava/lang/String;
+	public static final field UNKNOWN_NAME Ljava/lang/String;
+	public final fun resolve (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lkotlin/Pair;
+}
+
+public final class slider/ai/ChatModelRagChat : slider/ai/RagChat {
+	public fun <init> (Ldev/langchain4j/model/chat/ChatModel;)V
+	public fun complete (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/ai/DeckContextParser {
+	public static final field INSTANCE Lslider/ai/DeckContextParser;
+	public final fun parseJson (Ljava/lang/String;)Lslider/DeckContext;
+	public final fun parseYamlFile (Ljava/io/File;)Lslider/DeckContext;
+}
+
+public final class slider/ai/DeckOutputPaths {
+	public static final field INSTANCE Lslider/ai/DeckOutputPaths;
+	public final fun deckFile (Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
+	public final fun defaultContextPath (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/ai/DeckSlug {
+	public static final field INSTANCE Lslider/ai/DeckSlug;
+	public final fun of (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/ai/GenerateDeckFlow {
+	public static final field INSTANCE Lslider/ai/GenerateDeckFlow;
+	public final fun run (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lslider/ai/RagChat;Lkotlin/jvm/functions/Function1;)Ljava/io/File;
+	public static synthetic fun run$default (Lslider/ai/GenerateDeckFlow;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lslider/ai/RagChat;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/io/File;
+}
+
+public abstract class slider/ai/GenerateDeckTask : slider/ai/RagTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public final class slider/ai/LlmResponseCleaner {
+	public static final field INSTANCE Lslider/ai/LlmResponseCleaner;
+	public final fun stripCodeFence (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract class slider/ai/PgVectorService : java/lang/AutoCloseable, org/gradle/api/services/BuildService {
+	public static final field Companion Lslider/ai/PgVectorService$Companion;
+	public static final field DEFAULT_DATABASE Ljava/lang/String;
+	public static final field DEFAULT_IMAGE Ljava/lang/String;
+	public static final field DEFAULT_PASSWORD Ljava/lang/String;
+	public static final field DEFAULT_TABLE Ljava/lang/String;
+	public static final field DEFAULT_TIMEOUT J
+	public static final field DEFAULT_USER Ljava/lang/String;
+	public fun <init> ()V
+	public fun close ()V
+	public final fun getDatabase ()Ljava/lang/String;
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getPort ()I
+	public final fun getTable ()Ljava/lang/String;
+	public final fun getUser ()Ljava/lang/String;
+	public final fun start ()V
+}
+
+public final class slider/ai/PgVectorService$Companion {
+}
+
+public abstract interface class slider/ai/PgVectorService$Params : org/gradle/api/services/BuildServiceParameters {
+	public abstract fun getDatabase ()Lorg/gradle/api/provider/Property;
+	public abstract fun getExternalPort ()Lorg/gradle/api/provider/Property;
+	public abstract fun getImage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPassword ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStartupTimeout ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTable ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUser ()Lorg/gradle/api/provider/Property;
+}
+
+public final class slider/ai/PgVectorSpec {
+	public static final field INSTANCE Lslider/ai/PgVectorSpec;
+	public static final field INTERNAL_PORT I
+	public final fun environment (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public final fun resolveHostPort (Ljava/lang/String;Ljava/lang/String;)I
+}
+
+public abstract class slider/ai/ProposeDeckContextTask : slider/ai/RagTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public final class slider/ai/ProposeDeckFlow {
+	public static final field INSTANCE Lslider/ai/ProposeDeckFlow;
+	public final fun run (Ljava/io/File;Lslider/ai/ProposeDeckInputs;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lslider/ai/RagChat;Lkotlin/jvm/functions/Function1;)Lslider/ai/ProposeDeckOutcome;
+	public static synthetic fun run$default (Lslider/ai/ProposeDeckFlow;Ljava/io/File;Lslider/ai/ProposeDeckInputs;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lslider/ai/RagChat;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lslider/ai/ProposeDeckOutcome;
+}
+
+public final class slider/ai/ProposeDeckInputs {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/ai/ProposeDeckInputs;
+	public static synthetic fun copy$default (Lslider/ai/ProposeDeckInputs;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/ai/ProposeDeckInputs;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthorEmail ()Ljava/lang/String;
+	public final fun getAuthorName ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getOutputPath ()Ljava/lang/String;
+	public final fun getSubject ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/ai/ProposeDeckInputsResolver {
+	public static final field INSTANCE Lslider/ai/ProposeDeckInputsResolver;
+	public final fun resolve (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/ai/ProposeDeckInputs;
+}
+
+public final class slider/ai/ProposeDeckOutcome {
+	public fun <init> (Lslider/DeckContext;Ljava/io/File;)V
+	public final fun component1 ()Lslider/DeckContext;
+	public final fun component2 ()Ljava/io/File;
+	public final fun copy (Lslider/DeckContext;Ljava/io/File;)Lslider/ai/ProposeDeckOutcome;
+	public static synthetic fun copy$default (Lslider/ai/ProposeDeckOutcome;Lslider/DeckContext;Ljava/io/File;ILjava/lang/Object;)Lslider/ai/ProposeDeckOutcome;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Lslider/DeckContext;
+	public final fun getOutputFile ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class slider/ai/RagChat {
+	public abstract fun complete (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/ai/RagContextFormatter {
+	public static final field INSTANCE Lslider/ai/RagContextFormatter;
+	public static final field SEPARATOR Ljava/lang/String;
+	public final fun citations (Ljava/util/List;)Ljava/util/List;
+	public final fun format (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class slider/ai/RagIndexStats {
+	public fun <init> (III)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (III)Lslider/ai/RagIndexStats;
+	public static synthetic fun copy$default (Lslider/ai/RagIndexStats;IIIILjava/lang/Object;)Lslider/ai/RagIndexStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIndexed ()I
+	public final fun getSkipped ()I
+	public final fun getTotal ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/ai/RagIndexing {
+	public static final field INSTANCE Lslider/ai/RagIndexing;
+	public static final field META_FILE_HASH Ljava/lang/String;
+	public static final field META_SOURCE Ljava/lang/String;
+	public final fun indexSources (Ldev/langchain4j/store/embedding/EmbeddingStore;Ldev/langchain4j/model/embedding/EmbeddingModel;Ljava/io/File;Ljava/util/List;Z)Lslider/ai/RagIndexStats;
+}
+
+public final class slider/ai/RagJdbcProperties {
+	public static final field INSTANCE Lslider/ai/RagJdbcProperties;
+	public static final field SSL Ljava/lang/String;
+	public static final field SSL_MODE Ljava/lang/String;
+	public final fun withSslDisabled (Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+}
+
+public final class slider/ai/RagManager {
+	public static final field INSTANCE Lslider/ai/RagManager;
+	public final fun reindex (Lorg/gradle/api/Project;Lslider/ai/PgVectorService;)V
+	public final fun retrieve (Lorg/gradle/api/Project;Ljava/lang/String;Lslider/ai/PgVectorService;)Ljava/lang/String;
+}
+
+public final class slider/ai/RagSources {
+	public static final field INSTANCE Lslider/ai/RagSources;
+	public final fun collect (Ljava/io/File;)Ljava/util/List;
+	public final fun sha256 (Ljava/io/File;)Ljava/lang/String;
+}
+
+public abstract class slider/ai/RagTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getLlmService ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPgVectorService ()Lorg/gradle/api/provider/Property;
+	protected final fun service ()Lslider/ai/PgVectorService;
+}
+
+public abstract class slider/ai/ReindexRagTask : slider/ai/RagTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public final class slider/config/ConfigPath {
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lslider/config/ConfigPath;
+	public static fun constructor-impl (Ljava/lang/String;)Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public static final fun resolveAgainst-impl (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class slider/config/PluginConfigurationResolver {
+	public static final field DASHBOARD_LEGACY_PROPERTY Ljava/lang/String;
+	public static final field DASHBOARD_PROPERTY Ljava/lang/String;
+	public static final field DEPLOY_BRANCH_LEGACY_PROPERTY Ljava/lang/String;
+	public static final field DEPLOY_BRANCH_PROPERTY Ljava/lang/String;
+	public static final field DEPLOY_REPO_LEGACY_PROPERTY Ljava/lang/String;
+	public static final field DEPLOY_REPO_PROPERTY Ljava/lang/String;
+	public static final field DEPLOY_USERNAME_LEGACY_PROPERTY Ljava/lang/String;
+	public static final field DEPLOY_USERNAME_PROPERTY Ljava/lang/String;
+	public static final field ENDPOINT_URL_PROPERTY Ljava/lang/String;
+	public static final field INSTANCE Lslider/config/PluginConfigurationResolver;
+	public static final field LINT_CHECK_PROPERTY Ljava/lang/String;
+	public static final field REPORT_TASKS_PROPERTY Ljava/lang/String;
+	public final fun parseBoolean (Ljava/lang/String;)Ljava/lang/Boolean;
+	public final fun resolveBoolean (Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Z)Z
+	public static synthetic fun resolveBoolean$default (Lslider/config/PluginConfigurationResolver;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;ZILjava/lang/Object;)Z
+	public final fun resolveString ([Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/config/SlidesConfigLoader {
+	public static final field INSTANCE Lslider/config/SlidesConfigLoader;
+	public final fun emptyConfiguration ()Lslider/SlidesConfiguration;
+	public final fun load (Ljava/io/File;Lcom/fasterxml/jackson/databind/ObjectMapper;)Lslider/SlidesConfiguration;
+	public final fun load (Ljava/lang/String;Ljava/lang/String;Lcom/fasterxml/jackson/databind/ObjectMapper;)Lslider/SlidesConfiguration;
+}
+
+public final class slider/config/YamlMapperFactory {
+	public static final field INSTANCE Lslider/config/YamlMapperFactory;
+	public final fun create ()Lcom/fasterxml/jackson/databind/ObjectMapper;
+}
+
+public final class slider/content/AsciidocContentParser {
+	public static final field INSTANCE Lslider/content/AsciidocContentParser;
+	public final fun parseDeck (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class slider/content/ContentAssertionCode : java/lang/Enum {
+	public static final field P0_MISSING_NOTES Lslider/content/ContentAssertionCode;
+	public static final field P0_OVERFLOW Lslider/content/ContentAssertionCode;
+	public static final field P1_CONTRAST Lslider/content/ContentAssertionCode;
+	public static final field P1_FONT_SIZE Lslider/content/ContentAssertionCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/content/ContentAssertionCode;
+	public static fun values ()[Lslider/content/ContentAssertionCode;
+}
+
+public final class slider/content/ContentAssertionFailure {
+	public fun <init> (Lslider/content/ContentAssertionCode;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/content/ContentAssertionCode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lslider/content/ContentAssertionCode;Ljava/lang/String;Ljava/lang/String;)Lslider/content/ContentAssertionFailure;
+	public static synthetic fun copy$default (Lslider/content/ContentAssertionFailure;Lslider/content/ContentAssertionCode;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/content/ContentAssertionFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Lslider/content/ContentAssertionCode;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSlideRef ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class slider/content/ContentAssertionResult {
+}
+
+public final class slider/content/ContentAssertionResult$Failed : slider/content/ContentAssertionResult {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lslider/content/ContentAssertionResult$Failed;
+	public static synthetic fun copy$default (Lslider/content/ContentAssertionResult$Failed;Ljava/util/List;ILjava/lang/Object;)Lslider/content/ContentAssertionResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun failureCodes ()Ljava/util/List;
+	public final fun getFailures ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/content/ContentAssertionResult$Passed : slider/content/ContentAssertionResult {
+	public static final field INSTANCE Lslider/content/ContentAssertionResult$Passed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/content/ContentRenderAssertion {
+	public static final field INSTANCE Lslider/content/ContentRenderAssertion;
+	public static final field MIN_CONTRAST_RATIO D
+	public final fun assertAll (Lslider/content/ContentRenderData;)Lslider/content/ContentAssertionResult;
+}
+
+public final class slider/content/ContentRenderData {
+	public static final field Companion Lslider/content/ContentRenderData$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;DDDZIIZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;DDDZIIZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()Z
+	public final fun component7 ()I
+	public final fun component8 ()I
+	public final fun copy (Ljava/lang/String;Ljava/util/List;DDDZIIZ)Lslider/content/ContentRenderData;
+	public static synthetic fun copy$default (Lslider/content/ContentRenderData;Ljava/lang/String;Ljava/util/List;DDDZIIZILjava/lang/Object;)Lslider/content/ContentRenderData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getComputedBodyFontSize ()D
+	public final fun getComputedContrastRatio ()D
+	public final fun getComputedTitleFontSize ()D
+	public final fun getHasNotesInDom ()Z
+	public final fun getRealTextBlocks ()Ljava/util/List;
+	public final fun getSlideTitle ()Ljava/lang/String;
+	public final fun getViewportHeight ()I
+	public final fun getViewportWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/content/ContentRenderData$Companion {
+	public final fun getEMPTY ()Lslider/content/ContentRenderData;
+}
+
+public final class slider/content/ContentSlideAssertion {
+	public static final field INSTANCE Lslider/content/ContentSlideAssertion;
+	public static final field MIN_BODY_FONT_SIZE D
+	public static final field MIN_TITLE_BODY_RATIO D
+	public final fun assertAll (Lslider/content/SlideContent;Lslider/content/SlideLayout;)Lslider/content/ContentAssertionResult;
+}
+
+public final class slider/content/OverflowDetector {
+	public static final field INSTANCE Lslider/content/OverflowDetector;
+	public final fun detect (Lslider/content/TextBlock;Lslider/content/SlideLayout;)Lslider/content/OverflowResult;
+	public final fun overflows (Lslider/content/TextBlock;Lslider/content/SlideLayout;)Z
+}
+
+public final class slider/content/OverflowReason : java/lang/Enum {
+	public static final field ESTIMATED_TEXT_TOO_LONG Lslider/content/OverflowReason;
+	public static final field HORIZONTAL_OVERFLOW Lslider/content/OverflowReason;
+	public static final field VERTICAL_OVERFLOW Lslider/content/OverflowReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/content/OverflowReason;
+	public static fun values ()[Lslider/content/OverflowReason;
+}
+
+public abstract interface class slider/content/OverflowResult {
+}
+
+public final class slider/content/OverflowResult$Fits : slider/content/OverflowResult {
+	public static final field INSTANCE Lslider/content/OverflowResult$Fits;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/content/OverflowResult$Overflow : slider/content/OverflowResult {
+	public fun <init> (Lslider/content/OverflowReason;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/content/OverflowReason;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lslider/content/OverflowReason;Ljava/lang/String;)Lslider/content/OverflowResult$Overflow;
+	public static synthetic fun copy$default (Lslider/content/OverflowResult$Overflow;Lslider/content/OverflowReason;Ljava/lang/String;ILjava/lang/Object;)Lslider/content/OverflowResult$Overflow;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getReason ()Lslider/content/OverflowReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/content/SlideContent {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;)Lslider/content/SlideContent;
+	public static synthetic fun copy$default (Lslider/content/SlideContent;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lslider/content/SlideContent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLists ()Ljava/util/List;
+	public final fun getParagraphs ()Ljava/util/List;
+	public final fun getSpeakerNote ()Ljava/lang/String;
+	public final fun getSubtitles ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun hasSpeakerNote ()Z
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/content/SlideLayout {
+	public fun <init> (IIDDDD)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun copy (IIDDDD)Lslider/content/SlideLayout;
+	public static synthetic fun copy$default (Lslider/content/SlideLayout;IIDDDDILjava/lang/Object;)Lslider/content/SlideLayout;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBodyFontSize ()D
+	public final fun getContentHeight ()D
+	public final fun getContentWidth ()D
+	public final fun getMarginX ()D
+	public final fun getMarginY ()D
+	public final fun getTitleFontSize ()D
+	public final fun getViewportHeight ()I
+	public final fun getViewportWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/content/TextBlock {
+	public fun <init> (Ljava/lang/String;DDDD)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun copy (Ljava/lang/String;DDDD)Lslider/content/TextBlock;
+	public static synthetic fun copy$default (Lslider/content/TextBlock;Ljava/lang/String;DDDDILjava/lang/Object;)Lslider/content/TextBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBottomEdge ()D
+	public final fun getCharacterCount ()I
+	public final fun getHeight ()D
+	public final fun getRightEdge ()D
+	public final fun getText ()Ljava/lang/String;
+	public final fun getWidth ()D
+	public final fun getX ()D
+	public final fun getY ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/dev/DevContentType {
+	public static final field INSTANCE Lslider/dev/DevContentType;
+	public final fun forFile (Ljava/io/File;)Ljava/lang/String;
+}
+
+public final class slider/dev/DevIndexPage {
+	public static final field INSTANCE Lslider/dev/DevIndexPage;
+	public final fun render (Ljava/lang/String;ILjava/util/List;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/dev/DevLiveReload {
+	public static final field EVENT_PATH Ljava/lang/String;
+	public static final field INSTANCE Lslider/dev/DevLiveReload;
+	public static final field MARKER Ljava/lang/String;
+	public static final field RELOAD_EVENT Ljava/lang/String;
+	public final fun getScript ()Ljava/lang/String;
+	public final fun inject (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/dev/DevPathResolver {
+	public static final field INSTANCE Lslider/dev/DevPathResolver;
+	public final fun listDecks (Ljava/io/File;)Ljava/util/List;
+	public final fun resolve (Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
+	public final fun resolveDeck (Ljava/io/File;Ljava/lang/String;)Ljava/io/File;
+}
+
+public abstract interface class slider/dev/DevServer : java/lang/AutoCloseable {
+	public abstract fun broadcastReload ()V
+	public abstract fun close ()V
+	public abstract fun getPort ()I
+	public abstract fun start ()V
+}
+
+public final class slider/dev/DevShareLink {
+	public static final field INSTANCE Lslider/dev/DevShareLink;
+	public final fun deckUrl (Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;
+	public static synthetic fun deckUrl$default (Lslider/dev/DevShareLink;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun qrSvg (Ljava/lang/String;I)Ljava/lang/String;
+	public static synthetic fun qrSvg$default (Lslider/dev/DevShareLink;Ljava/lang/String;IILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class slider/dev/DevSourceWatcher {
+	public static final field INSTANCE Lslider/dev/DevSourceWatcher;
+	public final fun changedDecks (Ljava/util/Map;Ljava/util/Map;)Ljava/util/List;
+	public final fun snapshot (Ljava/io/File;)Ljava/util/Map;
+}
+
+public final class slider/dev/DevTaskRegistrar {
+	public static final field DEFAULT_HOST Ljava/lang/String;
+	public static final field DEFAULT_PORT I
+	public static final field HOST_PROPERTY Ljava/lang/String;
+	public static final field INSTANCE Lslider/dev/DevTaskRegistrar;
+	public static final field PORT_PROPERTY Ljava/lang/String;
+	public static final field TASK_SLIDER_DEV Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/dev/SliderDevServer : slider/dev/DevServer {
+	public fun <init> (Ljava/io/File;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/io/File;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun broadcastReload ()V
+	public fun close ()V
+	public fun getPort ()I
+	public fun start ()V
+}
+
+public abstract class slider/dev/SliderDevTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getAttributes ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getBuildGradleFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEngine ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHost ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLanguage ()Lorg/gradle/api/provider/Property;
+	public final fun getMaxPolls ()J
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun getPollHook ()Lkotlin/jvm/functions/Function1;
+	public final fun getPollIntervalMillis ()J
+	public abstract fun getPort ()Lorg/gradle/api/provider/Property;
+	public final fun getServerFactory ()Lkotlin/jvm/functions/Function3;
+	public abstract fun getSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStampDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getThemeFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public final fun serve ()V
+	public final fun setMaxPolls (J)V
+	public final fun setPollHook (Lkotlin/jvm/functions/Function1;)V
+	public final fun setPollIntervalMillis (J)V
+	public final fun setServerFactory (Lkotlin/jvm/functions/Function3;)V
+}
+
+public abstract interface class slider/export/DeckExportBackend : java/lang/AutoCloseable {
+	public fun close ()V
+	public fun exportDocumentPdf (Ljava/io/File;Ljava/io/File;)V
+	public abstract fun exportPdf (Ljava/io/File;Ljava/io/File;)V
+	public abstract fun exportPng (Ljava/io/File;Ljava/io/File;)V
+}
+
+public final class slider/export/DeckExportBackend$DefaultImpls {
+	public static fun close (Lslider/export/DeckExportBackend;)V
+	public static fun exportDocumentPdf (Lslider/export/DeckExportBackend;Ljava/io/File;Ljava/io/File;)V
+}
+
+public final class slider/export/DeckExportFormat : java/lang/Enum {
+	public static final field Companion Lslider/export/DeckExportFormat$Companion;
+	public static final field HANDOUT Lslider/export/DeckExportFormat;
+	public static final field HTML Lslider/export/DeckExportFormat;
+	public static final field PDF Lslider/export/DeckExportFormat;
+	public static final field PNG Lslider/export/DeckExportFormat;
+	public static final field PPTX Lslider/export/DeckExportFormat;
+	public static final field SINGLE Lslider/export/DeckExportFormat;
+	public static final field ZIP Lslider/export/DeckExportFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getId ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lslider/export/DeckExportFormat;
+	public static fun values ()[Lslider/export/DeckExportFormat;
+}
+
+public final class slider/export/DeckExportFormat$Companion {
+	public final fun getDEFAULT ()Ljava/util/List;
+	public final fun parse (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class slider/export/DeckExportPlan {
+	public fun <init> (Ljava/io/File;Ljava/io/File;Ljava/util/List;Ljava/util/Set;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun copy (Ljava/io/File;Ljava/io/File;Ljava/util/List;Ljava/util/Set;)Lslider/export/DeckExportPlan;
+	public static synthetic fun copy$default (Lslider/export/DeckExportPlan;Ljava/io/File;Ljava/io/File;Ljava/util/List;Ljava/util/Set;ILjava/lang/Object;)Lslider/export/DeckExportPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFormats ()Ljava/util/Set;
+	public final fun getHtmlRoot ()Ljava/io/File;
+	public final fun getOutputDir ()Ljava/io/File;
+	public final fun getTargets ()Ljava/util/List;
+	public final fun handoutFile (Lslider/export/DeckExportTarget;)Ljava/io/File;
+	public final fun handoutHtmlFile (Lslider/export/DeckExportTarget;)Ljava/io/File;
+	public fun hashCode ()I
+	public final fun htmlDir ()Ljava/io/File;
+	public final fun include (Lslider/export/DeckExportFormat;)Z
+	public final fun pdfFile (Lslider/export/DeckExportTarget;)Ljava/io/File;
+	public final fun pngDir (Lslider/export/DeckExportTarget;)Ljava/io/File;
+	public final fun pngZipFile (Lslider/export/DeckExportTarget;)Ljava/io/File;
+	public final fun pptxFile (Lslider/export/DeckExportTarget;)Ljava/io/File;
+	public final fun singleHtmlFile (Lslider/export/DeckExportTarget;)Ljava/io/File;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/export/DeckExportPlanner {
+	public static final field INSTANCE Lslider/export/DeckExportPlanner;
+	public final fun plan (Ljava/io/File;Ljava/io/File;Ljava/io/File;Ljava/util/List;)Lslider/export/DeckExportPlan;
+}
+
+public final class slider/export/DeckExportReport {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lslider/export/DeckExportReport;
+	public static synthetic fun copy$default (Lslider/export/DeckExportReport;Ljava/util/List;ILjava/lang/Object;)Lslider/export/DeckExportReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExportedCount ()I
+	public final fun getLines ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/export/DeckExportRunner {
+	public static final field INSTANCE Lslider/export/DeckExportRunner;
+	public final fun run (Lslider/export/DeckExportPlan;Lslider/export/DeckExportBackend;Lslider/export/DeckPrintTheme;)Lslider/export/DeckExportReport;
+	public static synthetic fun run$default (Lslider/export/DeckExportRunner;Lslider/export/DeckExportPlan;Lslider/export/DeckExportBackend;Lslider/export/DeckPrintTheme;ILjava/lang/Object;)Lslider/export/DeckExportReport;
+}
+
+public final class slider/export/DeckExportTarget {
+	public fun <init> (Ljava/lang/String;Ljava/io/File;Ljava/io/File;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/io/File;Ljava/io/File;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Ljava/io/File;
+	public final fun copy (Ljava/lang/String;Ljava/io/File;Ljava/io/File;)Lslider/export/DeckExportTarget;
+	public static synthetic fun copy$default (Lslider/export/DeckExportTarget;Ljava/lang/String;Ljava/io/File;Ljava/io/File;ILjava/lang/Object;)Lslider/export/DeckExportTarget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeckName ()Ljava/lang/String;
+	public final fun getHtmlFile ()Ljava/io/File;
+	public final fun getSourceFile ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/export/DeckHandoutRenderer {
+	public static final field INSTANCE Lslider/export/DeckHandoutRenderer;
+	public final fun render (Ljava/io/File;Lslider/export/DeckPrintTheme;)Ljava/lang/String;
+	public final fun render (Ljava/lang/String;Ljava/util/List;Lslider/export/DeckPrintTheme;)Ljava/lang/String;
+	public static synthetic fun render$default (Lslider/export/DeckHandoutRenderer;Ljava/io/File;Lslider/export/DeckPrintTheme;ILjava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun render$default (Lslider/export/DeckHandoutRenderer;Ljava/lang/String;Ljava/util/List;Lslider/export/DeckPrintTheme;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class slider/export/DeckPngZip {
+	public static final field INSTANCE Lslider/export/DeckPngZip;
+	public final fun zip (Ljava/io/File;Ljava/io/File;)Ljava/io/File;
+}
+
+public final class slider/export/DeckPrintTheme : java/lang/Enum {
+	public static final field Companion Lslider/export/DeckPrintTheme$Companion;
+	public static final field HIGH_CONTRAST Lslider/export/DeckPrintTheme;
+	public static final field PRINT Lslider/export/DeckPrintTheme;
+	public final fun getCss ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getId ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lslider/export/DeckPrintTheme;
+	public static fun values ()[Lslider/export/DeckPrintTheme;
+}
+
+public final class slider/export/DeckPrintTheme$Companion {
+	public final fun parse (Ljava/lang/String;)Lslider/export/DeckPrintTheme;
+}
+
+public final class slider/export/ExportConfigResolver {
+	public static final field DEFAULT_FORMATS Ljava/lang/String;
+	public static final field DEFAULT_PRINT_THEME Ljava/lang/String;
+	public static final field FORMATS_PROPERTY Ljava/lang/String;
+	public static final field INSTANCE Lslider/export/ExportConfigResolver;
+	public static final field PRINT_THEME_PROPERTY Ljava/lang/String;
+	public final fun resolveFormats (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+	public final fun resolvePrintTheme (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract class slider/export/ExportDeckTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun export ()V
+	public final fun getBackendFactory ()Lkotlin/jvm/functions/Function0;
+	public abstract fun getFormats ()Lorg/gradle/api/provider/Property;
+	public abstract fun getHtmlDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getPrintTheme ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun setBackendFactory (Lkotlin/jvm/functions/Function0;)V
+}
+
+public final class slider/export/ExportDeckTaskRegistrar {
+	public static final field INSTANCE Lslider/export/ExportDeckTaskRegistrar;
+	public static final field TASK_EXPORT_DECK Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/export/HtmlSingleFileInliner {
+	public static final field INSTANCE Lslider/export/HtmlSingleFileInliner;
+	public final fun inline (Ljava/io/File;Ljava/io/File;)Ljava/lang/String;
+}
+
+public final class slider/export/PlaywrightDeckExportBackend : slider/export/DeckExportBackend {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public fun exportDocumentPdf (Ljava/io/File;Ljava/io/File;)V
+	public fun exportPdf (Ljava/io/File;Ljava/io/File;)V
+	public fun exportPng (Ljava/io/File;Ljava/io/File;)V
+}
+
+public final class slider/export/PptxExporter {
+	public static final field INSTANCE Lslider/export/PptxExporter;
+	public final fun export (Ljava/io/File;Ljava/io/File;)V
+	public final fun exportTitle (Ljava/lang/String;Ljava/io/File;)V
+}
+
+public class slider/extension/AiDsl {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getEnabled ()Lorg/gradle/api/provider/Property;
+	public final fun getProvider ()Lorg/gradle/api/provider/Property;
+}
+
+public class slider/extension/ExportDsl {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getFormats ()Lorg/gradle/api/provider/ListProperty;
+	public final fun getPrintTheme ()Lorg/gradle/api/provider/Property;
+}
+
+public class slider/extension/SliderExtension {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun ai (Lorg/gradle/api/Action;)V
+	public final fun export (Lorg/gradle/api/Action;)V
+	public final fun getAi ()Lslider/extension/AiDsl;
+	public final fun getConfigPath ()Lorg/gradle/api/provider/Property;
+	public final fun getDashboard ()Lorg/gradle/api/provider/Property;
+	public final fun getDeployBranch ()Lorg/gradle/api/provider/Property;
+	public final fun getDeployRepo ()Lorg/gradle/api/provider/Property;
+	public final fun getDeployUsername ()Lorg/gradle/api/provider/Property;
+	public final fun getEndpointUrl ()Lorg/gradle/api/provider/Property;
+	public final fun getExport ()Lslider/extension/ExportDsl;
+	public final fun getLanguage ()Lorg/gradle/api/provider/Property;
+	public final fun getSupportedLanguages ()Lorg/gradle/api/provider/Property;
+}
+
+public final class slider/extension/SliderExtensionRegistrar {
+	public static final field INSTANCE Lslider/extension/SliderExtensionRegistrar;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/i18n/I18nConfigResolver {
+	public static final field INSTANCE Lslider/i18n/I18nConfigResolver;
+	public final fun resolve (Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)Lcontracts/i18n/I18nConfig;
+	public static synthetic fun resolve$default (Lslider/i18n/I18nConfigResolver;Ljava/util/Map;Ljava/util/Map;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/I18nConfig;
+}
+
+public final class slider/i18n/RevealRtlResolver {
+	public static final field INSTANCE Lslider/i18n/RevealRtlResolver;
+	public final fun resolveRtl (Ljava/lang/String;)Z
+	public final fun rtlLanguages ()Ljava/util/Set;
+}
+
+public final class slider/i18n/RevealUiControlsMessages {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/i18n/RevealUiControlsMessages;
+	public static synthetic fun copy$default (Lslider/i18n/RevealUiControlsMessages;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/i18n/RevealUiControlsMessages;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFullscreen ()Ljava/lang/String;
+	public final fun getOverview ()Ljava/lang/String;
+	public final fun getSpeakerNotes ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/i18n/RevealUiMessageCatalog {
+	public static final field INSTANCE Lslider/i18n/RevealUiMessageCatalog;
+	public final fun all ()Ljava/util/List;
+	public final fun findByCode (Ljava/lang/String;)Lslider/i18n/RevealUiMessages;
+}
+
+public final class slider/i18n/RevealUiMessages {
+	public fun <init> (Ljava/lang/String;Lslider/i18n/RevealUiNavMessages;Lslider/i18n/RevealUiControlsMessages;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lslider/i18n/RevealUiNavMessages;
+	public final fun component3 ()Lslider/i18n/RevealUiControlsMessages;
+	public final fun copy (Ljava/lang/String;Lslider/i18n/RevealUiNavMessages;Lslider/i18n/RevealUiControlsMessages;)Lslider/i18n/RevealUiMessages;
+	public static synthetic fun copy$default (Lslider/i18n/RevealUiMessages;Ljava/lang/String;Lslider/i18n/RevealUiNavMessages;Lslider/i18n/RevealUiControlsMessages;ILjava/lang/Object;)Lslider/i18n/RevealUiMessages;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getControls ()Lslider/i18n/RevealUiControlsMessages;
+	public final fun getLanguageCode ()Ljava/lang/String;
+	public final fun getNav ()Lslider/i18n/RevealUiNavMessages;
+	public fun hashCode ()I
+	public final fun isRtl ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/i18n/RevealUiMessagesWriter {
+	public static final field INSTANCE Lslider/i18n/RevealUiMessagesWriter;
+	public final fun write (Lslider/i18n/RevealUiMessages;Ljava/io/File;)Ljava/io/File;
+	public final fun writeAll (Ljava/io/File;Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun writeAll$default (Lslider/i18n/RevealUiMessagesWriter;Ljava/io/File;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class slider/i18n/RevealUiNavMessages {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/i18n/RevealUiNavMessages;
+	public static synthetic fun copy$default (Lslider/i18n/RevealUiNavMessages;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/i18n/RevealUiNavMessages;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHelp ()Ljava/lang/String;
+	public final fun getNext ()Ljava/lang/String;
+	public final fun getPrev ()Ljava/lang/String;
+	public final fun getUp ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/i18n/SliderMessages {
+	public static final field INSTANCE Lslider/i18n/SliderMessages;
+	public final fun forLanguage (Ljava/lang/String;)Ljava/util/ResourceBundle;
+	public final fun format (Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun format$default (Lslider/i18n/SliderMessages;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun get (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun get$default (Lslider/i18n/SliderMessages;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun resolveLanguage (Lorg/gradle/api/Project;)Ljava/lang/String;
+}
+
+public final class slider/lint/AsciidoctorWarningCollector {
+	public static final field INSTANCE Lslider/lint/AsciidoctorWarningCollector;
+	public final fun collect (Ljava/io/File;Ljava/io/File;)Ljava/util/List;
+}
+
+public final class slider/lint/DeckA11yLinter {
+	public static final field INSTANCE Lslider/lint/DeckA11yLinter;
+	public final fun lintContrast (Ljava/lang/String;)Ljava/util/List;
+	public final fun lintRendered (Ljava/io/File;Ljava/io/File;)Ljava/util/List;
+	public final fun lintSource (Ljava/io/File;Ljava/io/File;)Ljava/util/List;
+}
+
+public final class slider/lint/DeckAuthorLinter {
+	public static final field INSTANCE Lslider/lint/DeckAuthorLinter;
+	public final fun lint (Ljava/io/File;Ljava/io/File;)Ljava/util/List;
+}
+
+public final class slider/lint/DeckLintCode : java/lang/Enum {
+	public static final field ASCIIDOCTOR_WARNING Lslider/lint/DeckLintCode;
+	public static final field BROKEN_IMAGE Lslider/lint/DeckLintCode;
+	public static final field BROKEN_INCLUDE Lslider/lint/DeckLintCode;
+	public static final field BROKEN_LINK Lslider/lint/DeckLintCode;
+	public static final field BROKEN_XREF Lslider/lint/DeckLintCode;
+	public static final field CODE_BLOCK_TOO_TALL Lslider/lint/DeckLintCode;
+	public static final field CODE_LINE_TOO_LONG Lslider/lint/DeckLintCode;
+	public static final field CONTRAST Lslider/lint/DeckLintCode;
+	public static final field DUPLICATE_ANCHOR Lslider/lint/DeckLintCode;
+	public static final field MISSING_IMAGE_ALT Lslider/lint/DeckLintCode;
+	public static final field RENDER_AUDIT Lslider/lint/DeckLintCode;
+	public static final field SLIDE_CONTENT_TOO_DENSE Lslider/lint/DeckLintCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/lint/DeckLintCode;
+	public static fun values ()[Lslider/lint/DeckLintCode;
+}
+
+public final class slider/lint/DeckLintFinding {
+	public fun <init> (Lslider/lint/DeckLintCode;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/lint/DeckLintCode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Integer;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lslider/lint/DeckLintCode;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;)Lslider/lint/DeckLintFinding;
+	public static synthetic fun copy$default (Lslider/lint/DeckLintFinding;Lslider/lint/DeckLintCode;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/String;ILjava/lang/Object;)Lslider/lint/DeckLintFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Lslider/lint/DeckLintCode;
+	public final fun getDeck ()Ljava/lang/String;
+	public final fun getLine ()Ljava/lang/Integer;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/lint/DeckLintReport {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lslider/lint/DeckLintReport;
+	public static synthetic fun copy$default (Lslider/lint/DeckLintReport;Ljava/util/List;ILjava/lang/Object;)Lslider/lint/DeckLintReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFindings ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/lint/LintDeckTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getContrastReportFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getJsonReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getRenderedHtmlFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public final fun lint ()V
+}
+
+public final class slider/lint/LintDeckTaskRegistrar {
+	public static final field INSTANCE Lslider/lint/LintDeckTaskRegistrar;
+	public static final field LINT_STRICT_PROPERTY Ljava/lang/String;
+	public static final field TASK_LINT_DECK Ljava/lang/String;
+	public static final field TASK_VALIDATE_DECK Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/pipeline/ChatModelDeckLlm : slider/pipeline/DeckLlm {
+	public fun <init> (Ldev/langchain4j/model/chat/ChatModel;)V
+	public fun generate (Ljava/lang/String;)Ljava/lang/String;
+	public fun propose (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/pipeline/DeckContextValidator {
+	public static final field INSTANCE Lslider/pipeline/DeckContextValidator;
+	public final fun validate (Ljava/lang/String;)Lslider/pipeline/ValidationResult;
+}
+
+public abstract interface class slider/pipeline/DeckLlm {
+	public abstract fun generate (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun propose (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/pipeline/DeckPipelineDefinition : codebase/koog/pipeline/PipelineDefinition {
+	public static final field Companion Lslider/pipeline/DeckPipelineDefinition$Companion;
+	public static final field NAME Ljava/lang/String;
+	public fun <init> (Lslider/pipeline/DeckPromptBuilder;Lslider/pipeline/DeckLlm;)V
+	public synthetic fun generate (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun generate (Lslider/pipeline/DeckState;)Lslider/pipeline/DeckState;
+	public fun getName ()Ljava/lang/String;
+	public synthetic fun isFailed (Ljava/lang/Object;)Z
+	public fun isFailed (Lslider/pipeline/DeckState;)Z
+	public synthetic fun isValid (Ljava/lang/Object;)Z
+	public fun isValid (Lslider/pipeline/DeckState;)Z
+	public synthetic fun onGenerateFailure (Ljava/lang/Object;Ljava/lang/Throwable;)Ljava/lang/Object;
+	public fun onGenerateFailure (Lslider/pipeline/DeckState;Ljava/lang/Throwable;)Lslider/pipeline/DeckState;
+	public synthetic fun onProposeFailure (Ljava/lang/Object;Ljava/lang/Throwable;)Ljava/lang/Object;
+	public fun onProposeFailure (Lslider/pipeline/DeckState;Ljava/lang/Throwable;)Lslider/pipeline/DeckState;
+	public synthetic fun propose (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun propose (Lslider/pipeline/DeckState;)Lslider/pipeline/DeckState;
+	public synthetic fun validate (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun validate (Lslider/pipeline/DeckState;)Lslider/pipeline/DeckState;
+}
+
+public final class slider/pipeline/DeckPipelineDefinition$Companion {
+}
+
+public final class slider/pipeline/DeckPipelineGraph {
+	public fun <init> (Lslider/pipeline/DeckPromptBuilder;Lslider/pipeline/DeckLlm;)V
+	public final fun asMermaidDiagram ()Ljava/lang/String;
+	public final fun execute (Lslider/pipeline/DeckState;)Lslider/pipeline/DeckState;
+	public final fun getGraph ()Lai/koog/agents/core/agent/entity/AIAgentGraphStrategy;
+}
+
+public abstract interface class slider/pipeline/DeckPromptBuilder {
+	public abstract fun buildGeneratePrompt (Lslider/pipeline/DeckState;)Ljava/lang/String;
+	public abstract fun buildProposePrompt (Lslider/pipeline/DeckState;)Ljava/lang/String;
+}
+
+public final class slider/pipeline/DeckStage : java/lang/Enum {
+	public static final field CONTEXT_PROPOSED Lslider/pipeline/DeckStage;
+	public static final field CONTEXT_VALIDATED Lslider/pipeline/DeckStage;
+	public static final field DECK_GENERATED Lslider/pipeline/DeckStage;
+	public static final field FAILED Lslider/pipeline/DeckStage;
+	public static final field INITIALIZED Lslider/pipeline/DeckStage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/pipeline/DeckStage;
+	public static fun values ()[Lslider/pipeline/DeckStage;
+}
+
+public final class slider/pipeline/DeckState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lslider/pipeline/DeckStage;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lslider/pipeline/DeckStage;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Lslider/pipeline/DeckStage;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lslider/pipeline/DeckStage;)Lslider/pipeline/DeckState;
+	public static synthetic fun copy$default (Lslider/pipeline/DeckState;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lslider/pipeline/DeckStage;ILjava/lang/Object;)Lslider/pipeline/DeckState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthorEmail ()Ljava/lang/String;
+	public final fun getAuthorName ()Ljava/lang/String;
+	public final fun getContextValid ()Z
+	public final fun getDeckAdoc ()Ljava/lang/String;
+	public final fun getDeckContextJson ()Ljava/lang/String;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getRagContext ()Ljava/lang/String;
+	public final fun getStage ()Lslider/pipeline/DeckStage;
+	public final fun getSubject ()Ljava/lang/String;
+	public final fun getValidationError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/pipeline/GenerateDeckPipelineTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getLlmService ()Lorg/gradle/api/provider/Property;
+	public final fun run ()V
+}
+
+public final class slider/pipeline/PipelineDeckInputs {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/pipeline/PipelineDeckInputs;
+	public static synthetic fun copy$default (Lslider/pipeline/PipelineDeckInputs;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/pipeline/PipelineDeckInputs;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuthorEmail ()Ljava/lang/String;
+	public final fun getAuthorName ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getRagContext ()Ljava/lang/String;
+	public final fun getSubject ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/pipeline/PipelineDeckInputsResolver {
+	public static final field INSTANCE Lslider/pipeline/PipelineDeckInputsResolver;
+	public final fun resolve (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/pipeline/PipelineDeckInputs;
+}
+
+public final class slider/pipeline/PipelineDeckPaths {
+	public static final field INSTANCE Lslider/pipeline/PipelineDeckPaths;
+	public final fun outputFile (Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
+}
+
+public final class slider/pipeline/PromptManagerDeckPromptBuilder : slider/pipeline/DeckPromptBuilder {
+	public fun <init> ()V
+	public fun buildGeneratePrompt (Lslider/pipeline/DeckState;)Ljava/lang/String;
+	public fun buildProposePrompt (Lslider/pipeline/DeckState;)Ljava/lang/String;
+}
+
+public abstract interface class slider/pipeline/ValidationResult {
+}
+
+public final class slider/pipeline/ValidationResult$Invalid : slider/pipeline/ValidationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/pipeline/ValidationResult$Invalid;
+	public static synthetic fun copy$default (Lslider/pipeline/ValidationResult$Invalid;Ljava/lang/String;ILjava/lang/Object;)Lslider/pipeline/ValidationResult$Invalid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/pipeline/ValidationResult$Valid : slider/pipeline/ValidationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/pipeline/ValidationResult$Valid;
+	public static synthetic fun copy$default (Lslider/pipeline/ValidationResult$Valid;Ljava/lang/String;ILjava/lang/Object;)Lslider/pipeline/ValidationResult$Valid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getJson ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/playwright/InstallCommand {
+	public static final field Companion Lslider/playwright/InstallCommand$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lslider/playwright/InstallCommand;
+	public static synthetic fun copy$default (Lslider/playwright/InstallCommand;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lslider/playwright/InstallCommand;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBinary ()Ljava/lang/String;
+	public final fun getBrowsers ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun npxArgs ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/playwright/InstallCommand$Companion {
+	public final fun getDEFAULT ()Lslider/playwright/InstallCommand;
+}
+
+public final class slider/playwright/PlaywrightDir {
+	public fun <init> (Ljava/io/File;)V
+	public final fun asFile ()Ljava/io/File;
+	public final fun component1 ()Ljava/io/File;
+	public final fun configPath ()Ljava/lang/String;
+	public final fun copy (Ljava/io/File;)Lslider/playwright/PlaywrightDir;
+	public static synthetic fun copy$default (Lslider/playwright/PlaywrightDir;Ljava/io/File;ILjava/lang/Object;)Lslider/playwright/PlaywrightDir;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProjectDir ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/playwright/PlaywrightTaskNames {
+	public static final field INSTALL_PLAYWRIGHT Ljava/lang/String;
+	public static final field INSTANCE Lslider/playwright/PlaywrightTaskNames;
+	public static final field PREVIEW_DECK Ljava/lang/String;
+	public static final field SERVE_SLIDES Ljava/lang/String;
+	public static final field VISUAL_TEST Ljava/lang/String;
+}
+
+public final class slider/playwright/PlaywrightTaskRegistrar {
+	public static final field INSTANCE Lslider/playwright/PlaywrightTaskRegistrar;
+	public static final field NODE_PLUGIN_ID Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+	public final fun registerInstallPlaywrightTask (Lorg/gradle/api/Project;)V
+	public final fun registerPreviewDeckTask (Lorg/gradle/api/Project;)V
+	public final fun registerServeSlidesTask (Lorg/gradle/api/Project;)V
+	public final fun registerVisualTestTask (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/playwright/ServeCommand {
+	public fun <init> (Ljava/lang/String;Ljava/io/File;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/io/File;
+	public final fun copy (Ljava/lang/String;Ljava/io/File;)Lslider/playwright/ServeCommand;
+	public static synthetic fun copy$default (Lslider/playwright/ServeCommand;Ljava/lang/String;Ljava/io/File;ILjava/lang/Object;)Lslider/playwright/ServeCommand;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPackageName ()Ljava/lang/String;
+	public final fun getServedDir ()Ljava/io/File;
+	public fun hashCode ()I
+	public final fun npxArgs ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/playwright/VisualTestCommand {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lslider/playwright/VisualTestCommand;
+	public static synthetic fun copy$default (Lslider/playwright/VisualTestCommand;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/playwright/VisualTestCommand;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBinary ()Ljava/lang/String;
+	public final fun getConfigPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun npxArgs ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/prerequisite/JavaVersionGuard {
+	public static final field INSTANCE Lslider/prerequisite/JavaVersionGuard;
+	public final fun requireJava23 (I)V
+	public final fun requireJava23FromMajor (Ljava/lang/String;)V
+}
+
+public final class slider/prerequisite/SliderPrerequisiteRegistrar {
+	public static final field INSTANCE Lslider/prerequisite/SliderPrerequisiteRegistrar;
+	public final fun checkJavaVersion ()V
+}
+
+public final class slider/repository/CloudflarePagesDeployClient : slider/repository/DeployClient {
+	public fun <init> ()V
+	public fun <init> (Lslider/repository/CommandRunner;Ljava/lang/String;)V
+	public synthetic fun <init> (Lslider/repository/CommandRunner;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun deploy (Lslider/repository/DeployTargetConfig;Ljava/io/File;Ljava/lang/String;)Lslider/repository/DeployOutcome;
+}
+
+public final class slider/repository/CommandResult {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lslider/repository/CommandResult;
+	public static synthetic fun copy$default (Lslider/repository/CommandResult;ILjava/lang/String;ILjava/lang/Object;)Lslider/repository/CommandResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExitCode ()I
+	public final fun getOutput ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class slider/repository/CommandRunner {
+	public abstract fun run (Ljava/util/List;Ljava/util/Map;)Lslider/repository/CommandResult;
+}
+
+public abstract class slider/repository/CommitResult {
+}
+
+public final class slider/repository/CommitResult$Failure : slider/repository/CommitResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/repository/CommitResult$Failure;
+	public static synthetic fun copy$default (Lslider/repository/CommitResult$Failure;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/CommitResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/CommitResult$Success : slider/repository/CommitResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/repository/CommitResult$Success;
+	public static synthetic fun copy$default (Lslider/repository/CommitResult$Success;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/CommitResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommitSha ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/repository/CopyResult {
+}
+
+public final class slider/repository/CopyResult$Failure : slider/repository/CopyResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/repository/CopyResult$Failure;
+	public static synthetic fun copy$default (Lslider/repository/CopyResult$Failure;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/CopyResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/CopyResult$Success : slider/repository/CopyResult {
+	public static final field INSTANCE Lslider/repository/CopyResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/DeployArchive {
+	public static final field INSTANCE Lslider/repository/DeployArchive;
+	public final fun zip (Ljava/io/File;)[B
+}
+
+public abstract interface class slider/repository/DeployClient {
+	public abstract fun deploy (Lslider/repository/DeployTargetConfig;Ljava/io/File;Ljava/lang/String;)Lslider/repository/DeployOutcome;
+}
+
+public final class slider/repository/DeployDispatcher {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun dispatch (Lslider/repository/DeployTargetConfig;Ljava/io/File;Ljava/lang/String;)Lslider/repository/DeployOutcome;
+}
+
+public final class slider/repository/DeployGuard {
+	public static final field INSTANCE Lslider/repository/DeployGuard;
+	public final fun redact (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+	public final fun validateTargetId (Lslider/repository/DeployTargetType;Ljava/lang/String;)V
+}
+
+public abstract interface class slider/repository/DeployOutcome {
+}
+
+public final class slider/repository/DeployOutcome$Failure : slider/repository/DeployOutcome {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/repository/DeployOutcome$Failure;
+	public static synthetic fun copy$default (Lslider/repository/DeployOutcome$Failure;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/DeployOutcome$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/DeployOutcome$Success : slider/repository/DeployOutcome {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lslider/repository/DeployOutcome$Success;
+	public static synthetic fun copy$default (Lslider/repository/DeployOutcome$Success;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/DeployOutcome$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/DeployPlanner {
+	public static final field INSTANCE Lslider/repository/DeployPlanner;
+	public final fun resolveBranch (Lslider/repository/DeployTargetConfig;)Ljava/lang/String;
+	public final fun targetBranch (Ljava/lang/String;Z)Ljava/lang/String;
+}
+
+public final class slider/repository/DeployReport {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;I)Lslider/repository/DeployReport;
+	public static synthetic fun copy$default (Lslider/repository/DeployReport;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lslider/repository/DeployReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBranch ()Ljava/lang/String;
+	public final fun getDryRun ()Z
+	public final fun getFiles ()I
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSuccess ()Z
+	public final fun getTarget ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/DeployTargetConfig {
+	public fun <init> ()V
+	public fun <init> (Lslider/repository/DeployTargetType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lslider/repository/DeployTargetType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lslider/repository/DeployTargetType;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Lslider/repository/DeployTargetType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;)Lslider/repository/DeployTargetConfig;
+	public static synthetic fun copy$default (Lslider/repository/DeployTargetConfig;Lslider/repository/DeployTargetType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/DeployTargetConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getBranch ()Ljava/lang/String;
+	public final fun getDryRun ()Z
+	public final fun getPrefix ()Ljava/lang/String;
+	public final fun getPreview ()Z
+	public final fun getTargetId ()Ljava/lang/String;
+	public final fun getTokenEnv ()Ljava/lang/String;
+	public final fun getType ()Lslider/repository/DeployTargetType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/DeployTargetType : java/lang/Enum {
+	public static final field CLOUDFLARE Lslider/repository/DeployTargetType;
+	public static final field Companion Lslider/repository/DeployTargetType$Companion;
+	public static final field NETLIFY Lslider/repository/DeployTargetType;
+	public static final field PAGES Lslider/repository/DeployTargetType;
+	public static final field S3 Lslider/repository/DeployTargetType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getId ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lslider/repository/DeployTargetType;
+	public static fun values ()[Lslider/repository/DeployTargetType;
+}
+
+public final class slider/repository/DeployTargetType$Companion {
+	public final fun parse (Ljava/lang/String;)Lslider/repository/DeployTargetType;
+}
+
+public final class slider/repository/DeployToken {
+	public static final field ENV_VAR Ljava/lang/String;
+	public static final field INSTANCE Lslider/repository/DeployToken;
+	public static final field LEGACY_ENV_VAR Ljava/lang/String;
+	public final fun fromEnvironment (Lkotlin/jvm/functions/Function1;)Ljava/lang/String;
+	public static synthetic fun fromEnvironment$default (Lslider/repository/DeployToken;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class slider/repository/GitCredentials {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lslider/repository/GitCredentials;
+	public static synthetic fun copy$default (Lslider/repository/GitCredentials;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/GitCredentials;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/JGitSlidePusher {
+	public static final field INSTANCE Lslider/repository/JGitSlidePusher;
+	public final fun initAndCommit (Lslider/repository/SlideDeploymentRequest;)Lslider/repository/CommitResult;
+	public final fun push (Lslider/repository/SlideDeploymentRequest;)Lslider/repository/SlidePushResult;
+}
+
+public final class slider/repository/NetlifyDeployClient : slider/repository/DeployClient {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/net/http/HttpClient;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/net/http/HttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun deploy (Lslider/repository/DeployTargetConfig;Ljava/io/File;Ljava/lang/String;)Lslider/repository/DeployOutcome;
+}
+
+public final class slider/repository/ProcessCommandRunner : slider/repository/CommandRunner {
+	public fun <init> ()V
+	public fun run (Ljava/util/List;Ljava/util/Map;)Lslider/repository/CommandResult;
+}
+
+public final class slider/repository/PublishTaskRegistrar {
+	public static final field INSTANCE Lslider/repository/PublishTaskRegistrar;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public abstract class slider/repository/RepoDirResult {
+}
+
+public final class slider/repository/RepoDirResult$Failure : slider/repository/RepoDirResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/repository/RepoDirResult$Failure;
+	public static synthetic fun copy$default (Lslider/repository/RepoDirResult$Failure;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/RepoDirResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/RepoDirResult$Success : slider/repository/RepoDirResult {
+	public static final field INSTANCE Lslider/repository/RepoDirResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/S3DeployClient : slider/repository/DeployClient {
+	public fun <init> ()V
+	public fun <init> (Lslider/repository/CommandRunner;Ljava/lang/String;)V
+	public synthetic fun <init> (Lslider/repository/CommandRunner;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun deploy (Lslider/repository/DeployTargetConfig;Ljava/io/File;Ljava/lang/String;)Lslider/repository/DeployOutcome;
+}
+
+public final class slider/repository/SlideDeployer {
+	public static final field INSTANCE Lslider/repository/SlideDeployer;
+	public final fun cleanupRepoDir (Lslider/repository/SlideDeploymentRequest;)V
+	public final fun cleanupSlidesDir (Lslider/repository/SlideDeploymentRequest;)V
+	public final fun copySlides (Lslider/repository/SlideDeploymentRequest;)Lslider/repository/CopyResult;
+	public final fun createRepoDir (Ljava/io/File;)Lslider/repository/RepoDirResult;
+}
+
+public final class slider/repository/SlideDeploymentRequest {
+	public fun <init> (Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Ljava/io/File;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/repository/SlideDeploymentRequest;
+	public static synthetic fun copy$default (Lslider/repository/SlideDeploymentRequest;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/SlideDeploymentRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBranch ()Ljava/lang/String;
+	public final fun getCommitMessage ()Ljava/lang/String;
+	public final fun getCredentials ()Lslider/repository/GitCredentials;
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getRemoteUrl ()Ljava/lang/String;
+	public final fun getRepoDir ()Ljava/io/File;
+	public final fun getSlidesDir ()Ljava/io/File;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/repository/SlidePublishResult {
+}
+
+public final class slider/repository/SlidePublishResult$Failure : slider/repository/SlidePublishResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/repository/SlidePublishResult$Failure;
+	public static synthetic fun copy$default (Lslider/repository/SlidePublishResult$Failure;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/SlidePublishResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/SlidePublishResult$Success : slider/repository/SlidePublishResult {
+	public static final field INSTANCE Lslider/repository/SlidePublishResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/SlidePublisher {
+	public static final field INSTANCE Lslider/repository/SlidePublisher;
+	public final fun publish (Lorg/gradle/api/Project;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V
+	public final fun publish (Lslider/repository/SlideDeploymentRequest;Z)Lslider/repository/SlidePublishResult;
+	public static synthetic fun publish$default (Lslider/repository/SlidePublisher;Lorg/gradle/api/Project;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static synthetic fun publish$default (Lslider/repository/SlidePublisher;Lslider/repository/SlideDeploymentRequest;ZILjava/lang/Object;)Lslider/repository/SlidePublishResult;
+}
+
+public abstract class slider/repository/SlidePushResult {
+}
+
+public final class slider/repository/SlidePushResult$Failure : slider/repository/SlidePushResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/repository/SlidePushResult$Failure;
+	public static synthetic fun copy$default (Lslider/repository/SlidePushResult$Failure;Ljava/lang/String;ILjava/lang/Object;)Lslider/repository/SlidePushResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/repository/SlidePushResult$Success : slider/repository/SlidePushResult {
+	public static final field INSTANCE Lslider/repository/SlidePushResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/revealjs/AuditDeckRenderTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun audit ()V
+	public abstract fun getContrastReportFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getHtmlDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+}
+
+public final class slider/revealjs/CleanBuildTarget {
+	public fun <init> (Ljava/io/File;)V
+	public final fun collect ()Lslider/revealjs/CleanReport;
+	public final fun component1 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;)Lslider/revealjs/CleanBuildTarget;
+	public static synthetic fun copy$default (Lslider/revealjs/CleanBuildTarget;Ljava/io/File;ILjava/lang/Object;)Lslider/revealjs/CleanBuildTarget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOutputDir ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/CleanReport {
+	public fun <init> (ZZLjava/util/List;)V
+	public final fun cleanedCount ()I
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (ZZLjava/util/List;)Lslider/revealjs/CleanReport;
+	public static synthetic fun copy$default (Lslider/revealjs/CleanReport;ZZLjava/util/List;ILjava/lang/Object;)Lslider/revealjs/CleanReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHtmlFilesDeleted ()Ljava/util/List;
+	public final fun getImagesDirDeleted ()Z
+	public final fun getSlidesJsonDeleted ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/ContrastMeasurement {
+	public fun <init> (Ljava/lang/String;D)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()D
+	public final fun copy (Ljava/lang/String;D)Lslider/revealjs/ContrastMeasurement;
+	public static synthetic fun copy$default (Lslider/revealjs/ContrastMeasurement;Ljava/lang/String;DILjava/lang/Object;)Lslider/revealjs/ContrastMeasurement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPasses ()Z
+	public final fun getRatio ()D
+	public final fun getSlide ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/ContrastReport {
+	public static final field INSTANCE Lslider/revealjs/ContrastReport;
+	public static final field MIN_CONTRAST D
+	public final fun finding (Lslider/revealjs/ContrastMeasurement;)Ljava/lang/String;
+	public final fun parse (Ljava/lang/String;)Ljava/util/List;
+	public final fun toJson (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class slider/revealjs/DashboardHtmlRenderer {
+	public static final field INSTANCE Lslider/revealjs/DashboardHtmlRenderer;
+	public final fun render (Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun render$default (Lslider/revealjs/DashboardHtmlRenderer;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class slider/revealjs/DashboardHubFiles {
+	public static final field INSTANCE Lslider/revealjs/DashboardHubFiles;
+	public final fun languagePages (Ljava/util/List;)Ljava/util/Map;
+	public final fun printCss ()Ljava/lang/String;
+	public final fun rss (Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun rss$default (Lslider/revealjs/DashboardHubFiles;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class slider/revealjs/DashboardJsonSerializer {
+	public static final field INSTANCE Lslider/revealjs/DashboardJsonSerializer;
+	public final fun serialize (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class slider/revealjs/DeckContentBudget {
+	public static final field AVAILABLE_CONTENT_PX D
+	public static final field BASE_FONT_PX D
+	public static final field CODE_BLOCK_OVERHEAD_PX D
+	public static final field CODE_CHARS_PER_LINE I
+	public static final field CODE_LINE_PX D
+	public static final field INSTANCE Lslider/revealjs/DeckContentBudget;
+	public static final field MAX_CODE_LINE_LENGTH I
+	public static final field PROSE_CHARS_PER_LINE I
+	public static final field SLIDE_HEIGHT_PX D
+	public static final field SLIDE_PADDING_V_PX D
+	public static final field TEXT_LINE_PX D
+	public static final field TITLE_BLOCK_PX D
+	public final fun audit (Ljava/lang/String;)Ljava/util/List;
+	public final fun getMAX_CODE_LINES_PER_BLOCK ()I
+}
+
+public final class slider/revealjs/DeckRenderAudit {
+	public static final field INSTANCE Lslider/revealjs/DeckRenderAudit;
+	public final fun audit (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/revealjs/DeckRenderAuditReport;
+}
+
+public final class slider/revealjs/DeckRenderAuditReport {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lslider/revealjs/DeckRenderAuditReport;
+	public static synthetic fun copy$default (Lslider/revealjs/DeckRenderAuditReport;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lslider/revealjs/DeckRenderAuditReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFindings ()Ljava/util/List;
+	public final fun getHtmlFileName ()Ljava/lang/String;
+	public final fun getPassed ()Z
+	public fun hashCode ()I
+	public final fun summary ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/DeckRenderAuditRun {
+	public fun <init> (Ljava/util/List;II)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (Ljava/util/List;II)Lslider/revealjs/DeckRenderAuditRun;
+	public static synthetic fun copy$default (Lslider/revealjs/DeckRenderAuditRun;Ljava/util/List;IIILjava/lang/Object;)Lslider/revealjs/DeckRenderAuditRun;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFindingCount ()I
+	public final fun getHtmlCount ()I
+	public final fun getLines ()Ljava/util/List;
+	public final fun getPassed ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/DeckRenderAuditRunner {
+	public static final field INSTANCE Lslider/revealjs/DeckRenderAuditRunner;
+	public final fun run (Ljava/io/File;Ljava/io/File;Ljava/util/List;)Lslider/revealjs/DeckRenderAuditRun;
+	public static synthetic fun run$default (Lslider/revealjs/DeckRenderAuditRunner;Ljava/io/File;Ljava/io/File;Ljava/util/List;ILjava/lang/Object;)Lslider/revealjs/DeckRenderAuditRun;
+}
+
+public final class slider/revealjs/DeckRenderAuditTaskRegistrar {
+	public static final field INSTANCE Lslider/revealjs/DeckRenderAuditTaskRegistrar;
+	public static final field TASK_AUDIT_DECK_RENDER Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/revealjs/DeckRenderFinding {
+	public fun <init> (Lslider/revealjs/DeckRenderFindingCode;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/revealjs/DeckRenderFindingCode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lslider/revealjs/DeckRenderFindingCode;Ljava/lang/String;)Lslider/revealjs/DeckRenderFinding;
+	public static synthetic fun copy$default (Lslider/revealjs/DeckRenderFinding;Lslider/revealjs/DeckRenderFindingCode;Ljava/lang/String;ILjava/lang/Object;)Lslider/revealjs/DeckRenderFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Lslider/revealjs/DeckRenderFindingCode;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/DeckRenderFindingCode : java/lang/Enum {
+	public static final field CODE_BLOCK_TOO_TALL Lslider/revealjs/DeckRenderFindingCode;
+	public static final field CODE_LINE_TOO_LONG Lslider/revealjs/DeckRenderFindingCode;
+	public static final field EMPTY_HTML Lslider/revealjs/DeckRenderFindingCode;
+	public static final field HEADING_HIERARCHY Lslider/revealjs/DeckRenderFindingCode;
+	public static final field MISSING_HTML_LANG Lslider/revealjs/DeckRenderFindingCode;
+	public static final field MISSING_REVEAL_CONTAINER Lslider/revealjs/DeckRenderFindingCode;
+	public static final field MISSING_SLIDES_CONTAINER Lslider/revealjs/DeckRenderFindingCode;
+	public static final field MISSING_SPEAKER_NOTES Lslider/revealjs/DeckRenderFindingCode;
+	public static final field MISSING_TITLE Lslider/revealjs/DeckRenderFindingCode;
+	public static final field NO_SLIDES Lslider/revealjs/DeckRenderFindingCode;
+	public static final field RTL_DIRECTION_MISSING Lslider/revealjs/DeckRenderFindingCode;
+	public static final field RTL_DIRECTION_UNEXPECTED Lslider/revealjs/DeckRenderFindingCode;
+	public static final field SLIDE_CONTENT_TOO_DENSE Lslider/revealjs/DeckRenderFindingCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/revealjs/DeckRenderFindingCode;
+	public static fun values ()[Lslider/revealjs/DeckRenderFindingCode;
+}
+
+public abstract class slider/revealjs/GenerateDashboardTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generate ()V
+	public abstract fun getConfigFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getConfigPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDashboardDsl ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDashboardProperty ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDashboardTemplate ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+}
+
+public final class slider/revealjs/HubDeckGrouper {
+	public static final field INSTANCE Lslider/revealjs/HubDeckGrouper;
+	public final fun baseName (Lslider/revealjs/SlideMetadata;)Ljava/lang/String;
+	public final fun group (Ljava/util/List;)Ljava/util/List;
+	public final fun order (Ljava/util/List;)Ljava/util/List;
+}
+
+public final class slider/revealjs/HubLanguageGroup {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lslider/revealjs/HubLanguageGroup;
+	public static synthetic fun copy$default (Lslider/revealjs/HubLanguageGroup;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lslider/revealjs/HubLanguageGroup;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseName ()Ljava/lang/String;
+	public final fun getVariants ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/revealjs/RenderRevealJsTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getAttributes ()Lorg/gradle/api/provider/MapProperty;
+	public abstract fun getBuildGradleFile ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEngine ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getSourceDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getStampDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getThemeFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public final fun render ()V
+}
+
+public final class slider/revealjs/RevealJsAssets {
+	public static final field IMAGES_DIR Ljava/lang/String;
+	public static final field INSTANCE Lslider/revealjs/RevealJsAssets;
+	public final fun copy (Ljava/io/File;Ljava/io/File;)V
+}
+
+public final class slider/revealjs/RevealJsAttributeKeys {
+	public static final field BUILD_GRADLE Ljava/lang/String;
+	public static final field CODERAY_CSS Ljava/lang/String;
+	public static final field DOCINFO Ljava/lang/String;
+	public static final field ENDPOINT_URL Ljava/lang/String;
+	public static final field ICONS Ljava/lang/String;
+	public static final field IDPREFIX Ljava/lang/String;
+	public static final field IDSEPARATOR Ljava/lang/String;
+	public static final field IMAGEDIR Ljava/lang/String;
+	public static final field INSTANCE Lslider/revealjs/RevealJsAttributeKeys;
+	public static final field REVEALJS_CUSTOMCSS Ljava/lang/String;
+	public static final field REVEALJS_HISTORY Ljava/lang/String;
+	public static final field REVEALJS_RTL Ljava/lang/String;
+	public static final field REVEALJS_SLIDENUMBER Ljava/lang/String;
+	public static final field REVEALJS_THEME Ljava/lang/String;
+	public static final field REVEALJS_TRANSITION Ljava/lang/String;
+	public static final field SETANCHORS Ljava/lang/String;
+	public static final field SOURCE_HIGHLIGHTER Ljava/lang/String;
+	public static final field TOC Ljava/lang/String;
+}
+
+public final class slider/revealjs/RevealJsAttributesSpec {
+	public static final field Companion Lslider/revealjs/RevealJsAttributesSpec$Companion;
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lslider/revealjs/RevealJsAttributesSpec;
+	public static synthetic fun copy$default (Lslider/revealjs/RevealJsAttributesSpec;Ljava/util/Map;ILjava/lang/Object;)Lslider/revealjs/RevealJsAttributesSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun withOverrides (Ljava/util/Map;)Lslider/revealjs/RevealJsAttributesSpec;
+}
+
+public final class slider/revealjs/RevealJsAttributesSpec$Companion {
+	public final fun getDEFAULT ()Lslider/revealjs/RevealJsAttributesSpec;
+}
+
+public final class slider/revealjs/RevealJsDeckPipeline {
+	public static final field INSTANCE Lslider/revealjs/RevealJsDeckPipeline;
+	public final fun render (Lasciidoc/kernel/revealjs/RevealJsRenderer;Ljava/io/File;Ljava/io/File;Lslider/revealjs/RevealJsRenderSettings;Ljava/lang/String;Ljava/io/File;)Lslider/revealjs/RevealJsDeckRun;
+	public static synthetic fun render$default (Lslider/revealjs/RevealJsDeckPipeline;Lasciidoc/kernel/revealjs/RevealJsRenderer;Ljava/io/File;Ljava/io/File;Lslider/revealjs/RevealJsRenderSettings;Ljava/lang/String;Ljava/io/File;ILjava/lang/Object;)Lslider/revealjs/RevealJsDeckRun;
+}
+
+public final class slider/revealjs/RevealJsDeckRun {
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lslider/revealjs/RevealJsDeckRun;
+	public static synthetic fun copy$default (Lslider/revealjs/RevealJsDeckRun;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lslider/revealjs/RevealJsDeckRun;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailures ()Ljava/util/List;
+	public final fun getPassed ()Z
+	public final fun getRendered ()Ljava/util/List;
+	public final fun getSkipped ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/RevealJsDeckStamp {
+	public static final field INSTANCE Lslider/revealjs/RevealJsDeckStamp;
+	public final fun fingerprint (Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+	public final fun isFresh (Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Z
+	public final fun record (Ljava/io/File;Ljava/lang/String;)V
+	public final fun signature (Ljava/util/Map;Ljava/lang/String;)Ljava/lang/String;
+	public final fun stampFile (Ljava/io/File;Ljava/io/File;)Ljava/io/File;
+}
+
+public final class slider/revealjs/RevealJsOutputDir {
+	public fun <init> (Ljava/io/File;)V
+	public final fun asFile ()Ljava/io/File;
+	public final fun component1 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;)Lslider/revealjs/RevealJsOutputDir;
+	public static synthetic fun copy$default (Lslider/revealjs/RevealJsOutputDir;Ljava/io/File;ILjava/lang/Object;)Lslider/revealjs/RevealJsOutputDir;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuildDir ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/RevealJsRenderSettings {
+	public static final field Companion Lslider/revealjs/RevealJsRenderSettings$Companion;
+	public static final field ENGINE_ASCIIDOCTORJ Ljava/lang/String;
+	public static final field ENGINE_ASCIIIDOC_KMP Ljava/lang/String;
+	public fun <init> (Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/util/Map;)V
+	public final fun component1 ()Lasciidoc/kernel/revealjs/RevealJsOptions;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/util/Map;)Lslider/revealjs/RevealJsRenderSettings;
+	public static synthetic fun copy$default (Lslider/revealjs/RevealJsRenderSettings;Lasciidoc/kernel/revealjs/RevealJsOptions;Ljava/util/Map;ILjava/lang/Object;)Lslider/revealjs/RevealJsRenderSettings;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/Map;
+	public final fun getOptions ()Lasciidoc/kernel/revealjs/RevealJsOptions;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/RevealJsRenderSettings$Companion {
+	public final fun from (Ljava/util/Map;ZLjava/lang/String;Lasciidoc/kernel/revealjs/RevealJsCapabilities;)Lslider/revealjs/RevealJsRenderSettings;
+	public final fun from (Ljava/util/Map;ZLjava/lang/String;Ljava/lang/String;)Lslider/revealjs/RevealJsRenderSettings;
+	public static synthetic fun from$default (Lslider/revealjs/RevealJsRenderSettings$Companion;Ljava/util/Map;ZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/revealjs/RevealJsRenderSettings;
+}
+
+public final class slider/revealjs/RevealJsStaticAssets {
+	public static final field INSTANCE Lslider/revealjs/RevealJsStaticAssets;
+	public static final field TALARIA_CSS Ljava/lang/String;
+	public final fun copyCustomThemes (Ljava/util/Collection;Ljava/io/File;)Ljava/util/List;
+	public final fun writeTalariaCss (Ljava/io/File;)V
+}
+
+public final class slider/revealjs/RevealJsTaskRegistrar {
+	public static final field INSTANCE Lslider/revealjs/RevealJsTaskRegistrar;
+	public static final field TASK_ASCIIDOCTOR_REVEALJS Ljava/lang/String;
+	public static final field TASK_CLEAN_SLIDES_BUILD Ljava/lang/String;
+	public static final field TASK_DASHBOARD_SLIDES_BUILD Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+	public final fun registerAsciidoctorRevealJsTask (Lorg/gradle/api/Project;)V
+	public final fun registerCleanBuildTask (Lorg/gradle/api/Project;)V
+	public final fun registerDashboardTask (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/revealjs/SlideMetadata {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lslider/revealjs/SlideMetadata;
+	public static synthetic fun copy$default (Lslider/revealjs/SlideMetadata;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lslider/revealjs/SlideMetadata;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDate ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getFilename ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTags ()Ljava/util/List;
+	public final fun getThumbnail ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/SlideMetadataScanner {
+	public static final field INSTANCE Lslider/revealjs/SlideMetadataScanner;
+	public final fun scan (Ljava/io/File;)Ljava/util/List;
+}
+
+public final class slider/revealjs/SlideSourceDir {
+	public fun <init> (Ljava/io/File;)V
+	public final fun asFile ()Ljava/io/File;
+	public final fun component1 ()Ljava/io/File;
+	public final fun copy (Ljava/io/File;)Lslider/revealjs/SlideSourceDir;
+	public static synthetic fun copy$default (Lslider/revealjs/SlideSourceDir;Ljava/io/File;ILjava/lang/Object;)Lslider/revealjs/SlideSourceDir;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProjectDir ()Ljava/io/File;
+	public fun hashCode ()I
+	public final fun imagesDir ()Ljava/io/File;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/SliderSmokeLanguages {
+	public static final field INSTANCE Lslider/revealjs/SliderSmokeLanguages;
+	public final fun cases ()Ljava/util/List;
+	public final fun htmlLangMarker (Ljava/lang/String;)Ljava/lang/String;
+	public final fun rtlCodes (Ljava/util/List;)Ljava/util/List;
+	public static synthetic fun rtlCodes$default (Lslider/revealjs/SliderSmokeLanguages;Ljava/util/List;ILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class slider/revealjs/SliderSmokeRunner {
+	public static final field INSTANCE Lslider/revealjs/SliderSmokeRunner;
+	public final fun renderReport (ZLjava/util/List;)Ljava/lang/String;
+	public final fun run (Lasciidoc/kernel/revealjs/RevealJsRenderer;Ljava/io/File;)Lslider/revealjs/SmokeRunResult;
+}
+
+public abstract class slider/revealjs/SliderSmokeTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public final fun smoke ()V
+}
+
+public final class slider/revealjs/SmokeCheck {
+	public fun <init> (Ljava/lang/String;ZLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ZLjava/lang/String;)Lslider/revealjs/SmokeCheck;
+	public static synthetic fun copy$default (Lslider/revealjs/SmokeCheck;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lslider/revealjs/SmokeCheck;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPassed ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/SmokeLanguageCase {
+	public fun <init> (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)Lslider/revealjs/SmokeLanguageCase;
+	public static synthetic fun copy$default (Lslider/revealjs/SmokeLanguageCase;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/revealjs/SmokeLanguageCase;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getFixture ()Ljava/lang/String;
+	public final fun getRtl ()Z
+	public final fun getSourceFileName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/revealjs/SmokeRunResult {
+	public fun <init> (ZLjava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ZLjava/util/List;Ljava/lang/String;)Lslider/revealjs/SmokeRunResult;
+	public static synthetic fun copy$default (Lslider/revealjs/SmokeRunResult;ZLjava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lslider/revealjs/SmokeRunResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChecks ()Ljava/util/List;
+	public final fun getPassed ()Z
+	public final fun getReportJson ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/rtl/RtlAssertionCode : java/lang/Enum {
+	public static final field P0_NAV Lslider/rtl/RtlAssertionCode;
+	public static final field P0_RTL_CLASS Lslider/rtl/RtlAssertionCode;
+	public static final field P0_RTL_CONFIG Lslider/rtl/RtlAssertionCode;
+	public static final field P1_OVERFLOW Lslider/rtl/RtlAssertionCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/rtl/RtlAssertionCode;
+	public static fun values ()[Lslider/rtl/RtlAssertionCode;
+}
+
+public final class slider/rtl/RtlAssertionFailure {
+	public fun <init> (Lslider/rtl/RtlAssertionCode;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/rtl/RtlAssertionCode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lslider/rtl/RtlAssertionCode;Ljava/lang/String;)Lslider/rtl/RtlAssertionFailure;
+	public static synthetic fun copy$default (Lslider/rtl/RtlAssertionFailure;Lslider/rtl/RtlAssertionCode;Ljava/lang/String;ILjava/lang/Object;)Lslider/rtl/RtlAssertionFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Lslider/rtl/RtlAssertionCode;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/rtl/RtlAssertionResult {
+	public static final field Companion Lslider/rtl/RtlAssertionResult$Companion;
+	public fun <init> (ZLjava/util/List;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ZLjava/util/List;)Lslider/rtl/RtlAssertionResult;
+	public static synthetic fun copy$default (Lslider/rtl/RtlAssertionResult;ZLjava/util/List;ILjava/lang/Object;)Lslider/rtl/RtlAssertionResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun failureCodes ()Ljava/util/List;
+	public final fun getFailures ()Ljava/util/List;
+	public final fun getPassed ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/rtl/RtlAssertionResult$Companion {
+	public final fun of (Ljava/util/List;)Lslider/rtl/RtlAssertionResult;
+	public final fun success ()Lslider/rtl/RtlAssertionResult;
+}
+
+public final class slider/rtl/RtlSlideAssertion {
+	public static final field INSTANCE Lslider/rtl/RtlSlideAssertion;
+	public final fun assertAll (Lslider/rtl/SlideRenderData;)Lslider/rtl/RtlAssertionResult;
+}
+
+public final class slider/rtl/SlideRenderData {
+	public fun <init> (ZZZIDD)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()I
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun copy (ZZZIDD)Lslider/rtl/SlideRenderData;
+	public static synthetic fun copy$default (Lslider/rtl/SlideRenderData;ZZZIDDILjava/lang/Object;)Lslider/rtl/SlideRenderData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNavNextLeft ()Z
+	public final fun getRevealHasRtlClass ()Z
+	public final fun getRevealRtlConfig ()Z
+	public final fun getSlideBoxWidth ()D
+	public final fun getSlideBoxX ()D
+	public final fun getViewportWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/scaffold/DeckAuthoringTaskRegistrar {
+	public static final field INSTANCE Lslider/scaffold/DeckAuthoringTaskRegistrar;
+	public static final field TASK_INIT_DECK Ljava/lang/String;
+	public static final field TASK_LIST_DECK_TEMPLATES Ljava/lang/String;
+	public static final field TASK_NEW_DECK Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/scaffold/DeckSlug {
+	public static final field INSTANCE Lslider/scaffold/DeckSlug;
+	public final fun slugify (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/scaffold/DeckStarterKit {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lslider/scaffold/DeckStarterKit;
+	public static synthetic fun copy$default (Lslider/scaffold/DeckStarterKit;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lslider/scaffold/DeckStarterKit;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSlides ()Ljava/util/List;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/scaffold/DeckStarterKitCatalog {
+	public static final field INSTANCE Lslider/scaffold/DeckStarterKitCatalog;
+	public final fun find (Ljava/lang/String;)Lslider/scaffold/DeckStarterKit;
+	public final fun gallery ()Ljava/lang/String;
+	public final fun getKITS ()Ljava/util/List;
+	public final fun ids ()Ljava/util/List;
+	public final fun render (Lslider/scaffold/DeckStarterKit;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun render$default (Lslider/scaffold/DeckStarterKitCatalog;Lslider/scaffold/DeckStarterKit;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public abstract class slider/scaffold/ListDeckTemplatesTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public final fun list ()V
+}
+
+public abstract class slider/scaffold/NewDeckTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun createDeck ()V
+	public abstract fun getAuthor ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDeckName ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDeckTitle ()Lorg/gradle/api/provider/Property;
+	public abstract fun getForce ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun getPrompt ()Lkotlin/jvm/functions/Function1;
+	public abstract fun getTemplateId ()Lorg/gradle/api/provider/Property;
+	public final fun setPrompt (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class slider/scaffold/ScaffoldDefaults {
+	public static final field INSTANCE Lslider/scaffold/ScaffoldDefaults;
+	public final fun defaultDeckContext ()Lslider/DeckContext;
+	public final fun defaultSlidesConfiguration ()Lslider/SlidesConfiguration;
+}
+
+public abstract class slider/scaffold/ScaffoldResult {
+}
+
+public final class slider/scaffold/ScaffoldResult$Created : slider/scaffold/ScaffoldResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/scaffold/ScaffoldResult$Created;
+	public static synthetic fun copy$default (Lslider/scaffold/ScaffoldResult$Created;Ljava/lang/String;ILjava/lang/Object;)Lslider/scaffold/ScaffoldResult$Created;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/scaffold/ScaffoldResult$Failed : slider/scaffold/ScaffoldResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/scaffold/ScaffoldResult$Failed;
+	public static synthetic fun copy$default (Lslider/scaffold/ScaffoldResult$Failed;Ljava/lang/String;ILjava/lang/Object;)Lslider/scaffold/ScaffoldResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/scaffold/ScaffoldResult$Skipped : slider/scaffold/ScaffoldResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/scaffold/ScaffoldResult$Skipped;
+	public static synthetic fun copy$default (Lslider/scaffold/ScaffoldResult$Skipped;Ljava/lang/String;ILjava/lang/Object;)Lslider/scaffold/ScaffoldResult$Skipped;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/scaffold/ScaffoldVscodeTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getProjectDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun scaffold ()V
+}
+
+public final class slider/scaffold/ScaffoldVscodeTaskRegistrar {
+	public static final field INSTANCE Lslider/scaffold/ScaffoldVscodeTaskRegistrar;
+	public static final field TASK_SCAFFOLD_VSCODE Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/scaffold/SliderScaffoldRegistrar {
+	public static final field INSTANCE Lslider/scaffold/SliderScaffoldRegistrar;
+	public final fun registerInitSlidesTask (Lorg/gradle/api/Project;)V
+	public final fun scaffoldDeckContextIfAbsent (Lorg/gradle/api/Project;)V
+	public final fun scaffoldSlidesContextIfAbsent (Lorg/gradle/api/Project;)V
+	public final fun scaffoldSlidesIfAbsent (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/scaffold/SlidesScaffolder {
+	public static final field INSTANCE Lslider/scaffold/SlidesScaffolder;
+	public final fun extractSlidesZip (Ljava/io/InputStream;Ljava/io/File;)Lslider/scaffold/ScaffoldResult;
+	public final fun isSlidesConfigComplete (Ljava/io/File;)Z
+}
+
+public final class slider/scaffold/StarterSlide {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lslider/scaffold/StarterSlide;
+	public static synthetic fun copy$default (Lslider/scaffold/StarterSlide;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lslider/scaffold/StarterSlide;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBullets ()Ljava/util/List;
+	public final fun getHeading ()Ljava/lang/String;
+	public final fun getSpeakerNote ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/scaffold/VscodeExtensionFiles {
+	public static final field EXTENSION_DIR Ljava/lang/String;
+	public static final field EXTENSION_FILE Ljava/lang/String;
+	public static final field INSTANCE Lslider/scaffold/VscodeExtensionFiles;
+	public static final field PACKAGE_FILE Ljava/lang/String;
+	public final fun extensionJs ()Ljava/lang/String;
+	public final fun packageJson ()Ljava/lang/String;
+}
+
+public final class slider/scaffold/VscodeWorkspaceFiles {
+	public static final field EXTENSIONS_FILE Ljava/lang/String;
+	public static final field INSTANCE Lslider/scaffold/VscodeWorkspaceFiles;
+	public static final field SNIPPETS_FILE Ljava/lang/String;
+	public static final field TASKS_FILE Ljava/lang/String;
+	public static final field VSCODE_DIR Ljava/lang/String;
+	public final fun extensionsJson ()Ljava/lang/String;
+	public final fun snippetsJson ()Ljava/lang/String;
+	public final fun tasksJson ()Ljava/lang/String;
+	public final fun write (Ljava/io/File;)Ljava/util/List;
+}
+
+public abstract class slider/theme/ListThemesTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getThemesDir ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun listThemes ()V
+}
+
+public final class slider/theme/ListThemesTaskRegistrar {
+	public static final field INSTANCE Lslider/theme/ListThemesTaskRegistrar;
+	public static final field TASK_LIST_THEMES Ljava/lang/String;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/theme/ThemeContract {
+	public static final field BUNDLED_TALARIA_ID Ljava/lang/String;
+	public static final field INSTANCE Lslider/theme/ThemeContract;
+	public final fun parse (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/theme/ThemeSpec;
+	public static synthetic fun parse$default (Lslider/theme/ThemeContract;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/theme/ThemeSpec;
+	public final fun scan (Ljava/util/List;)Ljava/util/List;
+	public final fun validate (Lslider/theme/ThemeSpec;)Ljava/util/List;
+}
+
+public final class slider/theme/ThemeReport {
+	public static final field INSTANCE Lslider/theme/ThemeReport;
+	public final fun toJson (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class slider/theme/ThemeSpec {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/theme/ThemeSpec;
+	public static synthetic fun copy$default (Lslider/theme/ThemeSpec;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/theme/ThemeSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translate/TranslatorManager {
+	public static final field INSTANCE Lslider/translate/TranslatorManager;
+	public final fun createDisplaySupportedLanguagesTask (Lorg/gradle/api/Project;)Lorg/gradle/api/tasks/TaskProvider;
+	public final fun createStreamingTranslationChatTask (Lorg/gradle/api/Project;Ljava/lang/String;Lkotlin/Pair;)V
+	public final fun createTranslationChatTask (Lorg/gradle/api/Project;Ljava/lang/String;Lkotlin/Pair;)V
+	public final fun createTranslationTasks (Lorg/gradle/api/Project;)V
+	public final fun getMODEL ()Ljava/lang/String;
+	public static final fun getSupportedLanguages ()Ljava/util/Set;
+	public static final fun getUppercaseFirstChar (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun main ([Ljava/lang/String;)V
+	public final fun runStreamTranslationChat (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun runTranslationChat (Lorg/gradle/api/Project;Ljava/lang/String;Ljava/lang/String;)V
+	public static final fun translationTasks (Ljava/util/Set;)Ljava/util/Set;
+}
+
+public class slider/translate/TranslatorManager$InputTranslationTextTask : org/gradle/api/DefaultTask {
+	public field text Ljava/lang/String;
+	public fun <init> ()V
+	public final fun getText ()Ljava/lang/String;
+	public final fun setText (Ljava/lang/String;)V
+}
+
+public final class slider/translate/TranslatorManager$PromptManager {
+	public static final field INSTANCE Lslider/translate/TranslatorManager$PromptManager;
+	public static final fun getFromLanguage ()Ljava/lang/String;
+	public static final fun getTranslatePromptMessage (Lkotlin/Pair;Ljava/lang/String;)Ljava/lang/String;
+	public static final fun getUserLanguage ()Ljava/lang/String;
+}
+
+public final class slider/translate/TranslatorPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/translation/DeckTranslationPlan {
+	public static final field Companion Lslider/translation/DeckTranslationPlan$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lslider/translation/DeckTranslationPlan;
+	public static synthetic fun copy$default (Lslider/translation/DeckTranslationPlan;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lslider/translation/DeckTranslationPlan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSourceLanguage ()Ljava/lang/String;
+	public final fun getTargetLanguages ()Ljava/util/List;
+	public final fun getTasks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/DeckTranslationPlan$Companion {
+	public final fun from (Lslider/translation/TranslationRequest;)Lslider/translation/DeckTranslationPlan;
+}
+
+public final class slider/translation/DeckTranslator {
+	public fun <init> (Lslider/translation/LanguageModelAdapter;Ljava/lang/String;)V
+	public final fun translate (Lslider/translation/DeckTranslationPlan;)Lslider/translation/TranslationOutcome;
+}
+
+public abstract interface class slider/translation/LanguageModelAdapter {
+	public abstract fun translate (Lslider/DeckContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/translation/OllamaLanguageModelAdapter : slider/translation/LanguageModelAdapter {
+	public fun <init> (Ldev/langchain4j/model/chat/ChatModel;)V
+	public fun translate (Lslider/DeckContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class slider/translation/TranslateDeckInputs {
+	public static final field INSTANCE Lslider/translation/TranslateDeckInputs;
+	public final fun parseTargetLanguages (Ljava/lang/String;)Ljava/util/List;
+	public final fun resolve (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lslider/translation/TranslateDeckSource;
+}
+
+public final class slider/translation/TranslateDeckRun {
+	public fun <init> (Lslider/translation/TranslationOutcome;Ljava/util/List;)V
+	public final fun component1 ()Lslider/translation/TranslationOutcome;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lslider/translation/TranslationOutcome;Ljava/util/List;)Lslider/translation/TranslateDeckRun;
+	public static synthetic fun copy$default (Lslider/translation/TranslateDeckRun;Lslider/translation/TranslationOutcome;Ljava/util/List;ILjava/lang/Object;)Lslider/translation/TranslateDeckRun;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOutcome ()Lslider/translation/TranslationOutcome;
+	public final fun getWritten ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/TranslateDeckRunner {
+	public static final field INSTANCE Lslider/translation/TranslateDeckRunner;
+	public final fun run (Lslider/translation/TranslateDeckSource;Lslider/translation/LanguageModelAdapter;Ljava/lang/String;Ljava/io/File;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lslider/translation/TranslateDeckRun;
+	public static synthetic fun run$default (Lslider/translation/TranslateDeckRunner;Lslider/translation/TranslateDeckSource;Lslider/translation/LanguageModelAdapter;Ljava/lang/String;Ljava/io/File;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lslider/translation/TranslateDeckRun;
+}
+
+public final class slider/translation/TranslateDeckSource {
+	public fun <init> (Ljava/io/File;Lslider/DeckContext;Ljava/io/File;Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Lslider/DeckContext;
+	public final fun component3 ()Ljava/io/File;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ljava/io/File;Lslider/DeckContext;Ljava/io/File;Ljava/lang/String;Ljava/util/List;)Lslider/translation/TranslateDeckSource;
+	public static synthetic fun copy$default (Lslider/translation/TranslateDeckSource;Ljava/io/File;Lslider/DeckContext;Ljava/io/File;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lslider/translation/TranslateDeckSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdocContent ()Ljava/lang/String;
+	public final fun getAdocFile ()Ljava/io/File;
+	public final fun getContextFile ()Ljava/io/File;
+	public final fun getSourceDeck ()Lslider/DeckContext;
+	public final fun getTargetLanguages ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/translation/TranslateDeckTask : org/gradle/api/DefaultTask {
+	public field deckContextPath Ljava/lang/String;
+	public fun <init> ()V
+	public final fun getDeckAdocPath ()Ljava/lang/String;
+	public final fun getDeckContextPath ()Ljava/lang/String;
+	public abstract fun getLlmService ()Lorg/gradle/api/provider/Property;
+	public final fun getTargetLanguagesRaw ()Ljava/lang/String;
+	public final fun run ()V
+	public final fun setDeckAdocPath (Ljava/lang/String;)V
+	public final fun setDeckContextPath (Ljava/lang/String;)V
+	public final fun setTargetLanguagesRaw (Ljava/lang/String;)V
+}
+
+public final class slider/translation/TranslateDeckTaskKt {
+	public static final fun registerTranslateDeckTask (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/translation/TranslateDeckWriter {
+	public static final field INSTANCE Lslider/translation/TranslateDeckWriter;
+	public final fun write (Lslider/translation/TranslationOutcome;Ljava/io/File;)Ljava/util/List;
+}
+
+public final class slider/translation/TranslationOutcome {
+	public static final field Companion Lslider/translation/TranslationOutcome$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lslider/translation/TranslationOutcome;
+	public static synthetic fun copy$default (Lslider/translation/TranslationOutcome;Ljava/util/List;ILjava/lang/Object;)Lslider/translation/TranslationOutcome;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun failures ()Ljava/util/List;
+	public final fun getFailedCount ()I
+	public final fun getResults ()Ljava/util/List;
+	public final fun getSkippedCount ()I
+	public final fun getTotalCount ()I
+	public final fun getTranslatedCount ()I
+	public fun hashCode ()I
+	public final fun isAllTranslated ()Z
+	public final fun summary ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public final fun translatedLanguages ()Ljava/util/List;
+	public final fun translatedResults ()Ljava/util/List;
+}
+
+public final class slider/translation/TranslationOutcome$Companion {
+	public final fun getEMPTY ()Lslider/translation/TranslationOutcome;
+	public final fun of (Ljava/util/List;)Lslider/translation/TranslationOutcome;
+}
+
+public final class slider/translation/TranslationRequest {
+	public fun <init> (Lslider/DeckContext;Ljava/util/List;)V
+	public synthetic fun <init> (Lslider/DeckContext;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lslider/DeckContext;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Lslider/DeckContext;Ljava/util/List;)Lslider/translation/TranslationRequest;
+	public static synthetic fun copy$default (Lslider/translation/TranslationRequest;Lslider/DeckContext;Ljava/util/List;ILjava/lang/Object;)Lslider/translation/TranslationRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSourceDeck ()Lslider/DeckContext;
+	public final fun getTargetLanguages ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/translation/TranslationResult {
+	public abstract fun getStatus ()Lslider/translation/TranslationStatus;
+	public abstract fun getTargetLanguage ()Ljava/lang/String;
+}
+
+public final class slider/translation/TranslationResult$Failed : slider/translation/TranslationResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lslider/translation/TranslationResult$Failed;
+	public static synthetic fun copy$default (Lslider/translation/TranslationResult$Failed;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/translation/TranslationResult$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public fun getStatus ()Lslider/translation/TranslationStatus;
+	public fun getTargetLanguage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/TranslationResult$Skipped : slider/translation/TranslationResult {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lslider/translation/TranslationResult$Skipped;
+	public static synthetic fun copy$default (Lslider/translation/TranslationResult$Skipped;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lslider/translation/TranslationResult$Skipped;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun getStatus ()Lslider/translation/TranslationStatus;
+	public fun getTargetLanguage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/TranslationResult$Translated : slider/translation/TranslationResult {
+	public fun <init> (Ljava/lang/String;Lslider/DeckContext;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lslider/DeckContext;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lslider/DeckContext;Ljava/lang/String;)Lslider/translation/TranslationResult$Translated;
+	public static synthetic fun copy$default (Lslider/translation/TranslationResult$Translated;Ljava/lang/String;Lslider/DeckContext;Ljava/lang/String;ILjava/lang/Object;)Lslider/translation/TranslationResult$Translated;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getStatus ()Lslider/translation/TranslationStatus;
+	public fun getTargetLanguage ()Ljava/lang/String;
+	public final fun getTranslatedAdoc ()Ljava/lang/String;
+	public final fun getTranslatedDeck ()Lslider/DeckContext;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/TranslationStatus : java/lang/Enum {
+	public static final field FAILED Lslider/translation/TranslationStatus;
+	public static final field SKIPPED Lslider/translation/TranslationStatus;
+	public static final field TRANSLATED Lslider/translation/TranslationStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/translation/TranslationStatus;
+	public static fun values ()[Lslider/translation/TranslationStatus;
+}
+
+public final class slider/translation/TranslationTask {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lslider/DeckContext;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lslider/DeckContext;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lslider/DeckContext;)Lslider/translation/TranslationTask;
+	public static synthetic fun copy$default (Lslider/translation/TranslationTask;Ljava/lang/String;Ljava/lang/String;Lslider/DeckContext;ILjava/lang/Object;)Lslider/translation/TranslationTask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFrom ()Ljava/lang/String;
+	public final fun getSourceDeck ()Lslider/DeckContext;
+	public final fun getTo ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class slider/translation/variant/AbstractDeckMaintenanceTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getDeckContextPath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getDeckSourcePath ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLanguages ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getProjectDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSourceLanguageOverride ()Lorg/gradle/api/provider/Property;
+	protected final fun writeReport (Ljava/util/List;)V
+}
+
+public final class slider/translation/variant/DeckDefect {
+	public fun <init> (Lslider/translation/variant/DeckDefectCode;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/translation/variant/DeckDefectCode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lslider/translation/variant/DeckDefectCode;Ljava/lang/String;)Lslider/translation/variant/DeckDefect;
+	public static synthetic fun copy$default (Lslider/translation/variant/DeckDefect;Lslider/translation/variant/DeckDefectCode;Ljava/lang/String;ILjava/lang/Object;)Lslider/translation/variant/DeckDefect;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Lslider/translation/variant/DeckDefectCode;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/variant/DeckDefectCode : java/lang/Enum {
+	public static final field EMPTY_DECK Lslider/translation/variant/DeckDefectCode;
+	public static final field MISSING_TITLE Lslider/translation/variant/DeckDefectCode;
+	public static final field RTL_DIRECTION_MISSING Lslider/translation/variant/DeckDefectCode;
+	public static final field RTL_DIRECTION_UNEXPECTED Lslider/translation/variant/DeckDefectCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/translation/variant/DeckDefectCode;
+	public static fun values ()[Lslider/translation/variant/DeckDefectCode;
+}
+
+public final class slider/translation/variant/DeckIncompleteCode : java/lang/Enum {
+	public static final field MISSING_SLIDES Lslider/translation/variant/DeckIncompleteCode;
+	public static final field MISSING_SPEAKER_NOTES Lslider/translation/variant/DeckIncompleteCode;
+	public static final field MISSING_TITLE Lslider/translation/variant/DeckIncompleteCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lslider/translation/variant/DeckIncompleteCode;
+	public static fun values ()[Lslider/translation/variant/DeckIncompleteCode;
+}
+
+public final class slider/translation/variant/DeckIncompleteFinding {
+	public fun <init> (Lslider/translation/variant/DeckIncompleteCode;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/translation/variant/DeckIncompleteCode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lslider/translation/variant/DeckIncompleteCode;Ljava/lang/String;)Lslider/translation/variant/DeckIncompleteFinding;
+	public static synthetic fun copy$default (Lslider/translation/variant/DeckIncompleteFinding;Lslider/translation/variant/DeckIncompleteCode;Ljava/lang/String;ILjava/lang/Object;)Lslider/translation/variant/DeckIncompleteFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Lslider/translation/variant/DeckIncompleteCode;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/variant/DeckMaintenanceTaskRegistrar {
+	public static final field INSTANCE Lslider/translation/variant/DeckMaintenanceTaskRegistrar;
+	public final fun register (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/translation/variant/DeckRefusalFinding {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lslider/translation/variant/DeckRefusalFinding;
+	public static synthetic fun copy$default (Lslider/translation/variant/DeckRefusalFinding;ILjava/lang/String;ILjava/lang/Object;)Lslider/translation/variant/DeckRefusalFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLine ()I
+	public final fun getMarker ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/variant/DeckRepairResult {
+	public fun <init> (Ljava/lang/String;ZLjava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;ZLjava/util/List;)Lslider/translation/variant/DeckRepairResult;
+	public static synthetic fun copy$default (Lslider/translation/variant/DeckRepairResult;Ljava/lang/String;ZLjava/util/List;ILjava/lang/Object;)Lslider/translation/variant/DeckRepairResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChanged ()Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getRemaining ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/translation/variant/DeckVariantAnalyzer {
+	public static final field INSTANCE Lslider/translation/variant/DeckVariantAnalyzer;
+	public static final field RTL_DIRECTION_ATTRIBUTE Ljava/lang/String;
+	public final fun defects (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public final fun incomplete (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+	public final fun refusals (Ljava/lang/String;)Ljava/util/List;
+	public final fun repair (Ljava/lang/String;Ljava/lang/String;)Lslider/translation/variant/DeckRepairResult;
+}
+
+public final class slider/translation/variant/DeckVariantLayout {
+	public static final field DECK_SUFFIX Ljava/lang/String;
+	public static final field INSTANCE Lslider/translation/variant/DeckVariantLayout;
+	public final fun languageOf (Ljava/lang/String;)Ljava/lang/String;
+	public final fun variantFileName (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract class slider/translation/variant/ReopenDeckRefusalsTask : slider/translation/variant/AbstractDeckMaintenanceTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public abstract class slider/translation/variant/ReopenIncompleteDecksTask : slider/translation/variant/AbstractDeckMaintenanceTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public abstract class slider/translation/variant/RepairDeckDefectsTask : slider/translation/variant/AbstractDeckMaintenanceTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public abstract class slider/translation/variant/ScanDeckDefectsTask : slider/translation/variant/AbstractDeckMaintenanceTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public abstract class slider/translation/variant/ScanDeckRefusalsTask : slider/translation/variant/AbstractDeckMaintenanceTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public abstract class slider/translation/variant/ScanIncompleteDecksTask : slider/translation/variant/AbstractDeckMaintenanceTask {
+	public fun <init> ()V
+	public final fun run ()V
+}
+
+public final class slider/wiring/GradleWiring {
+	public static final field INSTANCE Lslider/wiring/GradleWiring;
+	public final fun applyPlugins (Lorg/gradle/api/Project;Ljava/util/List;)V
+	public final fun configure (Lorg/gradle/api/Project;Lslider/wiring/WiringSpec;)V
+	public static synthetic fun configure$default (Lslider/wiring/GradleWiring;Lorg/gradle/api/Project;Lslider/wiring/WiringSpec;ILjava/lang/Object;)V
+	public final fun configureRepositories (Lorg/gradle/api/Project;Ljava/util/List;)V
+}
+
+public final class slider/wiring/PluginSpec {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lslider/wiring/PluginSpec;
+	public static synthetic fun copy$default (Lslider/wiring/PluginSpec;Ljava/lang/String;ILjava/lang/Object;)Lslider/wiring/PluginSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class slider/wiring/RepositoryKind {
+}
+
+public final class slider/wiring/RepositoryKind$MAVEN : slider/wiring/RepositoryKind {
+	public static final field INSTANCE Lslider/wiring/RepositoryKind$MAVEN;
+}
+
+public final class slider/wiring/RepositoryKind$MAVEN_CENTRAL : slider/wiring/RepositoryKind {
+	public static final field INSTANCE Lslider/wiring/RepositoryKind$MAVEN_CENTRAL;
+}
+
+public final class slider/wiring/RepositorySpec {
+	public fun <init> (Lslider/wiring/RepositoryKind;Ljava/lang/String;)V
+	public final fun component1 ()Lslider/wiring/RepositoryKind;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lslider/wiring/RepositoryKind;Ljava/lang/String;)Lslider/wiring/RepositorySpec;
+	public static synthetic fun copy$default (Lslider/wiring/RepositorySpec;Lslider/wiring/RepositoryKind;Ljava/lang/String;ILjava/lang/Object;)Lslider/wiring/RepositorySpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKind ()Lslider/wiring/RepositoryKind;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/wiring/SliderWiringRegistrar {
+	public static final field INSTANCE Lslider/wiring/SliderWiringRegistrar;
+	public final fun applyPlugins (Lorg/gradle/api/Project;)V
+	public final fun configureRepositories (Lorg/gradle/api/Project;)V
+}
+
+public final class slider/wiring/WiringSpec {
+	public static final field Companion Lslider/wiring/WiringSpec$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lslider/wiring/WiringSpec;
+	public static synthetic fun copy$default (Lslider/wiring/WiringSpec;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lslider/wiring/WiringSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPlugins ()Ljava/util/List;
+	public final fun getRepositories ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class slider/wiring/WiringSpec$Companion {
+	public final fun getDEFAULT ()Lslider/wiring/WiringSpec;
+}
+

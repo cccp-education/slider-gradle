@@ -32,20 +32,20 @@ import codebase.koog.pipeline.pipelineGraph
  * @param llm           the LLM provider (production: adapter on codebase's
  *                      `LlmBuildService`; tests: a fake).
  */
-class DeckPipelineGraph(
+public class DeckPipelineGraph(
     promptBuilder: DeckPromptBuilder,
     llm: DeckLlm,
 ) {
     private val delegate = pipelineGraph(DeckPipelineDefinition(promptBuilder, llm))
 
-    val graph: AIAgentGraphStrategy<DeckState, DeckState> = delegate.graph
+    public val graph: AIAgentGraphStrategy<DeckState, DeckState> = delegate.graph
 
     /**
      * Runs the pipeline sequentially from [initialState] to a final
      * [DeckState]. Each node is wrapped in try/catch; failures surface as
      * [DeckStage.FAILED] with a non-null [DeckState.error].
      */
-    fun execute(initialState: DeckState): DeckState = delegate.execute(initialState)
+    public fun execute(initialState: DeckState): DeckState = delegate.execute(initialState)
 
-    fun asMermaidDiagram(): String = delegate.asMermaidDiagram()
+    public fun asMermaidDiagram(): String = delegate.asMermaidDiagram()
 }

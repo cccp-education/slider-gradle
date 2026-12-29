@@ -16,7 +16,7 @@ import java.io.File
  * rendered-HTML audit ([lintRendered]) and the contrast report ([lintContrast])
  * enrich the same deck-lint report when their inputs are available.
  */
-object DeckA11yLinter {
+public object DeckA11yLinter {
     private val IMAGE = Regex("""image::?([^\[\s]+)\[([^\]]*)]""")
     private val DELIMITER = Regex("""^\s*(-{4,}|\.{4,}|/{4,})\s*$""")
     private val BUDGET_CODES =
@@ -26,7 +26,7 @@ object DeckA11yLinter {
             DeckRenderFindingCode.SLIDE_CONTENT_TOO_DENSE,
         )
 
-    fun lintSource(
+    public fun lintSource(
         deckFile: File,
         sourceRoot: File,
     ): List<DeckLintFinding> {
@@ -37,7 +37,7 @@ object DeckA11yLinter {
         return findings
     }
 
-    fun lintContrast(json: String?): List<DeckLintFinding> {
+    public fun lintContrast(json: String?): List<DeckLintFinding> {
         if (json.isNullOrBlank()) return emptyList()
         val entries: List<ContrastMeasurement> =
             try {
@@ -59,7 +59,7 @@ object DeckA11yLinter {
         }
     }
 
-    fun lintRendered(
+    public fun lintRendered(
         htmlRoot: File,
         sourceRoot: File,
     ): List<DeckLintFinding> {

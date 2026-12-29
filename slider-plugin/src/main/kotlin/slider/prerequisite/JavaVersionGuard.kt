@@ -10,7 +10,7 @@ package slider.prerequisite
  * for providing the current major version (e.g. via
  * `org.gradle.api.JavaVersion.current().majorVersion`).
  */
-object JavaVersionGuard {
+public object JavaVersionGuard {
     /** Minimum supported Java major version. */
     private const val MINIMUM_MAJOR: Int = 23
 
@@ -19,7 +19,7 @@ object JavaVersionGuard {
      *
      * @throws IllegalArgumentException when [currentMajor] is less than 23.
      */
-    fun requireJava23(currentMajor: Int) {
+    public fun requireJava23(currentMajor: Int) {
         require(currentMajor >= MINIMUM_MAJOR) {
             "education.cccp.slider requires Java 23+. Current: Java $currentMajor"
         }
@@ -34,7 +34,7 @@ object JavaVersionGuard {
      * @throws IllegalArgumentException when the string is blank, non-numeric,
      *   or denotes a Java version below 23.
      */
-    fun requireJava23FromMajor(majorVersionString: String) {
+    public fun requireJava23FromMajor(majorVersionString: String) {
         require(majorVersionString.isNotBlank()) {
             "education.cccp.slider requires Java 23+. Current: Java <unknown>"
         }

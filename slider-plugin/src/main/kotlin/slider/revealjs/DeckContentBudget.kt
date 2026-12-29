@@ -19,23 +19,23 @@ import kotlin.math.roundToInt
  * lines alone on a slide with its heading), so a block can never exceed the
  * frame once scrollbars are disabled by the theme.
  */
-object DeckContentBudget {
-    const val SLIDE_HEIGHT_PX: Double = 700.0
-    const val BASE_FONT_PX: Double = 42.0
-    const val SLIDE_PADDING_V_PX: Double = 2 * 1.2 * 16.0
-    const val TITLE_BLOCK_PX: Double = 1.9 * BASE_FONT_PX * 1.25 + 20.0
-    const val AVAILABLE_CONTENT_PX: Double = SLIDE_HEIGHT_PX - SLIDE_PADDING_V_PX - TITLE_BLOCK_PX
-    const val TEXT_LINE_PX: Double = BASE_FONT_PX * 1.5
-    const val CODE_LINE_PX: Double = BASE_FONT_PX * 0.55 * 0.95 * 1.35
-    const val CODE_BLOCK_OVERHEAD_PX: Double =
+public object DeckContentBudget {
+    public const val SLIDE_HEIGHT_PX: Double = 700.0
+    public const val BASE_FONT_PX: Double = 42.0
+    public const val SLIDE_PADDING_V_PX: Double = 2 * 1.2 * 16.0
+    public const val TITLE_BLOCK_PX: Double = 1.9 * BASE_FONT_PX * 1.25 + 20.0
+    public const val AVAILABLE_CONTENT_PX: Double = SLIDE_HEIGHT_PX - SLIDE_PADDING_V_PX - TITLE_BLOCK_PX
+    public const val TEXT_LINE_PX: Double = BASE_FONT_PX * 1.5
+    public const val CODE_LINE_PX: Double = BASE_FONT_PX * 0.55 * 0.95 * 1.35
+    public const val CODE_BLOCK_OVERHEAD_PX: Double =
         (0.5 * BASE_FONT_PX * 0.55 * 0.95 * 2) + 2.0 + (0.4 * BASE_FONT_PX * 0.55 * 2)
-    const val PROSE_CHARS_PER_LINE: Int = 42
-    const val CODE_CHARS_PER_LINE: Int = 64
-    const val MAX_CODE_LINE_LENGTH: Int = 100
-    val MAX_CODE_LINES_PER_BLOCK: Int =
+    public const val PROSE_CHARS_PER_LINE: Int = 42
+    public const val CODE_CHARS_PER_LINE: Int = 64
+    public const val MAX_CODE_LINE_LENGTH: Int = 100
+    public val MAX_CODE_LINES_PER_BLOCK: Int =
         ((AVAILABLE_CONTENT_PX - CODE_BLOCK_OVERHEAD_PX) / CODE_LINE_PX).toInt().coerceAtLeast(1)
 
-    fun audit(sourceAdoc: String): List<DeckRenderFinding> {
+    public fun audit(sourceAdoc: String): List<DeckRenderFinding> {
         val findings = mutableListOf<DeckRenderFinding>()
         var currentSlide = ""
         var seenSlide = false

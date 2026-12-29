@@ -34,7 +34,7 @@ import contracts.i18n.LanguageCatalog
  * N0 contract [LanguageCatalog]. Pattern aligned on
  * [slider.content.ContentSlideAssertion] (object pur, returns sealed result).
  */
-object DeckContextValidator {
+public object DeckContextValidator {
     private val jsonMapper: ObjectMapper = ObjectMapper()
 
     /**
@@ -45,7 +45,7 @@ object DeckContextValidator {
      *         [ValidationResult.Invalid] with **all** the violations joined by
      *         `"; "` otherwise.
      */
-    fun validate(json: String): ValidationResult =
+    public fun validate(json: String): ValidationResult =
         validateEither(json).fold(
             { errors -> ValidationResult.Invalid(errors.joinToString("; ")) },
             { validJson -> ValidationResult.Valid(validJson) },

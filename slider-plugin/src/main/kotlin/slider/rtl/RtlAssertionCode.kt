@@ -7,7 +7,7 @@ package slider.rtl
  * of them fails. P1 assertions are quality — the deck is usable but
  * the layout may be degraded.
  */
-enum class RtlAssertionCode {
+public enum class RtlAssertionCode {
     P0_RTL_CONFIG,
     P0_RTL_CLASS,
     P0_NAV,

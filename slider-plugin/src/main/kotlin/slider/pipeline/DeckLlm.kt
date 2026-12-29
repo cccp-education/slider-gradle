@@ -14,10 +14,10 @@ package slider.pipeline
  *  - [propose]  → the `propose-context` node (returns a DeckContext JSON blob).
  *  - [generate] → the `generate-deck` node  (returns an AsciiDoc string).
  */
-interface DeckLlm {
+public interface DeckLlm {
     /** Calls the LLM with the propose-context prompt; returns a DeckContext JSON blob. */
-    fun propose(prompt: String): String
+    public fun propose(prompt: String): String
 
     /** Calls the LLM with the generate-deck prompt; returns the AsciiDoc deck. */
-    fun generate(prompt: String): String
+    public fun generate(prompt: String): String
 }

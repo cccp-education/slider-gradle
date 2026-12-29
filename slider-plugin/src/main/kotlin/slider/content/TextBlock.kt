@@ -14,7 +14,7 @@ package slider.content
  * @param width  block width in CSS pixels, must be non-negative.
  * @param height block height in CSS pixels, must be non-negative.
  */
-data class TextBlock(
+public data class TextBlock(
     val text: String,
     val x: Double,
     val y: Double,

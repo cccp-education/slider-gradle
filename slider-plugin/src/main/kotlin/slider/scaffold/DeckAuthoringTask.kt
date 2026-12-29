@@ -23,39 +23,39 @@ import java.io.File
  * missing name/template/title are prompted interactively.
  */
 @DisableCachingByDefault(because = "Authoring scaffold writing a new deck from a starter kit.")
-abstract class NewDeckTask : DefaultTask() {
+public abstract class NewDeckTask : DefaultTask() {
     @get:Input
     @get:Optional
-    abstract val deckName: Property<String>
+    public abstract val deckName: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val deckTitle: Property<String>
+    public abstract val deckTitle: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val templateId: Property<String>
+    public abstract val templateId: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val author: Property<String>
+    public abstract val author: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val language: Property<String>
+    public abstract val language: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val force: Property<Boolean>
+    public abstract val force: Property<Boolean>
 
     @get:Internal
-    abstract val outputDir: org.gradle.api.file.DirectoryProperty
+    public abstract val outputDir: org.gradle.api.file.DirectoryProperty
 
     @get:Internal
-    var prompt: (String) -> String? = { message -> System.console()?.readLine(message) }
+    public var prompt: (String) -> String? = { message -> System.console()?.readLine(message) }
 
     @TaskAction
-    fun createDeck() {
+    public fun createDeck() {
         val name =
             resolveValue("Deck name", deckName.orNull)
                 ?: throw GradleException(
@@ -107,12 +107,12 @@ abstract class NewDeckTask : DefaultTask() {
  * `build/slider/deck-templates.txt` and logs it.
  */
 @DisableCachingByDefault(because = "Prints the starter kit gallery.")
-abstract class ListDeckTemplatesTask : DefaultTask() {
+public abstract class ListDeckTemplatesTask : DefaultTask() {
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun list() {
+    public fun list() {
         val gallery = DeckStarterKitCatalog.gallery()
         val file = reportFile.get().asFile
         file.parentFile.mkdirs()
@@ -121,12 +121,12 @@ abstract class ListDeckTemplatesTask : DefaultTask() {
     }
 }
 
-object DeckAuthoringTaskRegistrar {
-    const val TASK_NEW_DECK: String = "newDeck"
-    const val TASK_INIT_DECK: String = "initDeck"
-    const val TASK_LIST_DECK_TEMPLATES: String = "listDeckTemplates"
+public object DeckAuthoringTaskRegistrar {
+    public const val TASK_NEW_DECK: String = "newDeck"
+    public const val TASK_INIT_DECK: String = "initDeck"
+    public const val TASK_LIST_DECK_TEMPLATES: String = "listDeckTemplates"
 
-    fun register(project: Project) {
+    public fun register(project: Project) {
         registerNewDeckTask(project, TASK_NEW_DECK, "task.newDeck.description")
         registerNewDeckTask(project, TASK_INIT_DECK, "task.initDeck.description")
         project.tasks.register<ListDeckTemplatesTask>(TASK_LIST_DECK_TEMPLATES) {

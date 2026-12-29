@@ -30,35 +30,35 @@ import slider.i18n.RevealRtlResolver
  * public name `asciidoctorRevealJs` and the same output layout.
  */
 @CacheableTask
-abstract class RenderRevealJsTask : DefaultTask() {
+public abstract class RenderRevealJsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val attributes: MapProperty<String, String>
+    public abstract val attributes: MapProperty<String, String>
 
     @get:Input
-    abstract val language: Property<String>
+    public abstract val language: Property<String>
 
     @get:Input
-    abstract val buildGradleFile: Property<String>
+    public abstract val buildGradleFile: Property<String>
 
     @get:Input
-    abstract val engine: Property<String>
+    public abstract val engine: Property<String>
 
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val themeFiles: ConfigurableFileCollection
+    public abstract val themeFiles: ConfigurableFileCollection
 
     @get:OutputDirectory
-    abstract val stampDir: DirectoryProperty
+    public abstract val stampDir: DirectoryProperty
 
     @TaskAction
-    fun render() {
+    public fun render() {
         val engineId = engine.get().ifBlank { RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ }
         val renderer: RevealJsRenderer =
             if (engineId.equals(RevealJsRenderSettings.ENGINE_ASCIIIDOC_KMP, ignoreCase = true)) {

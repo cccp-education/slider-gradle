@@ -1,12 +1,12 @@
 package slider.scaffold
 
-data class StarterSlide(
+public data class StarterSlide(
     val heading: String,
     val bullets: List<String>,
     val speakerNote: String,
 )
 
-data class DeckStarterKit(
+public data class DeckStarterKit(
     val id: String,
     val title: String,
     val description: String,
@@ -19,8 +19,8 @@ data class DeckStarterKit(
  * conventions (title, lang, Reveal.js attributes, slide sections, speaker
  * notes).
  */
-object DeckStarterKitCatalog {
-    val KITS: List<DeckStarterKit> =
+public object DeckStarterKitCatalog {
+    public val KITS: List<DeckStarterKit> =
         listOf(
             DeckStarterKit(
                 id = "basic",
@@ -146,13 +146,13 @@ object DeckStarterKitCatalog {
             ),
         )
 
-    fun find(id: String): DeckStarterKit? = KITS.firstOrNull { it.id.equals(id.trim(), ignoreCase = true) }
+    public fun find(id: String): DeckStarterKit? = KITS.firstOrNull { it.id.equals(id.trim(), ignoreCase = true) }
 
-    fun ids(): List<String> = KITS.map { it.id }
+    public fun ids(): List<String> = KITS.map { it.id }
 
-    fun gallery(): String = KITS.joinToString("\n") { kit -> "${kit.id} — ${kit.title}: ${kit.description}" }
+    public fun gallery(): String = KITS.joinToString("\n") { kit -> "${kit.id} — ${kit.title}: ${kit.description}" }
 
-    fun render(
+    public fun render(
         kit: DeckStarterKit,
         title: String,
         author: String? = null,
@@ -183,8 +183,8 @@ object DeckStarterKitCatalog {
         }
 }
 
-object DeckSlug {
-    fun slugify(name: String): String =
+public object DeckSlug {
+    public fun slugify(name: String): String =
         name
             .lowercase()
             .replace(Regex("[^a-z0-9]+"), "-")

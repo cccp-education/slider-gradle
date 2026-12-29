@@ -13,7 +13,7 @@ import slider.DeckContext
  * Implementations live in the infrastructure adapter layer
  * (e.g. an Ollama-backed adapter in `slider.ai`).
  */
-interface LanguageModelAdapter {
+public interface LanguageModelAdapter {
     /**
      * Translates the given AsciiDoc content from [sourceLanguage] to
      * [targetLanguage].
@@ -27,7 +27,7 @@ interface LanguageModelAdapter {
      * @return the translated AsciiDoc content, or null if the LLM returned
      *         an empty/invalid response.
      */
-    fun translate(
+    public fun translate(
         deckContext: DeckContext,
         adocContent: String,
         sourceLanguage: String,

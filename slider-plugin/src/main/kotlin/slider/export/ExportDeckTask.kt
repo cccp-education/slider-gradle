@@ -22,29 +22,29 @@ import java.io.File
  * configured [DeckExportBackend] (Playwright by default).
  */
 @DisableCachingByDefault(because = "Exports rendered PDF/PNG artifacts through a browser; not deterministic across browser versions.")
-abstract class ExportDeckTask : DefaultTask() {
+public abstract class ExportDeckTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val htmlDir: DirectoryProperty
+    public abstract val htmlDir: DirectoryProperty
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val formats: Property<String>
+    public abstract val formats: Property<String>
 
     @get:Input
-    abstract val printTheme: Property<String>
+    public abstract val printTheme: Property<String>
 
     @get:Internal
-    var backendFactory: () -> DeckExportBackend = { PlaywrightDeckExportBackend() }
+    public var backendFactory: () -> DeckExportBackend = { PlaywrightDeckExportBackend() }
 
     @TaskAction
-    fun export() {
+    public fun export() {
         val plan =
             DeckExportPlanner.plan(
                 htmlRoot = htmlDir.get().asFile,
@@ -67,10 +67,10 @@ abstract class ExportDeckTask : DefaultTask() {
     }
 }
 
-object ExportDeckTaskRegistrar {
-    const val TASK_EXPORT_DECK = "exportDeck"
+public object ExportDeckTaskRegistrar {
+    public const val TASK_EXPORT_DECK: String = "exportDeck"
 
-    fun register(project: Project) {
+    public fun register(project: Project) {
         project.tasks.register<ExportDeckTask>(TASK_EXPORT_DECK) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)

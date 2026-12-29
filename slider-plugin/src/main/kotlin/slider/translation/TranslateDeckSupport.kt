@@ -6,7 +6,7 @@ import slider.SliderConfig.yamlMapper
 import slider.i18n.SliderMessages
 import java.io.File
 
-data class TranslateDeckSource(
+public data class TranslateDeckSource(
     val contextFile: File,
     val sourceDeck: DeckContext,
     val adocFile: File,
@@ -14,15 +14,15 @@ data class TranslateDeckSource(
     val targetLanguages: List<String>,
 )
 
-object TranslateDeckInputs {
-    fun parseTargetLanguages(raw: String?): List<String> =
+public object TranslateDeckInputs {
+    public fun parseTargetLanguages(raw: String?): List<String> =
         raw
             ?.split(",")
             ?.map { it.trim().lowercase() }
             ?.filter { it.isNotEmpty() }
             ?: LanguageCatalog.supportedCodes().toList()
 
-    fun resolve(
+    public fun resolve(
         deckContextPath: String,
         deckAdocPath: String?,
         targetLanguagesRaw: String?,
@@ -52,8 +52,8 @@ object TranslateDeckInputs {
     }
 }
 
-object TranslateDeckWriter {
-    fun write(
+public object TranslateDeckWriter {
+    public fun write(
         outcome: TranslationOutcome,
         outputDir: File,
     ): List<Pair<String, File>> {

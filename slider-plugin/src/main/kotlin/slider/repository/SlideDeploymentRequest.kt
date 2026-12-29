@@ -8,7 +8,7 @@ import java.io.File
  * Both fields must be non-blank — empty credentials would cause JGit to
  * fail at push time with an opaque 401, so we fail fast at construction.
  */
-data class GitCredentials(
+public data class GitCredentials(
     val username: String,
     val password: String,
 ) {
@@ -38,7 +38,7 @@ data class GitCredentials(
  * @param username      Git credentials username, must be non-blank.
  * @param password      Git credentials password/token, must be non-blank.
  */
-data class SlideDeploymentRequest(
+public data class SlideDeploymentRequest(
     val slidesDir: File,
     val repoDir: File,
     val remoteUrl: String,

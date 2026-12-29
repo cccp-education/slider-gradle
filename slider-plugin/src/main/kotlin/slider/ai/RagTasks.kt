@@ -22,9 +22,9 @@ import slider.ai.AssistantManager.resolveModel
  *   ./gradlew reindexRag
  */
 @DisableCachingByDefault(because = "calls external LLM and vector store services")
-abstract class ReindexRagTask : RagTask() {
+public abstract class ReindexRagTask : RagTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val pgService = service()
         RagManager.run { project.reindex(pgService) }
     }
@@ -52,9 +52,9 @@ abstract class ReindexRagTask : RagTask() {
  *   ./gradlew proposeDeckContext -Psubject="Kotlin coroutines" -Pai.provider=gemini
  */
 @DisableCachingByDefault(because = "calls external LLM and vector store services")
-abstract class ProposeDeckContextTask : RagTask() {
+public abstract class ProposeDeckContextTask : RagTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         if (project.findProperty("subject") == null) {
             error(
                 "Missing required property -Psubject.\n" +
@@ -120,9 +120,9 @@ abstract class ProposeDeckContextTask : RagTask() {
  *   ./gradlew generateDeck -Pdeck.context=slides/misc/kotlin-coroutines-deck-context.yml -Pai.provider=gemini
  */
 @DisableCachingByDefault(because = "calls external LLM and vector store services")
-abstract class GenerateDeckTask : RagTask() {
+public abstract class GenerateDeckTask : RagTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val pgService = service()
         val provider = project.aiProvider
         val model = project.resolveModel(provider, llmService)

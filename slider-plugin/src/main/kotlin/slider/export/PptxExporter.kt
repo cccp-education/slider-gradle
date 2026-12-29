@@ -12,7 +12,7 @@ import java.util.zip.ZipOutputStream
  * a title placeholder and a content placeholder (paragraphs, subtitles and
  * bullet lists); speaker notes are intentionally omitted from the v1 deck.
  */
-object PptxExporter {
+public object PptxExporter {
     private const val NS_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
     private const val NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
     private const val NS_P = "http://schemas.openxmlformats.org/presentationml/2006/main"
@@ -24,7 +24,7 @@ object PptxExporter {
     private const val LAYOUT_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout"
     private const val THEME_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
 
-    fun export(
+    public fun export(
         sourceAdoc: File,
         outputPptx: File,
     ) {
@@ -39,7 +39,7 @@ object PptxExporter {
         write(title ?: sourceAdoc.nameWithoutExtension, parsed, outputPptx)
     }
 
-    fun exportTitle(
+    public fun exportTitle(
         deckName: String,
         outputPptx: File,
     ) {

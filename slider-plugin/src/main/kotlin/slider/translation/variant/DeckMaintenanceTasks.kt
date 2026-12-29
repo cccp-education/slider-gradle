@@ -22,24 +22,24 @@ internal data class DeckVariantScope(
 )
 
 @DisableCachingByDefault(because = "Deck maintenance reads and mutates variant sources")
-abstract class AbstractDeckMaintenanceTask : DefaultTask() {
+public abstract class AbstractDeckMaintenanceTask : DefaultTask() {
     @get:Internal
-    abstract val projectDirectory: DirectoryProperty
+    public abstract val projectDirectory: DirectoryProperty
 
     @get:Input
-    abstract val deckContextPath: Property<String>
+    public abstract val deckContextPath: Property<String>
 
     @get:Input
-    abstract val deckSourcePath: Property<String>
+    public abstract val deckSourcePath: Property<String>
 
     @get:Input
-    abstract val sourceLanguageOverride: Property<String>
+    public abstract val sourceLanguageOverride: Property<String>
 
     @get:Input
-    abstract val languages: ListProperty<String>
+    public abstract val languages: ListProperty<String>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     internal fun resolveScope(): DeckVariantScope =
         DeckVariantScopeResolver.resolve(
@@ -56,9 +56,9 @@ abstract class AbstractDeckMaintenanceTask : DefaultTask() {
 }
 
 @DisableCachingByDefault(because = "Deck maintenance reads variant sources")
-abstract class ScanDeckDefectsTask : AbstractDeckMaintenanceTask() {
+public abstract class ScanDeckDefectsTask : AbstractDeckMaintenanceTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val lines = DeckMaintenanceOperations.scanDefects(resolveScope())
         writeReport(lines)
         logger.lifecycle("scanDeckDefects: ${lines.size} line(s) -> ${reportFile.get().asFile.absolutePath}")
@@ -66,9 +66,9 @@ abstract class ScanDeckDefectsTask : AbstractDeckMaintenanceTask() {
 }
 
 @DisableCachingByDefault(because = "Deck maintenance mutates variant sources")
-abstract class RepairDeckDefectsTask : AbstractDeckMaintenanceTask() {
+public abstract class RepairDeckDefectsTask : AbstractDeckMaintenanceTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val lines = DeckMaintenanceOperations.repairDefects(resolveScope())
         writeReport(lines)
         logger.lifecycle("repairDeckDefects: ${lines.size} line(s) -> ${reportFile.get().asFile.absolutePath}")
@@ -76,9 +76,9 @@ abstract class RepairDeckDefectsTask : AbstractDeckMaintenanceTask() {
 }
 
 @DisableCachingByDefault(because = "Deck maintenance reads variant sources")
-abstract class ScanDeckRefusalsTask : AbstractDeckMaintenanceTask() {
+public abstract class ScanDeckRefusalsTask : AbstractDeckMaintenanceTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val lines = DeckMaintenanceOperations.scanRefusals(resolveScope())
         writeReport(lines)
         logger.lifecycle("scanDeckRefusals: ${lines.size} line(s) -> ${reportFile.get().asFile.absolutePath}")
@@ -86,9 +86,9 @@ abstract class ScanDeckRefusalsTask : AbstractDeckMaintenanceTask() {
 }
 
 @DisableCachingByDefault(because = "Deck maintenance mutates variant sources")
-abstract class ReopenDeckRefusalsTask : AbstractDeckMaintenanceTask() {
+public abstract class ReopenDeckRefusalsTask : AbstractDeckMaintenanceTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val lines = DeckMaintenanceOperations.reopenRefusals(resolveScope())
         writeReport(lines)
         logger.lifecycle("reopenDeckRefusals: ${lines.size} line(s) -> ${reportFile.get().asFile.absolutePath}")
@@ -96,9 +96,9 @@ abstract class ReopenDeckRefusalsTask : AbstractDeckMaintenanceTask() {
 }
 
 @DisableCachingByDefault(because = "Deck maintenance reads variant sources")
-abstract class ScanIncompleteDecksTask : AbstractDeckMaintenanceTask() {
+public abstract class ScanIncompleteDecksTask : AbstractDeckMaintenanceTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val lines = DeckMaintenanceOperations.scanIncomplete(resolveScope())
         writeReport(lines)
         logger.lifecycle("scanIncompleteDecks: ${lines.size} line(s) -> ${reportFile.get().asFile.absolutePath}")
@@ -106,17 +106,17 @@ abstract class ScanIncompleteDecksTask : AbstractDeckMaintenanceTask() {
 }
 
 @DisableCachingByDefault(because = "Deck maintenance mutates variant sources")
-abstract class ReopenIncompleteDecksTask : AbstractDeckMaintenanceTask() {
+public abstract class ReopenIncompleteDecksTask : AbstractDeckMaintenanceTask() {
     @TaskAction
-    fun run() {
+    public fun run() {
         val lines = DeckMaintenanceOperations.reopenIncomplete(resolveScope())
         writeReport(lines)
         logger.lifecycle("reopenIncompleteDecks: ${lines.size} line(s) -> ${reportFile.get().asFile.absolutePath}")
     }
 }
 
-object DeckMaintenanceTaskRegistrar {
-    fun register(project: Project) {
+public object DeckMaintenanceTaskRegistrar {
+    public fun register(project: Project) {
         val context =
             project.providers
                 .gradleProperty("deck.context")

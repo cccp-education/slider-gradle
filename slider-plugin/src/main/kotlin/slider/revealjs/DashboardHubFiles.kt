@@ -4,8 +4,8 @@ package slider.revealjs
  * Pure sidecars of the presentations hub: RSS feed, per-language pages and
  * the print stylesheet. All outputs are deterministic for a given slide list.
  */
-object DashboardHubFiles {
-    fun rss(
+public object DashboardHubFiles {
+    public fun rss(
         slides: List<SlideMetadata>,
         title: String = "Presentations",
     ): String {
@@ -34,7 +34,7 @@ object DashboardHubFiles {
         }
     }
 
-    fun languagePages(slides: List<SlideMetadata>): Map<String, String> =
+    public fun languagePages(slides: List<SlideMetadata>): Map<String, String> =
         slides
             .filter { it.language.isNotBlank() }
             .groupBy { it.language }
@@ -43,7 +43,7 @@ object DashboardHubFiles {
                 DashboardHtmlRenderer.render(group, "Presentations — $language")
             }.mapKeys { (language, _) -> "lang-$language.html" }
 
-    fun printCss(): String =
+    public fun printCss(): String =
         """
         @page { size: A4 landscape; margin: 10mm; }
         @media print {

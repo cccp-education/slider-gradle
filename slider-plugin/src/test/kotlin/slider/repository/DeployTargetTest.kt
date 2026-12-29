@@ -128,7 +128,7 @@ class DeployTargetTest {
         server.createContext("/sites/site-1/deploys") { exchange ->
             authorization = exchange.requestHeaders.getFirst("Authorization").orEmpty()
             contentType = exchange.requestHeaders.getFirst("Content-Type").orEmpty()
-            exchange.requestBody.readBytes()
+            exchange.requestBody.use { it.readBytes() }
             val bytes = body.toByteArray()
             exchange.sendResponseHeaders(status, bytes.size.toLong())
             exchange.responseBody.use { it.write(bytes) }

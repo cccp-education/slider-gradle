@@ -23,8 +23,8 @@ package slider.content
  * Pure domain service — no Gradle, no Playwright, no I/O. Consumes a
  * string and returns pure value objects.
  */
-object AsciidocContentParser {
-    fun parseDeck(adocContent: String): List<SlideContent> {
+public object AsciidocContentParser {
+    public fun parseDeck(adocContent: String): List<SlideContent> {
         require(adocContent.isNotBlank()) { "adocContent must not be blank" }
 
         return adocContent

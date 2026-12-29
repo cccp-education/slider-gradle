@@ -19,17 +19,17 @@ import slider.i18n.SliderMessages
  * `slides/themes/`, writing a deterministic `build/slider/themes.json`.
  */
 @DisableCachingByDefault(because = "Scans project theme CSS files; cheap and advisory.")
-abstract class ListThemesTask : DefaultTask() {
+public abstract class ListThemesTask : DefaultTask() {
     @get:Optional
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val themesDir: DirectoryProperty
+    public abstract val themesDir: DirectoryProperty
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun listThemes() {
+    public fun listThemes() {
         val customFiles =
             if (themesDir.isPresent) {
                 val dir = themesDir.get().asFile
@@ -59,10 +59,10 @@ abstract class ListThemesTask : DefaultTask() {
     }
 }
 
-object ListThemesTaskRegistrar {
-    const val TASK_LIST_THEMES = "listThemes"
+public object ListThemesTaskRegistrar {
+    public const val TASK_LIST_THEMES: String = "listThemes"
 
-    fun register(project: Project) {
+    public fun register(project: Project) {
         project.tasks.register<ListThemesTask>(TASK_LIST_THEMES) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.info", lang)

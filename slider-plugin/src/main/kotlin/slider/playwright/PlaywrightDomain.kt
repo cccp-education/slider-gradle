@@ -9,7 +9,7 @@ import java.io.File
  * Centralises the path resolution so the adapter [PlaywrightTaskRegistrar] no
  * longer needs a private `Project.playwrightDir()` extension.
  */
-data class PlaywrightDir(
+public data class PlaywrightDir(
     val projectDir: File,
 ) {
     init {
@@ -19,13 +19,13 @@ data class PlaywrightDir(
     /**
      * Resolves the concrete Playwright directory file.
      */
-    fun asFile(): File = projectDir.resolve("src").resolve("test").resolve("playwright")
+    public fun asFile(): File = projectDir.resolve("src").resolve("test").resolve("playwright")
 
     /**
      * Resolves the absolute path of the `playwright.config.ts` file used as
      * the `--config` argument of the `playwright test` command.
      */
-    fun configPath(): String = asFile().resolve("playwright.config.ts").absolutePath
+    public fun configPath(): String = asFile().resolve("playwright.config.ts").absolutePath
 }
 
 /**
@@ -35,7 +35,7 @@ data class PlaywrightDir(
  * @property packageName  npm package spec executed via npx (e.g. `serve@14`)
  * @property servedDir     directory served by the `serve` package
  */
-data class ServeCommand(
+public data class ServeCommand(
     val packageName: String,
     val servedDir: File,
 ) {
@@ -48,7 +48,7 @@ data class ServeCommand(
      * Renders the npx args passed to `NpxTask.args` — a single-element list
      * containing the absolute path of the served directory.
      */
-    fun npxArgs(): List<String> = listOf(servedDir.absolutePath)
+    public fun npxArgs(): List<String> = listOf(servedDir.absolutePath)
 }
 
 /**
@@ -58,7 +58,7 @@ data class ServeCommand(
  * @property binary   npm binary to execute (always `playwright`)
  * @property browsers list of browsers to install (e.g. `["chromium"]`)
  */
-data class InstallCommand(
+public data class InstallCommand(
     val binary: String,
     val browsers: List<String>,
 ) {
@@ -67,11 +67,11 @@ data class InstallCommand(
         require(browsers.isNotEmpty()) { "browsers must not be empty" }
     }
 
-    companion object {
+    public companion object {
         /**
          * Default install command — installs only the chromium browser.
          */
-        val DEFAULT: InstallCommand =
+        public val DEFAULT: InstallCommand =
             InstallCommand(
                 binary = "playwright",
                 browsers = listOf("chromium"),
@@ -81,7 +81,7 @@ data class InstallCommand(
     /**
      * Renders the npx args passed to `NpxTask.args` — `install <browsers>`.
      */
-    fun npxArgs(): List<String> = listOf("install") + browsers
+    public fun npxArgs(): List<String> = listOf("install") + browsers
 }
 
 /**
@@ -91,7 +91,7 @@ data class InstallCommand(
  * @property binary     npm binary to execute (always `playwright`)
  * @property configPath absolute path of the `playwright.config.ts` file
  */
-data class VisualTestCommand(
+public data class VisualTestCommand(
     val binary: String,
     val configPath: String,
 ) {
@@ -104,7 +104,7 @@ data class VisualTestCommand(
      * Renders the npx args passed to `NpxTask.args` —
      * `test --config <configPath>`.
      */
-    fun npxArgs(): List<String> = listOf("test", "--config", configPath)
+    public fun npxArgs(): List<String> = listOf("test", "--config", configPath)
 }
 
 /**
@@ -113,9 +113,9 @@ data class VisualTestCommand(
  * Kept here so the adapter [PlaywrightTaskRegistrar] no longer imports the
  * `RevealJsSlides` constants just for these three task identifiers.
  */
-object PlaywrightTaskNames {
-    const val SERVE_SLIDES = "serveSlides"
-    const val PREVIEW_DECK = "previewDeck"
-    const val VISUAL_TEST = "visualTest"
-    const val INSTALL_PLAYWRIGHT = "installPlaywright"
+public object PlaywrightTaskNames {
+    public const val SERVE_SLIDES: String = "serveSlides"
+    public const val PREVIEW_DECK: String = "previewDeck"
+    public const val VISUAL_TEST: String = "visualTest"
+    public const val INSTALL_PLAYWRIGHT: String = "installPlaywright"
 }

@@ -3,7 +3,7 @@ package slider.revealjs
 import contracts.i18n.LanguageCatalog
 import slider.translation.variant.DeckVariantLayout
 
-enum class DeckRenderFindingCode {
+public enum class DeckRenderFindingCode {
     EMPTY_HTML,
     MISSING_REVEAL_CONTAINER,
     MISSING_SLIDES_CONTAINER,
@@ -19,18 +19,18 @@ enum class DeckRenderFindingCode {
     SLIDE_CONTENT_TOO_DENSE,
 }
 
-data class DeckRenderFinding(
+public data class DeckRenderFinding(
     val code: DeckRenderFindingCode,
     val message: String,
 )
 
-data class DeckRenderAuditReport(
+public data class DeckRenderAuditReport(
     val htmlFileName: String,
     val findings: List<DeckRenderFinding>,
 ) {
     val passed: Boolean get() = findings.isEmpty()
 
-    fun summary(): String =
+    public fun summary(): String =
         if (passed) {
             "OK $htmlFileName"
         } else {
@@ -46,7 +46,7 @@ data class DeckRenderAuditReport(
  * the generated HTML: Reveal.js structure, title/heading hierarchy, speaker
  * notes, RTL direction and the document language.
  */
-object DeckRenderAudit {
+public object DeckRenderAudit {
     private val SOURCE_TITLE = Regex("(?m)^=\\s+\\S")
     private val HEADING = Regex("<h([1-6])[^>]*>", RegexOption.IGNORE_CASE)
     private val HTML_LANG = Regex("<html[^>]*\\blang\\s*=\\s*[\"'][^\"']+[\"']", RegexOption.IGNORE_CASE)
@@ -54,7 +54,7 @@ object DeckRenderAudit {
     private val SLIDES_CLASS = Regex("class\\s*=\\s*[\"'][^\"']*\\bslides\\b", RegexOption.IGNORE_CASE)
     private val NOTES_CLASS = Regex("class\\s*=\\s*[\"'][^\"']*\\bnotes\\b", RegexOption.IGNORE_CASE)
 
-    fun audit(
+    public fun audit(
         htmlFileName: String,
         html: String,
         sourceAdoc: String?,

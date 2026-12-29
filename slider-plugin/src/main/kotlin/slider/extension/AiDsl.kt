@@ -17,12 +17,12 @@ import javax.inject.Inject
  * Provider credentials are BYOK and resolved by the codebase N1
  * `LlmBuildService` (environment/pool), never hardcoded in the build script.
  */
-open class AiDsl
+public open class AiDsl
     @Inject
     constructor(
         objects: ObjectFactory,
     ) {
-        val enabled: Property<Boolean> = objects.property(Boolean::class.java)
+        public val enabled: Property<Boolean> = objects.property(Boolean::class.java)
 
-        val provider: Property<String> = objects.property(String::class.java)
+        public val provider: Property<String> = objects.property(String::class.java)
     }

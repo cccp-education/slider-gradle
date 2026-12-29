@@ -8,13 +8,13 @@ import asciidoc.kernel.revealjs.RevealJsRequest
 import org.gradle.api.GradleException
 import java.io.File
 
-data class SmokeCheck(
+public data class SmokeCheck(
     val name: String,
     val passed: Boolean,
     val detail: String,
 )
 
-data class SmokeRunResult(
+public data class SmokeRunResult(
     val passed: Boolean,
     val checks: List<SmokeCheck>,
     val reportJson: String,
@@ -26,7 +26,7 @@ data class SmokeRunResult(
  * properties. Pure orchestration over the renderer port — unit-testable with
  * a fake renderer.
  */
-object SliderSmokeRunner {
+public object SliderSmokeRunner {
     private const val BASE_FIXTURE =
         """
         = Slider Deliverable Smoke
@@ -45,7 +45,7 @@ object SliderSmokeRunner {
         Content two.
         """
 
-    fun run(
+    public fun run(
         renderer: RevealJsRenderer,
         output: File,
     ): SmokeRunResult {
@@ -169,7 +169,7 @@ object SliderSmokeRunner {
         return SmokeRunResult(passed, checks, renderReport(passed, checks))
     }
 
-    fun renderReport(
+    public fun renderReport(
         passed: Boolean,
         checks: List<SmokeCheck>,
     ): String =

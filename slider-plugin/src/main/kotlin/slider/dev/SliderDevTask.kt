@@ -38,55 +38,55 @@ import java.io.File
  * before pushing an SSE `reload` event to connected browsers.
  */
 @DisableCachingByDefault(because = "Long-running local dev server watching sources and serving live-reloaded HTML.")
-abstract class SliderDevTask : DefaultTask() {
+public abstract class SliderDevTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:Internal
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Internal
-    abstract val stampDir: DirectoryProperty
+    public abstract val stampDir: DirectoryProperty
 
     @get:Input
-    abstract val attributes: MapProperty<String, String>
+    public abstract val attributes: MapProperty<String, String>
 
     @get:Input
-    abstract val language: Property<String>
+    public abstract val language: Property<String>
 
     @get:Input
-    abstract val buildGradleFile: Property<String>
+    public abstract val buildGradleFile: Property<String>
 
     @get:Input
-    abstract val engine: Property<String>
+    public abstract val engine: Property<String>
 
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val themeFiles: ConfigurableFileCollection
+    public abstract val themeFiles: ConfigurableFileCollection
 
     @get:Input
-    abstract val port: Property<Int>
+    public abstract val port: Property<Int>
 
     @get:Input
-    abstract val host: Property<String>
+    public abstract val host: Property<String>
 
     @get:Internal
-    var serverFactory: (File, Int, String) -> DevServer = { root, requestedPort, hostValue ->
+    public var serverFactory: (File, Int, String) -> DevServer = { root, requestedPort, hostValue ->
         SliderDevServer(root, requestedPort, hostValue)
     }
 
     @get:Internal
-    var maxPolls: Long = Long.MAX_VALUE
+    public var maxPolls: Long = Long.MAX_VALUE
 
     @get:Internal
-    var pollIntervalMillis: Long = 500L
+    public var pollIntervalMillis: Long = 500L
 
     @get:Internal
-    var pollHook: (Long) -> Unit = {}
+    public var pollHook: (Long) -> Unit = {}
 
     @TaskAction
-    fun serve() {
+    public fun serve() {
         val engineId = engine.get().ifBlank { RevealJsRenderSettings.ENGINE_ASCIIDOCTORJ }
         val renderer: RevealJsRenderer =
             if (engineId.equals(RevealJsRenderSettings.ENGINE_ASCIIIDOC_KMP, ignoreCase = true)) {
@@ -148,14 +148,14 @@ abstract class SliderDevTask : DefaultTask() {
     }
 }
 
-object DevTaskRegistrar {
-    const val TASK_SLIDER_DEV: String = "sliderDev"
-    const val PORT_PROPERTY: String = "slider.dev.port"
-    const val HOST_PROPERTY: String = "slider.dev.host"
-    const val DEFAULT_PORT: Int = 8080
-    const val DEFAULT_HOST: String = "127.0.0.1"
+public object DevTaskRegistrar {
+    public const val TASK_SLIDER_DEV: String = "sliderDev"
+    public const val PORT_PROPERTY: String = "slider.dev.port"
+    public const val HOST_PROPERTY: String = "slider.dev.host"
+    public const val DEFAULT_PORT: Int = 8080
+    public const val DEFAULT_HOST: String = "127.0.0.1"
 
-    fun register(project: Project) {
+    public fun register(project: Project) {
         project.tasks.register<SliderDevTask>(TASK_SLIDER_DEV) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.info", lang)

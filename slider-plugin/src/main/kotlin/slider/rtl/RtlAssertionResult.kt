@@ -7,20 +7,20 @@ package slider.rtl
  * carries a [RtlAssertionCode] and a human-readable message that includes
  * the code name for traceability.
  */
-data class RtlAssertionResult(
+public data class RtlAssertionResult(
     val passed: Boolean,
     val failures: List<RtlAssertionFailure>,
 ) {
-    fun failureCodes(): List<RtlAssertionCode> = failures.map { it.code }
+    public fun failureCodes(): List<RtlAssertionCode> = failures.map { it.code }
 
-    companion object {
-        fun success(): RtlAssertionResult = RtlAssertionResult(true, emptyList())
+    public companion object {
+        public fun success(): RtlAssertionResult = RtlAssertionResult(true, emptyList())
 
-        fun of(failures: List<RtlAssertionFailure>): RtlAssertionResult = RtlAssertionResult(failures.isEmpty(), failures)
+        public fun of(failures: List<RtlAssertionFailure>): RtlAssertionResult = RtlAssertionResult(failures.isEmpty(), failures)
     }
 }
 
-data class RtlAssertionFailure(
+public data class RtlAssertionFailure(
     val code: RtlAssertionCode,
     val message: String,
 )

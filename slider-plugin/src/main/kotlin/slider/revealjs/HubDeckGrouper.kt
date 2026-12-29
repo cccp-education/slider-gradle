@@ -1,6 +1,6 @@
 package slider.revealjs
 
-data class HubLanguageGroup(
+public data class HubLanguageGroup(
     val baseName: String,
     val variants: List<SlideMetadata>,
 )
@@ -10,17 +10,17 @@ data class HubLanguageGroup(
  * provides the deterministic hub ordering: groups by base slug, variants by
  * language then name.
  */
-object HubDeckGrouper {
+public object HubDeckGrouper {
     private val LANGUAGE_SUFFIX = Regex("(?:[-_][a-z]{2})+$")
 
-    fun baseName(slide: SlideMetadata): String {
+    public fun baseName(slide: SlideMetadata): String {
         if (!slide.name.endsWith("-deck")) return slide.name
         val withoutDeck = slide.name.removeSuffix("-deck")
         val withoutLanguage = LANGUAGE_SUFFIX.replace(withoutDeck, "")
         return withoutLanguage.ifBlank { slide.name }
     }
 
-    fun group(slides: List<SlideMetadata>): List<HubLanguageGroup> =
+    public fun group(slides: List<SlideMetadata>): List<HubLanguageGroup> =
         slides
             .groupBy { baseName(it) }
             .map { (base, variants) ->
@@ -33,5 +33,5 @@ object HubDeckGrouper {
                 )
             }.sortedBy { it.baseName }
 
-    fun order(slides: List<SlideMetadata>): List<SlideMetadata> = group(slides).flatMap { it.variants }
+    public fun order(slides: List<SlideMetadata>): List<SlideMetadata> = group(slides).flatMap { it.variants }
 }

@@ -22,8 +22,8 @@ import slider.SlidesConfiguration
  * Both are pure functions returning typed models; serialisation to YAML is
  * the responsibility of the Gradle adapter.
  */
-object ScaffoldDefaults {
-    fun defaultSlidesConfiguration(): SlidesConfiguration =
+public object ScaffoldDefaults {
+    public fun defaultSlidesConfiguration(): SlidesConfiguration =
         SlidesConfiguration(
             srcPath = "docs/asciidocRevealJs",
             pushSlides =
@@ -47,7 +47,7 @@ object ScaffoldDefaults {
                 ),
         )
 
-    fun defaultDeckContext(): DeckContext =
+    public fun defaultDeckContext(): DeckContext =
         DeckContext(
             subject = "Your presentation subject",
             audience = "Your target audience",

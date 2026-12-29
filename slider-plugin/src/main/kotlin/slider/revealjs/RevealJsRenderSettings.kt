@@ -14,12 +14,12 @@ import asciidoc.kernel.revealjs.RevealJsOptions
  * options that were never set on the old task keep the `asciidoctor-revealjs`
  * gem defaults (viewport 960x700, controls bottom-right, fragment-in-URL off).
  */
-data class RevealJsRenderSettings(
+public data class RevealJsRenderSettings(
     val options: RevealJsOptions,
     val attributes: Map<String, String>,
 ) {
-    companion object {
-        fun from(
+    public companion object {
+        public fun from(
             attributes: Map<String, String>,
             rightToLeft: Boolean,
             buildGradleFile: String,
@@ -36,7 +36,7 @@ data class RevealJsRenderSettings(
          * selected renderer (`RevealJsRenderer.capabilities`): an option the
          * engine cannot prove is blanked instead of passed silently.
          */
-        fun from(
+        public fun from(
             attributes: Map<String, String>,
             rightToLeft: Boolean,
             buildGradleFile: String,
@@ -89,7 +89,7 @@ data class RevealJsRenderSettings(
             return RevealJsRenderSettings(options = options, attributes = residual)
         }
 
-        const val ENGINE_ASCIIDOCTORJ: String = "asciidoctorj"
-        const val ENGINE_ASCIIIDOC_KMP: String = "kmp"
+        public const val ENGINE_ASCIIDOCTORJ: String = "asciidoctorj"
+        public const val ENGINE_ASCIIIDOC_KMP: String = "kmp"
     }
 }

@@ -22,7 +22,7 @@ import java.util.ResourceBundle
  * SliderMessages.format("capsule.skipped", "fr", deckName)
  * ```
  */
-object SliderMessages {
+public object SliderMessages {
     private val baseName = "i18n/Messages"
 
     private val utf8Control =
@@ -50,7 +50,7 @@ object SliderMessages {
     /**
      * Loads the [ResourceBundle] for a given language code.
      */
-    fun forLanguage(code: String): ResourceBundle {
+    public fun forLanguage(code: String): ResourceBundle {
         val locale = localeFor(code)
         return ResourceBundle.getBundle(baseName, locale, utf8Control)
     }
@@ -58,7 +58,7 @@ object SliderMessages {
     /**
      * Retrieves a simple message by key.
      */
-    fun get(
+    public fun get(
         key: String,
         language: String = "en",
     ): String {
@@ -69,7 +69,7 @@ object SliderMessages {
     /**
      * Retrieves and formats a parameterized message.
      */
-    fun format(
+    public fun format(
         key: String,
         language: String = "en",
         vararg args: Any,
@@ -97,7 +97,7 @@ object SliderMessages {
      * CLI `-Planguage` > `gradle.properties` > DSL `slider { language }` >
      * default `"en"`.
      */
-    fun resolveLanguage(project: Project): String {
+    public fun resolveLanguage(project: Project): String {
         val cli = project.findProperty("language") as? String
         val dsl =
             project.extensions

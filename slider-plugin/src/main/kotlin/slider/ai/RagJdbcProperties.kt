@@ -5,11 +5,11 @@ package slider.ai
  * JDBC negotiates SSL by default while the container has none configured.
  * The previous values are always restored.
  */
-object RagJdbcProperties {
-    const val SSL: String = "ssl"
-    const val SSL_MODE: String = "sslmode"
+public object RagJdbcProperties {
+    public const val SSL: String = "ssl"
+    public const val SSL_MODE: String = "sslmode"
 
-    fun <T> withSslDisabled(block: () -> T): T {
+    public fun <T> withSslDisabled(block: () -> T): T {
         val previousSsl = System.getProperty(SSL)
         val previousSslMode = System.getProperty(SSL_MODE)
         return try {

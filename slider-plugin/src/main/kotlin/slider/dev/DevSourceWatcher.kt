@@ -8,8 +8,8 @@ import java.security.MessageDigest
  * detection used by the dev server to trigger a targeted re-render only when
  * at least one deck changed (edited, added or removed).
  */
-object DevSourceWatcher {
-    fun snapshot(sourceRoot: File): Map<String, String> {
+public object DevSourceWatcher {
+    public fun snapshot(sourceRoot: File): Map<String, String> {
         if (!sourceRoot.isDirectory) return emptyMap()
         return sourceRoot
             .listFiles { file -> file.isFile && file.extension == "adoc" }
@@ -18,7 +18,7 @@ object DevSourceWatcher {
             .associate { file -> file.name to sha256(file.readBytes()) }
     }
 
-    fun changedDecks(
+    public fun changedDecks(
         previous: Map<String, String>,
         current: Map<String, String>,
     ): List<String> = (previous.keys + current.keys).filter { previous[it] != current[it] }.sorted()

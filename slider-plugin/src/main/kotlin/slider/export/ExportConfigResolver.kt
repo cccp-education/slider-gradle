@@ -6,13 +6,13 @@ import slider.config.PluginConfigurationResolver
  * Cascade resolution for export options: CLI / `gradle.properties` property >
  * typed DSL `slider { export { ... } }` > default.
  */
-object ExportConfigResolver {
-    const val FORMATS_PROPERTY: String = "deck.exportFormats"
-    const val PRINT_THEME_PROPERTY: String = "deck.printTheme"
-    const val DEFAULT_FORMATS: String = "html,pdf,png,pptx,handout,single,zip"
-    const val DEFAULT_PRINT_THEME: String = "print"
+public object ExportConfigResolver {
+    public const val FORMATS_PROPERTY: String = "deck.exportFormats"
+    public const val PRINT_THEME_PROPERTY: String = "deck.printTheme"
+    public const val DEFAULT_FORMATS: String = "html,pdf,png,pptx,handout,single,zip"
+    public const val DEFAULT_PRINT_THEME: String = "print"
 
-    fun resolveFormats(
+    public fun resolveFormats(
         property: String?,
         dsl: List<String>?,
     ): String =
@@ -21,7 +21,7 @@ object ExportConfigResolver {
             dsl?.joinToString(","),
         ) ?: DEFAULT_FORMATS
 
-    fun resolvePrintTheme(
+    public fun resolvePrintTheme(
         property: String?,
         dsl: String?,
     ): String =

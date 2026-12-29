@@ -14,21 +14,21 @@ import slider.i18n.SliderMessages
  * `.vscode/extensions.json` for a slider consumer project.
  */
 @DisableCachingByDefault(because = "Writes project-local VS Code workspace files; overwrites on demand.")
-abstract class ScaffoldVscodeTask : DefaultTask() {
+public abstract class ScaffoldVscodeTask : DefaultTask() {
     @get:Internal
-    abstract val projectDir: DirectoryProperty
+    public abstract val projectDir: DirectoryProperty
 
     @TaskAction
-    fun scaffold() {
+    public fun scaffold() {
         val files = VscodeWorkspaceFiles.write(projectDir.get().asFile)
         logger.lifecycle("scaffoldVscode: ${files.size} file(s) written under ${projectDir.get().asFile.resolve(VscodeWorkspaceFiles.VSCODE_DIR)}")
     }
 }
 
-object ScaffoldVscodeTaskRegistrar {
-    const val TASK_SCAFFOLD_VSCODE = "scaffoldVscode"
+public object ScaffoldVscodeTaskRegistrar {
+    public const val TASK_SCAFFOLD_VSCODE: String = "scaffoldVscode"
 
-    fun register(project: Project) {
+    public fun register(project: Project) {
         project.tasks.register<ScaffoldVscodeTask>(TASK_SCAFFOLD_VSCODE) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.setup", lang)

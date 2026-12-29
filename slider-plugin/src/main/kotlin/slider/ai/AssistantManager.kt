@@ -31,26 +31,26 @@ import slider.i18n.SliderMessages
  * are kept for the deprecated [slider.translate.TranslatorManager] (SLD-CR3)
  * and will be expelled in a future cleanup EPIC.
  */
-object AssistantManager {
+public object AssistantManager {
     // =========================================================================
     // Provider selection
     // =========================================================================
 
-    const val PROP_AI_PROVIDER = "ai.provider"
-    const val PROVIDER_OLLAMA = "ollama"
-    const val PROVIDER_GEMINI = "gemini"
-    const val PROVIDER_MISTRAL = "mistral"
-    const val PROVIDER_HUGGINGFACE = "huggingface"
+    public const val PROP_AI_PROVIDER: String = "ai.provider"
+    public const val PROVIDER_OLLAMA: String = "ollama"
+    public const val PROVIDER_GEMINI: String = "gemini"
+    public const val PROVIDER_MISTRAL: String = "mistral"
+    public const val PROVIDER_HUGGINGFACE: String = "huggingface"
 
     /** Reads `-Pai.provider` > DSL `slider { ai { provider } }`, defaulting to `"ollama"`. */
-    val Project.aiProvider: String
+    public val Project.aiProvider: String
         get() = AiOptIn.resolveProvider(this)
 
     // =========================================================================
     // Local model catalog (legacy — used by deprecated TranslatorManager)
     // =========================================================================
 
-    val localModels
+    public val localModels: Set<Pair<String, String>>
         get() =
             setOf(
                 "smollm:135m" to "SmollM",
@@ -71,7 +71,7 @@ object AssistantManager {
      * Call once per build (typically from [createChatTasks]); inject the
      * returned [Provider] into RAG tasks via `@ServiceReference`.
      */
-    fun Project.registerLlmBuildService(): Provider<LlmBuildService> =
+    public fun Project.registerLlmBuildService(): Provider<LlmBuildService> =
         gradle.sharedServices.registerIfAbsent(
             "sliderLlmService",
             LlmBuildService::class.java,
@@ -100,7 +100,7 @@ object AssistantManager {
      * is used: `LlmProviderResolver` resolves the provider from the pool,
      * wrapped in a [LlmProviderChatModelAdapter].
      */
-    fun Project.resolveModel(
+    public fun Project.resolveModel(
         provider: String,
         serviceProvider: Provider<LlmBuildService>,
     ): ChatModel {
@@ -117,7 +117,7 @@ object AssistantManager {
     // Task registration
     // =========================================================================
 
-    fun Project.createChatTasks() {
+    public fun Project.createChatTasks() {
         val pgServiceProvider =
             gradle.sharedServices.registerIfAbsent(
                 "pgVectorService",
@@ -207,7 +207,7 @@ object AssistantManager {
     // Legacy Ollama factories — kept for deprecated TranslatorManager (SLD-CR3)
     // =========================================================================
 
-    fun Project.createOllamaChatModel(model: String = "smollm:135m"): dev.langchain4j.model.ollama.OllamaChatModel =
+    public fun Project.createOllamaChatModel(model: String = "smollm:135m"): dev.langchain4j.model.ollama.OllamaChatModel =
         dev.langchain4j.model.ollama.OllamaChatModel
             .builder()
             .apply {
@@ -219,7 +219,7 @@ object AssistantManager {
                 logResponses(true)
             }.build()
 
-    fun Project.createOllamaStreamingChatModel(model: String = "smollm:135m"): dev.langchain4j.model.ollama.OllamaStreamingChatModel =
+    public fun Project.createOllamaStreamingChatModel(model: String = "smollm:135m"): dev.langchain4j.model.ollama.OllamaStreamingChatModel =
         dev.langchain4j.model.ollama.OllamaStreamingChatModel
             .builder()
             .apply {
@@ -231,7 +231,7 @@ object AssistantManager {
                 logResponses(true)
             }.build()
 
-    suspend fun generateStreamingResponse(
+    public suspend fun generateStreamingResponse(
         model: dev.langchain4j.model.chat.StreamingChatModel,
         promptMessage: String,
     ): arrow.core.Either<Throwable, dev.langchain4j.model.chat.response.ChatResponse> =
@@ -257,12 +257,12 @@ object AssistantManager {
     // PromptManager
     // =========================================================================
 
-    object PromptManager {
+    public object PromptManager {
         // ---------------------------------------------------------------------
         // Step 1 — DeckContext proposal
         // ---------------------------------------------------------------------
 
-        val contextSystemPrompt =
+        public val contextSystemPrompt: String =
             """
 You are E-3PO, an expert instructional designer for adult technical training.
 
@@ -310,7 +310,7 @@ no explanation, no preamble:
 - outputFile: must follow the pattern <subject-slug>-deck_<lang>.adoc (e.g. kotlin-coroutines-deck_fr.adoc, spring-boot-intro-deck_en.adoc)
             """.trimIndent()
 
-        fun contextUserMessage(
+        public fun contextUserMessage(
             subject: String,
             language: String,
             authorName: String,
@@ -339,7 +339,7 @@ no explanation, no preamble:
         // Step 2 — Deck generation
         // ---------------------------------------------------------------------
 
-        val deckSystemPrompt =
+        public val deckSystemPrompt: String =
             """
 You are E-3PO, an expert at generating AsciiDoc/Reveal.js slide decks.
 
@@ -411,7 +411,7 @@ Use auto-animate for:
 - Style transitions (color, size, margin changes)
             """.trimIndent()
 
-        fun deckUserMessage(
+        public fun deckUserMessage(
             ctx: DeckContext,
             ragContext: String,
         ): String =

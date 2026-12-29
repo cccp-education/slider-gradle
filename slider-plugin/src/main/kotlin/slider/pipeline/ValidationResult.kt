@@ -8,13 +8,13 @@ package slider.pipeline
  * Pure value object — no Gradle, no LLM, no I/O. Pattern aligned on
  * [slider.content.ContentAssertionResult] (sealed for exhaustive `when` matching).
  */
-sealed interface ValidationResult {
+public sealed interface ValidationResult {
     /**
      * The JSON is a well-formed DeckContext with all required fields.
      *
      * @param json the raw JSON string that was validated.
      */
-    data class Valid(
+    public data class Valid(
         val json: String,
     ) : ValidationResult {
         init {
@@ -27,7 +27,7 @@ sealed interface ValidationResult {
      *
      * @param error human-readable explanation of what failed.
      */
-    data class Invalid(
+    public data class Invalid(
         val error: String,
     ) : ValidationResult {
         init {

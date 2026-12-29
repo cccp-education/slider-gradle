@@ -13,11 +13,11 @@ import slider.Slides.RevealJsSlides.GROUP_TASK_SLIDER
  * `asciidoc-kernel` renderer embeds its converter and runtime, so the
  * asciidoctor-gradle extensions (and grolifant) are gone.
  */
-object SliderExtensionRegistrar {
+public object SliderExtensionRegistrar {
     /**
      * Registers the `slider {}` DSL extension on [project].
      */
-    fun register(project: Project) {
+    public fun register(project: Project) {
         project.extensions.create(GROUP_TASK_SLIDER, SliderExtension::class.java)
     }
 }

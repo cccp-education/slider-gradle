@@ -6,11 +6,11 @@ package slider.wiring
  * - [MAVEN]          → a Maven repository at a fixed [RepositorySpec.url]
  * - [MAVEN_CENTRAL]  → the Maven Central repository (no url, Gradle built-in)
  */
-sealed interface RepositoryKind {
+public sealed interface RepositoryKind {
     /**
      * A Maven repository hosted at a fixed URL.
      */
-    object MAVEN : RepositoryKind
+    public object MAVEN : RepositoryKind
 
     /**
      * The Maven Central repository (Gradle built-in, no URL needed).
@@ -19,7 +19,7 @@ sealed interface RepositoryKind {
      * DSL and is referenced verbatim by the wiring BDD feature (`"MAVEN_CENTRAL"`).
      */
     @Suppress("ktlint:standard:class-naming")
-    object MAVEN_CENTRAL : RepositoryKind
+    public object MAVEN_CENTRAL : RepositoryKind
 }
 
 /**
@@ -31,7 +31,7 @@ sealed interface RepositoryKind {
  * @property kind  kind of repository (Maven or MavenCentral)
  * @property url   URL for Maven repositories, `null` for MavenCentral
  */
-data class RepositorySpec(
+public data class RepositorySpec(
     val kind: RepositoryKind,
     val url: String?,
 ) {
@@ -54,7 +54,7 @@ data class RepositorySpec(
  *
  * @property id  Gradle plugin id, e.g. `com.github.node-gradle.node`
  */
-data class PluginSpec(
+public data class PluginSpec(
     val id: String,
 ) {
     init {
@@ -74,11 +74,11 @@ data class PluginSpec(
  * `asciidoctor-revealjs` converter and the Reveal.js runtime, so no gem,
  * no grolifant and no `asciidoctor-gradle` wiring is needed anymore.
  */
-data class WiringSpec(
+public data class WiringSpec(
     val repositories: List<RepositorySpec>,
     val plugins: List<PluginSpec>,
 ) {
-    companion object {
+    public companion object {
         /**
          * Default wiring: nothing is imposed on the consumer.
          *
@@ -87,7 +87,7 @@ data class WiringSpec(
          * repositories). The slider plugin no longer adds repositories or
          * applies the Node plugin on its behalf.
          */
-        val DEFAULT: WiringSpec =
+        public val DEFAULT: WiringSpec =
             WiringSpec(
                 repositories = emptyList(),
                 plugins = emptyList(),

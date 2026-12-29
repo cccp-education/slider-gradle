@@ -13,7 +13,7 @@ import slider.ai.AssistantManager.PromptManager
  * into the flat prompt the LLM consumes — keeping the koog graph free from
  * langchain4j message types and preserving the existing prompt engineering.
  */
-class PromptManagerDeckPromptBuilder : DeckPromptBuilder {
+public class PromptManagerDeckPromptBuilder : DeckPromptBuilder {
     override fun buildProposePrompt(state: DeckState): String =
         buildString {
             appendLine(PromptManager.contextSystemPrompt)

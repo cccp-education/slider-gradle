@@ -6,6 +6,8 @@ _.date: 2026-12-29
 
 _Source de verite_ : link:slider-plugin/.agents/INDEX.adoc[INDEX.adoc] — ce fichier est un resume.
 
+_Dernière mise à jour : 2026-12-29 (S-174 — **CNV-21-4 TERMINÉ** : convention gelée `education.cccp.build.quality` (0.0.57) adoptée — explicit API strict sur `src/main/kotlin`, warnings-as-errors, ABI `api/slider-plugin.api`, `gradle.lockfile` + `settings-gradle.lockfile` ; gates locales VERTS ; surface consommateur non modifiée ; rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.)_
+
 '''
 == ✅ CI-SHARDING — Tests slider en matrice parallèle GitHub Actions (S-075, 2026-10-14)
 
@@ -1309,3 +1311,10 @@ Rapport : `.agents/sessions/103-cadrage-sld-maturity.adoc`.
 * **CI** : workflow `.github/workflows/deploy-test.yml` (dispatch manuel, jobs Netlify + gh-pages) + `ci/deploy-test-context.yml` ; run `51803100285` **VERT 2/2** ; secrets GitHub `NETLIFY_AUTH_TOKEN` + variable `NETLIFY_TEST_SITE_ID`.
 * **Commits** : `68b7b58` (backlog racine), `d625823` (workflow + config + gitignore).
 * Rapport `slider-plugin/.agents/sessions/171-deploy-test-targets-netlify-gh-pages.adoc`.
+
+== ✅ CNV-21-4 — Convention gelée `education.cccp.build.quality` (TERMINÉ S-174, 2026-12-29)
+
+* Cadré : `slider-plugin/.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Périmètre : `slider-plugin` — `id("education.cccp.build.quality")` (conventions `0.0.57`), explicit API strict sur `src/main/kotlin` (143 fichiers `slider.*`, 972 déclarations), warnings-as-errors sur `main`/`test`/`functionalTest`, `api/slider-plugin.api` (`updateKotlinAbi`), `gradle.lockfile` + `settings-gradle.lockfile`, gardes locales préservées.
+* Patron : bureau-gradle session 009, document-gradle session 347, graphify-gradle session 045.
+* ✅ TERMINÉ (S-174) — convention appliquée, gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; surface consommateur non modifiée ; rapport `slider-plugin/.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.

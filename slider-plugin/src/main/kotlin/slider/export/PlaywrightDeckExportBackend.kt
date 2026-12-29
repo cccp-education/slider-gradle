@@ -19,7 +19,7 @@ import java.util.Locale
  * The Playwright factory is injectable so the adapter can be unit-tested without
  * launching a browser.
  */
-class PlaywrightDeckExportBackend(
+public class PlaywrightDeckExportBackend(
     private val playwrightFactory: () -> Playwright = { Playwright.create() },
 ) : DeckExportBackend {
     private var playwright: Playwright? = null

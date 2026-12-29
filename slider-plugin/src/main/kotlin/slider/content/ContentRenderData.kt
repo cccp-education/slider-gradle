@@ -26,7 +26,7 @@ package slider.content
  * @param viewportWidth     browser viewport width in CSS pixels.
  * @param viewportHeight    browser viewport height in CSS pixels.
  */
-data class ContentRenderData(
+public data class ContentRenderData(
     val slideTitle: String,
     val realTextBlocks: List<TextBlock>,
     val computedTitleFontSize: Double,
@@ -54,13 +54,13 @@ data class ContentRenderData(
         }
     }
 
-    companion object {
+    public companion object {
         /**
          * Empty snapshot for tests/Cucumber world state where the snapshot
          * is built progressively. Bypasses [init] invariants — do not use
          * for real validation.
          */
-        val EMPTY: ContentRenderData =
+        public val EMPTY: ContentRenderData =
             ContentRenderData(
                 slideTitle = "",
                 realTextBlocks = emptyList(),

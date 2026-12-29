@@ -471,3 +471,15 @@
 == Session 173 — CNV-21-4 rollout settings plugin build.workspace
 
 * Settings plugin 0.0.57 + catalogue 0.268.
+
+== Session 174 — 2026-12-29 — CNV-21-4 convention `quality`
+
+* CNV-21-4 TERMINÉ : `education.cccp.build.quality` (0.0.57) appliquée
+  (`allWarningsAsErrors`, explicit API strict, `abiValidation()`, locking).
+* Explicit API corrigé sur 143 fichiers `slider.*` (972 déclarations : 876
+  visibilités `public`, 96 types) ; 4 warnings corrigés ; 1 violation ktlint ;
+  `api/slider-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile` ;
+  gates locales VERTS (`compileKotlin`, `compileTestKotlin`,
+  `compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+  `checkKotlinAbi`) ; surface consommateur non modifiée ; aucune publication.
+* Rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.

@@ -2,8 +2,8 @@ package slider.prerequisite
 
 import org.gradle.api.JavaVersion
 
-object SliderPrerequisiteRegistrar {
-    fun checkJavaVersion() =
+public object SliderPrerequisiteRegistrar {
+    public fun checkJavaVersion(): Unit =
         JavaVersionGuard.requireJava23FromMajor(
             JavaVersion.current().majorVersion,
         )

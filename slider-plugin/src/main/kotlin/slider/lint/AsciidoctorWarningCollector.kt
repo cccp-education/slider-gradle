@@ -11,8 +11,8 @@ import java.io.File
  * Promotes Asciidoctor warnings/errors (missing includes, malformed constructs,
  * unresolved attributes, ...) to [DeckLintFinding]s with source line numbers.
  */
-object AsciidoctorWarningCollector {
-    fun collect(
+public object AsciidoctorWarningCollector {
+    public fun collect(
         deckFile: File,
         sourceRoot: File,
     ): List<DeckLintFinding> {

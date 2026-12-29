@@ -7,7 +7,7 @@ import contracts.i18n.LanguageCatalog
  * (GBL-019): the language code, its direction (from the N0
  * [LanguageCatalog]), the variant file name and the reduced AsciiDoc source.
  */
-data class SmokeLanguageCase(
+public data class SmokeLanguageCase(
     val code: String,
     val rtl: Boolean,
     val sourceFileName: String,
@@ -19,8 +19,8 @@ data class SmokeLanguageCase(
  * language of [LanguageCatalog] (22 languages, RTL `ar`/`ur`/`fa`). No I/O,
  * no Gradle, no renderer — [SliderSmokeTask] renders and audits each case.
  */
-object SliderSmokeLanguages {
-    fun cases(): List<SmokeLanguageCase> =
+public object SliderSmokeLanguages {
+    public fun cases(): List<SmokeLanguageCase> =
         LanguageCatalog.supportedCodes().sorted().map { code ->
             val rtl = LanguageCatalog.findByCode(code)?.rtl == true
             SmokeLanguageCase(
@@ -31,9 +31,9 @@ object SliderSmokeLanguages {
             )
         }
 
-    fun rtlCodes(cases: List<SmokeLanguageCase> = cases()): List<String> = cases.filter { it.rtl }.map { it.code }
+    public fun rtlCodes(cases: List<SmokeLanguageCase> = cases()): List<String> = cases.filter { it.rtl }.map { it.code }
 
-    fun htmlLangMarker(code: String): String = "lang=\"$code\""
+    public fun htmlLangMarker(code: String): String = "lang=\"$code\""
 
     private fun fixture(
         code: String,

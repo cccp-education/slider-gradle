@@ -3,13 +3,13 @@ package slider.translation
 import slider.i18n.SliderMessages
 import java.io.File
 
-data class TranslateDeckRun(
+public data class TranslateDeckRun(
     val outcome: TranslationOutcome,
     val written: List<Pair<String, File>>,
 )
 
-object TranslateDeckRunner {
-    fun run(
+public object TranslateDeckRunner {
+    public fun run(
         source: TranslateDeckSource,
         adapter: LanguageModelAdapter,
         lang: String,

@@ -5,7 +5,7 @@ import slider.DeckContext
 /**
  * Status of a single language translation within a [TranslationOutcome].
  */
-enum class TranslationStatus {
+public enum class TranslationStatus {
     TRANSLATED,
     SKIPPED,
     FAILED,
@@ -21,9 +21,9 @@ enum class TranslationStatus {
  *
  * Every variant exposes a [targetLanguage] (ISO 639-1) and a [status].
  */
-sealed class TranslationResult {
-    abstract val targetLanguage: String
-    abstract val status: TranslationStatus
+public sealed class TranslationResult {
+    public abstract val targetLanguage: String
+    public abstract val status: TranslationStatus
 
     /**
      * Successful translation.
@@ -32,7 +32,7 @@ sealed class TranslationResult {
      * @param translatedDeck  the translated [DeckContext] (metadata).
      * @param translatedAdoc  the translated AsciiDoc source content.
      */
-    data class Translated(
+    public data class Translated(
         override val targetLanguage: String,
         val translatedDeck: DeckContext,
         val translatedAdoc: String,
@@ -55,7 +55,7 @@ sealed class TranslationResult {
      * @param targetLanguage  ISO 639-1 code that was skipped.
      * @param reason          human-readable explanation.
      */
-    data class Skipped(
+    public data class Skipped(
         override val targetLanguage: String,
         val reason: String,
     ) : TranslationResult() {
@@ -74,7 +74,7 @@ sealed class TranslationResult {
      * @param targetLanguage  ISO 639-1 code that failed.
      * @param errorMessage    human-readable error description.
      */
-    data class Failed(
+    public data class Failed(
         override val targetLanguage: String,
         val errorMessage: String,
     ) : TranslationResult() {

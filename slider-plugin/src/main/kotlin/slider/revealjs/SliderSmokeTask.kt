@@ -19,15 +19,15 @@ import org.gradle.work.DisableCachingByDefault
  * Excluded from `check` (run explicitly, wired in CI).
  */
 @DisableCachingByDefault(because = "Runs the real Reveal.js converter on fixture decks")
-abstract class SliderSmokeTask : DefaultTask() {
+public abstract class SliderSmokeTask : DefaultTask() {
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     @TaskAction
-    fun smoke() {
+    public fun smoke() {
         smokeWith(AsciidoctorJRevealJsRenderer.withBundledConverter())
     }
 

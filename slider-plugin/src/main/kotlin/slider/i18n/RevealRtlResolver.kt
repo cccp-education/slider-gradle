@@ -14,12 +14,12 @@ import contracts.i18n.LanguageCatalog
  * Consumed by [slider.SliderManager.Tasks] to wire
  * `RevealJSOptions.setRightToLeft` from the resolved deck language.
  */
-object RevealRtlResolver {
+public object RevealRtlResolver {
     /** Returns true when [languageCode] is a RTL language (Arabic, Urdu), false otherwise. */
-    fun resolveRtl(languageCode: String): Boolean = LanguageCatalog.findByCode(languageCode)?.rtl == true
+    public fun resolveRtl(languageCode: String): Boolean = LanguageCatalog.findByCode(languageCode)?.rtl == true
 
     /** Returns the set of ISO codes that require RTL layout. */
-    fun rtlLanguages(): Set<String> =
+    public fun rtlLanguages(): Set<String> =
         LanguageCatalog.ALL
             .filter { it.rtl }
             .map { it.code }

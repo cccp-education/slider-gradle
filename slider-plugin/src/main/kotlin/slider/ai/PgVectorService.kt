@@ -54,27 +54,27 @@ import java.time.Duration
  * implementation("com.github.docker-java:docker-java-transport-httpclient5:3.3.6")
  * ```
  */
-abstract class PgVectorService :
+public abstract class PgVectorService :
     BuildService<PgVectorService.Params>,
     AutoCloseable {
     // -------------------------------------------------------------------------
     // Parameters
     // -------------------------------------------------------------------------
 
-    interface Params : BuildServiceParameters {
-        val image: Property<String>
-        val database: Property<String>
-        val user: Property<String>
-        val password: Property<String>
-        val table: Property<String>
-        val startupTimeout: Property<Long> // seconds
+    public interface Params : BuildServiceParameters {
+        public val image: Property<String>
+        public val database: Property<String>
+        public val user: Property<String>
+        public val password: Property<String>
+        public val table: Property<String>
+        public val startupTimeout: Property<Long> // seconds
 
         /**
          * If set, PgVectorService skips Docker entirely and connects to this
          * external port on localhost. Used in tests via Testcontainers.
          * Set via Gradle property -Ppgvector.port=<port>.
          */
-        val externalPort: Property<Int>
+        public val externalPort: Property<Int>
     }
 
     // -------------------------------------------------------------------------
@@ -85,13 +85,13 @@ abstract class PgVectorService :
     private lateinit var containerId: String
 
     /** The host port dynamically assigned to pgvector's internal port 5432. */
-    var port: Int = -1
+    public var port: Int = -1
         private set
 
-    val database: String get() = parameters.database.get()
-    val user: String get() = parameters.user.get()
-    val password: String get() = parameters.password.get()
-    val table: String get() = parameters.table.get()
+    public val database: String get() = parameters.database.get()
+    public val user: String get() = parameters.user.get()
+    public val password: String get() = parameters.password.get()
+    public val table: String get() = parameters.table.get()
 
     /** Whether [start] has already been called. */
     @Volatile private var started = false
@@ -108,7 +108,7 @@ abstract class PgVectorService :
      * multiple times when tasks are chained.
      */
     @Synchronized
-    fun start() {
+    public fun start() {
         if (started) return
         if (parameters.externalPort.isPresent) {
             // External pgvector (e.g. Testcontainers in tests) — skip Docker
@@ -191,7 +191,9 @@ abstract class PgVectorService :
         }.onFailure { e ->
             println("⚠️  [PgVectorService] Could not stop container $containerId: ${e.message}")
         }
-        runCatching { docker.close() }
+        runCatching { docker.close() }.onFailure { e ->
+            println("⚠️  [PgVectorService] Could not close Docker client: ${e.message}")
+        }
     }
 
     // -------------------------------------------------------------------------
@@ -267,13 +269,13 @@ abstract class PgVectorService :
     // Companion
     // -------------------------------------------------------------------------
 
-    companion object {
+    public companion object {
         /** Default parameter values — mirrors docker-compose.yml. */
-        const val DEFAULT_IMAGE = "pgvector/pgvector:pg17"
-        const val DEFAULT_DATABASE = "slider_rag"
-        const val DEFAULT_USER = "slider"
-        const val DEFAULT_PASSWORD = "slider"
-        const val DEFAULT_TABLE = "embeddings"
-        const val DEFAULT_TIMEOUT = 30L // seconds
+        public const val DEFAULT_IMAGE: String = "pgvector/pgvector:pg17"
+        public const val DEFAULT_DATABASE: String = "slider_rag"
+        public const val DEFAULT_USER: String = "slider"
+        public const val DEFAULT_PASSWORD: String = "slider"
+        public const val DEFAULT_TABLE: String = "embeddings"
+        public const val DEFAULT_TIMEOUT: Long = 30L // seconds
     }
 }

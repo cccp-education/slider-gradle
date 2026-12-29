@@ -6,12 +6,12 @@ package slider.scaffold
  * from the active AsciiDoc document, and lint diagnostics fed by the
  * `build/slider/deck-lint.json` report.
  */
-object VscodeExtensionFiles {
-    const val EXTENSION_DIR = "slider-extension"
-    const val PACKAGE_FILE = "package.json"
-    const val EXTENSION_FILE = "extension.js"
+public object VscodeExtensionFiles {
+    public const val EXTENSION_DIR: String = "slider-extension"
+    public const val PACKAGE_FILE: String = "package.json"
+    public const val EXTENSION_FILE: String = "extension.js"
 
-    fun packageJson(): String =
+    public fun packageJson(): String =
         """
         {
           "name": "slider-deck-tools",
@@ -67,7 +67,7 @@ object VscodeExtensionFiles {
         }
         """.trimIndent() + "\n"
 
-    fun extensionJs(): String =
+    public fun extensionJs(): String =
         """
         const vscode = require('vscode');
         const fs = require('fs');

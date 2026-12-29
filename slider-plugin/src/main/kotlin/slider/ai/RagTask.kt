@@ -32,12 +32,12 @@ import org.gradle.work.DisableCachingByDefault
  * via [AssistantManager.resolveModel] passing this provider.
  */
 @DisableCachingByDefault(because = "jruby")
-abstract class RagTask : DefaultTask() {
+public abstract class RagTask : DefaultTask() {
     @get:ServiceReference
-    abstract val pgVectorService: Property<PgVectorService>
+    public abstract val pgVectorService: Property<PgVectorService>
 
     @get:ServiceReference
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     /**
      * Starts the container on first call (idempotent), then returns the live

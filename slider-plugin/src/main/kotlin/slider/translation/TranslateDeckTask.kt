@@ -43,26 +43,26 @@ import slider.i18n.SliderMessages
  *   - <slug>_<lang>-deck.adoc         (translated AsciiDoc per language)
  */
 @DisableCachingByDefault(because = "LLM call is non-deterministic")
-abstract class TranslateDeckTask : DefaultTask() {
+public abstract class TranslateDeckTask : DefaultTask() {
     @get:ServiceReference
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     @set:Option(option = "deck.context", description = "Path to the source deck-context.yml")
     @get:Input
-    lateinit var deckContextPath: String
+    public lateinit var deckContextPath: String
 
     @set:Option(option = "deck.adoc", description = "Path to the source .adoc file (optional)")
     @get:Input
     @get:Optional
-    var deckAdocPath: String? = null
+    public var deckAdocPath: String? = null
 
     @set:Option(option = "target.languages", description = "Comma-separated target ISO 639-1 codes")
     @get:Input
     @get:Optional
-    var targetLanguagesRaw: String? = null
+    public var targetLanguagesRaw: String? = null
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val lang = SliderMessages.resolveLanguage(project)
 
         val source = TranslateDeckInputs.resolve(deckContextPath, deckAdocPath, targetLanguagesRaw, lang)
@@ -105,7 +105,7 @@ abstract class TranslateDeckTask : DefaultTask() {
 /**
  * Registers the `translateDeck` task on the project.
  */
-fun Project.registerTranslateDeckTask() {
+public fun Project.registerTranslateDeckTask() {
     val llmServiceProvider =
         slider.ai.AssistantManager.run {
             this@registerTranslateDeckTask.registerLlmBuildService()

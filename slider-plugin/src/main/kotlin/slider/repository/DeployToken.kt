@@ -9,16 +9,16 @@ import org.gradle.api.GradleException
  * the token comes from `GITHUB_TOKEN`, falling back to `GH_TOKEN` when the
  * first is absent or blank. A missing token fails the deployment loudly.
  */
-object DeployToken {
-    const val ENV_VAR: String = "GITHUB_TOKEN"
-    const val LEGACY_ENV_VAR: String = "GH_TOKEN"
+public object DeployToken {
+    public const val ENV_VAR: String = "GITHUB_TOKEN"
+    public const val LEGACY_ENV_VAR: String = "GH_TOKEN"
 
     /**
      * Resolves the token using [env] (injectable for tests, defaults to the
      * process environment). Throws a [GradleException] naming the expected
      * variables when no non-blank token is available.
      */
-    fun fromEnvironment(env: (String) -> String? = System::getenv): String {
+    public fun fromEnvironment(env: (String) -> String? = System::getenv): String {
         val token =
             env(ENV_VAR)?.takeIf { it.isNotBlank() }
                 ?: env(LEGACY_ENV_VAR)?.takeIf { it.isNotBlank() }

@@ -3,11 +3,11 @@ package slider.ai
 /**
  * Pure author fallback resolution for `proposeDeckContext`.
  */
-object AuthorResolver {
-    const val UNKNOWN_NAME: String = "Unknown"
-    const val UNKNOWN_EMAIL: String = "unknown@example.com"
+public object AuthorResolver {
+    public const val UNKNOWN_NAME: String = "Unknown"
+    public const val UNKNOWN_EMAIL: String = "unknown@example.com"
 
-    fun resolve(
+    public fun resolve(
         explicitName: String?,
         explicitEmail: String?,
         gitName: String?,

@@ -28,8 +28,8 @@ import java.io.File
  * - `slider.dashboard` (legacy `deck.dashboard`): include hub `index.html` +
  *   `slides.json` in the deployment (default false).
  */
-object PublishTaskRegistrar {
-    fun register(project: Project) {
+public object PublishTaskRegistrar {
+    public fun register(project: Project) {
         val buildDir =
             project.layout.buildDirectory
                 .get()

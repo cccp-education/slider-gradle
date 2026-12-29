@@ -8,8 +8,8 @@ import java.util.zip.ZipOutputStream
  * Packages the exported PNG slides of a deck into a deterministic ZIP archive
  * (`zip/<deck>.zip`).
  */
-object DeckPngZip {
-    fun zip(
+public object DeckPngZip {
+    public fun zip(
         pngDir: File,
         outputZip: File,
     ): File {

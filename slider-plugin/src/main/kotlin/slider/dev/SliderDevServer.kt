@@ -17,17 +17,17 @@ import java.util.concurrent.TimeUnit
  * live-reload snippet injected into HTML responses) and pushes SSE `reload`
  * events to connected browsers after a targeted rebuild.
  */
-interface DevServer : AutoCloseable {
-    val port: Int
+public interface DevServer : AutoCloseable {
+    public val port: Int
 
-    fun start()
+    public fun start()
 
-    fun broadcastReload()
+    public fun broadcastReload()
 
     override fun close()
 }
 
-class SliderDevServer(
+public class SliderDevServer(
     private val root: File,
     private val requestedPort: Int,
     private val host: String = "127.0.0.1",

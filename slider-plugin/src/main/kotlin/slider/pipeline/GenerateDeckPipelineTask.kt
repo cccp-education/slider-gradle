@@ -37,12 +37,12 @@ import slider.ai.AssistantManager.resolveModel
  *   ./gradlew generateDeckPipeline -Psubject="Kotlin coroutines"
  */
 @DisableCachingByDefault(because = "LLM orchestration")
-abstract class GenerateDeckPipelineTask : DefaultTask() {
+public abstract class GenerateDeckPipelineTask : DefaultTask() {
     @get:ServiceReference
-    abstract val llmService: Property<LlmBuildService>
+    public abstract val llmService: Property<LlmBuildService>
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val gitName =
             runCatching {
                 ProcessBuilder("git", "config", "user.name")

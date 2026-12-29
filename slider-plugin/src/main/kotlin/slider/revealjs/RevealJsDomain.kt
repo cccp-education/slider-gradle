@@ -11,24 +11,24 @@ import java.io.File
  * `slider.Slides.RevealJsSlides` but are grouped here so the domain owns its
  * rendering contract.
  */
-object RevealJsAttributeKeys {
-    const val BUILD_GRADLE = "build-gradle"
-    const val ENDPOINT_URL = "endpoint-url"
-    const val SOURCE_HIGHLIGHTER = "source-highlighter"
-    const val CODERAY_CSS = "coderay-css"
-    const val IMAGEDIR = "imagesdir"
-    const val TOC = "toc"
-    const val ICONS = "icons"
-    const val SETANCHORS = "setanchors"
-    const val IDPREFIX = "idprefix"
-    const val IDSEPARATOR = "idseparator"
-    const val DOCINFO = "docinfo"
-    const val REVEALJS_THEME = "revealjs_theme"
-    const val REVEALJS_CUSTOMCSS = "revealjs_customcss"
-    const val REVEALJS_TRANSITION = "revealjs_transition"
-    const val REVEALJS_HISTORY = "revealjs_history"
-    const val REVEALJS_SLIDENUMBER = "revealjs_slideNumber"
-    const val REVEALJS_RTL = "revealjs_rtl"
+public object RevealJsAttributeKeys {
+    public const val BUILD_GRADLE: String = "build-gradle"
+    public const val ENDPOINT_URL: String = "endpoint-url"
+    public const val SOURCE_HIGHLIGHTER: String = "source-highlighter"
+    public const val CODERAY_CSS: String = "coderay-css"
+    public const val IMAGEDIR: String = "imagesdir"
+    public const val TOC: String = "toc"
+    public const val ICONS: String = "icons"
+    public const val SETANCHORS: String = "setanchors"
+    public const val IDPREFIX: String = "idprefix"
+    public const val IDSEPARATOR: String = "idseparator"
+    public const val DOCINFO: String = "docinfo"
+    public const val REVEALJS_THEME: String = "revealjs_theme"
+    public const val REVEALJS_CUSTOMCSS: String = "revealjs_customcss"
+    public const val REVEALJS_TRANSITION: String = "revealjs_transition"
+    public const val REVEALJS_HISTORY: String = "revealjs_history"
+    public const val REVEALJS_SLIDENUMBER: String = "revealjs_slideNumber"
+    public const val REVEALJS_RTL: String = "revealjs_rtl"
 }
 
 /**
@@ -38,7 +38,7 @@ object RevealJsAttributeKeys {
  * Pure data — no Gradle dependency. The Gradle adapter [RevealJsTaskRegistrar]
  * turns the [attributes] map into the `attributes(mapOf(...))` call.
  */
-data class RevealJsAttributesSpec(
+public data class RevealJsAttributesSpec(
     val attributes: Map<String, String>,
 ) {
     init {
@@ -54,9 +54,9 @@ data class RevealJsAttributesSpec(
      * spec's [attributes]. Useful for a consumer overriding only the theme
      * while keeping the other defaults.
      */
-    fun withOverrides(overrides: Map<String, String>): RevealJsAttributesSpec = copy(attributes = attributes + overrides)
+    public fun withOverrides(overrides: Map<String, String>): RevealJsAttributesSpec = copy(attributes = attributes + overrides)
 
-    companion object {
+    public companion object {
         /**
          * Default rendering attributes used by [slider.SliderManager]:
          * coderay syntax highlighting, talaria.css custom CSS, black theme,
@@ -69,7 +69,7 @@ data class RevealJsAttributesSpec(
          * project's layout (`endpoint-url` defaults to an empty neutral value
          * and is configurable through `slider { endpointUrl }`).
          */
-        val DEFAULT: RevealJsAttributesSpec =
+        public val DEFAULT: RevealJsAttributesSpec =
             RevealJsAttributesSpec(
                 attributes =
                     mapOf(
@@ -96,7 +96,7 @@ data class RevealJsAttributesSpec(
  * Value object describing the Reveal.js output directory
  * (`<buildDir>/docs/asciidocRevealJs`).
  */
-data class RevealJsOutputDir(
+public data class RevealJsOutputDir(
     val buildDir: File,
 ) {
     init {
@@ -106,14 +106,14 @@ data class RevealJsOutputDir(
     /**
      * Resolves the concrete output directory file.
      */
-    fun asFile(): File = buildDir.resolve("docs").resolve("asciidocRevealJs")
+    public fun asFile(): File = buildDir.resolve("docs").resolve("asciidocRevealJs")
 }
 
 /**
  * Value object describing the slide source directory
  * (`<projectDir>/slides/misc`).
  */
-data class SlideSourceDir(
+public data class SlideSourceDir(
     val projectDir: File,
 ) {
     init {
@@ -123,19 +123,19 @@ data class SlideSourceDir(
     /**
      * Resolves the concrete source directory file.
      */
-    fun asFile(): File = projectDir.resolve("slides").resolve("misc")
+    public fun asFile(): File = projectDir.resolve("slides").resolve("misc")
 
     /**
      * Resolves the images/ subdirectory under the source dir.
      */
-    fun imagesDir(): File = asFile().resolve("images")
+    public fun imagesDir(): File = asFile().resolve("images")
 }
 
 /**
  * Value object describing a single slide presentation metadata entry
  * (name + generated HTML filename).
  */
-data class SlideMetadata(
+public data class SlideMetadata(
     val name: String,
     val filename: String,
     val title: String = "",
@@ -158,7 +158,7 @@ data class SlideMetadata(
  * Pure — no Gradle dependency. Returns an empty list when the directory does
  * not exist or contains no `.adoc` files.
  */
-object SlideMetadataScanner {
+public object SlideMetadataScanner {
     private val ATTRIBUTE = Regex("""^:([A-Za-z0-9_-]+):\s*(.*)$""")
 
     /**
@@ -166,7 +166,7 @@ object SlideMetadataScanner {
      * rich metadata parsed from the AsciiDoc header attributes (`:description:`,
      * `:lang:`, `:tags:`, `:date:`, `:thumbnail:`) and the document title.
      */
-    fun scan(dir: File): List<SlideMetadata> {
+    public fun scan(dir: File): List<SlideMetadata> {
         if (!dir.exists() || !dir.isDirectory) return emptyList()
         return dir
             .walkTopDown()
@@ -237,11 +237,11 @@ object SlideMetadataScanner {
  * Pure — no Gradle dependency, no external JSON library. Renders a compact
  * JSON array with one object per slide.
  */
-object DashboardJsonSerializer {
+public object DashboardJsonSerializer {
     /**
      * Serialises [slides] into the `slides.json` payload.
      */
-    fun serialize(slides: List<SlideMetadata>): String {
+    public fun serialize(slides: List<SlideMetadata>): String {
         if (slides.isEmpty()) return "[]"
         return buildString {
             appendLine("[")
@@ -292,7 +292,7 @@ object DashboardJsonSerializer {
  * Reports the deletions performed via [CleanReport] so the Gradle adapter can
  * log a concise summary.
  */
-data class CleanBuildTarget(
+public data class CleanBuildTarget(
     val outputDir: File,
 ) {
     /**
@@ -305,7 +305,7 @@ data class CleanBuildTarget(
      * describing what was deleted. Safe to call when [outputDir] does not
      * exist — returns an all-false report.
      */
-    fun collect(): CleanReport {
+    public fun collect(): CleanReport {
         if (!outputDir.exists() || !outputDir.isDirectory) {
             return CleanReport(
                 slidesJsonDeleted = false,
@@ -345,7 +345,7 @@ data class CleanBuildTarget(
 /**
  * Report of the deletions performed by [CleanBuildTarget.collect].
  */
-data class CleanReport(
+public data class CleanReport(
     val slidesJsonDeleted: Boolean,
     val imagesDirDeleted: Boolean,
     val htmlFilesDeleted: List<String>,
@@ -353,7 +353,7 @@ data class CleanReport(
     /**
      * Total number of artifacts deleted (slides.json + images dir + html files).
      */
-    fun cleanedCount(): Int =
+    public fun cleanedCount(): Int =
         (if (slidesJsonDeleted) 1 else 0) +
             (if (imagesDirDeleted) 1 else 0) +
             htmlFilesDeleted.size

@@ -17,8 +17,8 @@ package slider.rtl
  * - **P0_NAV**         — the "next" navigation control is on the left (RTL mirror).
  * - **P1_OVERFLOW**    — the slide bounding box fits within the viewport width.
  */
-object RtlSlideAssertion {
-    fun assertAll(data: SlideRenderData): RtlAssertionResult {
+public object RtlSlideAssertion {
+    public fun assertAll(data: SlideRenderData): RtlAssertionResult {
         val failures =
             buildList {
                 if (!hasRtlConfig(data)) add(failure(RtlAssertionCode.P0_RTL_CONFIG, data.revealRtlConfig.toString()))

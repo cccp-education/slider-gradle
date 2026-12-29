@@ -10,7 +10,7 @@ import slider.translate.TranslatorManager.registerTranslationTasks
     replaceWith = ReplaceWith("slider.SliderPlugin"),
     level = DeprecationLevel.WARNING,
 )
-class TranslatorPlugin : Plugin<Project> {
+public class TranslatorPlugin : Plugin<Project> {
     override fun apply(project: Project): Unit =
         project.run {
             registerDisplaySupportedLanguagesTask()

@@ -3,35 +3,35 @@ package slider.translation.variant
 import contracts.i18n.LanguageCatalog
 import java.util.Locale
 
-enum class DeckDefectCode {
+public enum class DeckDefectCode {
     EMPTY_DECK,
     MISSING_TITLE,
     RTL_DIRECTION_MISSING,
     RTL_DIRECTION_UNEXPECTED,
 }
 
-data class DeckDefect(
+public data class DeckDefect(
     val code: DeckDefectCode,
     val message: String,
 )
 
-enum class DeckIncompleteCode {
+public enum class DeckIncompleteCode {
     MISSING_TITLE,
     MISSING_SLIDES,
     MISSING_SPEAKER_NOTES,
 }
 
-data class DeckIncompleteFinding(
+public data class DeckIncompleteFinding(
     val code: DeckIncompleteCode,
     val message: String,
 )
 
-data class DeckRefusalFinding(
+public data class DeckRefusalFinding(
     val line: Int,
     val marker: String,
 )
 
-data class DeckRepairResult(
+public data class DeckRepairResult(
     val content: String,
     val changed: Boolean,
     val remaining: List<DeckDefect>,
@@ -45,8 +45,8 @@ data class DeckRepairResult(
  * (`scanDeckRefusals`/`reopenDeckRefusals`) and source-relative incompleteness
  * (`scanIncompleteDecks`/`reopenIncompleteDecks`).
  */
-object DeckVariantAnalyzer {
-    const val RTL_DIRECTION_ATTRIBUTE: String = ":revealjs_direction: rtl"
+public object DeckVariantAnalyzer {
+    public const val RTL_DIRECTION_ATTRIBUTE: String = ":revealjs_direction: rtl"
 
     private val TITLE = Regex("(?m)^=\\s+\\S")
     private val SECTION = Regex("(?m)^==\\s+\\S")
@@ -63,7 +63,7 @@ object DeckVariantAnalyzer {
             "lo siento, pero no puedo",
         )
 
-    fun defects(
+    public fun defects(
         language: String,
         content: String,
     ): List<DeckDefect> {
@@ -94,7 +94,7 @@ object DeckVariantAnalyzer {
         return result
     }
 
-    fun repair(
+    public fun repair(
         language: String,
         content: String,
     ): DeckRepairResult {
@@ -112,7 +112,7 @@ object DeckVariantAnalyzer {
         return DeckRepairResult(repaired, changed, defects(language, repaired))
     }
 
-    fun refusals(content: String): List<DeckRefusalFinding> {
+    public fun refusals(content: String): List<DeckRefusalFinding> {
         val findings = mutableListOf<DeckRefusalFinding>()
         content.lines().forEachIndexed { index, line ->
             val lower = line.lowercase(Locale.ROOT)
@@ -124,7 +124,7 @@ object DeckVariantAnalyzer {
         return findings
     }
 
-    fun incomplete(
+    public fun incomplete(
         source: String,
         variant: String,
     ): List<DeckIncompleteFinding> {

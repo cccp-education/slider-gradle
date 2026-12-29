@@ -10,8 +10,8 @@ import java.nio.charset.StandardCharsets
  * URL (optionally selecting a deck) and renders a deterministic SVG QR code
  * through ZXing core.
  */
-object DevShareLink {
-    fun deckUrl(
+public object DevShareLink {
+    public fun deckUrl(
         host: String,
         port: Int,
         deck: String? = null,
@@ -21,7 +21,7 @@ object DevShareLink {
         return base + "?deck=" + URLEncoder.encode(clean, StandardCharsets.UTF_8)
     }
 
-    fun qrSvg(
+    public fun qrSvg(
         text: String,
         size: Int = 256,
     ): String {

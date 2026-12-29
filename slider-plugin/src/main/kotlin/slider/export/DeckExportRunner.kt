@@ -6,13 +6,13 @@ import java.io.File
  * Output backend for the browser-driven formats (PDF and PNG).
  * HTML export is a pure filesystem copy and needs no backend.
  */
-interface DeckExportBackend : AutoCloseable {
-    fun exportPdf(
+public interface DeckExportBackend : AutoCloseable {
+    public fun exportPdf(
         html: File,
         pdf: File,
     )
 
-    fun exportPng(
+    public fun exportPng(
         html: File,
         pngDir: File,
     )
@@ -22,7 +22,7 @@ interface DeckExportBackend : AutoCloseable {
      * PDF. Backends that only know the Reveal.js layout can fall back to
      * [exportPdf]; the Playwright backend overrides it to navigate directly.
      */
-    fun exportDocumentPdf(
+    public fun exportDocumentPdf(
         html: File,
         pdf: File,
     ) {
@@ -32,14 +32,14 @@ interface DeckExportBackend : AutoCloseable {
     override fun close() {}
 }
 
-data class DeckExportReport(
+public data class DeckExportReport(
     val lines: List<String>,
 ) {
     val exportedCount: Int get() = lines.count { it.startsWith("OK ") }
 
-    fun render(): String = if (lines.isEmpty()) "NO_DECKS\n" else lines.joinToString("\n", postfix = "\n")
+    public fun render(): String = if (lines.isEmpty()) "NO_DECKS\n" else lines.joinToString("\n", postfix = "\n")
 
-    fun toJson(): String {
+    public fun toJson(): String {
         val entries =
             lines.joinToString(",") { line ->
                 "\"${escapeJson(line)}\""
@@ -62,8 +62,8 @@ data class DeckExportReport(
         }
 }
 
-object DeckExportRunner {
-    fun run(
+public object DeckExportRunner {
+    public fun run(
         plan: DeckExportPlan,
         backend: DeckExportBackend,
         printTheme: DeckPrintTheme = DeckPrintTheme.PRINT,

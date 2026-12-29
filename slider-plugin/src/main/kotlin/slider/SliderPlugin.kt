@@ -6,7 +6,7 @@ import slider.ai.AssistantManager.createChatTasks
 import slider.extension.SliderExtensionRegistrar
 import slider.prerequisite.SliderPrerequisiteRegistrar.checkJavaVersion
 
-class SliderPlugin : Plugin<Project> {
+public class SliderPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         with(project) {
             checkJavaVersion()
@@ -16,5 +16,5 @@ class SliderPlugin : Plugin<Project> {
         }
     }
 
-    typealias SliderExtension = slider.extension.SliderExtension
+    public typealias SliderExtension = slider.extension.SliderExtension
 }

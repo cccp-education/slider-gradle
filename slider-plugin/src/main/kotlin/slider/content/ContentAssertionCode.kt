@@ -12,7 +12,7 @@ package slider.content
  * - **P1_FONT_SIZE** — the body font size is below the readable minimum.
  * - **P1_CONTRAST**  — the title-to-body font ratio is too flat for hierarchy.
  */
-enum class ContentAssertionCode {
+public enum class ContentAssertionCode {
     P0_OVERFLOW,
     P0_MISSING_NOTES,
     P1_FONT_SIZE,

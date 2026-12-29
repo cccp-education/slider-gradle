@@ -5,8 +5,8 @@ import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
-enum class DeployTargetType(
-    val id: String,
+public enum class DeployTargetType(
+    public val id: String,
 ) {
     PAGES("pages"),
     NETLIFY("netlify"),
@@ -14,8 +14,8 @@ enum class DeployTargetType(
     S3("s3"),
     ;
 
-    companion object {
-        fun parse(raw: String?): DeployTargetType {
+    public companion object {
+        public fun parse(raw: String?): DeployTargetType {
             val clean = raw?.trim()?.lowercase().orEmpty()
             if (clean.isEmpty()) return PAGES
             return entries.firstOrNull { it.id == clean }
@@ -24,7 +24,7 @@ enum class DeployTargetType(
     }
 }
 
-data class DeployTargetConfig(
+public data class DeployTargetConfig(
     val type: DeployTargetType = DeployTargetType.PAGES,
     val targetId: String = "",
     val baseUrl: String = "",
@@ -35,18 +35,18 @@ data class DeployTargetConfig(
     val prefix: String = "",
 )
 
-sealed interface DeployOutcome {
-    data class Success(
+public sealed interface DeployOutcome {
+    public data class Success(
         val url: String,
         val message: String,
     ) : DeployOutcome
 
-    data class Failure(
+    public data class Failure(
         val message: String,
     ) : DeployOutcome
 }
 
-data class DeployReport(
+public data class DeployReport(
     val target: String,
     val branch: String,
     val dryRun: Boolean,
@@ -55,12 +55,12 @@ data class DeployReport(
     val message: String,
     val files: Int,
 ) {
-    fun render(): String =
+    public fun render(): String =
         "deploy: target=$target branch=$branch dryRun=$dryRun success=$success files=$files" +
             (if (url.isNotBlank()) " url=$url" else "") +
             (if (message.isNotBlank()) " message=$message" else "")
 
-    fun toJson(): String =
+    public fun toJson(): String =
         "{\"target\":\"${escape(target)}\",\"branch\":\"${escape(branch)}\",\"dryRun\":$dryRun," +
             "\"success\":$success,\"url\":\"${escape(url)}\",\"message\":\"${escape(message)}\",\"files\":$files}"
 
@@ -79,8 +79,8 @@ data class DeployReport(
         }
 }
 
-object DeployGuard {
-    fun redact(
+public object DeployGuard {
+    public fun redact(
         text: String,
         secrets: List<String>,
     ): String =
@@ -88,7 +88,7 @@ object DeployGuard {
             .filter { it.isNotBlank() }
             .fold(text) { current, secret -> current.replace(secret, "***") }
 
-    fun validateTargetId(
+    public fun validateTargetId(
         type: DeployTargetType,
         targetId: String,
     ) {
@@ -100,17 +100,17 @@ object DeployGuard {
     }
 }
 
-object DeployPlanner {
-    fun targetBranch(
+public object DeployPlanner {
+    public fun targetBranch(
         branch: String,
         preview: Boolean,
     ): String = if (preview) "preview/${branch.trim().trim('/')}" else branch
 
-    fun resolveBranch(config: DeployTargetConfig): String = targetBranch(config.branch, config.preview)
+    public fun resolveBranch(config: DeployTargetConfig): String = targetBranch(config.branch, config.preview)
 }
 
-object DeployArchive {
-    fun zip(root: File): ByteArray {
+public object DeployArchive {
+    public fun zip(root: File): ByteArray {
         val files =
             root
                 .walkTopDown()

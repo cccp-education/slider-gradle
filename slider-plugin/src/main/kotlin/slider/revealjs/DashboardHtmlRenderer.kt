@@ -10,8 +10,8 @@ package slider.revealjs
  * follows the Bakery convention. The output is deterministic for a given
  * slide list.
  */
-object DashboardHtmlRenderer {
-    fun render(
+public object DashboardHtmlRenderer {
+    public fun render(
         slides: List<SlideMetadata>,
         title: String = "Presentations",
     ): String {

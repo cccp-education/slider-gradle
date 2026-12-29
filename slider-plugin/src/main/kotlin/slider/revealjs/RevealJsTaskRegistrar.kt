@@ -20,12 +20,12 @@ import slider.i18n.SliderMessages
  * Pure rendering data lives in [slider.revealjs] value objects; this object
  * only translates that data into Gradle task declarations.
  */
-object RevealJsTaskRegistrar {
+public object RevealJsTaskRegistrar {
     /**
      * Registers the three Reveal.js tasks on [project], wired in dependency
      * order: `cleanBuild` → `asciidoctorRevealJs` → `generateDashboard`.
      */
-    fun register(project: Project) {
+    public fun register(project: Project) {
         registerCleanBuildTask(project)
         registerAsciidoctorRevealJsTask(project)
         registerDashboardTask(project)
@@ -43,7 +43,7 @@ object RevealJsTaskRegistrar {
      * Registers the `cleanBuild` task — deletes previously generated
      * presentation artifacts via [CleanBuildTarget].
      */
-    fun registerCleanBuildTask(project: Project) {
+    public fun registerCleanBuildTask(project: Project) {
         val outputDir =
             RevealJsOutputDir(
                 project.layout.buildDirectory
@@ -77,7 +77,7 @@ object RevealJsTaskRegistrar {
      * renderer (bundled converter + runtime), using the configured
      * [RevealJsAttributesSpec] and the resolved source/output directories.
      */
-    fun registerAsciidoctorRevealJsTask(project: Project) {
+    public fun registerAsciidoctorRevealJsTask(project: Project) {
         val sourceDir = SlideSourceDir(project.layout.projectDirectory.asFile)
         val outputDir =
             RevealJsOutputDir(
@@ -131,7 +131,7 @@ object RevealJsTaskRegistrar {
      * `slides.json` and `index.html` into the build output dir (or removes
      * stale hub files when the hub is disabled).
      */
-    fun registerDashboardTask(project: Project) {
+    public fun registerDashboardTask(project: Project) {
         project.tasks.register<GenerateDashboardTask>(TASK_DASHBOARD_SLIDES_BUILD) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.generate", lang)
@@ -175,7 +175,7 @@ object RevealJsTaskRegistrar {
      * Task names — kept here so the slider.revealjs domain owns the
      * identifiers of the tasks it registers.
      */
-    const val TASK_CLEAN_SLIDES_BUILD = "cleanBuild"
-    const val TASK_ASCIIDOCTOR_REVEALJS = "asciidoctorRevealJs"
-    const val TASK_DASHBOARD_SLIDES_BUILD = "generateDashboard"
+    public const val TASK_CLEAN_SLIDES_BUILD: String = "cleanBuild"
+    public const val TASK_ASCIIDOCTOR_REVEALJS: String = "asciidoctorRevealJs"
+    public const val TASK_DASHBOARD_SLIDES_BUILD: String = "generateDashboard"
 }

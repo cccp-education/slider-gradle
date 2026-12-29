@@ -8,18 +8,18 @@ package slider.content
  * Pure value object — no Gradle, no Playwright, no I/O. Pattern aligned on
  * [slider.rtl.RtlAssertionResult] but sealed for exhaustive `when` matching.
  */
-sealed interface ContentAssertionResult {
+public sealed interface ContentAssertionResult {
     /**
      * All assertions passed.
      */
-    data object Passed : ContentAssertionResult
+    public data object Passed : ContentAssertionResult
 
     /**
      * One or more assertions failed.
      *
      * @param failures non-empty list of [ContentAssertionFailure].
      */
-    data class Failed(
+    public data class Failed(
         val failures: List<ContentAssertionFailure>,
     ) : ContentAssertionResult {
         init {
@@ -27,7 +27,7 @@ sealed interface ContentAssertionResult {
         }
 
         /** Codes of all failures, in order. */
-        fun failureCodes(): List<ContentAssertionCode> = failures.map { it.code }
+        public fun failureCodes(): List<ContentAssertionCode> = failures.map { it.code }
     }
 }
 
@@ -38,7 +38,7 @@ sealed interface ContentAssertionResult {
  * @param message  human-readable message including the code name.
  * @param slideRef the title of the slide the failure applies to.
  */
-data class ContentAssertionFailure(
+public data class ContentAssertionFailure(
     val code: ContentAssertionCode,
     val message: String,
     val slideRef: String,

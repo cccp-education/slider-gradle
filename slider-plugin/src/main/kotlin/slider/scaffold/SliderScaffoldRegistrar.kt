@@ -11,12 +11,12 @@ import slider.Slides.Slide.SLIDES_CONTEXT_YML
 import slider.Slides.Slide.SLIDES_FOLDER
 import slider.i18n.SliderMessages
 
-object SliderScaffoldRegistrar {
+public object SliderScaffoldRegistrar {
     /**
      * Registers the explicit `initSlides` task. Scaffolding is never a side
      * effect of plugin application: consumers opt in by running the task.
      */
-    fun registerInitSlidesTask(project: Project) {
+    public fun registerInitSlidesTask(project: Project) {
         project.tasks.register<DefaultTask>(TASK_INIT_SLIDES) {
             val lang = SliderMessages.resolveLanguage(project)
             group = SliderMessages.get("task.group.setup", lang)
@@ -29,7 +29,7 @@ object SliderScaffoldRegistrar {
         }
     }
 
-    fun scaffoldSlidesIfAbsent(project: Project) {
+    public fun scaffoldSlidesIfAbsent(project: Project) {
         with(project) {
             val slidesDir = layout.projectDirectory.asFile.resolve(SLIDES_FOLDER)
             val miscDir = slidesDir.resolve(DEFAULT_SLIDES_FOLDER)
@@ -57,7 +57,7 @@ object SliderScaffoldRegistrar {
         }
     }
 
-    fun scaffoldSlidesContextIfAbsent(project: Project) {
+    public fun scaffoldSlidesContextIfAbsent(project: Project) {
         with(project) {
             val slidesContext = layout.projectDirectory.asFile.resolve(SLIDES_CONTEXT_YML)
 
@@ -71,7 +71,7 @@ object SliderScaffoldRegistrar {
         }
     }
 
-    fun scaffoldDeckContextIfAbsent(project: Project) {
+    public fun scaffoldDeckContextIfAbsent(project: Project) {
         with(project) {
             val miscDir =
                 layout.projectDirectory.asFile

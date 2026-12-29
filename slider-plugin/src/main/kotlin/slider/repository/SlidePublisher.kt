@@ -8,10 +8,10 @@ import java.io.File
 /**
  * Outcome of a slide publication attempt.
  */
-sealed class SlidePublishResult {
-    data object Success : SlidePublishResult()
+public sealed class SlidePublishResult {
+    public data object Success : SlidePublishResult()
 
-    data class Failure(
+    public data class Failure(
         val error: String,
     ) : SlidePublishResult()
 }
@@ -25,13 +25,13 @@ sealed class SlidePublishResult {
  *
  * This object replaces the former [slider.SliderManager.Git] nested object.
  */
-object SlidePublisher {
+public object SlidePublisher {
     /**
      * Full publish pipeline without Gradle `Project` access (configuration-cache
      * safe): creates the clean temporary repo dir, copies slides, commits and
      * pushes, then cleans up.
      */
-    fun publish(
+    public fun publish(
         request: SlideDeploymentRequest,
         includeDashboard: Boolean = true,
     ): SlidePublishResult {
@@ -78,7 +78,7 @@ object SlidePublisher {
      * Gradle-facing overload kept for tests and direct callers: resolves the
      * configuration from [project] and delegates to [publish].
      */
-    fun publish(
+    public fun publish(
         project: Project,
         slidesDirPath: () -> String,
         pathTo: () -> String,

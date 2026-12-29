@@ -10,8 +10,8 @@ import java.security.MessageDigest
  * Indexed sources (relative to the project root): every `adoc` file and every
  * `-deck-context.yml` file found under the project directory.
  */
-object RagSources {
-    fun collect(root: File): List<File> =
+public object RagSources {
+    public fun collect(root: File): List<File> =
         buildList {
             root
                 .walkTopDown()
@@ -23,7 +23,7 @@ object RagSources {
                 .forEach { add(it) }
         }
 
-    fun sha256(file: File): String {
+    public fun sha256(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")
         digest.update(file.readBytes())
         return digest.digest().joinToString("") { "%02x".format(it) }

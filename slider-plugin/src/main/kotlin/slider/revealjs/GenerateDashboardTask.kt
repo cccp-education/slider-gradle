@@ -27,36 +27,36 @@ import java.io.File
  * file and cascade inputs remain declared for caching/up-to-date checks.
  */
 @CacheableTask
-abstract class GenerateDashboardTask : DefaultTask() {
+public abstract class GenerateDashboardTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val dashboardProperty: Property<String>
+    public abstract val dashboardProperty: Property<String>
 
     @get:Optional
     @get:Input
-    abstract val dashboardDsl: Property<Boolean>
+    public abstract val dashboardDsl: Property<Boolean>
 
     @get:Input
-    abstract val configPath: Property<String>
-
-    @get:Optional
-    @get:InputFile
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val configFile: RegularFileProperty
+    public abstract val configPath: Property<String>
 
     @get:Optional
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val dashboardTemplate: RegularFileProperty
+    public abstract val configFile: RegularFileProperty
+
+    @get:Optional
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    public abstract val dashboardTemplate: RegularFileProperty
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val output = outputDir.get().asFile
         output.mkdirs()
         val indexFile = output.resolve("index.html")

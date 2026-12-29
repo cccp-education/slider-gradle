@@ -2,7 +2,7 @@ package slider
 
 import contracts.i18n.LanguageCatalog
 
-data class SlidesConfiguration(
+public data class SlidesConfiguration(
     val srcPath: String? = null,
     val pushSlides: GitPushConfiguration? = null,
     val ai: AiConfiguration? = null,
@@ -10,19 +10,19 @@ data class SlidesConfiguration(
 )
 
 @JvmRecord
-data class RepositoryConfiguration(
+public data class RepositoryConfiguration(
     val name: String,
     val repository: String,
     val credentials: RepositoryCredentials,
 )
 
 @JvmRecord
-data class RepositoryCredentials(
+public data class RepositoryCredentials(
     val username: String,
 )
 
 @JvmRecord
-data class GitPushConfiguration(
+public data class GitPushConfiguration(
     val from: String,
     val to: String,
     val repo: RepositoryConfiguration,
@@ -30,33 +30,33 @@ data class GitPushConfiguration(
     val message: String,
 )
 
-sealed class WorkspaceError {
-    object FileNotFound : WorkspaceError()
+public sealed class WorkspaceError {
+    public object FileNotFound : WorkspaceError()
 
-    data class ParsingError(
+    public data class ParsingError(
         val message: String,
     ) : WorkspaceError()
 }
 
-data class AiConfiguration(
+public data class AiConfiguration(
     val gemini: List<String> = emptyList(),
     val huggingface: List<String> = emptyList(),
     val mistral: List<String> = emptyList(),
 )
 
-enum class PageNotesStyle {
+public enum class PageNotesStyle {
     MINIMAL, // just a reference
     DETAILED, // deep content + references
     EXERCISES_ONLY, // practical exercises only
 }
 
-data class NotesConfiguration(
+public data class NotesConfiguration(
     val speakerNotes: Boolean = true,
     val pageNotes: Boolean = true,
     val pageNotesStyle: PageNotesStyle = PageNotesStyle.DETAILED,
 )
 
-data class SlideHint(
+public data class SlideHint(
     val title: String,
     val speakerHint: String? = null,
     val pageNotesHint: String? = null,
@@ -66,12 +66,12 @@ data class SlideHint(
     val autoAnimateDuration: Double? = null,
 )
 
-data class AuthorContext(
+public data class AuthorContext(
     val name: String,
     val email: String,
 )
 
-data class RevealJsContext(
+public data class RevealJsContext(
     val theme: String = "sky",
     val transition: String = "slide",
     val slideNumber: String = "c/t",
@@ -83,7 +83,7 @@ data class RevealJsContext(
     val fragmentInURL: Boolean = true,
 )
 
-data class DeckContext(
+public data class DeckContext(
     val subject: String,
     val audience: String,
     val duration: Int,
@@ -95,7 +95,7 @@ data class DeckContext(
     // optional — LLM is free to decide slide structure if empty
     val slides: List<SlideHint> = emptyList(),
 ) {
-    fun requireValidLanguage() {
+    public fun requireValidLanguage() {
         require(languageCode in LanguageCatalog.supportedCodes()) {
             "Invalid languageCode '$languageCode' — must be one of ${LanguageCatalog.supportedCodes()}"
         }

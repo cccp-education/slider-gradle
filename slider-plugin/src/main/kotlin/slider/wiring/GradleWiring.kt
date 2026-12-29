@@ -17,7 +17,7 @@ import org.gradle.api.Project
  * GradleWiring.configure(project, customSpec) // applies a custom spec (tests)
  * ```
  */
-object GradleWiring {
+public object GradleWiring {
     /**
      * Applies the supplied [spec] to [project]:
      * 1. configures all repositories,
@@ -25,7 +25,7 @@ object GradleWiring {
      *
      * Defaults to [WiringSpec.DEFAULT] when no spec is provided.
      */
-    fun configure(
+    public fun configure(
         project: Project,
         spec: WiringSpec = WiringSpec.DEFAULT,
     ) {
@@ -37,7 +37,7 @@ object GradleWiring {
      * Declares every [repositories] entry on [project] using its
      * [org.gradle.api.artifacts.dsl.RepositoryHandler].
      */
-    fun configureRepositories(
+    public fun configureRepositories(
         project: Project,
         repositories: List<RepositorySpec>,
     ) {
@@ -56,7 +56,7 @@ object GradleWiring {
     /**
      * Applies every [plugins] entry to [project] via `project.plugins.apply`.
      */
-    fun applyPlugins(
+    public fun applyPlugins(
         project: Project,
         plugins: List<PluginSpec>,
     ) {

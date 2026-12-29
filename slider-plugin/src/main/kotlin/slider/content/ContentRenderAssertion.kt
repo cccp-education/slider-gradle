@@ -22,11 +22,11 @@ package slider.content
  * [MIN_BODY_FONT_SIZE] and [MIN_TITLE_BODY_RATIO] are reused from
  * [ContentSlideAssertion]. [MIN_CONTRAST_RATIO] is new (WCAG AA = 4.5).
  */
-object ContentRenderAssertion {
+public object ContentRenderAssertion {
     /** WCAG AA minimum contrast ratio for normal text. */
-    const val MIN_CONTRAST_RATIO: Double = 4.5
+    public const val MIN_CONTRAST_RATIO: Double = 4.5
 
-    fun assertAll(data: ContentRenderData): ContentAssertionResult {
+    public fun assertAll(data: ContentRenderData): ContentAssertionResult {
         val failures =
             buildList {
                 addAll(overflowFailures(data))

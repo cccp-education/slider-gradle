@@ -7,6 +7,7 @@ import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
 class DeckMaintenanceTaskRegistrarTest {
+    @Suppress("UNCHECKED_CAST")
     private fun <T : AbstractDeckMaintenanceTask> configure(
         project: org.gradle.api.Project,
         name: String,

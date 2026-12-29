@@ -20,7 +20,7 @@ import slider.translation.variant.DeckVariantLayout
  * @param modelAdapter  the LLM port used for actual text translation.
  * @param adocContent   the AsciiDoc source content of the deck to translate.
  */
-class DeckTranslator(
+public class DeckTranslator(
     private val modelAdapter: LanguageModelAdapter,
     private val adocContent: String,
 ) {
@@ -39,7 +39,7 @@ class DeckTranslator(
      * @param plan  the translation plan to execute.
      * @return the aggregated [TranslationOutcome].
      */
-    fun translate(plan: DeckTranslationPlan): TranslationOutcome {
+    public fun translate(plan: DeckTranslationPlan): TranslationOutcome {
         if (plan.tasks.isEmpty()) return TranslationOutcome.EMPTY
 
         val results =

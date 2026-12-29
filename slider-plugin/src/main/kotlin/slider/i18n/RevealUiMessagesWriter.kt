@@ -15,13 +15,13 @@ import java.io.File
  * they are loaded as `<script>` tags in the deck HTML and consumed by
  * the `lang` and `i18n` Reveal.js config options.
  */
-object RevealUiMessagesWriter {
+public object RevealUiMessagesWriter {
     /**
      * Writes one `messages_{code}.js` file per selected [RevealUiMessageCatalog]
      * entry into [outputDir]. When [languages] is null, every catalog language
      * is written; otherwise only the requested supported codes are written.
      */
-    fun writeAll(
+    public fun writeAll(
         outputDir: File,
         languages: List<String>? = null,
     ): List<File> {
@@ -36,7 +36,7 @@ object RevealUiMessagesWriter {
     }
 
     /** Writes a single `messages_{code}.js` file for [messages] into [outputDir]. */
-    fun write(
+    public fun write(
         messages: RevealUiMessages,
         outputDir: File,
     ): File {

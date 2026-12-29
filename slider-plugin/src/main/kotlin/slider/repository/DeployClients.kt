@@ -6,27 +6,27 @@ import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 
-interface DeployClient {
-    fun deploy(
+public interface DeployClient {
+    public fun deploy(
         config: DeployTargetConfig,
         payloadDir: File,
         token: String,
     ): DeployOutcome
 }
 
-data class CommandResult(
+public data class CommandResult(
     val exitCode: Int,
     val output: String,
 )
 
-fun interface CommandRunner {
-    fun run(
+public fun interface CommandRunner {
+    public fun run(
         command: List<String>,
         env: Map<String, String>,
     ): CommandResult
 }
 
-class ProcessCommandRunner : CommandRunner {
+public class ProcessCommandRunner : CommandRunner {
     override fun run(
         command: List<String>,
         env: Map<String, String>,
@@ -42,7 +42,7 @@ class ProcessCommandRunner : CommandRunner {
     }
 }
 
-class NetlifyDeployClient(
+public class NetlifyDeployClient(
     private val baseUrl: String = "https://api.netlify.com/api/v1",
     private val http: HttpClient = HttpClient.newHttpClient(),
 ) : DeployClient {
@@ -94,7 +94,7 @@ class NetlifyDeployClient(
     }
 }
 
-class CloudflarePagesDeployClient(
+public class CloudflarePagesDeployClient(
     private val runner: CommandRunner = ProcessCommandRunner(),
     private val npx: String = "npx",
 ) : DeployClient {
@@ -128,7 +128,7 @@ class CloudflarePagesDeployClient(
     }
 }
 
-class S3DeployClient(
+public class S3DeployClient(
     private val runner: CommandRunner = ProcessCommandRunner(),
     private val aws: String = "aws",
 ) : DeployClient {
@@ -160,7 +160,7 @@ class S3DeployClient(
     }
 }
 
-class DeployDispatcher(
+public class DeployDispatcher(
     private val clients: Map<DeployTargetType, DeployClient> =
         mapOf(
             DeployTargetType.NETLIFY to NetlifyDeployClient(),
@@ -168,7 +168,7 @@ class DeployDispatcher(
             DeployTargetType.S3 to S3DeployClient(),
         ),
 ) {
-    fun dispatch(
+    public fun dispatch(
         config: DeployTargetConfig,
         payloadDir: File,
         token: String,

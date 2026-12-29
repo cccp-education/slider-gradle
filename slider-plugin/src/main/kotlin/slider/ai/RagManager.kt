@@ -49,7 +49,7 @@ import java.io.File
  * implementation("com.github.docker-java:docker-java-transport-httpclient5:3.3.6")
  * ```
  */
-object RagManager {
+public object RagManager {
     // -------------------------------------------------------------------------
     // Constants
     // -------------------------------------------------------------------------
@@ -81,7 +81,7 @@ object RagManager {
      *
      * @param pgService the [PgVectorService] instance provided by Gradle
      */
-    fun Project.retrieve(
+    public fun Project.retrieve(
         query: String,
         pgService: PgVectorService,
     ): String {
@@ -115,7 +115,7 @@ object RagManager {
      *
      * @param pgService the [PgVectorService] instance provided by Gradle
      */
-    fun Project.reindex(pgService: PgVectorService) {
+    public fun Project.reindex(pgService: PgVectorService) {
         println("🗑️  [RAG] Dropping existing index…")
         val store: PgVectorEmbeddingStore = buildStore(pgService)
         // removeAll() exists on PgVectorEmbeddingStore (concrete class)

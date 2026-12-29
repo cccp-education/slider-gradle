@@ -13,12 +13,12 @@ import contracts.i18n.LanguageCatalog
  * Consumed by [RevealUiMessagesWriter] to generate `messages_{code}.js`
  * files consumed by the Reveal.js i18n plugin.
  */
-object RevealUiMessageCatalog {
+public object RevealUiMessageCatalog {
     /** Returns the [RevealUiMessages] for the given ISO 639-1 code, or null if unknown. */
-    fun findByCode(code: String): RevealUiMessages? = all().find { it.languageCode == code }
+    public fun findByCode(code: String): RevealUiMessages? = all().find { it.languageCode == code }
 
     /** Returns the full list of [RevealUiMessages] for every supported language. */
-    fun all(): List<RevealUiMessages> =
+    public fun all(): List<RevealUiMessages> =
         listOf(
             RevealUiMessages(
                 languageCode = "en",
