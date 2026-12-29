@@ -1,0 +1,49 @@
+= Session 172 — CNV-21-2 : rollout conventions 0.0.56 (pins + suppression des défauts de test redondants)
+:session: 172
+:date: 2026-12-29
+:borough: MIAMI — slider-gradle
+:type: refactor / rollout conventions
+
+== Origine
+
+Clôture de la session pour le commit déjà poussé `7a034ff`
+(« refactor(slider): adopt conventions 0.0.56 and remove redundant test defaults
+(CNV-21, S-097) »). Session gouvernance uniquement : aucun code modifié, aucun
+test, aucune publication, aucun bump, aucun tag.
+
+== 1. Rollout conventions 0.0.56
+
+* `slider-plugin/build.gradle.kts` — **7 pins** `education.cccp.build.*`
+  alignés `0.0.55 → 0.0.56` :
+  * `education.cccp.build.gradle-plugin`
+  * `education.cccp.build.publishing`
+  * `education.cccp.build.functional-test`
+  * `education.cccp.build.cucumber`
+  * `education.cccp.build.logback-exclusion`
+  * `education.cccp.build.lint`
+  * `education.cccp.build.kover`
+* Suppression des 2 défauts de test devenus redondants (fournis par les
+  conventions `0.0.56`) dans `tasks.withType<Test>().configureEach` :
+  * `jvmArgs("-XX:+EnableDynamicAgentLoading")` (et son commentaire) ;
+  * `failOnNoDiscoveredTests = false`.
+* Les `systemProperty(...)` (garde anti split-brain SLD-BUILD-5 : version build,
+  catalogue publié, catalogue local) sont **conservés**.
+
+== 2. Preuves (Local = Build, Tests = CI)
+
+* `compileKotlin` / `compileTestKotlin` VERTS.
+* `validatePlugins` VERT.
+* Aucun test lancé en local (règle Local = Build, Tests = CI).
+* Commit `7a034ff` déjà poussé sur `origin/main` ; working tree propre.
+
+== 3. Portée
+
+* **Surface consommateur modifiée ? non** (pins build internes + défauts de test
+  redondants retirés ; aucune API plugin modifiée).
+* **Aucun bump, aucune publication, aucun tag** — pas de candidat train.
+* Aucun secret.
+
+== Reste
+
+* Aucun EPIC ouvert. Prochain delta release éventuel `0.0.30` (non requis par
+  cette session).

@@ -1,6 +1,6 @@
 := Backlog — MIAMI (slider-gradle)
 :description: Resume du backlog — source de verite : slider-plugin/.agents/INDEX.adoc
-_.date: 2026-12-25
+_.date: 2026-12-29
 :toc: left
 :sectnums:
 
@@ -1294,6 +1294,13 @@ Rapport : `.agents/sessions/103-cadrage-sld-maturity.adoc`.
 
 * **TERMINÉ 7/7 US (S-103 → S-111)** — release `slider-plugin 0.0.25` (Central `eb72fa3a` + Portal), tag `v0.0.25`, train MEMPHIS `0.0.257` ; rapport `.agents/sessions/111-release-0.0.25-train-0.0.257.adoc`.
 * Suite : `SLD-COVERAGE` (S-112→S-117), `SLD-RENDER-FIT` (S-118→S-119), `SLD-LEGACY-DECKS` (S-120→S-121), `SLD-PRODUCT-MATURITY` (S-122→S-124), portefeuille S-130 (10 EPICs, S-131→S-166), dogfooding S-168→S-169, release `0.0.28` (S-167), `0.0.29` + train `0.0.262` (S-170).
+
+== ✅ Session 172 — CNV-21-2 : rollout conventions 0.0.56 (TERMINÉ)
+
+* **Commit `7a034ff`** (déjà poussé) : 7 pins `education.cccp.build.*` alignés `0.0.55 → 0.0.56` ; suppression des défauts de test redondants (`jvmArgs("-XX:+EnableDynamicAgentLoading")`, `failOnNoDiscoveredTests = false`), `systemProperty(...)` conservés.
+* **Preuves** : `compileKotlin`/`compileTestKotlin`/`validatePlugins` VERTS (Local = Build, aucun test local).
+* **Portée** : surface consommateur non modifiée ; aucun bump, aucune publication, aucun tag.
+* Rapport `slider-plugin/.agents/sessions/172-cnv-21-2-rollout-conventions-0.0.56.adoc`.
 
 == ✅ Session 171 — Cibles de déploiement de test (Netlify dédié + branche gh-pages) + workflow CI (TERMINÉ)
 

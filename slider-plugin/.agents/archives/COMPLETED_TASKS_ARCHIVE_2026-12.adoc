@@ -1,5 +1,15 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 172 — 2026-12-29 — CNV-21-2 : rollout conventions 0.0.56 (pins + suppression des défauts de test redondants)
+
+* Commit `7a034ff` (déjà poussé) : 7 pins `education.cccp.build.*`
+  `0.0.55 → 0.0.56` ; suppression de `jvmArgs("-XX:+EnableDynamicAgentLoading")`
+  et `failOnNoDiscoveredTests = false` (fournis par les conventions) ;
+  `systemProperty(...)` conservés.
+* `compileKotlin` / `compileTestKotlin` / `validatePlugins` VERTS ; aucun test
+  local ; surface consommateur non modifiée ; aucun bump/publication/tag.
+* Rapport `.agents/sessions/172-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
 == Session 171 — 2026-12-25 — Cibles de déploiement de test (Netlify dédié + gh-pages) + workflow CI
 
 * Backlog racine resynchronisé (`68b7b58`) ; Netlify `cccp-slider-deploy-test`

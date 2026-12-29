@@ -1,5 +1,16 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 172 (2026-12-29) — CNV-21-2 : rollout conventions 0.0.56 ✅ TERMINÉ
+
+* Commit `7a034ff` (déjà poussé) : 7 pins `education.cccp.build.*`
+  `0.0.55 → 0.0.56` ; suppression des défauts de test redondants
+  (`jvmArgs("-XX:+EnableDynamicAgentLoading")`, `failOnNoDiscoveredTests = false`),
+  `systemProperty(...)` conservés.
+* `compileKotlin` / `compileTestKotlin` / `validatePlugins` VERTS ; aucun test
+  local (Local = Build, Tests = CI).
+* Surface consommateur non modifiée ; aucun bump, aucune publication, aucun tag.
+* Rapport `.agents/sessions/172-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
 == Session 171 (2026-12-25) — Cibles de déploiement de test (Netlify dédié + branche gh-pages) + workflow CI ✅ TERMINÉ
 
 * Backlog racine resynchronisé (table statut final + marqueurs, commit `68b7b58`).

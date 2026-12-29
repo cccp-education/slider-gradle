@@ -6,6 +6,14 @@ Cette copie racine est conservée comme pointeur pour les anciens liens ; elle
 n'est plus mise à jour. Ouvrir `.agents/PROMPT_REPRISE.adoc` à l'ouverture de
 session (SESSION_CHECKLIST).
 
+== Clôture S-172 — CNV-21-2 : rollout conventions 0.0.56 (2026-12-29)
+
+Commit `7a034ff` : 7 pins `education.cccp.build.*` `0.0.55 → 0.0.56`,
+défauts de test redondants retirés (`jvmArgs`, `failOnNoDiscoveredTests`),
+`systemProperty` conservés ; compiles + validatePlugins VERTS ; aucun bump,
+aucune publication ; surface consommateur non modifiée.
+Rapport : `.agents/sessions/172-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
 == Clôture S-101 — Re-pin catalogue 0.0.250
 
 Catalogue/BOM 0.0.250 adoptés ; compileKotlin VERT.
