@@ -1,0 +1,51 @@
+= Session 179 — GBL-021-4 : scope des workflows manuels CI (`all | unit | smoke`)
+:session: 179
+:date: 2026-12-30
+:statut: ✅ TERMINÉ — clôture documentaire rétroactive GBL-021-4 (workflow only)
+:borough: MIAMI — slider-gradle (N2)
+
+== Contexte
+
+GBL-021-4 ajoute un input `scope` aux workflows manuels (`workflow_dispatch`)
+pour déclencher une validation ciblée sans lancer toute la matrice. Le commit
+`caadb69` (`ci: add scope input to manual workflows (GBL-021-4)`) est
+antérieur aux sessions S-177/S-178 (nmcp) ; la présente session solde la
+documentation manquante sans rejouer aucun code.
+
+== Changement (commit `caadb69`)
+
+* Fichier touché : `.github/workflows/full-tests.yml` uniquement.
+* Nouvel input `scope` (`type: choice`, `required: true`, `default: "all"`,
+  options `all`, `unit`, `smoke`).
+* Jobs conditionnés par scope :
+  - `unit` : `scope == 'all' || scope == 'unit'` ;
+  - `smoke` : `scope == 'all' || scope == 'smoke'` ;
+  - `compat`, `bdd-shard`, `functional-shard`, `coverage` : `scope == 'all'`.
+* `all` reste le défaut : matrice complète inchangée, aucune régression.
+
+== Preuve CI
+
+* Run `52740079135` sur `caadb69` — **success** (`scope = unit`).
+
+== Limites
+
+* Workflow only : aucun changement de code Kotlin, aucune dépendance, aucun
+  bump de version, aucune publication, aucun tag.
+* Aucun test local (Local = Build, Tests = CI).
+* Le scope `unit` n'exécute pas `smoke` ni les shards BDD/fonctionnels ni la
+  fusion de couverture ; `smoke` n'exécute que le smoke livrable ; `all`
+  conserve la matrice complète.
+* Clôture documentaire rétroactive : HEAD au moment de la clôture est `93359f5`
+  (S-178) ; S-177/S-178 ne sont pas modifiées par cette session.
+
+== Bilan
+
+* Surface consommateur modifiée : **non**.
+* Zéro secret, zéro Python, aucun autre dépôt touché.
+* `BACKLOG.adoc` (`.agents/BACKLOG.adoc` et racine) : aucune section
+  GBL-021/scope existante dans le borough — non modifiés (pas de statut
+  inventé) ; pas de `TODO.adoc` dans le borough.
+
+== Rapport
+
+* `.agents/sessions/179-gbl-021-4-scoped-ci.adoc`.

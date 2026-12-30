@@ -1,5 +1,19 @@
 = PROMPT_REPRISE — Slider Gradle
 
+== Session 179 — GBL-021-4 : scope des workflows manuels CI (`all | unit | smoke`) (2026-12-30)
+
+* Clôture documentaire rétroactive de GBL-021-4 (commit `caadb69`,
+  `ci: add scope input to manual workflows (GBL-021-4)`), antérieur à S-177/S-178.
+* `.github/workflows/full-tests.yml` : input `scope` (`choice`, requis, défaut
+  `all`, options `all`/`unit`/`smoke`) ; `unit` = job `unit` seulement, `smoke`
+  = job `smoke` seulement, `all` = matrice complète ; `compat`/`bdd-shard`/
+  `functional-shard`/`coverage` réservés à `all`.
+* CI `52740079135` **success** (`scope = unit`).
+* Workflow only : aucun code Kotlin, aucun test local, aucun bump/publication/tag ;
+  surface consommateur **non** modifiée.
+* Rapport `.agents/sessions/179-gbl-021-4-scoped-ci.adoc`.
+* **Prochaine session : S-180** — aucun EPIC ouvert ; maintenance sur ordre pilote.
+
 == Session 178 — Rollout nmcp Central Portal centralisé (CNV-25, vague B) (2026-12-30)
 
 * CNV-25 vague B (pilote `dashboard-flow` validé) sur `slider-gradle` seul.
@@ -1113,7 +1127,7 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
 
 == Dette restante
 
-0. **Couverture : ✅ EPIC `SLD-COVERAGE` TERMINÉ (S-112→S-117)** — mesure CI
+1. **Couverture : ✅ EPIC `SLD-COVERAGE` TERMINÉ (S-112→S-117)** — mesure CI
    **85,35 %**, gate Kover **85.0** (aligné Bakery) ; contraste Playwright
    raccordé à `auditDeckRender` (`ContrastReport`, rapport optionnel
    `build/slider/contrast-report.json`) ; bug latéral corrigé
@@ -1124,12 +1138,12 @@ _Prochaine session_ : **098** — aucun EPIC feature ouvert ; dette N0 MEMPHIS
    **80 decks, 0 finding** ; étape CI `auditDeckRender` stricte dans
    `full-tests.yml` ; `kotlin-coroutines-deck` (garbage) supprimé.
 
-1. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
+2. **N0 (MEMPHIS, hors dépôt)** : ✅ **résorbée (MEMPHIS S-409)** —
    `PlatformCatalogAlignmentTest` à pins dérivés (zéro version de release en dur)
    et `verifyCatalogueChannels`/`verifyBomChannel` cache-compatibles (`buildSrc`).
-2. **Moteur `asciidoc-kmp`** : limites déclarées (syntax/TOC/icons/docinfo) ;
+3. **Moteur `asciidoc-kmp`** : limites déclarées (syntax/TOC/icons/docinfo) ;
    ne pas promouvoir en défaut sans décision pilote.
-3. **Publication** : `0.0.25` déjà servi — tout nouveau delta exige `0.0.26`
+4. **Publication** : `0.0.25` déjà servi — tout nouveau delta exige `0.0.26`
    (jamais republier une version servie).
 
 == Rappels
