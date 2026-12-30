@@ -1,5 +1,28 @@
 = PROMPT_REPRISE — Slider Gradle
 
+== Session 178 — Rollout nmcp Central Portal centralisé (CNV-25, vague B) (2026-12-30)
+
+* CNV-25 vague B (pilote `dashboard-flow` validé) sur `slider-gradle` seul.
+* `slider-plugin/settings.gradle.kts` : `education.cccp.build.workspace`
+  `0.0.57 → 0.0.61` ; retrait de la déclaration locale
+  `com.gradleup.nmcp.settings`, du bloc `globalProps` et du bloc `nmcpSettings`;
+  `workspaceConventions` conservé (`catalogVersion = "0.0.276"` inchangé) +
+  logique canal/JitPack inchangée. Grep nmcp/local props : 0 résultat.
+* `slider-plugin/gradle.lockfile` régénéré (`dependencies --write-locks`) :
+  `workspace-bom 0.0.278` (conventions 0.0.61) sur test/functionalTest ;
+  compile/runtime gardent 0.0.227 (transitif `asciidoc-kernel 0.1.7`).
+* Gates locales : `compileKotlin compileTestKotlin compileFunctionalTestKotlin
+  ktlintCheck validatePlugins checkKotlinAbi` **BUILD SUCCESSFUL 3m29s** ;
+  `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true`
+  **BUILD SUCCESSFUL 14s** — `CENTRAL PORTAL CENTRALIZATION OK: 1 settings
+  file(s) analyzed`. Aucun test local (`test`/`check` interdits).
+* Surface consommateur **non** modifiée (settings/build hygiene, version
+  `0.0.30` inchangée) ; aucun bump, aucune publication, aucun tag, aucun
+  commit/push.
+* Rapport `.agents/sessions/178-nmcp-centralized-rollout.adoc`.
+* **Prochaine session : S-179** — aucun EPIC ouvert ; vague B CNV-25 (autres
+  boroughs hors périmètre slider) ou maintenance sur ordre pilote.
+
 == Session 177 — Cleanup publication Sonatype (vague A) (2026-12-30)
 
 * EPIC transverse « refactor pins BOM + adhérences Sonatype », lot nettoyage

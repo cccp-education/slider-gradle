@@ -469,7 +469,30 @@ et rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.
   OSV (cible `2.22.3` ou pin `2.21.10`) → remédiation `workspace-bom`.
 * Rapport `.agents/sessions/175-gbl-030-cve-bump-commons-io-jackson.adoc`.
 
-== ✅ EPIC transverse — Refactor pins BOM + adhérences Sonatype — lot nettoyage publication (vague A slider ✅ TERMINÉ S-177, nmcp différé)
+== ✅ EPIC transverse — Refactor pins BOM + adhérences Sonatype — lot nettoyage publication (vague A ✅ S-177, vague B CNV-25 nmcp Central Portal centralisé ✅ S-178)
+
+* **Ligne S-178 — CNV-25 vague B (rollout Central Portal/nmcp centralisé,
+  slider-gradle seul, pilote `dashboard-flow` validé)** : `slider-plugin/settings.gradle.kts`
+  passe à `education.cccp.build.workspace` **`0.0.57 → 0.0.61`** (la convention
+  settings 0.0.61 applique `com.gradleup.nmcp.settings` et configure
+  `nmcpSettings.centralPortal`) ; retrait de la déclaration locale
+  `com.gradleup.nmcp.settings 1.5.0`, du bloc `val globalProps = ...` et du bloc
+  `nmcpSettings { centralPortal { ... } }` ; `workspaceConventions` conservé
+  (`catalogVersion = "0.0.276"` inchangé) + logique canal/JitPack inchangée ;
+  grep `nmcpSettings|globalProps|com.gradleup.nmcp.settings|ossrhUsername|ossrhPassword`
+  = 0 résultat. `gradle.lockfile` régénéré (`dependencies --write-locks`) :
+  `workspace-bom 0.0.278` (conventions 0.0.61) sur test/functionalTest,
+  `0.0.227` conservé sur compile/runtime (transitif `asciidoc-kernel 0.1.7`).
+  Gates locales : `compileKotlin compileTestKotlin compileFunctionalTestKotlin
+  ktlintCheck validatePlugins checkKotlinAbi` VERTS (`BUILD SUCCESSFUL 3m29s`) ;
+  `verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true`
+  VERT (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`, 14s).
+  Surface consommateur **non** modifiée (settings/build hygiene, version
+  `0.0.30` inchangée) ; aucun test local, aucun bump/publication/tag/commit ;
+  zéro secret ; aucun autre dépôt touché.
+  ✅ **TERMINÉ (S-178)** — rapport `.agents/sessions/178-nmcp-centralized-rollout.adoc`.
+* **Reliquats** : vague B CNV-25 sur les autres boroughs (hors périmètre
+  slider) ; aucun reliquat nmcp côté slider.
 
 * **Portée slider (vague A)** : cleanup SOURCE ciblé, build-only — aucun
   bump, aucune release/tag/publication, aucun commit/push.

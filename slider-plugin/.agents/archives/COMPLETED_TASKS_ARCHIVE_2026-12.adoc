@@ -509,3 +509,15 @@
 * Gates locales build-only VERTS (`BUILD SUCCESSFUL 1m12s`) ; surface
   consommateur non modifiée ; aucun bump/publication/tag/commit.
 * Rapport `.agents/sessions/177-cleanup-publication-sonatype.adoc`.
+
+== Session 178 (2026-12-30) — Rollout nmcp Central Portal centralisé (CNV-25, vague B)
+
+* `slider-plugin/settings.gradle.kts` : `education.cccp.build.workspace`
+  `0.0.57 → 0.0.61` ; retrait `com.gradleup.nmcp.settings`, `globalProps` et
+  `nmcpSettings` locaux ; `workspaceConventions` conservé (`catalogVersion`
+  `0.0.276`) + logique canal/JitPack inchangée.
+* `gradle.lockfile` régénéré (`workspace-bom 0.0.278` test/functionalTest).
+* Gates locales VERTS (`BUILD SUCCESSFUL 3m29s`) +
+  `verifyCentralPortalCentralized` VERT (`CENTRAL PORTAL CENTRALIZATION OK`).
+* Surface consommateur non modifiée ; aucun bump/publication/tag/commit.
+* Rapport `.agents/sessions/178-nmcp-centralized-rollout.adoc`.

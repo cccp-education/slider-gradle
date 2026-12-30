@@ -1,0 +1,79 @@
+= Session 178 — Rollout nmcp Central Portal centralisé (CNV-25, vague B) : `settings.gradle.kts` slider
+
+:session: 178
+:date: 2026-12-30
+:statut: ✅ TERMINÉ — build hygiene settings, build-only, aucun bump/publication/tag/commit
+:epic: CNV-25 vague B (rollout Central Portal/nmcp centralisé) — slider-gradle / MIAMI
+
+== Mission
+
+Passer `slider-plugin/settings.gradle.kts` à la centralisation nmcp (CNV-25,
+vague B après pilote `dashboard-flow` validé) : `conventions-plugin 0.0.61`
+(publiée Central+Portal, tag `v0.0.61`) applique désormais
+`com.gradleup.nmcp.settings` et configure `nmcpSettings.centralPortal` depuis
+la convention settings `education.cccp.build.workspace` ; garde opt-in
+`verifyCentralPortalCentralized` (`-PverifyCentralPortalCentralized.enabled=true`).
+
+Contraintes respectées : aucun test local (Local = Build, Tests = CI), aucun
+bump de version, aucune release/tag/publication, aucun commit/push, zéro
+Python, zéro secret, aucun fichier gitignoré lu, aucun autre dépôt touché.
+
+== Modifications
+
+[cols="2,4", options="header"]
+|===
+| Fichier | Modification
+| `slider-plugin/settings.gradle.kts` | Pin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; retrait de la déclaration locale `id("com.gradleup.nmcp.settings").version("1.5.0")`, du bloc `val globalProps = ...` et du bloc `nmcpSettings { centralPortal { ... } }` ; `workspaceConventions` conservé (`catalogVersion = "0.0.276"` inchangé) + logique canal/JitPack inchangée.
+| `slider-plugin/gradle.lockfile` | Régénéré via `dependencies --write-locks` : `workspace-bom 0.0.278` (fourni par conventions 0.0.61) sur `testCompileClasspath`/`testRuntimeClasspath`/`functionalTest*` ; `workspace-bom 0.0.227` conservé sur `compileClasspath`/`runtimeClasspath` (transitif `asciidoc-kernel 0.1.7`) ; jackson 2.22.4 (test/functional) vs 2.22.1 (compile/runtime).
+| `slider-plugin/settings-gradle.lockfile` | Inchangé (`education.cccp:workspace-catalog:0.0.276`).
+|===
+
+Grep de vérification sur `slider-plugin/settings.gradle.kts` :
+`nmcpSettings|globalProps|com\.gradleup\.nmcp\.settings|ossrhUsername|ossrhPassword`
+→ **0 résultat** (aucun reliquat nmcp/local props).
+
+== Gates locales (Local = Build)
+
+=== 1. Compiles + lint + validations
+
+Commande exécutée dans `slider-plugin/` :
+
+[source,bash]
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain
+----
+
+Résultat : **BUILD SUCCESSFUL in 3m 29s** (18 actionable tasks : 15 executed,
+3 up-to-date). Toutes les tâches VERTS. Aucun test local exécuté.
+
+=== 2. Réalignement lockfile
+
+[source,bash]
+----
+./gradlew dependencies --write-locks --no-daemon --console=plain
+----
+
+Résultat : **BUILD SUCCESSFUL in 47s** (1 actionable task : 1 executed),
+configuration cache stored. `workspace-bom:0.0.278` résolu pour les
+classpaths test/functionalTest (conventions 0.0.61).
+
+=== 3. Garde centralisation nmcp
+
+[source,bash]
+----
+./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain
+----
+
+Résultat : **BUILD SUCCESSFUL in 14s** (1 actionable task : 1 executed) —
+`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+
+== Bilan
+
+* Surface consommateur modifiée ? **non** (settings/build hygiene, version
+  `0.0.30` inchangée).
+* Aucun bump, aucune publication, aucun tag, aucun commit/push.
+* Zéro secret, zéro Python, aucun autre dépôt touché.
+
+== Rapport
+
+* `.agents/sessions/178-nmcp-centralized-rollout.adoc`.
