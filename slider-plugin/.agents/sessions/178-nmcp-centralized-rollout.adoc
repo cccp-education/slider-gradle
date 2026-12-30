@@ -77,3 +77,9 @@ Résultat : **BUILD SUCCESSFUL in 14s** (1 actionable task : 1 executed) —
 == Rapport
 
 * `.agents/sessions/178-nmcp-centralized-rollout.adoc`.
+
+== CI manuelle
+
+* `gh workflow run test.yml --repo cccp-education/slider-gradle -f note="S-178 nmcp centralized rollout"`
+  → run **`52759166974`** **success** (commit `c348c97`, job `Fast Tests
+  (PR Gate)` VERT).
