@@ -10,6 +10,17 @@ on:
         description: "Why this validation run (visible in the run)"
         required: false
         default: "manual validation"
+      # GBL-021-4 — scoped dispatch: `unit` runs the unit + lint gate only,
+      # `smoke` runs the deliverable smoke only, `all` keeps the full matrix.
+      scope:
+        description: "all = full matrix; unit = unit + lint only; smoke = deliverable smoke only"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - unit
+          - smoke
 
 # Cancel superseded runs on the same ref — saves runner-minutes on rapid pushes.
 
@@ -24,6 +35,7 @@ jobs:
   # consumer fixtures + Chromium).
   unit:
     name: "Unit tests"
+    if: ${{ github.event.inputs.scope == 'all' || github.event.inputs.scope == 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -77,6 +89,7 @@ jobs:
   # validation prove the portable build contract.
   compat:
     name: "Compat · ${{ matrix.os }} · JDK ${{ matrix.jdk }}"
+    if: ${{ github.event.inputs.scope == 'all' }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -112,6 +125,7 @@ jobs:
   # so no `binaries` install step is needed here.
   bdd-shard:
     name: ${{ matrix.name }}
+    if: ${{ github.event.inputs.scope == 'all' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -192,6 +206,7 @@ jobs:
   # Guarded by slider.ci.SliderCucumberShardCoverageTest (3rd assertion).
   functional-shard:
     name: ${{ matrix.name }}
+    if: ${{ github.event.inputs.scope == 'all' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -236,6 +251,7 @@ jobs:
   # CI gate so a green unit suite cannot mask a broken deliverable.
   smoke:
     name: "Deliverable smoke"
+    if: ${{ github.event.inputs.scope == 'all' || github.event.inputs.scope == 'smoke' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -304,6 +320,7 @@ jobs:
   # functional, BDD) into its XML report and fails below 85 %.
   coverage:
     name: "Coverage gate"
+    if: ${{ github.event.inputs.scope == 'all' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
