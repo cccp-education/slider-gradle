@@ -271,9 +271,3 @@ gradlePluginConventions {
     configurationCache = true
     isolatedProjects = true
 }
-
-publishing {
-    repositories {
-        mavenCentral()
-    }
-}

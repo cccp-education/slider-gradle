@@ -6,7 +6,7 @@ _.date: 2026-12-29
 
 _Source de verite_ : link:slider-plugin/.agents/INDEX.adoc[INDEX.adoc] — ce fichier est un resume.
 
-_Dernière mise à jour : 2026-12-29 (S-174 — **CNV-21-4 TERMINÉ** : convention gelée `education.cccp.build.quality` (0.0.57) adoptée — explicit API strict sur `src/main/kotlin`, warnings-as-errors, ABI `api/slider-plugin.api`, `gradle.lockfile` + `settings-gradle.lockfile` ; gates locales VERTS ; surface consommateur non modifiée ; rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.)_
+_Dernière mise à jour : 2026-12-30 (S-177 — **EPIC transverse « refactor pins BOM + adhérences Sonatype » — lot nettoyage publication, vague A slider ✅ TERMINÉ** : suppression du bloc local redondant `publishing { repositories { mavenCentral() } }` dans `slider-plugin/build.gradle.kts` + `git rm jitpack.yml` racine (JitPack abandonné) ; `nmcpSettings`/`workspaceConventions` conservés (nmcp différé) ; gates locales build-only VERTS ; surface consommateur non modifiée ; aucun bump/publication/tag/commit ; rapport `slider-plugin/.agents/sessions/177-cleanup-publication-sonatype.adoc`.)_
 
 '''
 == ✅ CI-SHARDING — Tests slider en matrice parallèle GitHub Actions (S-075, 2026-10-14)
@@ -1318,3 +1318,10 @@ Rapport : `.agents/sessions/103-cadrage-sld-maturity.adoc`.
 * Périmètre : `slider-plugin` — `id("education.cccp.build.quality")` (conventions `0.0.57`), explicit API strict sur `src/main/kotlin` (143 fichiers `slider.*`, 972 déclarations), warnings-as-errors sur `main`/`test`/`functionalTest`, `api/slider-plugin.api` (`updateKotlinAbi`), `gradle.lockfile` + `settings-gradle.lockfile`, gardes locales préservées.
 * Patron : bureau-gradle session 009, document-gradle session 347, graphify-gradle session 045.
 * ✅ TERMINÉ (S-174) — convention appliquée, gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; surface consommateur non modifiée ; rapport `slider-plugin/.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.
+
+== ✅ EPIC transverse — Refactor pins BOM + adhérences Sonatype — lot nettoyage publication (vague A slider ✅ TERMINÉ S-177, nmcp différé)
+
+* `slider-plugin/build.gradle.kts` : suppression du bloc local redondant `publishing { repositories { mavenCentral() } }` (publication Central via nmcp ; aucun autre bloc local).
+* Racine : `git rm jitpack.yml` (JitPack abandonné, politique 2026-11-30).
+* `slider-plugin/settings.gradle.kts` inchangé — `workspaceConventions` et `nmcpSettings` conservés (**nmcp différé** jusqu'à la release conventions).
+* ✅ TERMINÉ (S-177) — gates locales build-only VERTS (`BUILD SUCCESSFUL 1m12s`) ; surface consommateur non modifiée ; aucun bump/publication/tag/commit ; rapport `slider-plugin/.agents/sessions/177-cleanup-publication-sonatype.adoc`.

@@ -499,3 +499,13 @@
 * `slider-plugin 0.0.30` : tag `v0.0.30`, Central `8b890c25` + Portal, propagation 200.
 * Train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
 * Rapport `.agents/sessions/176-release-0.0.30-train-0.0.276.adoc`.
+
+== Session 177 (2026-12-30) — Cleanup publication Sonatype (vague A, EPIC transverse)
+
+* `slider-plugin/build.gradle.kts` : retrait du bloc local redondant
+  `publishing { repositories { mavenCentral() } }` (Central via nmcp).
+* Racine : `git rm jitpack.yml` (JitPack abandonné, politique 2026-11-30) ;
+  `settings.gradle.kts` inchangé (`workspaceConventions` + `nmcpSettings`).
+* Gates locales build-only VERTS (`BUILD SUCCESSFUL 1m12s`) ; surface
+  consommateur non modifiée ; aucun bump/publication/tag/commit.
+* Rapport `.agents/sessions/177-cleanup-publication-sonatype.adoc`.
