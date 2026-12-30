@@ -49,8 +49,9 @@ VERTS). Aucun test local exécuté.
 * Surface consommateur modifiée ? **non** (aucun changement de surface POM/API ;
   suppression de configuration de publication interne et fichier de build
   JitPack legacy).
-* Aucun bump, aucune publication, aucun tag, aucun commit/push (arbre laissé
-  modifié pour revue).
+* Aucun bump, aucune publication, aucun tag.
+* CI manuelle `test.yml` run **`52729697159`** **success** (commit `5f23ba8`,
+  job `Fast Tests (PR Gate)` VERT).
 * Zéro secret, zéro Python.
 
 == Rapport

@@ -14,6 +14,7 @@
   ktlintCheck validatePlugins checkKotlinAbi` : **BUILD SUCCESSFUL 1m12s**.
 * Surface consommateur **non** modifiée ; aucun bump, aucune publication,
   aucun test local, zéro secret.
+* CI manuelle `test.yml` run **`52729697159`** **success** (commit `5f23ba8`).
 * Rapport `.agents/sessions/177-cleanup-publication-sonatype.adoc`.
 * **Prochaine session : S-178** — suite EPIC transverse (vague A autres
   boroughs / vague B), `nmcpSettings` différé jusqu'à la release conventions.
