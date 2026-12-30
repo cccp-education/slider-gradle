@@ -521,3 +521,9 @@
   `verifyCentralPortalCentralized` VERT (`CENTRAL PORTAL CENTRALIZATION OK`).
 * Surface consommateur non modifiée ; aucun bump/publication/tag/commit.
 * Rapport `.agents/sessions/178-nmcp-centralized-rollout.adoc`.
+
+
+== Session 180 (2026-12-30) — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` + exclusion `workspace-bom` du transitif `asciidoc-kernel`.
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.

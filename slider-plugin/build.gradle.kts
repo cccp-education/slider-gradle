@@ -1,4 +1,5 @@
 import build.CucumberTaskSpec
+import build.workspace.WorkspaceCatalogCoordinates
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
 // Gradle 9.5.1 pinne annotations:13.0 (Kotlin embedded) en strictly.
@@ -52,7 +53,17 @@ repositories {
     ).forEach(::maven)
 }
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     // Issue #5 (rollout) — a Gradle plugin must not force a Kotlin line onto the
     // consumer's buildscript classpath. `implementation` published
     // `kotlin-stdlib-jdk8:2.5.0`, colliding with the Kotlin embedded in
@@ -62,7 +73,10 @@ dependencies {
 
     implementation(gradleApi())
     implementation(gradleKotlinDsl())
-    implementation(libs.asciidoc.kernel)
+    implementation(libs.asciidoc.kernel) {
+        // PINS-BOM-5 — the kernel's api platform must not drag our BOM back to its build-time version.
+        exclude(group = "education.cccp", module = "workspace-bom")
+    }
     implementation(libs.asciidoctorj)
     implementation(libs.node.gradle)
     implementation(libs.playwright)
