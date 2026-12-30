@@ -789,3 +789,7 @@ Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`
 * `api/slider-plugin.api` généré (`updateKotlinAbi`) ; `gradle.lockfile` +
   `settings-gradle.lockfile` générés (`dependencies --write-locks`).
 * Aucun test lancé en local (Local = Build) ; preuve = CI manuelle.
+
+== Session 176 (2026-12-30) — Release slider-plugin 0.0.30
+
+Aucun test modifié. CI `Test` run `52682194764` verte ; gates locales compile ×3/ktlint/validatePlugins/checkKotlinAbi vertes.

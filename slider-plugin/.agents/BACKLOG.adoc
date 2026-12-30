@@ -450,7 +450,7 @@ et rapport `.agents/sessions/130-code-review-cadrage-product-readiness.adoc`.
 * Patron : bureau-gradle session 009, document-gradle session 347, graphify-gradle session 045.
 * ✅ TERMINÉ (S-174) — convention appliquée, explicit API corrigé (972 déclarations, 143 fichiers), 4 warnings corrigés, 1 violation ktlint, `api/slider-plugin.api` + lockfiles commités ; gates locales `compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi` VERTS ; surface consommateur non modifiée ; rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.
 
-== ✅ GBL-030 — Remédiation CVE : bump commons-io + jackson (TERMINÉ S-175, 2026-12-29)
+== ✅ GBL-030 — Remédiation CVE : bump commons-io + jackson (TERMINÉ S-175/176 — release 0.0.30 + train 0.0.276)
 
 * Périmètre : `slider-plugin/gradle/libs.versions.toml` +
   `slider-plugin/gradle.lockfile` (`./gradlew dependencies --write-locks`).

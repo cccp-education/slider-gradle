@@ -1,6 +1,12 @@
 = PROMPT_REPRISE — Slider Gradle
 
-== Session 175 — GBL-030 remédiation CVE : bump commons-io + jackson (2026-12-29)
+== Session 176 — Release `slider-plugin 0.0.30` (GBL-030) + train MEMPHIS `0.0.276` (2026-12-30)
+
+* Bump `slider 0.0.29 → 0.0.30` (`d3883be`), CI `52682194764` verte, tag `v0.0.30`, Central `8b890c25-2480-44dd-84c1-2fabfa78be59` (AUTOMATIC) + Portal, propagation 200.
+* Re-pin catalogue 0.0.276, gates VERTS ; train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
+* Rapport `.agents/sessions/176-release-0.0.30-train-0.0.276.adoc`.
+
+== Session 175 — GBL-030 remédiation CVE : bump commons-io + jackson (acquis, 2026-12-29)
 
 * `slider-plugin/gradle/libs.versions.toml` : `commons-io` `2.13.0 → 2.22.0`
   (CVE-2024-47554 / `GHSA-78wr-2p64-hpwj`) et `jackson` `2.21.2 → 2.21.10`

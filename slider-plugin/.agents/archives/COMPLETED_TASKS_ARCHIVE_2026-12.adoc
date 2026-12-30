@@ -493,3 +493,9 @@
   `checkKotlinAbi`) ; surface consommateur non modifiée ; aucune publication.
 * CI manuelle `52476882136` verte (commit `a0b931c`).
 * Rapport `.agents/sessions/174-cnv-21-4-quality-adoption.adoc`.
+
+== Session 176 (2026-12-30) — Release 0.0.30 + train 0.276
+
+* `slider-plugin 0.0.30` : tag `v0.0.30`, Central `8b890c25` + Portal, propagation 200.
+* Train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
+* Rapport `.agents/sessions/176-release-0.0.30-train-0.0.276.adoc`.
