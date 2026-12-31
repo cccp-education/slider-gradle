@@ -148,6 +148,24 @@ dependencies {
 cucumberConventions {
     featuresDir = "src/test/features"
     scenariosDir = "src/test/scenarios"
+    shardCoverageEnabled = true
+    shardRunnersDir = "src/test/scenarios/slider/steps"
+    shardRunnerPrefix = "CucumberShard"
+    shardRunnerSuffix = "Runner.kt"
+    shardRequiredExclusions = listOf("@wip", "@integration")
+    shardTagPartitionedOverlap = true
+    shardMinCount = 5
+    shardBuildScript = "build.gradle.kts"
+    shardCiWorkflow = "../.github/workflows/full-tests.yml"
+    shardCiContract = "../ci/run.sh"
+    shardUnitWorkflowCommand = "ci/run.sh test"
+    shardCiContractCommand = "./gradlew test"
+    functionalShardCoverageEnabled = true
+    functionalTestDir = "src/functionalTest/kotlin"
+    functionalClassSuffix = "FunctionalTest.kt"
+    functionalShardSelector = "workflow-tests"
+    functionalShardPackagePrefix = "slider."
+    functionalShardTaskPattern = ""
     // ── CI shards (parallel `full-tests.yml`) ──────────────────────────────────
     // Exhaustive, disjoint feature shards of the aggregate `CucumberTestRunner`,
     // so the BDD suite runs across several CI machines in parallel. Exhaustiveness
