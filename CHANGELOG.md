@@ -7,6 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- CNV-20.7 — kept the local `SliderCucumberShardCoverageTest` guard: the convention `verifyShardCoverage` guard is not equivalent (it rejects the multiline `FEATURES_PROPERTY_NAME` declarations and does not check CI workflow/task registration, functional shard partitions or the unit job); `verifyNoGuardDuplication` stays disabled until the local copy is replaced.
 - Durable activation of `verifyWorkspaceBomPin` and `verifyCentralPortalCentralized` guards.
 - Adoption of the `education.cccp.build.borough.plugin` convention facade
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
