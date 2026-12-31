@@ -1,5 +1,12 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 182 (2026-12-31) — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 ✅ TERMINÉ
+
+* `slider-plugin/settings.gradle.kts` : catalogue `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes statiques vertes : `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS. Aucun test local.
+* CI **verte** (commit `8a827d9`), seul le job compatibilité **macOS** reste annulé/en file (infrastructure). Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/182-rollout-bom-0.0.281.adoc`.
+
 == Session 181 (2026-12-31) — CNV-HYG-3 rollout : hygiène par substitution source ✅ TERMINÉ
 
 * `slider-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant `ws.versions.workspace.bom.get()`.

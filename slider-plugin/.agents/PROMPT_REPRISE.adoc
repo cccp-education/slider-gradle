@@ -1,5 +1,13 @@
 /home/cheroliv/workspace/foundry/public/slider-gradle/slider-plugin/PROMPT_REPRISE.adoc
 
+== Session 182 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `slider-plugin/settings.gradle.kts` : catalogue workspace `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62`.
+* Locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes statiques vertes : `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS. Aucun test local.
+* CI **verte** (commit `8a827d9`), seul le job compatibilité **macOS** reste annulé/en file (infrastructure). Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/182-rollout-bom-0.0.281.adoc`.
+
 == Session 181 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
 
 * `slider-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source `conventions-gradle` ; `build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals`) + fix ktlint préexistant `ws.versions.workspace.bom.get()`.
