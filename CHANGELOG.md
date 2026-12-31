@@ -7,6 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Durable activation of `verifyWorkspaceBomPin` and `verifyCentralPortalCentralized` guards.
 - Adoption of the `education.cccp.build.borough.plugin` convention facade
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
   and `hygiene` are composed through a single plugin id; `functional-test`,
