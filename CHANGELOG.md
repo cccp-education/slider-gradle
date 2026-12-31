@@ -3,7 +3,24 @@
 All notable changes to `slider-gradle` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.0.29] — 2026-12-24 — dogfooding fixes (dev server, hub, DSL, deploy, export) + docs
+## [Unreleased]
+
+### Added
+
+- Adoption of the `education.cccp.build.hygiene` convention (CNV-HYG-3 rollout)
+  via conditional `includeBuild` source substitution, `CHANGELOG.md` validation
+  and SHA-pinned GitHub Actions across workflows.
+- GitHub Actions pinned by full commit SHA (`checkout`, `setup-java`,
+  `setup-gradle`, `cache`, `upload-artifact`, `upload-pages-artifact`,
+  `deploy-pages`, `setup-ruby`, conventions `verify-gradle-wrapper@040c6a2… # v0.0.61`).
+
+### Validation
+
+- Local gates: `compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline`
+  and `verifyActionsPinned verifyChangelogEntry verifyEvals --offline` green.
+- CI proof: manual `test.yml` / `full-tests.yml` run documented in the session report.
+
+## [0.0.29] - 2026-12-24
 
 ### Added
 
@@ -21,7 +38,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `deploySlides` multi-target (`netlify`/`cloudflare`/`s3`) works without a YAML configuration file (neutral config, default `srcPath`); a configured but invalid path stays fail-fast.
 - `DeployDispatcher` validates the target id even in `dryRun`.
 
-## [0.0.28] — 2026-12-24 — harden + devloop + export + hub + deploy + ai-optin
+## [0.0.28] - 2026-12-24
 
 ### Added
 
@@ -110,7 +127,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `SlidesConfigLoader` fail-fast: blank path, missing file or malformed YAML
   fails explicitly with path and cause.
 
-## [0.0.27] — 2026-12-23
+## [0.0.27] - 2026-12-23
 
 ### Fixed
 
@@ -120,7 +137,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Deliverable smoke guards that every `reveal.js/...` asset referenced by the
   rendered HTML exists in the output directory (`runtime-assets` check).
 
-## [0.0.26] — 2026-12-23
+## [0.0.26] - 2026-12-23
 
 ### Added
 
@@ -162,7 +179,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `slider-plugin` now depends on Playwright for PDF/PNG export.
 
-## [0.0.25] — 2026-12-22
+## [0.0.25] - 2026-12-22
 
 ### Added
 

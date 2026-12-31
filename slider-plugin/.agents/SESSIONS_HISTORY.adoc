@@ -1,5 +1,13 @@
 = SESSIONS_HISTORY — slider-gradle
 
+== Session 181 (2026-12-31) — CNV-HYG-3 rollout : hygiène par substitution source ✅ TERMINÉ
+
+* `slider-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant `ws.versions.workspace.bom.get()`.
+* `CHANGELOG.md` : `## [Unreleased]` ajouté (Added + Validation), 5 headings corrigés (`—` → `-`, suffixe retiré pour `0.0.29`/`0.0.28`).
+* Action `.github/actions/checkout-conventions-source/action.yml` ; workflows `deploy-test`/`docs`/`full-tests`/`readme_plantuml`/`readme_truth`/`test` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` 7 files / 69 uses / 0 warning, `verifyChangelogEntry`, `verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/181-cnv-hyg-3-source-rollout.adoc`.
+
 == Session 175 (2026-12-29) — GBL-030 remédiation CVE : bump commons-io + jackson ✅ TERMINÉ
 
 * `slider-plugin/gradle/libs.versions.toml` : `commons-io` `2.13.0 → 2.22.0`
