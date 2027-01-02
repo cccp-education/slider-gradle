@@ -17,3 +17,7 @@
 | 006 | 2026-05-30 | SLD-3a | SLD-3a (fix) | Fix Playwright E2E : file:// → HTTP local (npx serve), chemin output corrigé (build/docs/asciidocRevealJs/), strict mode .first(). Test unitaire PASSED (49s). | 9/10
 | 007 | 2026-05-30 | refactor | Migration ID | Migration plugin ID com.cheroliv.slider → education.cccp.slider dans 5 fichiers (SliderWorld.kt, ProposeDeckContextSteps.kt, 2× logback-test.xml, SliderManager.kt). Zéro référence restante. | 9/10
 |===
+
+== Session 183 — Renommage façade conventions components (2027-01-02)
+
+Plugin id `education.cccp.build.components.plugin`/`.components.library` dans `build.gradle.kts`, `CHANGELOG.md` aligné ; aucun bump/publication/tag ; rapport `.agents/sessions/183-components-facade-rename.adoc`.

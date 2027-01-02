@@ -1329,8 +1329,8 @@ US-1 : Guard plan vide pipeline traduction — `DeckTranslator.translate` →
 vide, `TranslateDeckTask` skip avant résolution LLM (clé i18n
 `task.translateDeck.noTargets` dans 11 Messages_*.properties). Tests 3 niveaux :
 2 unit + 1 functional (guard `-Ptarget.languages=fr` sur deck fr, zéro fichier
-généré) + 2 scénarios Cucumber. US-2 : Regex `buildOutputFile` `_[a-z]{2}$` →
-`_[a-zA-Z]{2}$` (segment langue uppercase `_ZH`). US-3 : `RagManager.buildStore`
+généré) + 2 scénarios Cucumber. US-2 : Regex `buildOutputFile` `_[a-z]{2}` →
+`_[a-zA-Z]{2}` (segment langue uppercase `_ZH`). US-3 : `RagManager.buildStore`
 propriétés système `ssl`/`sslmode` scopées try/finally + `restoreSystemProperty`
 (plus de mutation globale JVM). `./gradlew :slider:check` VERT 0 FAIL / 1 SKIP.
 Publication slider **0.0.13** Maven Central (bundle `ec715b09`, AUTOMATIC)
@@ -2311,3 +2311,5 @@ Rapport `.agents/sessions/098-hygiene-asciidoc.adoc`.
 Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
 Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
 Rapport:: `.agents/sessions/180-pins-bom-5-rollout.adoc`
+
+[2027-01-02] Session 183 — **Renommage façade conventions `borough` → `components`* : `build.gradle.kts` plugin id `education.cccp.build.components.plugin`/`.components.library`, `CHANGELOG.md` aligné ; aucun code/test modifié ; aucun bump/publication/tag ; surface artefact non modifiée. Rapport `.agents/sessions/183-components-facade-rename.adoc`.
